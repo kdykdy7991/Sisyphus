@@ -12,6 +12,7 @@ const paths = {
   layers: "m2 8 10-6 10 6-10 6z M2 12l10 6 10-6 M2 16l10 6 10-6",
   lock: "M6 10h12v11H6z M8 10V7a4 4 0 0 1 8 0v3",
   menu: "M3 6h18M3 12h18M3 18h18",
+  clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2",
   grid: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   bolt: "m13 2-9 12h7l-1 8 10-13h-8z",
   pin: "m7 4 10 0-2 6 3 4H6l3-4z M12 14v7",

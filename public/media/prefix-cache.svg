@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" role="img" aria-labelledby="ttl desc">
+  <title id="ttl">Prefix Cache：稳定前缀与易变后缀</title>
+  <desc id="desc">两个请求共享完全相同的 token 前缀，前缀块可复用；任务数据不同，必须重新预填充。</desc>
+  <defs>
+    <marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#CF4436"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="266" fill="#FBF7EE" stroke="#D9D0C0"/>
+  <text x="34" y="44" font-family="Noto Serif SC, Songti SC, Georgia, serif" font-size="21" font-weight="700" fill="#1E1C19">Prefix Cache：稳定前缀与易变后缀</text>
+  <text x="34" y="68" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#8C857A">命中要求 token 前缀完全一致，语义相近不算</text>
+  <line x1="34" y1="84" x2="686" y2="84" stroke="#D9D0C0"/>
+
+  <text x="34" y="124" font-family="Noto Sans SC, sans-serif" font-size="13" fill="#8C857A">请求 A</text>
+  <rect x="112" y="106" width="300" height="38" fill="#FBF8F1" stroke="#CF4436" stroke-width="1.5"/>
+  <text x="262" y="131" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#CF4436">系统提示 · 工具定义（稳定前缀）</text>
+  <rect x="412" y="106" width="230" height="38" fill="#F2EFE6" stroke="#D9D0C0"/>
+  <text x="527" y="131" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#1E1C19">任务数据 A</text>
+
+  <text x="34" y="188" font-family="Noto Sans SC, sans-serif" font-size="13" fill="#8C857A">请求 B</text>
+  <rect x="112" y="170" width="300" height="38" fill="#FBF8F1" stroke="#CF4436" stroke-width="1.5"/>
+  <text x="262" y="195" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#CF4436">系统提示 · 工具定义（稳定前缀）</text>
+  <rect x="412" y="170" width="230" height="38" fill="#F2EFE6" stroke="#D9D0C0"/>
+  <text x="527" y="195" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#1E1C19">任务数据 B</text>
+
+  <path d="M262 152 L262 166" stroke="#CF4436" marker-end="url(#ar2)"/>
+  <text x="360" y="231" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#5E7F5A">命中前缀块 → 复用 KV，跳过该段预填充</text>
+  <text x="360" y="252" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#8C857A">反例：在稳定前缀前插入时间戳，会使后续所有块失效</text>
+</svg>

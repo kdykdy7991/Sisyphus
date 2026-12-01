@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" role="img" aria-labelledby="ttl desc">
+  <title id="ttl">上下文压缩与证据回读</title>
+  <desc id="desc">工具结果进入工作状态，关键机制是压缩，模型可见上下文传给下一轮推理；原始证据归档，可按需回读。</desc>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#8C857A"/>
+    </marker>
+    <marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#5E7F5A"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="310" fill="#FBF7EE" stroke="#D9D0C0"/>
+  <text x="34" y="46" font-family="Noto Serif SC, Songti SC, Georgia, serif" font-size="21" font-weight="700" fill="#1E1C19">上下文压缩与证据回读</text>
+  <text x="34" y="70" font-family="Noto Sans SC, PingFang SC, sans-serif" font-size="12" fill="#8C857A">模型可见上下文只是工作视图，原始记录仍然保留</text>
+  <line x1="34" y1="86" x2="686" y2="86" stroke="#D9D0C0" stroke-width="1"/>
+
+  <rect x="34" y="114" width="164" height="72" fill="#FBF8F1" stroke="#D9D0C0"/>
+  <text x="116" y="145" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="15" fill="#1E1C19">工具结果</text>
+  <text x="116" y="167" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#8C857A">长日志 / 检索片段</text>
+
+  <rect x="278" y="114" width="164" height="72" fill="#FBF8F1" stroke="#CF4436" stroke-width="1.5"/>
+  <text x="360" y="145" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#CF4436">工作状态 · 摘要</text>
+  <text x="360" y="167" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#8C857A">关键机制：局部折叠</text>
+
+  <rect x="522" y="114" width="164" height="72" fill="#FBF8F1" stroke="#D9D0C0"/>
+  <text x="604" y="145" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="15" fill="#1E1C19">下一轮推理</text>
+  <text x="604" y="167" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="12" fill="#8C857A">目标 · 约束 · 进度</text>
+
+  <line x1="200" y1="150" x2="272" y2="150" stroke="#8C857A" marker-end="url(#ar)"/>
+  <text x="236" y="141" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#8C857A">压缩</text>
+  <line x1="444" y1="150" x2="516" y2="150" stroke="#8C857A" marker-end="url(#ar)"/>
+  <text x="480" y="141" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#8C857A">装配</text>
+
+  <rect x="278" y="232" width="164" height="52" fill="#F1F4EC" stroke="#5E7F5A"/>
+  <text x="360" y="264" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#5E7F5A">原始证据归档</text>
+
+  <path d="M116 186 L116 258 L272 258" fill="none" stroke="#5E7F5A" stroke-dasharray="4 4" marker-end="url(#ag)"/>
+  <path d="M444 258 L604 258 L604 190" fill="none" stroke="#5E7F5A" stroke-dasharray="4 4" marker-end="url(#ag)"/>
+  <text x="566" y="250" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#5E7F5A">按需回读</text>
+</svg>

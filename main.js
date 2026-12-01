@@ -1,31 +1,27 @@
 import "./style.css";
 import { icon } from "./icons.js";
-import { terrain } from "./terrain.js";
-import { renderReader, mountReader } from "./reader.js";
+import { renderReader, mountReader, mountProse, questionAnswer, levelControl } from "./reader.js";
+import tracks from "./tracks.json";
 const files = import.meta.glob("./content/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
 });
-const docs = Object.values(files)
-  .map((raw) => ({
+const docs = Object.entries(files)
+  .map(([path, raw]) => ({
     ...JSON.parse(raw.split("\n")[0]),
     body: raw.slice(raw.indexOf("\n") + 1),
+    path: path.replace(/^\.\//, ""),
   }))
   .sort((a, b) => b.date.localeCompare(a.date));
-const types = {
-  knowledge: ["知识库", "book", "KNOWLEDGE", "理解概念，串联技术原理"],
-  question: ["面试题库", "question", "QUESTION BANK", "拆解问题，练习面试表达"],
-  record: ["面试记录", "record", "INTERVIEW LOG", "记录现场，回顾每次面试"],
-  reference: ["他人面经", "folder", "REFERENCES", "外部参考资料"],
-};
+const byId = (id) => docs.find((d) => d.id === id);
 const names = {
-  home: "学习总览",
-  favorites: "我的收藏",
-  review: "复习中心",
-  search: "全局搜索",
-  ...Object.fromEntries(Object.entries(types).map(([k, v]) => [k, v[0]])),
+  home: "首页", knowledge: "知识库", question: "面试题库", record: "面试记录",
+  review: "复习", search: "搜索", favorites: "收藏", recent: "最近更新", reference: "外部面经",
 };
+const navKeys = ["home", "knowledge", "question", "record", "review"];
+const projectNames = { "router-agent": "Router Agent", "satellite-alert": "告警研判 Agent" };
+const projectName = (id) => Object.hasOwn(projectNames, id) ? projectNames[id] : id;
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -50,273 +46,307 @@ const api = {
     save();
   },
 };
-const route = () => decodeURIComponent(location.hash.slice(2)) || "home";
-const href = (id) => "#/doc/" + encodeURIComponent(id);
-const current = () => docs.find((d) => "doc/" + d.id === route());
-const nav = (key, s) =>
-  '<a class="nav ' +
-  (route() === key || current()?.type === key ? "active" : "") +
-  '" href="#/' +
-  key +
-  '">' +
-  icon(s) +
-  names[key] +
-  "</a>";
-function resultExcerpt(d) {
-  if (!query.trim()) return "";
-  const first = query.trim().split(/\s+/)[0].toLowerCase();
-  const line = d.body
-    .split("\n")
-    .find((line) => line.toLowerCase().includes(first));
-  if (!line) return "";
-  const start = Math.max(0, line.toLowerCase().indexOf(first) - 22);
-  return (
-    '<span class="excerpt">' +
-    esc((start ? "…" : "") + line.slice(start, start + 100)) +
-    "</span>"
-  );
+function route() {
+  try { return decodeURIComponent(location.hash.slice(2)) || "home"; }
+  catch { return ""; }
 }
-function row(d) {
-  return (
-    '<a class="row" href="' +
-    href(d.id) +
-    '"><i class="tile ' +
-    d.type +
-    '">' +
-    icon(types[d.type][1]) +
-    "</i><div><b>" +
-    esc(d.title) +
-    "</b>" +
-    resultExcerpt(d) +
-    "<small>" +
-    esc(d.category) +
-    "　·　" +
-    esc(d.date) +
-    '</small></div><span class="tag">' +
-    types[d.type][0] +
-    "</span>" +
-    icon("chev", 13) +
-    "</a>"
-  );
+const href = (id) => "#/doc/" + encodeURIComponent(id);
+const current = () => docs.find((d) => "doc/" + d.id === route().split("?")[0]);
+const trackQuestions = (id) =>
+  docs
+    .filter((d) => d.type === "question" && d.track === id && d.trackOrder)
+    .sort((a, b) => a.trackOrder - b.trackOrder);
+const groups = (items, key) => Map.groupBy(items, (d) => d[key]);
+const trackHref = (id) => "#/track/" + encodeURIComponent(id);
+const projectHref = (id) => "#/project/" + encodeURIComponent(id);
+const heading = (title) => `<h1 class="page-title">${esc(title)}</h1>`;
+const link = (url, title, className = "", active = false) =>
+  `<a href="${url}" class="${className}"${active ? ' aria-current="page"' : ""}>${esc(title)}</a>`;
+const list = (items) => items.map((d) => link(href(d.id), d.title, "entry")).join("");
+const empty = (message) => `<p class="empty">${message}</p>`;
+const questions = docs.filter((d) => d.type === "question");
+const articles = docs.filter((d) => d.type === "knowledge");
+const knowledgeCategories = groups(articles, "category");
+const categoryNames = [...knowledgeCategories.keys()].sort(new Intl.Collator("zh-CN").compare);
+const firstCategory = knowledgeCategories.has("模型推理与部署") ? "模型推理与部署" : categoryNames[0];
+const categoryHref = (category) => "#/knowledge/" + encodeURIComponent(category);
+const projects = groups(questions.filter((d) => !d.parent && d.project && d.project !== "none"), "project");
+const mainQuestions = questions.filter((d) => !d.parent);
+const ordered = (items) => [...items].sort((a, b) => (a.trackOrder ?? Infinity) - (b.trackOrder ?? Infinity));
+const levels = ["未学习", "学习中", "已掌握"];
+
+function shelf(title, content) {
+  return `<nav class="shelf" aria-label="${title}"><p class="toc-title">${title}</p><div class="shelf-links">${content}</div></nav>`;
+}
+function knowledgeShelf(active, article) {
+  return shelf("知识分类", `<ul class="knowledge-categories">${categoryNames.map((category) => {
+    const selected = category === active;
+    const categoryLink = link(categoryHref(category), category, "category-link",
+      selected && !article);
+    const siblings = selected && article ? `<ul class="category-articles">
+      ${knowledgeCategories.get(category).map((item) =>
+        `<li>${link(href(item.id), item.title, "", item === article)}</li>`).join("")}</ul>` : "";
+    return `<li${selected ? ' class="selected-category"' : ""}>${categoryLink}${siblings}</li>`;
+  }).join("")}</ul>`);
+}
+function questionShelf(k) {
+  return shelf("题库目录", `<section><h2>技术专题</h2>${Object.entries(tracks).map(([id, t]) =>
+    link(trackHref(id), t.title, "", k === "track/" + id)).join("")}
+    ${link("#/track/other", "其他技术问题", "", k === "track/other")}</section>
+    <section><h2>简历项目</h2>${[...projects.keys()].map((id) =>
+      link(projectHref(id), projectName(id), "", k === "project/" + id)).join("")}</section>`);
+}
+function layout(content, side = "", reading = false) {
+  return `<div class="spread${side ? " with-shelf" : ""}${reading ? " reading-spread" : ""}">${reading ? content + side : side + content}</div>`;
 }
 function home() {
-  const qs = docs.filter(
-    (d) => d.type === "question" && api.level(d.id) !== "已掌握",
-  );
-  return (
-    '<div class="intro"><span class="eyebrow"><i></i> WORKSPACE OVERVIEW</span><h1>学习总览</h1><p>梳理技术知识，打磨面试表达，沉淀每一次复盘。</p></div><section class="hero"><canvas aria-hidden="true"></canvas><div class="herotext"><span class="eyebrow violet">✧　精选专题　/　FEATURED</span><h2>Agent 上下文管理</h2><p>从上下文压缩到前缀缓存，理解 Agent 的记忆与边界。</p><a class="primary" href="#/doc/context">进入专题 ' +
-    icon("arrow", 16) +
-    '</a></div><small class="fig">FIG. 01　/　CONTEXT LANDSCAPE</small></section><div class="sectiontitle"><h2>学习空间</h2><em>LEARNING SPACES</em></div><div class="cards">' +
-    Object.entries(types)
-      .slice(0, 3)
-      .map(
-        ([k, v]) =>
-          '<a class="card ' +
-          k +
-          '" href="#/' +
-          k +
-          '"><div class="cardtop"><i class="tile ' +
-          k +
-          '">' +
-          icon(v[1], 22) +
-          "</i><span>" +
-          docs.filter((d) => d.type === k).length +
-          " " +
-          { knowledge: "篇文档", question: "道问题", record: "次记录" }[k] +
-          "</span></div><h3>" +
-          v[0] +
-          "</h3><p>" +
-          v[3] +
-          '</p><span class="cardarrow">↗</span></a>',
-      )
-      .join("") +
-    '</div><div class="below"><section class="box"><header><h2>最近更新</h2><em>RECENT UPDATES</em></header>' +
-    docs.slice(0, 5).map(row).join("") +
-    '</section><section class="box"><header><h2>待复习问题</h2><a href="#/review">查看全部 →</a></header>' +
-    qs
-      .slice(0, 3)
-      .map(
-        (d, i) =>
-          '<a class="due" href="' +
-          href(d.id) +
-          '"><label>0' +
-          (i + 1) +
-          "</label><div>" +
-          esc(d.title) +
-          "<small>" +
-          esc(d.category) +
-          "</small></div></a>",
-      )
-      .join("") +
-    (qs.length ? "" : "<p>已完成全部问题。</p>") +
-    "</section></div>"
-  );
+  const last = byId(localStorage.getItem("ink-last-read"));
+  const resume = last ? `<section class="home-resume"><h2>继续阅读</h2>
+    ${link(href(last.id) + "?resume", last.title, "entry")}</section>` : "";
+  return `<div class="home">
+    ${heading("面试准备")}
+    ${resume}
+    <div class="home-columns">
+      <div>
+        <section class="index-section"><h2>简历项目</h2>
+          ${[...projects].map(([id, items]) => `<div class="project-item">
+            <h3><a href="${projectHref(id)}">${esc(projectName(id))}${icon("arrow")}</a></h3>
+            ${list(ordered(items).slice(0, 2))}
+          </div>`).join("")}
+        </section>
+        <section class="index-section home-topics"><h2>技术专题</h2>
+          ${Object.entries(tracks).map(([id, t]) => link(trackHref(id), t.title, "entry")).join("")}
+        </section>
+      </div>
+      <section class="index-section"><h2>最近更新的知识</h2>
+        ${articles.slice(0, 4).map((d) => `<div class="home-article">
+          <span>${esc(d.category)}</span>${link(href(d.id), d.title)}
+        </div>`).join("")}
+      </section>
+    </div>
+  </div>`;
 }
-let query = "",
-  cat = "",
-  level = "",
-  outcome = "";
-function results(k) {
-  const norm = (s) =>
-    s
-      .normalize("NFKC")
-      .toLowerCase()
-      .replace(/[\s_-]/g, "");
-  const found = docs.filter(
-    (d) =>
-      (k === "search" ||
-        k === d.type ||
-        (k === "favorites" && api.fav(d.id)) ||
-        (k === "review" &&
-          d.type === "question" &&
-          api.level(d.id) !== "已掌握")) &&
-      (!cat || cat === d.category) &&
-      (!outcome || outcome === d.result) &&
-      (!level || api.level(d.id) === level) &&
-      query
-        .trim()
-        .split(/\s+/)
-        .every((t) =>
-          norm(
-            [
-              d.title,
-              d.summary,
-              d.category,
-              ...d.tags,
-              d.company,
-              d.role,
-              d.round,
-              d.result,
-              d.date,
-              d.body,
-            ].join(" "),
-          ).includes(norm(t)),
-        ),
-  );
-  return (
-    '<div class="resultcount">' +
-    found.length +
-    ' 条内容</div><div class="box">' +
-    (found.map(row).join("") || '<p class="empty">暂无匹配内容</p>') +
-    "</div>"
-  );
+function knowledge(category) {
+  const items = knowledgeCategories.get(category);
+  const entries = items?.length ? `<ul class="knowledge-articles">${items.map((d) =>
+    `<li>${link(href(d.id), d.title, "entry")}</li>`).join("")}</ul>` : empty("暂无知识文章");
+  return layout(`<section class="knowledge-catalog">
+    ${heading(category || names.knowledge)}
+    ${entries}
+  </section>`, categoryNames.length ? knowledgeShelf(category) : "");
 }
-function listing(k) {
-  let subset = docs.filter((d) => !types[k] || d.type === k);
-  return (
-    '<div class="intro"><span class="eyebrow"><i></i> ' +
-    (types[k]?.[2] || "STUDY WORKSPACE") +
-    "</span><h1>" +
-    names[k] +
-    '</h1></div><div class="filters"><input id="query" placeholder="检索标题、正文、回答或标签" value="' +
-    esc(query) +
-    '"><select id="cat" aria-label="分类"><option value="">全部分类</option>' +
-    [...new Set(subset.map((d) => d.category))]
-      .map(
-        (c) =>
-          "<option " +
-          (cat === c ? "selected" : "") +
-          ">" +
-          esc(c) +
-          "</option>",
-      )
-      .join("") +
-    '</select><select id="level" aria-label="掌握程度"><option value="">全部掌握程度</option>' +
-    ["未学习", "学习中", "已掌握"]
-      .map(
-        (v) =>
-          "<option " + (level === v ? "selected" : "") + ">" + v + "</option>",
-      )
-      .join("") +
-    "</select>" +
-    (k === "record"
-      ? '<select id="outcome" aria-label="面试结果"><option value="">全部结果</option>' +
-        [...new Set(subset.map((d) => d.result).filter(Boolean))]
-          .map((result) => "<option>" + esc(result) + "</option>")
-          .join("") +
-        "</select>"
-      : "") +
-    '</div><section id="results">' +
-    results(k) +
-    "</section>"
-  );
+function questionIndex() {
+  return `<div class="catalog">${heading(names.question)}
+    <div class="index-columns">
+      <section class="index-section"><h2>技术专题</h2>
+        ${Object.entries(tracks).map(([id, t]) => link(trackHref(id), t.title, "entry")).join("")}
+        ${link("#/track/other", "其他技术问题", "entry")}</section>
+      <section class="index-section"><h2>简历项目</h2>
+        ${[...projects.keys()].map((id) => link(projectHref(id), projectName(id), "entry")).join("")}
+      </section>
+    </div></div>`;
+}
+function questionRun(items, numbered = false, review = false) {
+  return items.map((d, i) => `<section class="question-line" id="item-${esc(d.id)}" aria-labelledby="title-${esc(d.id)}">
+    <h2 id="title-${esc(d.id)}" tabindex="-1">
+      ${numbered ? `<span class="question-number">${String(i + 1).padStart(2, "0")}</span>` : ""}
+      <a href="${href(d.id)}">${esc(d.title)}</a>
+    </h2>
+    ${questionAnswer(d, docs, { selfTest: review, includeFollowups: !review })}
+    ${review ? `<div class="question-actions">${levelControl(d, api)}</div>` : ""}
+  </section>`).join("");
+}
+function trackView(k, title, items, support = []) {
+  const contents = items.length > 1 ? `<nav class="sequence-toc" aria-label="题目目录">
+    <p class="toc-title">题目目录</p><ol>${items.map((d, i) => `<li>
+      <button type="button" data-jump="title-${esc(d.id)}" aria-label="${esc(d.title)}">
+        <span class="jump-number">${i + 1}</span><span class="jump-title">${esc(d.title)}</span>
+      </button></li>`).join("")}</ol></nav>` : "";
+  return layout(`<div class="sequence${contents ? " with-contents" : ""}">${heading(title)}
+    ${contents}<div class="sequence-body">
+    <div class="question-list">${questionRun(items, true)}</div>
+    ${support.length ? `<section class="index-section sequence-support"><h2>关联阅读</h2>${list(support)}</section>` : ""}
+    </div></div>`, questionShelf(k), true);
+}
+function recordIndex() {
+  return `<div class="catalog">${heading(names.record)}
+    <div class="record-list">${docs.filter((d) => d.type === "record").map((d) =>
+      `<a class="entry record-entry" href="${href(d.id)}"><strong>${esc(d.title)}</strong>
+        <time datetime="${esc(d.date)}">${esc(d.date)}</time></a>`).join("")}</div>
+    <section class="index-section sequence-support"><h2>外部面经</h2>
+      ${list(docs.filter((d) => d.type === "reference"))}</section></div>`;
+}
+
+function select(id, label, options) {
+  return `<select id="${id}" aria-label="${label}">${options.map(([value, title]) =>
+    `<option value="${esc(value)}">${esc(title)}</option>`).join("")}</select>`;
+}
+function reviewView() {
+  return `<div class="catalog">
+    <div class="title-row">${heading(names.review)}${link("#/favorites", "收藏", "inline-link")}</div>
+    <div class="filters">
+      ${select("track", "专题", [["", "全部专题"], ...Object.entries(tracks).map(([id, t]) => [id, t.title]), ["other", "其他技术问题"]])}
+      ${select("status", "掌握程度", [["", "待复习"], ...levels.map((item) => [item, item])])}
+      <button class="mode-button" type="button" id="self-test" aria-pressed="false">自测模式</button>
+    </div><div class="question-list" id="review-results"></div></div>`;
+}
+const normalize = (s) => s.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, "");
+function searchResults(query, type) {
+  const tokens = query.trim().split(/\s+/).map(normalize).filter(Boolean);
+  if (!tokens.length) return "";
+  const items = docs.filter((d) => (!type || d.type === type) && tokens.every((token) =>
+    normalize([d.title, d.summary, d.category, ...d.tags, d.company, d.role, d.round,
+      d.result, d.date, d.body].join(" ")).includes(token)));
+  items.sort((a, b) => Number(tokens.every((t) => normalize(b.title).includes(t))) -
+    Number(tokens.every((t) => normalize(a.title).includes(t))));
+  return items.map((d) => {
+    const match = d.body.split("\n").find((line) => normalize(line).includes(tokens[0]));
+    const at = match?.toLowerCase().indexOf(query.trim().split(/\s+/)[0].toLowerCase()) ?? 0;
+    return `<a class="entry search-entry" href="${href(d.id)}"><strong>${esc(d.title)}</strong>
+      ${match ? `<span>${esc(match.slice(Math.max(0, at - 18), Math.max(0, at - 18) + 95))}</span>` : ""}
+    </a>`;
+  }).join("") || empty("暂无匹配内容");
+}
+function searchView() {
+  return `<div class="catalog">${heading(names.search)}
+    <div class="filters"><input id="query" type="search" aria-label="搜索内容" placeholder="搜索标题或正文">
+    ${select("kind", "内容类型", [["", "全部内容"], ...["knowledge", "question", "record", "reference"].map((key) => [key, names[key]])])}
+    </div><div id="search-results" aria-live="polite"></div></div>`;
 }
 function render() {
-  let k = route(),
-    d = current();
-  document.documentElement.dataset.theme =
-    localStorage.getItem("ink-theme") || "dark";
-  document.querySelector("#app").innerHTML =
-    '<aside><a class="brand" href="#/home"><span>' +
-    icon("layers", 28) +
-    '</span><div>知序 <small>KNOWLEDGE STUDIO</small></div></a><div class="navgroup">工作空间</div>' +
-    nav("home", "grid") +
-    nav("knowledge", "book") +
-    nav("question", "question") +
-    nav("record", "record") +
-    '<div class="navgroup">个人学习</div>' +
-    nav("review", "review") +
-    nav("favorites", "star") +
-    nav("reference", "folder") +
-    '<div class="profile"><i>知</i><div>个人工作区<small><u></u> 本地空间</small></div>' +
-    icon("lock", 15) +
-    '</div></aside><main><div class="top"><button class="mobile" id="menu" aria-label="导航">' +
-    icon("menu") +
-    '</button><div class="crumb">工作空间　<span>/</span>　 <strong>' +
-    esc(names[d?.type || k] || "内容详情") +
-    '</strong></div><button id="search">' +
-    icon("search", 15) +
-    ' 全局搜索 <kbd>⌘ K</kbd></button><button id="theme" title="切换深浅模式">' +
-    icon("sun") +
-    '</button></div><div class="page">' +
-    (d
-      ? renderReader(d, docs, api)
-      : k === "home"
-        ? home()
-        : names[k]
-          ? listing(k)
-          : "<h1>找不到该内容</h1>") +
-    "</div></main>";
-  document.querySelector("#menu").onclick = () =>
-    document.body.classList.toggle("open");
-  document.querySelector("#theme").onclick = () => {
-    let t =
-      document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = t;
-    localStorage.setItem("ink-theme", t);
-  };
-  document.querySelector("#search").onclick = search;
-  if (d) mountReader(d, docs, api);
-  if (k === "home") terrain(document.querySelector("canvas"));
-  if (document.querySelector("#query")) {
-    const refresh = () => {
-      query = document.querySelector("#query").value;
-      cat = document.querySelector("#cat").value;
-      level = document.querySelector("#level").value;
-      outcome = document.querySelector("#outcome")?.value || "";
-      document.querySelector("#results").innerHTML = results(k);
-    };
-    document
-      .querySelectorAll(".filters input, .filters select")
-      .forEach((control) => (control.oninput = refresh));
-    if (k === "search") document.querySelector("#query").focus();
+  const [k, action] = route().split("?");
+  const categoryPath = location.hash.slice(2);
+  const d = current();
+  let content;
+  let active = k;
+  let title = d?.title || names[k];
+  if (d) {
+    active = d.type === "reference" ? "record" : d.type;
+    const side = d.type === "knowledge" ? knowledgeShelf(d.category, d) : "";
+    content = layout(renderReader(d, docs, api), side, !!side);
+    if (d.type === "knowledge" || d.type === "question") localStorage.setItem("ink-last-read", d.id);
+  } else if (k === "knowledge" || k.startsWith("knowledge/")) {
+    active = "knowledge";
+    const category = k === "knowledge" ? firstCategory : categoryNames.find((name) => categoryHref(name).slice(2) === categoryPath);
+    if (k === "knowledge" || knowledgeCategories.has(category)) {
+      title = category || names.knowledge;
+      content = knowledge(category);
+    }
+  } else if (k.startsWith("track/")) {
+    const id = k.slice(6);
+    const track = Object.hasOwn(tracks, id) ? tracks[id] : null;
+    if (track || id === "other") {
+      active = "question";
+      title = track?.title || "其他技术问题";
+      content = trackView(k, title, track ? trackQuestions(id) : mainQuestions.filter((item) => !item.track || !item.trackOrder),
+        docs.filter((item) => item.track === id && item.type !== "question"));
+    }
+  } else if (k.startsWith("project/") && projects.has(k.slice(8))) {
+    active = "question";
+    title = projectName(k.slice(8));
+    content = trackView(k, title, ordered(projects.get(k.slice(8))));
+  } else {
+    const views = { home, question: questionIndex, record: recordIndex, review: reviewView, search: searchView };
+    if (Object.hasOwn(views, k)) content = views[k]();
+    else if (["favorites", "reference", "recent"].includes(k)) {
+      const items = docs.filter((item) => k === "recent" || (k === "favorites" ? api.fav(item.id) : item.type === "reference"));
+      content = `<div class="catalog">${heading(title)}<div class="record-list">${list(items) || empty("暂无收藏")}</div></div>`;
+      if (k === "favorites") active = "review";
+      if (k === "reference") active = "record";
+    }
   }
+  document.title = (title || "内容详情") + " · 知序";
+  document.querySelector("#app").innerHTML = `
+    <header class="mast"><div class="mast-inner">
+      <span class="brand">${icon("book", 24)}知序</span>
+      <nav aria-label="全局导航">${navKeys.map((key) => link(key === "knowledge" && d?.type === "knowledge" ? categoryHref(d.category) : "#/" + key, names[key], "nav", active === key)).join("")}</nav>
+      <a class="search-link" href="#/search" aria-label="搜索"${k === "search" ? ' aria-current="page"' : ""}>${icon("search")}<span>搜索</span></a>
+    </div></header>
+    <main>${content || `<div class="catalog">${heading("找不到该内容")}</div>`}</main>`;
+  const siblings = document.querySelector(".category-articles");
+  const activeArticle = siblings?.querySelector('[aria-current="page"]');
+  if (activeArticle) siblings.scrollTop = activeArticle.offsetTop;
+  document.querySelector(".sequence-toc")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-jump]");
+    if (!button) return;
+    const title = document.getElementById(button.dataset.jump);
+    title.focus({ preventScroll: true });
+    title.scrollIntoView();
+  });
+  if (d) mountReader(d, api, action === "resume");
+  else if (k === "review") {
+    const track = document.querySelector("#track");
+    const status = document.querySelector("#status");
+    const results = document.querySelector("#review-results");
+    const selfTest = document.querySelector("#self-test");
+    const syncAnswers = () => {
+      const testing = selfTest.getAttribute("aria-pressed") === "true";
+      results.querySelectorAll("[data-reveal]").forEach((button) => {
+        button.hidden = !testing;
+        button.setAttribute("aria-expanded", "false");
+        button.textContent = "查看答案";
+        button.nextElementSibling.hidden = testing;
+      });
+    };
+    selfTest.onclick = () => {
+      const testing = selfTest.getAttribute("aria-pressed") === "true";
+      selfTest.setAttribute("aria-pressed", String(!testing));
+      selfTest.textContent = testing ? "自测模式" : "退出自测";
+      syncAnswers();
+    };
+    results.onclick = (event) => {
+      const button = event.target.closest("[data-reveal]");
+      if (!button) return;
+      const answer = button.nextElementSibling;
+      answer.hidden = !answer.hidden;
+      button.setAttribute("aria-expanded", String(!answer.hidden));
+      button.textContent = answer.hidden ? "查看答案" : "隐藏答案";
+    };
+    const refresh = () => {
+      const found = questions.filter((item) =>
+        (!track.value || (track.value === "other" ? !item.track : item.track === track.value)) &&
+        (status.value ? api.level(item.id) === status.value : api.level(item.id) !== "已掌握"));
+      found.sort((a, b) => levels.indexOf(api.level(b.id)) - levels.indexOf(api.level(a.id)));
+      results.innerHTML = questionRun(found, false, true) || empty("没有符合条件的问题");
+      mountProse(results, docs);
+      syncAnswers();
+    };
+    track.onchange = status.onchange = refresh;
+    results.onchange = (e) => {
+      if (!e.target.matches("[data-level]")) return;
+      const id = e.target.closest(".question-line").id.slice(5);
+      api.setLevel(id, e.target.value);
+      const row = e.target.closest(".question-line");
+      if (status.value ? e.target.value !== status.value : e.target.value === "已掌握") {
+        const next = row.nextElementSibling || row.previousElementSibling;
+        (next?.querySelector("h2") || status).focus();
+        row.remove();
+        if (!results.querySelector(".question-line")) results.innerHTML = empty("没有符合条件的问题");
+      }
+    };
+    refresh();
+  } else if (k === "search") {
+    const query = document.querySelector("#query");
+    const kind = document.querySelector("#kind");
+    query.oninput = kind.onchange = () => {
+      document.querySelector("#search-results").innerHTML = searchResults(query.value, kind.value);
+    };
+    query.focus();
+  }
+  if (k !== "review") mountProse(document.querySelector("main"), docs);
 }
 function search() {
   if (route() === "search") document.querySelector("#query")?.focus();
   else location.hash = "/search";
 }
 window.addEventListener("keydown", (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     search();
   }
-  if (e.key === "Escape") document.body.classList.remove("open");
 });
 window.addEventListener("hashchange", () => {
-  document.body.classList.remove("open");
-  query = cat = level = outcome = "";
-  render();
   scrollTo(0, 0);
+  render();
 });
 render();

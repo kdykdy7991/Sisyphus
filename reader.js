@@ -25,18 +25,9 @@ const esc = (value) =>
         ch
       ],
   );
-const typeNames = {
-  knowledge: "技术知识",
-  question: "面试题库",
-  record: "面试记录",
-  reference: "外部面经",
-};
 const paths = {
-  book: "M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z M12 5v15",
+  more: "M5 12h.75M12 12h.75M19 12h.75",
   bookmark: "M6 3h12v18l-6-4-6 4z",
-  arrow: "M4 12h15m-6-6 6 6-6 6",
-  list: "M7 6h13M7 12h13M7 18h13M3 6h.1M3 12h.1M3 18h.1",
-  clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2",
 };
 const icon = (name) =>
   '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' +
@@ -62,11 +53,24 @@ function mathToken(level, name, regex, delimiter) {
     },
   };
 }
+const keyEmphasis = {
+  name: "keyEmphasis",
+  level: "inline",
+  start: (src) => src.indexOf("=="),
+  tokenizer(src) {
+    const match = /^==([^=\n]+)==/.exec(src);
+    if (match) return { type: "keyEmphasis", raw: match[0], text: match[1] };
+  },
+  renderer(token) {
+    return '<strong class="r-key">' + esc(token.text) + "</strong>";
+  },
+};
 const md = new Marked({
   gfm: true,
   extensions: [
     mathToken("block", "displayMath", /^\$\$([\s\S]+?)\$\$(?:\n|$)/, "$$"),
     mathToken("inline", "inlineMath", /^\$(?!\$)([^$\n]+?)\$/, "$"),
+    keyEmphasis,
   ],
   renderer: {
     html({ text }) {
@@ -105,109 +109,94 @@ const md = new Marked({
     },
   },
 });
-function prose(body) {
+export function prose(body) {
   return DOMPurify.sanitize(md.parse(body), {
     FORBID_TAGS: ["style", "form", "iframe", "svg"],
     FORBID_ATTR: ["style"],
   });
 }
-
-export function renderReader(d, docs, api) {
-  const q = d.type === "question";
-  const at = q ? d.body.search(/^##\s+参考回答\s*$/m) : -1;
-  const body = q
-    ? prose(at >= 0 ? d.body.slice(0, at) : "") +
-      '<details class="r-answer"><summary>参考回答与连续追问</summary>' +
-      prose(
-        at >= 0 ? d.body.slice(at).replace(/^##\s+参考回答\s*\n/, "") : d.body,
-      ) +
-      "</details>"
-    : prose(d.body);
-  const related = docs.filter(
-    (item) =>
-      (d.related || []).includes(item.id) ||
-      (item.related || []).includes(d.id),
-  );
-  const level = api.level(d.id);
-  const interviewFields = [
-    ["公司", d.company],
-    ["岗位", d.role],
-    ["面试轮次", d.round],
-    ["结果", d.result],
+const docHref = (d) => "#/doc/" + encodeURIComponent(d.id);
+const statusNames = { initial: "初步回答", "needs-research": "待深入研究", verified: "已验证" };
+function questionParts(d) {
+  const at = d.body.search(/^##[ \t]+参考回答[ \t]*$/m);
+  return at < 0 ? ["", d.body] : [
+    d.body.slice(0, at),
+    d.body.slice(at).replace(/^##[ \t]+参考回答[ \t]*\n/, ""),
   ];
-  const interview =
-    d.type === "record"
-      ? '<dl class="r-record-facts">' +
-        interviewFields
-          .filter(([, value]) => value)
-          .map(
-            ([label, value]) =>
-              "<div><dt>" + label + "</dt><dd>" + esc(value) + "</dd></div>",
-          )
-          .join("") +
-        "</dl>"
-      : "";
-  return (
-    '<div class="reader"><header class="r-head"><div class="r-meta">' +
-    icon("book") +
-    '<a href="#/' +
-    encodeURIComponent(d.type) +
-    '">' +
-    esc(typeNames[d.type]) +
-    "</a><i> / </i>" +
-    esc(d.category) +
-    "</div><h1>" +
-    esc(d.title) +
-    "</h1><p>" +
-    esc(d.summary) +
-    '</p><div class="r-meta">' +
-    icon("clock") +
-    esc(d.date) +
-    "<i>·</i>约 " +
-    Math.max(1, Math.ceil(d.body.length / 400)) +
-    ' 分钟</div></header><div class="r-grid"><div class="r-paper"><div class="r-tools"><button data-fav aria-pressed="' +
-    !!api.fav(d.id) +
-    '">' +
-    icon("bookmark") +
-    "<span>" +
-    (api.fav(d.id) ? "已收藏" : "收藏") +
-    '</span></button><select aria-label="掌握程度" data-level>' +
-    ["未学习", "学习中", "已掌握"]
-      .map(
-        (x) =>
-          "<option " + (level === x ? "selected" : "") + ">" + x + "</option>",
-      )
-      .join("") +
-    "</select></div>" +
-    interview +
-    '<article class="r-prose">' +
-    body +
-    '</article><footer class="r-tags">' +
-    d.tags.map((x) => "<span># " + esc(x) + "</span>").join("") +
-    '</footer></div><div class="r-side"><div class="r-toc"><h3>' +
-    icon("list") +
-    ' 文章目录</h3><nav aria-label="文章目录"></nav></div>' +
-    (related.length
-      ? "<section><h3>" +
-        icon("book") +
-        " 关联阅读</h3>" +
-        related
-          .map(
-            (item) =>
-              '<a href="#/doc/' +
-              encodeURIComponent(item.id) +
-              '"><small>' +
-              esc(typeNames[item.type]) +
-              "</small>" +
-              esc(item.title) +
-              icon("arrow") +
-              "</a>",
-          )
-          .join("") +
-        "</section>"
-      : "") +
-    '</div></div><dialog class="r-lightbox"><button autofocus>关闭图片 ×</button><img alt=""></dialog></div>'
-  );
+}
+export function questionAnswer(d, docs, { ancestors = [], selfTest = false, includeFollowups = true } = {}) {
+  const [prompt, answer] = questionParts(d);
+  const path = [...ancestors, d.id];
+  const fields = [d.factStatus, statusNames[d.status], d.source].filter(Boolean);
+  const followups = includeFollowups ? (d.followups || []).map((id) => docs.find((item) => item.id === id))
+    .filter((item) => item && !path.includes(item.id)) : [];
+  return `${prompt.trim() ? `<div class="r-prose question-prompt">${prose(prompt)}</div>` : ""}
+    ${selfTest ? '<button class="answer-toggle" type="button" data-reveal hidden aria-expanded="false">查看答案</button>' : ""}
+    <div class="r-prose answer-text" data-answer>${prose(answer)}
+      ${fields.length ? `<p class="r-source"><strong>来源与核实状态</strong> ${fields.map(esc).join(" · ")}</p>` : ""}
+    </div>
+    ${followups.length ? `<section class="r-follow" aria-label="连续追问"><p class="follow-label">连续追问</p>
+      <ol>${followups.map((item) => `<li class="follow-item">
+        <h3><a href="${docHref(item)}">${esc(item.title.replace(/^追问[：:]/, ""))}</a></h3>
+        ${questionAnswer(item, docs, { ancestors: path })}
+      </li>`).join("")}</ol></section>` : ""}`;
+}
+export function levelControl(d, api) {
+  return `<select aria-label="掌握程度" data-level>${["未学习", "学习中", "已掌握"].map((level) =>
+    `<option${level === api.level(d.id) ? " selected" : ""}>${level}</option>`).join("")}</select>`;
+}
+export function renderReader(d, docs, api) {
+  const question = d.type === "question";
+  const parent = docs.find((item) => item.id === d.parent);
+  const related = docs.filter((item) =>
+    ((d.related || []).includes(item.id) || (item.related || []).includes(d.id)) &&
+    !(d.followups || []).includes(item.id) && item !== parent);
+  const book = docs.filter((item) => item.type === d.type &&
+    (d.type === "knowledge" ? item.category === d.category : question && d.track && item.track === d.track && item.trackOrder))
+    .sort((a, b) => (a.trackOrder || 0) - (b.trackOrder || 0));
+  const position = book.indexOf(d);
+  const adjacent = position < 0 ? [] : [book[position - 1], book[position + 1]];
+  const toc = !question && (d.body.match(/^##[ \t]+/gm) || []).length >= 3;
+  const facts = d.type === "record" ? `<dl class="r-record-facts">${[
+    ["日期", d.date], ["公司", d.company], ["岗位", d.role], ["轮次", d.round], ["结果", d.result],
+  ].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || "未记录")}</dd></div>`).join("")}</dl>` : "";
+  return `<div class="reader${toc ? " has-toc" : ""}">
+    <header class="r-head"><h1>${esc(d.title)}</h1>
+      <div class="r-tools">
+        <button class="icon-button" data-fav aria-label="收藏" title="收藏" aria-pressed="${!!api.fav(d.id)}">${icon("bookmark")}</button>
+        <button class="icon-button r-more" popovertarget="reader-tools" aria-label="更多操作" title="更多操作">${icon("more")}</button>
+        <div id="reader-tools" class="r-menu" popover>${question ? levelControl(d, api) : ""}
+          <button data-maintain>复制维护提示词</button></div>
+      </div>
+    </header>
+    ${toc ? '<nav class="r-toc" aria-label="本篇目录"><p class="toc-title">本篇目录</p><div class="toc-links"></div></nav>' : ""}
+    <div class="r-paper">
+      ${parent ? `<a class="parent-link" href="${docHref(parent)}">← ${esc(parent.title)}</a>` : ""}
+      ${facts}
+      ${question ? questionAnswer(d, docs) : `<article class="r-prose">${prose(d.body)}</article>`}
+      ${related.length ? `<section class="r-related"><h2>关联阅读</h2>
+        ${related.map((item) => `<a class="entry" href="${docHref(item)}">${esc(item.title)}</a>`).join("")}</section>` : ""}
+      ${adjacent.some(Boolean) ? `<nav class="r-next" aria-label="连续阅读">${adjacent.map((item, index) =>
+        item ? `<a href="${docHref(item)}"><span>${index ? "下一" : "上一"}${question ? "题" : "篇"}</span>${esc(item.title)}</a>` : "<span></span>").join("")}</nav>` : ""}
+    </div></div>`;
+}
+async function copyText(text, button, done) {
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = done;
+  } catch {
+    const range = new Range();
+    const holder = document.createElement("textarea");
+    holder.value = text;
+    document.body.append(holder);
+    range.selectNodeContents(holder);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent = document.execCommand("copy") ? done : "请手动复制";
+    holder.remove();
+  }
+  setTimeout(() => (button.textContent = button.dataset.original || "复制代码"), 1500);
 }
 let mermaidLoader;
 function loadMermaid() {
@@ -225,59 +214,64 @@ function loadMermaid() {
   return mermaidLoader;
 }
 let diagramId = 0;
-export function mountReader(d, docs, api) {
+export function mountReader(d, api, resume) {
   const root = document.querySelector(".reader");
-  if (!root) return;
   const find = (sel) => root.querySelector(sel);
-  find("[data-fav]").onclick = (event) => {
+  const favorite = find("[data-fav]");
+  favorite.onclick = () => {
     api.toggle(d.id);
-    event.currentTarget.setAttribute("aria-pressed", String(!!api.fav(d.id)));
-    event.currentTarget.querySelector("span").textContent = api.fav(d.id)
-      ? "已收藏"
-      : "收藏";
+    favorite.setAttribute("aria-pressed", String(api.fav(d.id)));
   };
-  find("[data-level]").onchange = (e) => api.setLevel(d.id, e.target.value);
-  const toc = find(".r-toc nav");
-  root
-    .querySelectorAll(".r-prose h1,.r-prose h2,.r-prose h3,.r-prose h4")
-    .forEach((h) => {
-      const b = document.createElement("button");
-      b.textContent = h.textContent;
-      b.dataset.depth = h.tagName;
-      b.onclick = () => {
-        if (h.closest("details")) h.closest("details").open = true;
-        h.scrollIntoView({ behavior: "smooth", block: "start" });
-      };
-      toc.append(b);
-    });
-  if (!toc.children.length) find(".r-toc").hidden = true;
-  if (d.type === "knowledge") {
-    const positionKey = "ink-position-" + d.id;
-    const headings = [...root.querySelectorAll(".r-prose h2,.r-prose h3")];
-    const remembered = localStorage.getItem(positionKey);
-    const previous = headings.find((h) => h.textContent === remembered);
-    if (previous) {
-      const resume = document.createElement("button");
-      resume.className = "r-resume";
-      resume.textContent = "继续上次阅读";
-      resume.title = remembered;
-      resume.onclick = () => previous.scrollIntoView({ behavior: "smooth" });
-      find(".r-tools").prepend(resume);
-    }
-    const updatePosition = () => {
-      if (!root.isConnected) return;
-      const visible = headings
-        .filter((h) => h.getBoundingClientRect().top <= innerHeight * 0.35)
-        .pop();
-      if (visible) localStorage.setItem(positionKey, visible.textContent);
-    };
-    window.addEventListener("scroll", updatePosition, { passive: true });
-    window.addEventListener(
-      "hashchange",
-      () => window.removeEventListener("scroll", updatePosition),
-      { once: true },
+  const level = find("[data-level]");
+  if (level) level.onchange = () => api.setLevel(d.id, level.value);
+  const maintain = find("[data-maintain]");
+  maintain.dataset.original = maintain.textContent;
+  maintain.onclick = () =>
+    copyText(
+      "请在 /home/hello/workspace/interview/" +
+        (d.path || "content/" + d.id + ".md") +
+        " 中修订这条内容（ID: " + d.id +
+        "）。保留首行 JSON 元数据中的稳定 ID 与关联，只修改需要的段落；不要编造项目事实或实验结果。完成后运行 npm run check 并说明改了什么。",
+      maintain, "提示词已复制",
     );
+  const headings = [...root.querySelectorAll(".r-paper > .r-prose h2")];
+  const contents = find(".r-toc");
+  const tocButtons = [];
+  if (contents) {
+    for (const h of headings) {
+      const button = document.createElement("button");
+      button.textContent = h.textContent;
+      button.onclick = () => {
+        h.tabIndex = -1;
+        h.focus({ preventScroll: true });
+        h.scrollIntoView();
+      };
+      contents.querySelector(".toc-links").append(button);
+      tocButtons.push(button);
+    }
   }
+  const key = "ink-position-" + d.id;
+  if (d.type === "knowledge" && resume) {
+    const remembered = localStorage.getItem(key);
+    const previous = [...root.querySelectorAll(".r-paper > .r-prose :is(h2, h3)")].find((h) => h.textContent === remembered);
+    if (previous) requestAnimationFrame(() => previous.scrollIntoView());
+  }
+  if (headings.length) {
+    let active = -1;
+    const update = () => {
+      if (!root.isConnected) return;
+      const next = headings.findLastIndex((h) => h.getBoundingClientRect().top <= Math.max(160, innerHeight * 0.28));
+      if (next === active) return;
+      tocButtons[active]?.removeAttribute("aria-current");
+      active = next;
+      tocButtons[active]?.setAttribute("aria-current", "location");
+      if (d.type === "knowledge" && active >= 0) localStorage.setItem(key, headings[active].textContent);
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("hashchange", () => window.removeEventListener("scroll", update), { once: true });
+  }
+}
+export function mountProse(root, docs) {
   root
     .querySelectorAll(".reader-math")
     .forEach((el) =>
@@ -288,30 +282,30 @@ export function mountReader(d, docs, api) {
       }),
     );
   root.querySelectorAll(".r-prose a").forEach((a) => {
+    const slug = a.getAttribute("href")?.match(/^(?:\.\/)?([a-z0-9-]+)(?:\.md)?$/i)?.[1];
+    const target = slug && docs.find((d) => d.id === slug || d.path === "content/" + slug + ".md");
+    if (target) a.href = docHref(target);
     if (a.origin !== location.origin) a.rel = "noreferrer noopener";
   });
   root.querySelectorAll("[data-copy]").forEach(
-    (b) =>
-      (b.onclick = async () => {
+    (b) => {
+      b.dataset.original = b.textContent;
+      b.onclick = async () => {
         const code = b.closest(".r-code").querySelector("code");
-        try {
-          await navigator.clipboard.writeText(code.textContent);
-          b.textContent = "已复制";
-        } catch {
-          const range = new Range();
-          range.selectNodeContents(code);
-          const selection = window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-          b.textContent = document.execCommand("copy")
-            ? "已复制"
-            : "已选中代码";
-        }
-        setTimeout(() => (b.textContent = "复制代码"), 1500);
-      }),
+        await copyText(code.textContent, b, "已复制");
+      };
+    },
   );
-  const dialog = find("dialog");
-  root.querySelectorAll(".r-image").forEach(
+  const images = root.querySelectorAll(".r-image");
+  let dialog = root.querySelector(".r-lightbox");
+  if (images.length && !dialog) {
+    root.insertAdjacentHTML("beforeend", '<dialog class="r-lightbox"><button autofocus>关闭图片 ×</button><img alt=""></dialog>');
+    dialog = root.querySelector(".r-lightbox");
+    dialog.onclick = (e) => {
+      if (e.target !== dialog.querySelector("img")) dialog.close();
+    };
+  }
+  images.forEach(
     (b) =>
       (b.onclick = () => {
         const img = b.querySelector("img");
@@ -320,9 +314,6 @@ export function mountReader(d, docs, api) {
         dialog.showModal();
       }),
   );
-  dialog.onclick = (e) => {
-    if (e.target !== dialog.querySelector("img")) dialog.close();
-  };
   root.querySelectorAll(".r-diagram").forEach(async (el) => {
     const source = el.textContent;
     try {
@@ -332,7 +323,25 @@ export function mountReader(d, docs, api) {
         startOnLoad: false,
         securityLevel: "strict",
         htmlLabels: false,
-        theme: "neutral",
+        theme: "base",
+        themeVariables: {
+          background: "#fbf7ee",
+          primaryColor: "#fbf8f1",
+          primaryTextColor: "#1e1c19",
+          primaryBorderColor: "#d9d0c0",
+          secondaryColor: "#f2efe6",
+          tertiaryColor: "#fbf7ee",
+          lineColor: "#8c857a",
+          textColor: "#1e1c19",
+          mainBkg: "#fbf8f1",
+          nodeBorder: "#d9d0c0",
+          clusterBkg: "#f7f4ec",
+          clusterBorder: "#d9d0c0",
+          titleColor: "#1e1c19",
+          edgeLabelBackground: "#fbf7ee",
+          fontFamily: "Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif",
+          fontSize: "14px",
+        },
         suppressErrorRendering: true,
       });
       const { svg } = await mermaid.render("diagram-" + ++diagramId, source);
