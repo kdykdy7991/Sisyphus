@@ -1,4 +1,4 @@
-{"id": "q-mcp-transport-choice", "title": "本地 stdio 和远程 Streamable HTTP 的 MCP 服务怎么选？", "type": "question", "category": "工具调用与能力扩展", "date": "2026-12-01", "summary": "对比部署、依赖、授权和 HTTP 流式响应。", "tags": ["MCP", "工具接入"], "related": ["mcp-transport-versioning"], "stage": "技术选型", "status": "initial", "factStatus": "通用原理", "source": "K027/K028，外部面经 10 第 132 题、12 第 155 题", "followups": ["q-mcp-version-compat"]}
+{"id":"q-mcp-transport-choice","title":"本地 stdio 和远程 Streamable HTTP 的 MCP 服务怎么选？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"对比部署、依赖、授权和 HTTP 流式响应。","tags":["MCP","工具接入"],"related":["mcp-transport-versioning","q-interview-155-1"],"stage":"技术选型","status":"initial","factStatus":"通用原理","source":"K027/K028，外部面经 10 第 132 题、12 第 155 题\nraw_result3 面经出现频次：1 份面经，1 处原问\n12_字节跳动抖音.md:17，原条目 155。\n　MCP有本地模式和远程模式，他们有一些什么区别，开发的时候如何选择？","followups":["q-mcp-version-compat","q-interview-155-1"]}
 
 ## 参考回答
 

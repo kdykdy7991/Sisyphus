@@ -1,4 +1,4 @@
-{"id": "q-tool-replay-test", "title": "如何测试工具已提交写入、但响应丢失后的幂等重试？", "type": "question", "category": "工具调用与能力扩展", "date": "2026-12-01", "summary": "在提交之后注入超时，核对业务副作用、返回结果与恢复状态。", "tags": ["Agent", "工具调用"], "related": ["tool-retry-safety", "q-tool-call-eval"], "stage": "实验评测", "status": "initial", "source": "外部面经 26 第 9 题，结合技术知识库 K233", "factStatus": "通用原理", "parent": "q-tool-write-timeout"}
+{"id":"q-tool-replay-test","title":"如何测试工具已提交写入、但响应丢失后的幂等重试？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"在提交之后注入超时，核对业务副作用、返回结果与恢复状态。","tags":["Agent","工具调用"],"related":["tool-retry-safety","q-tool-call-eval"],"stage":"实验评测","status":"initial","source":"外部面经 26 第 9 题，结合技术知识库 K233\nraw_result3 面经出现频次：1 份面经，1 处原问\n26_英伟达Agent测试开发.md:65–73，原条目 exam26-9。笔试回忆版，原资料注明有 AI 辅助还原。\n　9. 重试与重放的幂等性测试\n　Agent 调用一个会修改系统状态的工具，请求中携带幂等键。\n　测试能够在以下时刻注入超时：工具已经提交状态变更，但响应尚未到达 Agent。\n　测试应当断言什么行为？","factStatus":"通用原理","parent":"q-tool-write-timeout"}
 
 ## 参考回答
 

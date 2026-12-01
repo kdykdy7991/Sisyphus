@@ -108,6 +108,15 @@ async function checkSequences(file, reservedId) {
     idList(group.questions, field + " questions");
     for (const q of group.questions)
       assert(docs.get(q)?.type === "question", field + " 引用了不存在的题目或非题目 " + q);
+    if (Object.hasOwn(group, "mergedInto")) {
+      const target = group.mergedInto;
+      assert(file === "tracks.json" && typeof target === "string" && idPattern.test(target) &&
+        target !== id && Object.hasOwn(groups, target) && isObject(groups[target]) &&
+        !Object.hasOwn(groups[target], "mergedInto"),
+        field + " 合并目标须为直接可访问的其他专题");
+      assert(Array.isArray(groups[target].questions) && group.questions.every((id) => groups[target].questions.includes(id)),
+        field + " 合并目标缺少原题目");
+    }
     if (Object.hasOwn(group, "related")) {
       assert(file === "tracks.json", field + " 不支持 related");
       idList(group.related, field + " related");

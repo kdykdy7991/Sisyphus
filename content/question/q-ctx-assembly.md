@@ -1,4 +1,4 @@
-{"id": "q-ctx-assembly", "title": "一次 Agent 推理前，上下文里应该放什么、按什么顺序放？", "type": "question", "category": "Prompt 与上下文工程", "date": "2026-12-01", "summary": "说明上下文装配的组成、顺序原则与压缩时的保留优先级。", "tags": ["上下文装配", "System Prompt", "工具定义"], "related": ["context", "ctx-memory", "q-ctx-window"], "stage": "核心原理", "status": "initial", "source": "原始技术知识库 K003、K190 推演", "factStatus": "通用原理", "followups": []}
+{"id":"q-ctx-assembly","title":"一次 Agent 推理前，上下文里应该放什么、按什么顺序放？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"说明上下文装配的组成、顺序原则与压缩时的保留优先级。","tags":["上下文装配","System Prompt","工具定义"],"related":["context","ctx-memory","q-ctx-window","q-interview-359"],"stage":"核心原理","status":"initial","source":"原始技术知识库 K003、K190 推演\nraw_result3 面经出现频次：1 份面经，1 处原问\n25_字节跳动火山引擎.md:47，原条目 359-3。该出处的上级提问为 长时间运行的研发 Agent 如何组织和维护会话？。\n　每一轮对话的上下文具体由哪些部分构成？除了压缩后的消息和记忆，还包括什么？","factStatus":"通用原理","followups":[]}
 
 ## 参考回答
 

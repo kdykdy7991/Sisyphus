@@ -1,6 +1,6 @@
 import "./style.css";
 import { icon } from "./icons.js";
-import { renderReader, mountReader, mountProse, questionAnswer, levelControl } from "./reader.js";
+import { renderReader, mountReader, mountProse } from "./reader.js";
 import tracks from "./tracks.json";
 import projects from "./projects.json";
 import { paintRatings, parseRatings, contentHash, ratingControl, ratingFile, ratingKey, ratingLabels, readRatings, saveRatings } from "./ratings.js";
@@ -62,11 +62,6 @@ const api = {
     memory[id] = { ...memory[id], fav: !this.fav(id) };
     save();
   },
-  level: (id) => memory[id]?.level || "未学习",
-  setLevel(id, level) {
-    memory[id] = { ...memory[id], level };
-    save();
-  },
 };
 function route() {
   try { return decodeURIComponent(location.hash.slice(2)) || "home"; }
@@ -89,6 +84,8 @@ readRatings(contentHashes, true);
 const knowledgeCategories = groups(articles, "category");
 const categoryNames = [...knowledgeCategories.keys()].sort(new Intl.Collator("zh-CN").compare);
 const firstCategory = knowledgeCategories.has("模型推理与部署") ? "模型推理与部署" : categoryNames[0];
+const knowledgeListViews = new Map();
+const questionListViews = new Map();
 const categoryHref = (category) => "#/knowledge/" + encodeURIComponent(category);
 const mainQuestions = questions.filter((d) => !d.parent);
 function withFollowups(items) {
@@ -105,34 +102,40 @@ function withFollowups(items) {
   items.forEach(append);
   return ordered;
 }
-const trackQuestionIds = new Set(Object.values(tracks).flatMap((track) =>
+const visibleTracks = Object.fromEntries(Object.entries(tracks).filter(([, track]) => !track.mergedInto));
+const trackQuestionIds = new Set(Object.values(visibleTracks).flatMap((track) =>
   withFollowups(sequenceItems(track)).map((item) => item.id)));
 const otherQuestions = withFollowups(mainQuestions).filter((item) => !trackQuestionIds.has(item.id));
-const levels = ["未学习", "学习中", "已掌握"];
 
-function shelf(title, content) {
-  return `<nav class="shelf" aria-label="${title}"><p class="toc-title">${title}</p><div class="shelf-links">${content}</div></nav>`;
+function knowledgeSidebar(category) {
+  return categoryNames.length ? `<nav class="bank-sidebar" aria-label="知识分类">
+    ${categoryNames.map((name) => link(categoryHref(name), name, "", name === category)).join("")}
+  </nav>` : "";
 }
-function knowledgeShelf(active, article) {
-  return shelf("知识分类", `<ol class="knowledge-categories">${categoryNames.map((category) => {
-    const selected = category === active;
-    const articles = `<ol class="category-articles">
-      ${knowledgeCategories.get(category).map((item) =>
-        `<li>${link(href(item.id), item.title, "", item === article)}</li>`).join("")}</ol>`;
-    return `<li${selected ? ' class="selected-category"' : ""}>
-      <details${selected ? " open" : ""}>
-        <summary class="category-link">${esc(category)}</summary>
-        ${articles}
-      </details></li>`;
-  }).join("")}</ol>`);
+function restoreListScroll(view) {
+  if (!view) return;
+  requestAnimationFrame(() => {
+    if (view.hash === location.hash) scrollTo(0, view.scrollY);
+  });
 }
-function layout(content, side = "", reading = false) {
-  return `<div class="spread${side ? " with-shelf" : ""}${reading ? " reading-spread" : ""}">${reading ? content + side : side + content}</div>`;
+function readerSidebar({ item, items, title, label, backHref, backLabel, context = "" }) {
+  const expanded = matchMedia("(min-width: 661px)").matches;
+  return `<aside class="bank-sidebar reader-sidebar">
+    <a class="reader-back" href="${esc(backHref)}">${icon("back")}<span>${backLabel}</span></a>
+    <div class="reader-sidebar-heading">${label}</div>
+    <details${expanded ? " open" : ""}>
+      <summary>${esc(title)}</summary>
+      <nav aria-label="${esc(title)}${label}">
+        <ol class="reader-sidebar-items">${items.map((entry, index) =>
+          `<li>${numberedLink(href(entry.id) + (context ? "?" + context : ""), entry.title, index, entry.id === item.id)}</li>`).join("")}</ol>
+      </nav>
+    </details>
+  </aside>`;
 }
 function home() {
   const last = byId(localStorage.getItem("ink-last-read"));
-  const categories = [...new Set(["模型推理与部署", "Prompt 与上下文工程", "Agent 工程", "训练与微调", ...categoryNames])]
-    .filter((category) => knowledgeCategories.has(category)).slice(0, 4);
+  const resumeIcon = { knowledge: "book", question: "question", record: "record", reference: "record" };
+  const resumeMeta = last ? [last.source || names[last.type], last.category].filter(Boolean).join(" · ") : "";
   return `<div class="home">
     <h1>知序</h1>
     <form class="home-search" role="search" aria-label="全局搜索">
@@ -141,36 +144,48 @@ function home() {
         placeholder="搜索知识、题目或面经" required>
       <button type="submit">搜索</button>
     </form>
-    ${categories.length ? `<nav class="home-categories" aria-label="常用知识分类">
-      ${categories.map((category) => link(categoryHref(category), category)).join("")}</nav>` : ""}
     ${last ? `<section class="home-resume" aria-labelledby="recent-reading">
-      <h2 id="recent-reading">最近阅读</h2>
-      <div><a href="${href(last.id)}${last.type === "knowledge" ? "?resume" : ""}">${esc(last.title)}${icon("arrow", 17)}</a></div>
+      <h2 id="recent-reading">继续阅读</h2>
+      <a href="${href(last.id)}${last.type === "knowledge" ? "?resume" : ""}">
+        ${icon(resumeIcon[last.type], 20)}
+        <span class="home-resume-content">
+          <span class="home-resume-meta">${esc(resumeMeta)}</span>
+          <span class="home-resume-title">${esc(last.title)}</span>
+        </span>
+        ${icon("arrow", 16)}
+      </a>
     </section>` : ""}
   </div>`;
 }
+function numberedLink(url, title, index, active = false) {
+  return `<a class="numbered-link" href="${url}"${active ? ' aria-current="page"' : ""}><span class="list-number">${index + 1}.</span><span>${esc(title)}</span></a>`;
+}
 function knowledge(category) {
   const items = knowledgeCategories.get(category);
-  const entries = items?.length ? `<ul class="knowledge-articles">${items.map((d) =>
-    `<li>${contentRow(d)}</li>`).join("")}</ul>` : empty("暂无知识文章");
-  return layout(`<section class="knowledge-catalog">
-    ${heading(category || names.knowledge)}
-    ${entries}
-  </section>`, categoryNames.length ? knowledgeShelf(category) : "");
-}
-function questionRun(items, sequence, selfTest) {
-  return items.map((d) => `<section class="question-line" id="item-${esc(d.id)}" aria-labelledby="title-${esc(d.id)}">
-    <div class="question-row">
-      <h3 id="title-${esc(d.id)}" tabindex="-1">
-        <a href="${href(d.id)}${sequence ? "?" + sequence : ""}">${esc(d.title)}</a>
-      </h3>
-      ${selfTest ? "" : ratingControl(d.id)}
+  const sidebar = knowledgeSidebar(category);
+  const entries = items?.length ? `<ol class="knowledge-articles" role="list">${items.map((d, index) => `
+    <li class="article-line">
+      <div class="bank-row"><h3>${numberedLink(href(d.id), d.title, index)}</h3></div>
+    </li>`).join("")}</ol>` : empty("暂无知识文章");
+  return `<div class="catalog knowledge-catalog">
+    ${heading(names.knowledge)}
+    <div class="bank-content${sidebar ? " with-bank-sidebar" : ""}">
+      ${sidebar}
+      <div class="bank-list">
+        ${category ? `<div class="bank-list-header"><h2>${esc(category)}</h2></div>` : ""}
+        ${entries}
+      </div>
     </div>
-    ${selfTest ? `${questionAnswer(d, docs, { selfTest: true, includeFollowups: false })}
-      <div class="question-actions">
-        ${levelControl(d, api)}
-        <button type="button" class="icon-button" data-fav aria-label="收藏" title="收藏" aria-pressed="${api.fav(d.id)}">${icon("bookmark")}</button>
-      </div>` : ""}
+  </div>`;
+}
+function questionRun(items, sequence) {
+  return items.map((d, index) => `<section class="question-line" id="item-${esc(d.id)}" aria-labelledby="title-${esc(d.id)}">
+    <div class="bank-row">
+      <h3 id="title-${esc(d.id)}" tabindex="-1">
+        ${numberedLink(href(d.id) + (sequence ? "?" + sequence : ""), d.title, index)}
+      </h3>
+      ${ratingControl(d.id)}
+    </div>
   </section>`).join("");
 }
 function recordIndex() {
@@ -190,7 +205,7 @@ function questionIndex(title, route) {
   const mode = route.split("/")[0];
   const navigation = (path, label, active) =>
     `<a href="#/${esc(path)}" data-question-route="${esc(path)}"${active ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
-  const sections = mode === "project" ? projects : { ...tracks, other: { title: "其他技术问题" } };
+  const sections = mode === "project" ? projects : { ...visibleTracks, other: { title: "其他技术问题" } };
   const sidebar = mode === "question" ? "" : `<nav class="bank-sidebar" aria-label="${mode === "project" ? "简历项目" : "技术专题"}">
     ${Object.entries(sections).map(([id, section]) =>
       navigation(mode + "/" + id, section.title, route === mode + "/" + id)).join("")}
@@ -200,11 +215,10 @@ function questionIndex(title, route) {
     <div class="bank-toolbar">
       <nav class="bank-tabs" aria-label="题库浏览方式">
         ${Object.keys(projects).length ? navigation(mode === "project" ? route : "project/" + Object.keys(projects)[0], "按简历", mode === "project") : ""}
-        ${navigation(mode === "track" ? route : "track/" + (Object.keys(tracks)[0] || "other"), "按技术专题", mode === "track")}
+        ${navigation(mode === "track" ? route : "track/" + (Object.keys(visibleTracks)[0] || "other"), "按技术专题", mode === "track")}
         ${navigation("question", "全部问答", mode === "question")}
       </nav>
       <div class="filters">
-        ${select("status", "掌握程度", [["", "掌握程度"], ["pending", "待复习"], ...levels.map((level) => [level, level])])}
         ${select("quality-filter", "问答评分", [["", "问答评分"], ...ratingLabels.map((label, n) => [n, n ? n + " 星 · " + label : "未评分"])])}
       </div>
     </div>
@@ -215,7 +229,6 @@ function questionIndex(title, route) {
           <h2>${esc(mode === "question" ? "全部问答" : title)}</h2>
           <div class="bank-actions">
             ${select("favorite-filter", "收藏状态", [["", "收藏状态"], ["saved", "已收藏"], ["unsaved", "未收藏"]])}
-            <button class="mode-button" type="button" id="self-test" aria-pressed="false">自测模式</button>
             <details class="bank-rating-tools">
               <summary>评分管理</summary>
               <div>
@@ -259,11 +272,21 @@ function searchView() {
 function render() {
   const [k, action] = route().split("?");
   if (k === "review" || k === "favorites") {
-    const filter = k === "favorites" ? "?favorite=saved" : action === "quality" ? "" : "?level=pending";
+    const filter = k === "favorites" ? "?favorite=saved" : "";
     history.replaceState(null, "", "#/question" + filter);
     return render();
   }
   const categoryPath = location.hash.slice(2);
+  const [path, query] = categoryPath.split("?");
+  const trackRoute = k.startsWith("doc/") ? action : k;
+  const legacyTrackId = trackRoute?.match(/^track\/([a-z0-9-]+)$/)?.[1];
+  const mergedTrackId = legacyTrackId && tracks[legacyTrackId]?.mergedInto;
+  if (mergedTrackId) {
+    const target = "track/" + mergedTrackId;
+    const next = k.startsWith("doc/") ? path + "?" + target : target + (query ? "?" + query : "");
+    history.replaceState(null, "", "#/" + next);
+    return render();
+  }
   const isHome = k === "home";
   const [groupKind, groupId] = k.split("/");
   const track = groupKind === "track" && Object.hasOwn(tracks, groupId) ? tracks[groupId] : null;
@@ -276,23 +299,42 @@ function render() {
   let title = d?.title || names[k];
   if (d) {
     active = d.type === "reference" ? "record" : d.type;
-    const side = d.type === "knowledge" ? knowledgeShelf(d.category, d) : "";
     const [kind, id] = (action || "").split("/");
     const requested = kind === "track" && id === "other"
       ? otherQuestions
       : kind === "track" && Object.hasOwn(tracks, id) ? withFollowups(sequenceItems(tracks[id]))
       : kind === "project" && Object.hasOwn(projects, id) ? withFollowups(sequenceItems(projects[id])) : [];
-    const defaultTrack = Object.values(tracks).find((track) => withFollowups(sequenceItems(track)).includes(d));
+    const defaultTrack = Object.values(visibleTracks).find((track) => withFollowups(sequenceItems(track)).includes(d));
     const inSequence = action === kind + "/" + id && requested.includes(d);
     const sequence = inSequence ? requested : defaultTrack ? withFollowups(sequenceItems(defaultTrack)) : [];
-    content = layout(renderReader(d, docs, api, sequence, inSequence ? kind + "/" + id : ""), side, !!side);
+    const context = inSequence ? kind + "/" + id : "";
+    const reader = renderReader(d, docs, api, sequence, context);
+    let sidebar = "";
+    if (d.type === "knowledge") {
+      sidebar = readerSidebar({
+        item: d, items: knowledgeCategories.get(d.category), title: d.category, label: "文章目录",
+        backHref: knowledgeListViews.get(d.category)?.hash || categoryHref(d.category), backLabel: "返回知识库",
+      });
+    } else if (d.type === "question") {
+      const scope = context || "question";
+      const group = kind === "project" ? projects[id] : tracks[id];
+      sidebar = readerSidebar({
+        item: d, items: inSequence ? requested : withFollowups(mainQuestions),
+        title: inSequence ? group?.title || "其他技术问题" : "全部问答", label: "题目目录",
+        backHref: questionListViews.get(scope)?.hash || "#/" + scope, backLabel: "返回题库", context,
+      });
+    }
+    content = sidebar
+      ? `<div class="catalog bank-content with-bank-sidebar">${sidebar}${reader}</div>`
+      : `<div class="spread">${reader}</div>`;
     localStorage.setItem("ink-last-read", d.id);
   } else if (k === "knowledge" || k.startsWith("knowledge/")) {
     active = "knowledge";
-    const category = k === "knowledge" ? firstCategory : categoryNames.find((name) => categoryHref(name).slice(2) === categoryPath);
+    const category = k === "knowledge" ? firstCategory : categoryNames.find((name) => decodeURIComponent(categoryHref(name).slice(2)) === k);
     if (k === "knowledge" || knowledgeCategories.has(category)) {
       title = category || names.knowledge;
       content = knowledge(category);
+      restoreListScroll(knowledgeListViews.get(category));
     }
   } else if (inQuestionBank) {
     active = "question";
@@ -318,6 +360,14 @@ function render() {
       <span id="copy-status" class="visually-hidden" role="status"></span>
     </main>`;
   const main = document.querySelector("main");
+  const knowledgeList = main.querySelector(".knowledge-articles");
+  if (main.querySelector(".knowledge-catalog") && knowledgeList) {
+    knowledgeList.addEventListener("click", (event) => {
+      const articleLink = event.target.closest("a");
+      const article = articleLink && byId(articleLink.hash.slice("#/doc/".length));
+      if (article) knowledgeListViews.set(article.category, { hash: location.hash, scrollY });
+    });
+  }
   let copyFeedback;
   main.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-copy-id]");
@@ -359,15 +409,28 @@ function render() {
   };
   window.addEventListener("storage", syncRatings);
   window.addEventListener("hashchange", () => window.removeEventListener("storage", syncRatings), { once: true });
-  if (d) mountReader(d, api, action === "resume");
-  else if (inQuestionBank) {
-    const status = document.querySelector("#status");
+  if (d) {
+    if (d.type === "question" && action) {
+      const directoryLinks = new Map([...main.querySelectorAll(".reader-sidebar-items a")].map((link) =>
+        [link.hash.split("?")[0], link.hash]));
+      for (const link of main.querySelectorAll('.reader a[href^="#/doc/"]')) {
+        const contextualHref = directoryLinks.get(link.hash);
+        if (contextualHref) link.href = contextualHref;
+      }
+    }
+    mountReader(d, api, action === "resume");
+  } else if (inQuestionBank) {
     const filter = document.querySelector("#quality-filter");
     const favorite = document.querySelector("#favorite-filter");
     const results = document.querySelector("#question-results");
-    const selfTest = document.querySelector("#self-test");
+    results.addEventListener("click", (event) => {
+      if (event.target.closest(".question-line .numbered-link")) {
+        questionListViews.set(k, { hash: location.hash, scrollY });
+      }
+    });
+    restoreListScroll(questionListViews.get(k));
     const params = new URLSearchParams(categoryPath.split("?")[1]);
-    const filters = { level: status, score: filter, favorite };
+    const filters = { score: filter, favorite };
     for (const [name, control] of Object.entries(filters)) {
       control.value = params.get(name) || "";
       if (control.selectedIndex < 0) control.selectedIndex = 0;
@@ -381,41 +444,7 @@ function render() {
         if (control.value) values.set(name, control.value);
       return values.size ? "?" + values : "";
     };
-    const syncAnswers = () => {
-      const testing = selfTest.getAttribute("aria-pressed") === "true";
-      results.querySelectorAll("[data-reveal]").forEach((button) => {
-        button.hidden = !testing;
-        button.setAttribute("aria-expanded", "false");
-        button.textContent = "查看答案";
-        button.nextElementSibling.hidden = testing;
-      });
-    };
-    selfTest.onclick = () => {
-      const testing = selfTest.getAttribute("aria-pressed") === "true";
-      selfTest.setAttribute("aria-pressed", String(!testing));
-      selfTest.textContent = testing ? "自测模式" : "退出自测";
-      refresh();
-    };
-    results.onclick = (event) => {
-      const button = event.target.closest("[data-reveal]");
-      if (!button) {
-        const bookmark = event.target.closest("[data-fav]");
-        if (!bookmark) return;
-        const row = bookmark.closest(".question-line");
-        const id = row.id.slice(5);
-        api.toggle(id);
-        bookmark.setAttribute("aria-pressed", String(api.fav(id)));
-        if (!matchFavorite(id)) removeRow(row, favorite);
-        return;
-      }
-      const answer = button.nextElementSibling;
-      answer.hidden = !answer.hidden;
-      button.setAttribute("aria-expanded", String(!answer.hidden));
-      button.textContent = answer.hidden ? "查看答案" : "隐藏答案";
-    };
     const matchScore = (ratings, id) => !filter.value || (ratings.get(id) || 0) === Number(filter.value);
-    const matchLevel = (id) => !status.value || (status.value === "pending"
-      ? api.level(id) !== "已掌握" : api.level(id) === status.value);
     const matchFavorite = (id) => !favorite.value || api.fav(id) === (favorite.value === "saved");
     const emptyQuestions = empty("没有符合条件的问题");
     const removeRow = (row, control) => {
@@ -426,14 +455,12 @@ function render() {
     };
     const refresh = (ratings = readRatings(contentHashes)) => {
       const found = candidates.filter((item) =>
-        matchScore(ratings, item.id) && matchLevel(item.id) && matchFavorite(item.id));
-      const saved = k === "question" && favorite.value === "saved" && !status.value && !filter.value
+        matchScore(ratings, item.id) && matchFavorite(item.id));
+      const saved = k === "question" && favorite.value === "saved" && !filter.value
         ? docs.filter((item) => item.type !== "question" && api.fav(item.id)) : [];
-      results.innerHTML = (questionRun(found, k !== "question" ? k : "", selfTest.getAttribute("aria-pressed") === "true") +
+      results.innerHTML = (questionRun(found, k !== "question" ? k : "") +
         (saved.length ? `<section class="index-section"><h2>其他收藏</h2>${list(saved)}</section>` : "")) || emptyQuestions;
-      mountProse(results);
       paintRatings(results, ratings);
-      syncAnswers();
     };
     const updateScopeLinks = () => {
       for (const link of main.querySelectorAll("[data-question-route]"))
@@ -491,13 +518,6 @@ function render() {
         message.hidden = false;
         file.value = "";
       }
-    };
-    results.onchange = (event) => {
-      if (!event.target.matches("[data-level]")) return;
-      const row = event.target.closest(".question-line");
-      const id = row.id.slice(5);
-      api.setLevel(id, event.target.value);
-      if (!matchLevel(id)) removeRow(row, status);
     };
     refresh();
   } else if (isHome) {

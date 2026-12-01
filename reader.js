@@ -122,15 +122,14 @@ function questionParts(d) {
   const raw = (token) => token.raw;
   return [tokens.slice(0, at).map(raw).join(""), tokens.slice(at + 1).map(raw).join("")];
 }
-export function questionAnswer(d, docs, { ancestors = [], selfTest = false, includeFollowups = true } = {}) {
+function questionAnswer(d, docs, { ancestors = [] } = {}) {
   const [prompt, answer] = questionParts(d);
   const path = [...ancestors, d.id];
   const fields = [d.factStatus, statusNames[d.status], d.source].filter(Boolean);
-  const followups = includeFollowups ? (d.followups || []).map((id) => docs.find((item) => item.id === id))
-    .filter((item) => item && !path.includes(item.id)) : [];
+  const followups = (d.followups || []).map((id) => docs.find((item) => item.id === id))
+    .filter((item) => item && !path.includes(item.id));
   return `${prompt.trim() ? `<div class="r-prose question-prompt">${prose(prompt)}</div>` : ""}
-    ${selfTest ? '<button class="answer-toggle" type="button" data-reveal hidden aria-expanded="false">查看答案</button>' : ""}
-    <div class="r-prose answer-text" data-answer>${prose(answer)}
+    <div class="r-prose answer-text">${prose(answer)}
       ${fields.length ? `<p class="r-source"><strong>来源与核实状态</strong> ${fields.map(esc).join(" · ")}</p>` : ""}
       ${ratingControl(d.id)}
     </div>
@@ -140,12 +139,88 @@ export function questionAnswer(d, docs, { ancestors = [], selfTest = false, incl
         ${questionAnswer(item, docs, { ancestors: path })}
       </li>`).join("")}</ol></section>` : ""}`;
 }
-export function levelControl(d, api) {
-  return `<select aria-label="掌握程度" data-level>${["未学习", "学习中", "已掌握"].map((level) =>
-    `<option${level === api.level(d.id) ? " selected" : ""}>${level}</option>`).join("")}</select>`;
+const questionEditorDialog = `<dialog class="question-editor" aria-labelledby="question-editor-title">
+  <form>
+    <h2 id="question-editor-title">编辑题目</h2>
+    <label>题目标题<input name="title" type="text" required></label>
+    <label>参考回答<textarea name="answer" rows="12" required aria-describedby="question-editor-help"></textarea></label>
+    <p id="question-editor-help">支持 Markdown，回答内的小标题从 ### 开始。</p>
+    <p class="question-editor-status" role="status" aria-live="polite" hidden></p>
+    <div class="question-editor-actions">
+      <button type="button" class="mode-button" data-cancel>取消</button>
+      <button type="submit" class="mode-button" disabled>保存</button>
+    </div>
+  </form>
+</dialog>`;
+
+async function editQuestion(id, fields) {
+  const res = await fetch("/__question-editor", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, ...fields }),
+  });
+  const result = await res.json().catch(() => null);
+  if (!res.ok || !result) throw new Error(result?.message || "无法连接本机编辑服务。");
+  return result;
 }
+
+function mountQuestionEditor(button, dialog, id) {
+  const form = dialog.querySelector("form");
+  const { title, answer } = form.elements;
+  const save = form.querySelector('[type="submit"]');
+  const cancel = form.querySelector("[data-cancel]");
+  const status = form.querySelector("[role=status]");
+  let revision;
+  let busy = false;
+  const showStatus = (message = "") => {
+    status.textContent = message;
+    status.hidden = !message;
+  };
+  button.onclick = async () => {
+    revision = undefined;
+    busy = true;
+    title.disabled = answer.disabled = save.disabled = cancel.disabled = true;
+    form.reset();
+    showStatus("正在读取题目…");
+    dialog.showModal();
+    try {
+      const current = await editQuestion(id, { action: "read" });
+      title.value = current.title;
+      answer.value = current.answer;
+      revision = current.revision;
+      title.disabled = answer.disabled = save.disabled = false;
+      showStatus();
+      title.focus();
+    } catch (error) {
+      showStatus(error.message);
+    } finally {
+      busy = cancel.disabled = false;
+      if (!revision) cancel.focus();
+    }
+  };
+  cancel.onclick = () => dialog.close();
+  dialog.addEventListener("cancel", (event) => {
+    if (busy) event.preventDefault();
+  });
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (!revision || busy) return;
+    busy = true;
+    title.readOnly = answer.readOnly = save.disabled = cancel.disabled = true;
+    showStatus("正在保存…");
+    try {
+      await editQuestion(id, { action: "save", title: title.value, answer: answer.value, revision });
+      location.reload();
+    } catch (error) {
+      showStatus(error.message);
+      busy = title.readOnly = answer.readOnly = save.disabled = cancel.disabled = false;
+    }
+  };
+}
+
 export function renderReader(d, docs, api, sequence, context) {
   const question = d.type === "question";
+  const editable = import.meta.env.DEV && question;
   const parent = docs.find((item) => item.id === d.parent);
   const book = d.type === "knowledge" ? docs.filter((item) =>
     item.type === "knowledge" && item.category === d.category) : sequence;
@@ -156,23 +231,23 @@ export function renderReader(d, docs, api, sequence, context) {
     ["日期", d.date], ["公司", d.company], ["岗位", d.role], ["轮次", d.round], ["结果", d.result],
   ].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || "未记录")}</dd></div>`).join("")}</dl>` : "";
   return `<div class="reader${toc ? " has-toc" : ""}">
+    ${parent ? `<nav class="parent-reference" aria-label="主问题"><a class="reader-back" href="${docHref(parent.id)}">${icon("back")}<span>返回主问题：${esc(parent.title)}</span></a></nav>` : ""}
     <header class="r-head"><div class="r-title"><h1>${esc(d.title)}</h1>${contentId(d.id)}</div>
       <div class="r-tools">
+        ${editable ? `<button type="button" class="icon-button" data-edit-question aria-label="编辑题目" title="编辑题目">${icon("edit")}</button>` : ""}
         <button class="icon-button" data-fav aria-label="收藏" title="收藏" aria-pressed="${!!api.fav(d.id)}">${icon("bookmark")}</button>
-        <button class="icon-button r-more" popovertarget="reader-tools" aria-label="更多操作" title="更多操作">${icon("more")}</button>
-        <div id="reader-tools" class="r-menu" popover>${question ? levelControl(d, api) : ""}
-          <button data-maintain>复制维护提示词</button></div>
       </div>
     </header>
     ${toc ? '<nav class="r-toc" aria-label="本篇目录"><p class="toc-title">本篇目录</p><div class="toc-links"></div></nav>' : ""}
     <div class="r-paper">
-      ${parent ? `<div class="parent-reference"><a class="parent-link" href="${docHref(parent.id)}">← ${esc(parent.title)}</a></div>` : ""}
       ${facts}
       ${question ? questionAnswer(d, docs) : `<article class="r-prose">${prose(d.body)}</article>`}
       ${d.type === "knowledge" ? ratingControl(d.id) : ""}
       ${adjacent.some(Boolean) ? `<nav class="r-next" aria-label="连续阅读">${adjacent.map((item, index) =>
         item ? `<div><a href="${docHref(item.id)}${context ? "?" + context : ""}"><span>${index ? "下一" : "上一"}${question ? "题" : "篇"}</span>${esc(item.title)}</a></div>` : "<span></span>").join("")}</nav>` : ""}
-    </div></div>`;
+    </div>
+    ${editable ? questionEditorDialog : ""}
+  </div>`;
 }
 async function copyText(text, button, done) {
   button.textContent = await writeClipboard(text) ? done : "请手动复制";
@@ -202,18 +277,10 @@ export function mountReader(d, api, resume) {
     api.toggle(d.id);
     favorite.setAttribute("aria-pressed", String(api.fav(d.id)));
   };
-  const level = find("[data-level]");
-  if (level) level.onchange = () => api.setLevel(d.id, level.value);
-  const maintain = find("[data-maintain]");
-  maintain.dataset.original = maintain.textContent;
-  maintain.onclick = () =>
-    copyText(
-      "请在 /home/hello/workspace/interview/" +
-        (d.path || "content/" + d.id + ".md") +
-        " 中修订这条内容（ID: " + d.id +
-        "）。保留首行 JSON 元数据中的稳定 ID 与关联，只修改需要的段落；不要编造项目事实或实验结果。完成后运行 npm run check 并说明改了什么。",
-      maintain, "提示词已复制",
-    );
+  if (import.meta.env.DEV) {
+    const edit = find("[data-edit-question]");
+    if (edit) mountQuestionEditor(edit, find(".question-editor"), d.id);
+  }
   const headings = [...root.querySelectorAll(".r-paper > .r-prose h2")];
   const contents = find(".r-toc");
   const tocButtons = [];
