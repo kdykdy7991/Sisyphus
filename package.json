@@ -1,0 +1,23 @@
+{
+  "name": "inkstone-study",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "node scripts/check-content.js",
+    "prebuild": "npm run check"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.15",
+    "highlight.js": "^11.12.0",
+    "katex": "^0.16.47",
+    "marked": "^18.0.12",
+    "mermaid": "^11.17.2"
+  }
+}

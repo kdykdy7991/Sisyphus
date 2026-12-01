@@ -1,0 +1,37 @@
+[
+  {
+    "source": "maintenance/samples/01-cache.md",
+    "sha256": "661f35e4663bdc6fac095e111b516f8194365daf548ff6c2d92f064c39b5701f",
+    "status": "done",
+    "batch": "01-cache",
+    "decision": "并入现有缓存文章的评测小节",
+    "touched": [
+      "cache"
+    ],
+    "unchanged": 6
+  },
+  {
+    "source": "maintenance/samples/02-external.md",
+    "sha256": "0ccc858a36caf2cb9235dee33806935a9c1c345a109e9538040b091389e2b0ca",
+    "status": "done",
+    "batch": "02-external",
+    "decision": "新增外部来源条目并合并到已有题目",
+    "touched": [
+      "ref-cache",
+      "q-cache"
+    ],
+    "unchanged": 6
+  },
+  {
+    "source": "maintenance/samples/03-personal.md",
+    "sha256": "cfdb36263853ed58a486453489fc3e9e3c681fdb20b20d7c59704171a1f17dfb",
+    "status": "done",
+    "batch": "03-personal",
+    "decision": "保留原话，新建复盘及阈值问题并关联现有校准知识",
+    "touched": [
+      "q-threshold",
+      "record-station"
+    ],
+    "unchanged": 8
+  }
+]
