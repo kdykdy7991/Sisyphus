@@ -36,6 +36,22 @@ const esc = (s) =>
         ch
       ],
   );
+let noticeTimer;
+function notice(message, tone = "info") {
+  const main = document.querySelector("main");
+  if (!main) return;
+  let box = main.querySelector(".notice");
+  if (!box) {
+    box = document.createElement("div");
+    box.className = "notice";
+    box.setAttribute("role", "status");
+    main.append(box);
+  }
+  box.textContent = message;
+  box.dataset.tone = tone;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => box.remove(), 3200);
+}
 let memory = JSON.parse(localStorage.getItem("ink-study") || "{}");
 function save() {
   localStorage.setItem("ink-study", JSON.stringify(memory));
@@ -236,7 +252,7 @@ function searchResults(query, type) {
 }
 function searchView() {
   return `<div class="catalog">${heading(names.search)}
-    <div class="filters"><input id="query" type="search" aria-label="搜索内容" placeholder="搜索标题或正文">
+    <div class="filters"><div class="search-field">${icon("search", 17)}<input id="query" type="search" aria-label="搜索内容" placeholder="搜索标题或正文"></div>
     ${select("kind", "内容类型", [["", "全部内容"], ...["knowledge", "question", "record", "reference"].map((key) => [key, names[key]])])}
     </div><div id="search-results" aria-live="polite"></div></div>`;
 }
@@ -335,7 +351,7 @@ function render() {
       if (!score && document.activeElement === button) control.querySelector("button").focus({ preventScroll: true });
       ratingsChanged(ratings, id);
     } catch {
-      alert("评分未能保存。请检查浏览器的本地存储。");
+      notice("评分未能保存，请检查浏览器的本地存储。", "error");
     }
   });
   const syncRatings = (event) => {
