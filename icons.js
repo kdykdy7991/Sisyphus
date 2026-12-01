@@ -1,4 +1,7 @@
 const paths = {
+  copy: "M8 8h12v12H8zm-4 8V4h12",
+  more: "M5 12h1M11.5 12h1M18 12h1",
+  bookmark: "M6 3h12v18l-6-4-6 4z",
   home: "M3 10l9-7 9 7v10h-6v-7H9v7H3z",
   book: "M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1z M12 5v15",
   question: "M4 5h16v12H9l-5 4z M9 9h6 M9 13h4",

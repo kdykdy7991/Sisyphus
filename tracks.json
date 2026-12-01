@@ -2,11 +2,87 @@
   "agent-context": {
     "title": "Agent 上下文管理与压缩",
     "description": "从简历项目出发，按“背景 → 原理 → 机制 → 权衡 → 边界 → 评测 → 答辩”的顺序准备一组可连续追问的问题。",
-    "hint": "先按顺序通读，再进入单题研究；遇到不理解的知识点沿关联文章深入。"
+    "hint": "先按顺序通读，再进入单题研究；遇到不理解的知识点沿关联文章深入。",
+    "questions": [
+      "q-ctx-window",
+      "q-ctx-assembly",
+      "q-ctx-tool-bloat",
+      "q-context",
+      "q-ctx-methods",
+      "q-ctx-folding",
+      "q-ctx-handoff",
+      "q-ctx-memory",
+      "q-cache",
+      "q-ctx-prefix-fold",
+      "q-ctx-conflict",
+      "q-ctx-eval",
+      "q-ctx-rewrite",
+      "q-ctx-negative"
+    ],
+    "related": [
+      "cache",
+      "context",
+      "ctx-compaction",
+      "ctx-memory",
+      "record-context",
+      "ref-ctx"
+    ]
+  },
+  "rag-retrieval": {
+    "title": "RAG 分块、召回与重排",
+    "questions": [
+      "q-rag-chunk-strategy",
+      "q-rag-hybrid-rrf",
+      "q-rag-rerank"
+    ],
+    "related": [
+      "rag-chunking",
+      "rag-hybrid-rrf",
+      "rag-reranking"
+    ]
+  },
+  "decision-model-eval": {
+    "title": "领域决策模型的数据与评测",
+    "questions": [
+      "q-receiver-dataset",
+      "q-receiver-baselines",
+      "q-threshold"
+    ],
+    "related": [
+      "receiver-decision-dataset",
+      "receiver-decision-eval",
+      "calibration"
+    ]
+  },
+  "mcp-protocol": {
+    "title": "MCP 协议与工具接入",
+    "questions": [
+      "q-mcp-role",
+      "q-mcp-transport-choice",
+      "q-mcp-tool-refresh",
+      "q-ctx-tools"
+    ],
+    "related": [
+      "mcp-transport-versioning",
+      "mcp-tool-discovery",
+      "tool-injection"
+    ]
   },
   "mcp-tools": {
-    "title": "工具扩展与上下文",
-    "description": "用少量代表性题目验证网站对 MCP、Function Calling 等不同技术类型的承载能力。",
-    "hint": "作为跨类型样本，不与主专题混在一起复习。"
+    "title": "Agent 工具调用与失败恢复",
+    "description": "从工具定义注入和结果回填出发，练习故障处理、幂等写入、任务恢复与评测。",
+    "hint": "先讲清模型和运行时各做什么，再用写入已提交但响应丢失的场景检验恢复方案。",
+    "questions": [
+      "q-ctx-tools",
+      "q-tool-call-lifecycle",
+      "q-tool-failure-policy",
+      "q-agent-task-recovery",
+      "q-tool-call-eval"
+    ],
+    "related": [
+      "tool-injection",
+      "tool-call-lifecycle",
+      "tool-retry-safety"
+    ]
   }
 }

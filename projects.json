@@ -1,0 +1,32 @@
+{
+  "satellite-alert": {
+    "title": "告警研判 Agent",
+    "questions": [
+      "q-ctx-tool-bloat",
+      "q-context",
+      "q-ctx-conflict",
+      "q-agent-task-recovery"
+    ]
+  },
+  "station-receiver": {
+    "title": "地面站接收机智能运维决策模型",
+    "questions": [
+      "q-receiver-dataset",
+      "q-lora",
+      "q-receiver-baselines",
+      "q-threshold",
+      "q-receiver-action-boundary"
+    ]
+  },
+  "router-agent": {
+    "title": "Router Agent",
+    "questions": [
+      "q-ctx-folding",
+      "q-ctx-handoff",
+      "q-ctx-prefix-fold",
+      "q-ctx-eval",
+      "q-ctx-rewrite",
+      "q-ctx-negative"
+    ]
+  }
+}

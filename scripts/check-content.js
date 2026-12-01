@@ -1,59 +1,141 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, realpath, stat } from "node:fs/promises";
+import { resolve } from "node:path";
 import assert from "node:assert/strict";
-const docs = new Map();
-const tracks = JSON.parse(await readFile("tracks.json", "utf8"));
+import { Marked } from "marked";
+import { idPattern, internalDocId, isAnswerHeading, publicAsset } from "../content-links.js";
+
+const privateDirs = new Set(["private", "inbox", "sources", "raw", "maintenance"]);
+const types = ["knowledge", "question", "record", "reference"];
 const stages = [
   "基础定义", "技术背景", "核心原理", "实现机制", "技术对比", "技术选型",
   "工程实践", "性能影响", "异常与边界", "个人项目", "实验评测",
   "架构质疑", "方案改进",
 ];
 const statuses = ["initial", "needs-research", "verified"];
-for (const name of await readdir("content")) {
-  if (!name.endsWith(".md")) continue;
-  const file = await readFile("content/" + name, "utf8");
-  const [header, ...lines] = file.split("\n");
-  const d = JSON.parse(header);
+const docs = new Map();
+const assets = new Set();
+const markdown = new Marked({ gfm: true });
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const nonempty = (value) => typeof value === "string" && value.trim().length > 0;
+
+function idList(values, field) {
+  assert(Array.isArray(values) && values.every((id) => typeof id === "string" && idPattern.test(id)), field + " 必须为 ID 数组");
+  assert(new Set(values).size === values.length, field + " 存在重复 ID 或顺序冲突");
+}
+
+async function loadDirectory(dir, type) {
+  assert.equal(await realpath(dir), resolve(dir), dir + " 禁止符号链接");
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".")) continue;
+    const path = dir + "/" + entry.name;
+    assert(!entry.isSymbolicLink(), path + " 禁止符号链接");
+    if (entry.isDirectory()) {
+      assert(!privateDirs.has(entry.name), path + " 不能存放原始资料");
+      await loadDirectory(path, type);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
+    await loadDoc(path, type);
+  }
+}
+
+async function loadDoc(path, type) {
+  const raw = await readFile(path, "utf8");
+  const newline = raw.indexOf("\n");
+  assert(newline >= 0, path + " 缺少正文");
+  let d;
+  try { d = JSON.parse(raw.slice(0, newline)); }
+  catch (error) { throw new Error(path + " 首行 JSON 无效", { cause: error }); }
+  assert(isObject(d), path + " 首行必须为 JSON 对象");
   for (const field of ["id", "title", "category", "summary"])
-    assert.equal(typeof d[field], "string", name + " 缺少 " + field);
-  assert.match(d.id, /^[a-z0-9][a-z0-9-]*$/);
-  assert(!docs.has(d.id), "重复 ID " + d.id);
-  assert(
-    ["question", "record", "reference", "knowledge"].includes(d.type),
-    name + " 未知类型",
-  );
-  assert.match(d.date, /^\d{4}-\d{2}-\d{2}$/);
-  assert(
-    Array.isArray(d.tags) && d.tags.every((t) => typeof t === "string"),
-    name + " 标签字段无效",
-  );
-  assert(Array.isArray(d.related), name + " 关联字段无效");
-  if (d.type === "question")
-    assert(
-      lines.some((s) => s.trim() === "## 参考回答"),
-      name + " 缺少答案章节",
-    );
-  if (d.track) assert(tracks[d.track], d.id + " 引用了不存在的专题 " + d.track);
-  if (d.stage) assert(stages.includes(d.stage), d.id + " 考查层次无效");
-  if (d.status) assert(statuses.includes(d.status), d.id + " 答案状态无效");
-  if (d.trackOrder !== undefined)
-    assert(
-      Number.isInteger(d.trackOrder) && d.trackOrder > 0,
-      d.id + " trackOrder 无效",
-    );
-  for (const field of ["parent", ...(d.followups || [])])
-    if (field) assert(typeof field === "string", d.id + " 关联 ID 无效");
-  docs.set(d.id, d);
+    assert(nonempty(d[field]), path + " 缺少 " + field);
+  assert.match(d.id, idPattern, path + " ID 格式无效");
+  assert(!docs.has(d.id), path + " 重复 ID " + d.id);
+  assert.equal(d.type, type, path + " 类型与目录不符");
+  assert(typeof d.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date) &&
+    !Number.isNaN(Date.parse(d.date)) && new Date(d.date).toISOString().startsWith(d.date), path + " 日期无效");
+  assert(Array.isArray(d.tags) && d.tags.every(nonempty), path + " 标签字段无效");
+  assert(!["track", "trackOrder", "project"].some((field) => Object.hasOwn(d, field)), path + " 请在专题或项目 JSON 中编排题目");
+  idList(d.related, path + " related");
+  if (type === "record") {
+    for (const field of ["company", "role", "round", "result"])
+      assert(nonempty(d[field]), path + " 缺少 " + field + "，未知时填未记录");
+  }
+  if (Object.hasOwn(d, "simulated")) assert.equal(typeof d.simulated, "boolean", path + " simulated 无效");
+  for (const field of ["source", "factStatus"])
+    if (Object.hasOwn(d, field)) assert(nonempty(d[field]), path + " " + field + " 无效");
+
+  const body = raw.slice(newline + 1);
+  const tokens = markdown.lexer(body);
+  assert(body.trim(), path + " 正文为空");
+  if (type === "question") {
+    const headings = tokens.filter(isAnswerHeading);
+    assert.equal(headings.length, 1, path + " 需要一个 ## 参考回答 章节");
+    const next = tokens.slice(tokens.indexOf(headings[0]) + 1).find((token) => token.type !== "space");
+    assert(next && !(next.type === "heading" && next.depth <= 2), path + " 参考回答为空");
+    assert(stages.includes(d.stage), path + " 考查层次无效");
+    if (Object.hasOwn(d, "status")) assert(statuses.includes(d.status), path + " 答案状态无效");
+    if (Object.hasOwn(d, "parent"))
+      assert(typeof d.parent === "string" && idPattern.test(d.parent), path + " parent 无效");
+    if (Object.hasOwn(d, "followups")) idList(d.followups, path + " followups");
+  } else {
+    assert(!["parent", "followups", "stage", "status"].some((field) => Object.hasOwn(d, field)), path + " 使用了面试题专属字段");
+  }
+
+  const links = [];
+  markdown.walkTokens(tokens, (token) => {
+    if (token.type === "image") {
+      assert(publicAsset(token.href), path + " 图片须位于 /media/ 或 /images/：" + token.href);
+      assert(nonempty(token.text), path + " 图片缺少替代文字：" + token.href);
+      assets.add(token.href);
+    }
+    if (token.type === "link" && !/^(?:https?:\/\/|mailto:)/i.test(token.href)) {
+      const id = internalDocId(token.href);
+      assert(id, path + " 内部链接必须使用内容 ID：" + token.href);
+      links.push(id);
+    }
+  });
+  docs.set(d.id, { ...d, links, path });
+}
+
+async function checkSequences(file, reservedId) {
+  const groups = JSON.parse(await readFile(file, "utf8"));
+  assert(isObject(groups), file + " 必须为 JSON 对象");
+  for (const [id, group] of Object.entries(groups)) {
+    const field = file + " " + id;
+    assert(idPattern.test(id) && id !== reservedId, field + " ID 无效或保留");
+    assert(isObject(group) && nonempty(group.title), field + " 缺少 title");
+    idList(group.questions, field + " questions");
+    for (const q of group.questions)
+      assert(docs.get(q)?.type === "question", field + " 引用了不存在的题目或非题目 " + q);
+    if (Object.hasOwn(group, "related")) {
+      assert(file === "tracks.json", field + " 不支持 related");
+      idList(group.related, field + " related");
+      for (const ref of group.related) assert(docs.has(ref), field + " 关联不存在 " + ref);
+    }
+  }
+}
+
+for (const type of types) await loadDirectory("content/" + type, type);
+for (const d of docs.values()) {
+  for (const id of [...d.related, ...d.links]) assert(docs.has(id), d.path + " 引用不存在 " + id);
+  if (d.parent) assert(docs.get(d.parent)?.followups?.includes(d.id),
+    d.path + " 主问题不存在或未登记此追问 " + d.parent);
+  for (const id of d.followups ?? []) assert(docs.get(id)?.type === "question" && docs.get(id).parent === d.id,
+    d.path + " 追问不存在或 parent 未指回 " + id);
 }
 for (const d of docs.values()) {
-  for (const id of d.related)
-    assert(docs.has(id), d.id + " 引用了不存在的 " + id);
-  if (d.parent) assert(docs.has(d.parent), d.id + " 主问题不存在 " + d.parent);
-  for (const id of d.followups || [])
-    assert(docs.has(id), d.id + " 追问不存在 " + id);
-  if (d.parent)
-    assert(
-      (docs.get(d.parent).followups || []).includes(d.id),
-      d.id + " 未登记在主问题的 followups 中",
-    );
+  const visited = new Set();
+  for (let item = d; item; item = docs.get(item.parent)) {
+    assert(!visited.has(item.id), d.path + " 存在追问循环 " + item.id);
+    visited.add(item.id);
+  }
 }
-console.log("内容结构、专题与关联校验通过，共 " + docs.size + " 条。");
+for (const href of assets) {
+  const asset = resolve("public" + href);
+  assert.equal(await realpath(asset).catch(() => ""), asset, "静态资源不存在或为符号链接 " + href);
+  assert((await stat(asset)).isFile(), "静态资源不是文件 " + href);
+}
+await checkSequences("tracks.json", "other");
+await checkSequences("projects.json");
+console.log("内容结构、专题、项目与引用校验通过，共 " + docs.size + " 条。");

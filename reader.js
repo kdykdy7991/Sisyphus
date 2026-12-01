@@ -8,6 +8,10 @@ import javascript from "highlight.js/lib/languages/javascript";
 import json from "highlight.js/lib/languages/json";
 import bash from "highlight.js/lib/languages/bash";
 import mermaidURL from "mermaid/dist/mermaid.min.js?url";
+import { icon } from "./icons.js";
+import { docHref, internalDocId, isAnswerHeading, publicAsset } from "./content-links.js";
+import { ratingControl } from "./ratings.js";
+import { contentId, writeClipboard } from "./content-id.js";
 import "./reader.css";
 
 for (const [name, grammar] of Object.entries({
@@ -25,14 +29,6 @@ const esc = (value) =>
         ch
       ],
   );
-const paths = {
-  more: "M5 12h.75M12 12h.75M19 12h.75",
-  bookmark: "M6 3h12v18l-6-4-6 4z",
-};
-const icon = (name) =>
-  '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' +
-  paths[name] +
-  '"/></svg>';
 function mathToken(level, name, regex, delimiter) {
   return {
     name,
@@ -76,12 +72,14 @@ const md = new Marked({
     html({ text }) {
       return esc(text);
     },
+    link({ href, title, tokens }) {
+      const label = this.parser.parseInline(tokens);
+      const id = internalDocId(href);
+      if (!id && !/^(?:https?:\/\/|mailto:)/i.test(href)) return label;
+      return `<a href="${esc(id ? docHref(id) : href)}"${title ? ` title="${esc(title)}"` : ""}${id ? "" : ' rel="noreferrer noopener"'}>${label}</a>`;
+    },
     image({ href, text }) {
-      if (
-        !/^\/(?:media|images)\/[\w./%-]+$/i.test(href) ||
-        /(?:\.\.|%2e)/i.test(href)
-      )
-        return esc(text);
+      if (!publicAsset(href)) return esc(text);
       return (
         '<button class="r-image" aria-label="放大图片"><img loading="lazy" src="' +
         esc(href) +
@@ -115,14 +113,13 @@ export function prose(body) {
     FORBID_ATTR: ["style"],
   });
 }
-const docHref = (d) => "#/doc/" + encodeURIComponent(d.id);
 const statusNames = { initial: "初步回答", "needs-research": "待深入研究", verified: "已验证" };
 function questionParts(d) {
-  const at = d.body.search(/^##[ \t]+参考回答[ \t]*$/m);
-  return at < 0 ? ["", d.body] : [
-    d.body.slice(0, at),
-    d.body.slice(at).replace(/^##[ \t]+参考回答[ \t]*\n/, ""),
-  ];
+  const tokens = md.lexer(d.body);
+  const at = tokens.findIndex(isAnswerHeading);
+  if (at < 0) return ["", d.body];
+  const raw = (token) => token.raw;
+  return [tokens.slice(0, at).map(raw).join(""), tokens.slice(at + 1).map(raw).join("")];
 }
 export function questionAnswer(d, docs, { ancestors = [], selfTest = false, includeFollowups = true } = {}) {
   const [prompt, answer] = questionParts(d);
@@ -134,10 +131,11 @@ export function questionAnswer(d, docs, { ancestors = [], selfTest = false, incl
     ${selfTest ? '<button class="answer-toggle" type="button" data-reveal hidden aria-expanded="false">查看答案</button>' : ""}
     <div class="r-prose answer-text" data-answer>${prose(answer)}
       ${fields.length ? `<p class="r-source"><strong>来源与核实状态</strong> ${fields.map(esc).join(" · ")}</p>` : ""}
+      ${ratingControl(d.id)}
     </div>
     ${followups.length ? `<section class="r-follow" aria-label="连续追问"><p class="follow-label">连续追问</p>
       <ol>${followups.map((item) => `<li class="follow-item">
-        <h3><a href="${docHref(item)}">${esc(item.title.replace(/^追问[：:]/, ""))}</a></h3>
+        <h3><a href="${docHref(item.id)}">${esc(item.title.replace(/^追问[：:]/, ""))}</a></h3>
         ${questionAnswer(item, docs, { ancestors: path })}
       </li>`).join("")}</ol></section>` : ""}`;
 }
@@ -145,15 +143,11 @@ export function levelControl(d, api) {
   return `<select aria-label="掌握程度" data-level>${["未学习", "学习中", "已掌握"].map((level) =>
     `<option${level === api.level(d.id) ? " selected" : ""}>${level}</option>`).join("")}</select>`;
 }
-export function renderReader(d, docs, api) {
+export function renderReader(d, docs, api, sequence, context) {
   const question = d.type === "question";
   const parent = docs.find((item) => item.id === d.parent);
-  const related = docs.filter((item) =>
-    ((d.related || []).includes(item.id) || (item.related || []).includes(d.id)) &&
-    !(d.followups || []).includes(item.id) && item !== parent);
-  const book = docs.filter((item) => item.type === d.type &&
-    (d.type === "knowledge" ? item.category === d.category : question && d.track && item.track === d.track && item.trackOrder))
-    .sort((a, b) => (a.trackOrder || 0) - (b.trackOrder || 0));
+  const book = d.type === "knowledge" ? docs.filter((item) =>
+    item.type === "knowledge" && item.category === d.category) : sequence;
   const position = book.indexOf(d);
   const adjacent = position < 0 ? [] : [book[position - 1], book[position + 1]];
   const toc = !question && (d.body.match(/^##[ \t]+/gm) || []).length >= 3;
@@ -161,7 +155,7 @@ export function renderReader(d, docs, api) {
     ["日期", d.date], ["公司", d.company], ["岗位", d.role], ["轮次", d.round], ["结果", d.result],
   ].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || "未记录")}</dd></div>`).join("")}</dl>` : "";
   return `<div class="reader${toc ? " has-toc" : ""}">
-    <header class="r-head"><h1>${esc(d.title)}</h1>
+    <header class="r-head"><div class="r-title"><h1>${esc(d.title)}</h1>${contentId(d.id)}</div>
       <div class="r-tools">
         <button class="icon-button" data-fav aria-label="收藏" title="收藏" aria-pressed="${!!api.fav(d.id)}">${icon("bookmark")}</button>
         <button class="icon-button r-more" popovertarget="reader-tools" aria-label="更多操作" title="更多操作">${icon("more")}</button>
@@ -171,31 +165,16 @@ export function renderReader(d, docs, api) {
     </header>
     ${toc ? '<nav class="r-toc" aria-label="本篇目录"><p class="toc-title">本篇目录</p><div class="toc-links"></div></nav>' : ""}
     <div class="r-paper">
-      ${parent ? `<a class="parent-link" href="${docHref(parent)}">← ${esc(parent.title)}</a>` : ""}
+      ${parent ? `<div class="parent-reference"><a class="parent-link" href="${docHref(parent.id)}">← ${esc(parent.title)}</a></div>` : ""}
       ${facts}
       ${question ? questionAnswer(d, docs) : `<article class="r-prose">${prose(d.body)}</article>`}
-      ${related.length ? `<section class="r-related"><h2>关联阅读</h2>
-        ${related.map((item) => `<a class="entry" href="${docHref(item)}">${esc(item.title)}</a>`).join("")}</section>` : ""}
+      ${d.type === "knowledge" ? ratingControl(d.id) : ""}
       ${adjacent.some(Boolean) ? `<nav class="r-next" aria-label="连续阅读">${adjacent.map((item, index) =>
-        item ? `<a href="${docHref(item)}"><span>${index ? "下一" : "上一"}${question ? "题" : "篇"}</span>${esc(item.title)}</a>` : "<span></span>").join("")}</nav>` : ""}
+        item ? `<div><a href="${docHref(item.id)}${context ? "?" + context : ""}"><span>${index ? "下一" : "上一"}${question ? "题" : "篇"}</span>${esc(item.title)}</a></div>` : "<span></span>").join("")}</nav>` : ""}
     </div></div>`;
 }
 async function copyText(text, button, done) {
-  try {
-    await navigator.clipboard.writeText(text);
-    button.textContent = done;
-  } catch {
-    const range = new Range();
-    const holder = document.createElement("textarea");
-    holder.value = text;
-    document.body.append(holder);
-    range.selectNodeContents(holder);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    button.textContent = document.execCommand("copy") ? done : "请手动复制";
-    holder.remove();
-  }
+  button.textContent = await writeClipboard(text) ? done : "请手动复制";
   setTimeout(() => (button.textContent = button.dataset.original || "复制代码"), 1500);
 }
 let mermaidLoader;
@@ -271,7 +250,7 @@ export function mountReader(d, api, resume) {
     window.addEventListener("hashchange", () => window.removeEventListener("scroll", update), { once: true });
   }
 }
-export function mountProse(root, docs) {
+export function mountProse(root) {
   root
     .querySelectorAll(".reader-math")
     .forEach((el) =>
@@ -281,12 +260,6 @@ export function mountProse(root, docs) {
         trust: false,
       }),
     );
-  root.querySelectorAll(".r-prose a").forEach((a) => {
-    const slug = a.getAttribute("href")?.match(/^(?:\.\/)?([a-z0-9-]+)(?:\.md)?$/i)?.[1];
-    const target = slug && docs.find((d) => d.id === slug || d.path === "content/" + slug + ".md");
-    if (target) a.href = docHref(target);
-    if (a.origin !== location.origin) a.rel = "noreferrer noopener";
-  });
   root.querySelectorAll("[data-copy]").forEach(
     (b) => {
       b.dataset.original = b.textContent;
@@ -296,24 +269,43 @@ export function mountProse(root, docs) {
       };
     },
   );
-  const images = root.querySelectorAll(".r-image");
-  let dialog = root.querySelector(".r-lightbox");
-  if (images.length && !dialog) {
-    root.insertAdjacentHTML("beforeend", '<dialog class="r-lightbox"><button autofocus>关闭图片 ×</button><img alt=""></dialog>');
-    dialog = root.querySelector(".r-lightbox");
-    dialog.onclick = (e) => {
-      if (e.target !== dialog.querySelector("img")) dialog.close();
-    };
+  function openFigure(src, alt) {
+    let dialog = root.querySelector(".r-lightbox");
+    if (!dialog) {
+      root.insertAdjacentHTML("beforeend", `<dialog class="r-lightbox" aria-label="图片预览">
+        <div class="lightbox-tools">
+          <button type="button" data-zoom aria-pressed="false">放大细节</button>
+          <form method="dialog"><button autofocus>关闭图片</button></form>
+        </div>
+        <div class="lightbox-image" tabindex="0" aria-label="图片浏览区域"><img alt=""></div>
+      </dialog>`);
+      dialog = root.querySelector(".r-lightbox");
+      const zoom = dialog.querySelector("[data-zoom]");
+      zoom.onclick = () => {
+        const enlarged = dialog.classList.toggle("zoomed");
+        zoom.setAttribute("aria-pressed", String(enlarged));
+        zoom.textContent = enlarged ? "适应窗口" : "放大细节";
+      };
+      dialog.onclick = (event) => {
+        if (event.target === dialog) dialog.close();
+      };
+    }
+    const zoom = dialog.querySelector("[data-zoom]");
+    dialog.classList.remove("zoomed");
+    zoom.setAttribute("aria-pressed", "false");
+    zoom.textContent = "放大细节";
+    const img = dialog.querySelector("img");
+    img.src = src;
+    img.alt = alt;
+    dialog.showModal();
+    dialog.querySelector(".lightbox-image").scrollTo(0, 0);
   }
-  images.forEach(
-    (b) =>
-      (b.onclick = () => {
-        const img = b.querySelector("img");
-        dialog.querySelector("img").src = img.src;
-        dialog.querySelector("img").alt = img.alt;
-        dialog.showModal();
-      }),
-  );
+  root.querySelectorAll(".r-image").forEach((button) => {
+    button.onclick = () => {
+      const img = button.querySelector("img");
+      openFigure(img.currentSrc || img.src, img.alt);
+    };
+  });
   root.querySelectorAll(".r-diagram").forEach(async (el) => {
     const source = el.textContent;
     try {
@@ -345,11 +337,23 @@ export function mountProse(root, docs) {
         suppressErrorRendering: true,
       });
       const { svg } = await mermaid.render("diagram-" + ++diagramId, source);
-      el.innerHTML = DOMPurify.sanitize(svg, {
+      if (!el.isConnected) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "r-image";
+      button.setAttribute("aria-label", "放大流程图");
+      button.innerHTML = DOMPurify.sanitize(svg, {
         USE_PROFILES: { svg: true, svgFilters: true },
         ADD_TAGS: ["style"],
         FORBID_TAGS: ["foreignObject", "image", "a"],
       });
+      const graphic = button.querySelector("svg");
+      if (!graphic) return;
+      button.onclick = () => openFigure(
+        "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(graphic)),
+        graphic.querySelector("title")?.textContent || "流程图",
+      );
+      el.replaceChildren(button);
     } catch {
       el.insertAdjacentHTML(
         "afterbegin",
