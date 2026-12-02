@@ -160,7 +160,7 @@ async function editQuestion(id, fields) {
     body: JSON.stringify({ id, ...fields }),
   });
   const result = await res.json().catch(() => null);
-  if (!res.ok || !result) throw new Error(result?.message || "无法连接本机编辑服务。");
+  if (!res.ok || !result) throw new Error(result?.message || "无法连接编辑服务。");
   return result;
 }
 
@@ -220,7 +220,7 @@ function mountQuestionEditor(button, dialog, id) {
 
 export function renderReader(d, docs, api, sequence, context) {
   const question = d.type === "question";
-  const editable = import.meta.env.DEV && question;
+  const editable = (import.meta.env.DEV || window.questionEditing) && question;
   const parent = docs.find((item) => item.id === d.parent);
   const book = d.type === "knowledge" ? docs.filter((item) =>
     item.type === "knowledge" && item.category === d.category) : sequence;
@@ -277,7 +277,7 @@ export function mountReader(d, api, resume) {
     api.toggle(d.id);
     favorite.setAttribute("aria-pressed", String(api.fav(d.id)));
   };
-  if (import.meta.env.DEV) {
+  if (import.meta.env.DEV || window.questionEditing) {
     const edit = find("[data-edit-question]");
     if (edit) mountQuestionEditor(edit, find(".question-editor"), d.id);
   }

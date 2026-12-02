@@ -567,4 +567,16 @@ window.addEventListener("hashchange", () => {
   scrollTo(0, 0);
   render();
 });
-render();
+if (import.meta.env.DEV) render();
+else fetch("/__question-documents", { cache: "no-store" }).then(async (response) => {
+  if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return;
+  const updated = await response.json();
+  if (!Array.isArray(updated)) return;
+  for (const raw of updated) {
+    const newline = raw.indexOf("\n");
+    const meta = JSON.parse(raw.slice(0, newline));
+    const doc = byId(meta.id);
+    if (doc && doc.type === "question") Object.assign(doc, meta, { body: raw.slice(newline + 1) });
+  }
+  window.questionEditing = true;
+}).catch(() => {}).finally(render);

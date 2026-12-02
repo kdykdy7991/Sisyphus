@@ -65,6 +65,14 @@ async function* content(root, types) {
   }
 }
 
+export async function questionDocuments(root) {
+  const questions = [];
+  for await (const { raw, meta } of content(root, ["question"])) {
+    if (meta.type === "question") questions.push(raw);
+  }
+  return questions;
+}
+
 function splitQuestion(raw) {
   const normalized = raw.replace(/\r\n/g, "\n");
   const newline = normalized.indexOf("\n");
@@ -152,46 +160,50 @@ async function saveQuestion(root, question, parts, input) {
   }
 }
 
-export function questionEditor() {
+export function questionEditorMiddleware(root, logger, localOnly = true) {
   const saving = new Set();
+  return async (req, res) => {
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.setHeader("Cache-Control", "no-store");
+    try {
+      if (req.method !== "POST") throw new EditError(405, "不支持此操作。");
+      if (localOnly && !isLocalRequest(req)) throw new EditError(403, "请从本机开发站点打开编辑功能。");
+      if (!/^application\/json\b/i.test(req.headers["content-type"]))
+        throw new EditError(415, "编辑请求须使用 JSON。");
+      const input = await readRequest(req);
+      for await (const question of content(root, ["question"])) {
+        if (question.meta.id !== input.id || question.meta.type !== "question") continue;
+        const parts = splitQuestion(question.raw);
+        if (input.action === "read") {
+          res.end(JSON.stringify({ title: question.meta.title, answer: parts.answer, revision: revisionOf(question.raw) }));
+          return;
+        }
+        if (saving.has(question.path)) throw new EditError(409, "正在保存这道题，请稍后重试。");
+        saving.add(question.path);
+        try {
+          await saveQuestion(root, question, parts, input);
+        } finally {
+          saving.delete(question.path);
+        }
+        res.end(JSON.stringify({ saved: true }));
+        return;
+      }
+      throw new EditError(404, "找不到这道题的 Markdown 文件。");
+    } catch (error) {
+      res.statusCode = error instanceof EditError ? error.status : 500;
+      if (res.statusCode === 500) logger.error(String(error));
+      res.end(JSON.stringify({ message: res.statusCode === 500 ? "无法读取或保存题目文件。" : error.message }));
+    }
+  };
+}
+
+export function questionEditor() {
   return {
     name: "local-question-editor",
     apply: "serve",
     async configureServer(server) {
       const root = await realpath(server.config.root);
-      server.middlewares.use(endpoint, async (req, res) => {
-        res.setHeader("Content-Type", "application/json; charset=utf-8");
-        res.setHeader("Cache-Control", "no-store");
-        try {
-          if (req.method !== "POST") throw new EditError(405, "不支持此操作。");
-          if (!isLocalRequest(req)) throw new EditError(403, "请从本机开发站点打开编辑功能。");
-          if (!/^application\/json\b/i.test(req.headers["content-type"]))
-            throw new EditError(415, "编辑请求须使用 JSON。");
-          const input = await readRequest(req);
-          for await (const question of content(root, ["question"])) {
-            if (question.meta.id !== input.id || question.meta.type !== "question") continue;
-            const parts = splitQuestion(question.raw);
-            if (input.action === "read") {
-              res.end(JSON.stringify({ title: question.meta.title, answer: parts.answer, revision: revisionOf(question.raw) }));
-              return;
-            }
-            if (saving.has(question.path)) throw new EditError(409, "正在保存这道题，请稍后重试。");
-            saving.add(question.path);
-            try {
-              await saveQuestion(root, question, parts, input);
-            } finally {
-              saving.delete(question.path);
-            }
-            res.end(JSON.stringify({ saved: true }));
-            return;
-          }
-          throw new EditError(404, "找不到这道题的 Markdown 文件。");
-        } catch (error) {
-          res.statusCode = error instanceof EditError ? error.status : 500;
-          if (res.statusCode === 500) server.config.logger.error(String(error));
-          res.end(JSON.stringify({ message: res.statusCode === 500 ? "无法读取或保存题目文件。" : error.message }));
-        }
-      });
+      server.middlewares.use(endpoint, questionEditorMiddleware(root, server.config.logger));
     },
   };
 }
