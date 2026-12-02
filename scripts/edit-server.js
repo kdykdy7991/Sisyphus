@@ -15,6 +15,7 @@ const secret = randomBytes(32);
 const sign = (expiry) => createHmac("sha256", secret).update(expiry).digest("hex");
 const index = await readFile(join(dist, "index.html"), "utf8");
 const stylesheet = index.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[\w.-]+\.css)"[^>]*>/)?.[1];
+const brandIcon = index.match(/<link rel="icon" href="(data:image\/svg\+xml,[^"]+)"/)?.[1];
 const login = (res, status = 200, message = "") => res.writeHead(status, {
   "Content-Type": "text/html; charset=utf-8",
   "Cache-Control": "no-store",
@@ -23,14 +24,30 @@ const login = (res, status = 200, message = "") => res.writeHead(status, {
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>登录 · 知序</title>
 ${stylesheet ? `<link rel="stylesheet" href="${stylesheet}">` : ""}
 <style>
-body{min-height:100dvh;display:grid;place-items:center;padding:16px}
-.login{width:min(100%,380px);min-height:0;padding:clamp(20px,6vw,32px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
-.login h1{margin:0 0 24px;font:700 36px var(--serif)}
+body{min-height:100dvh;display:grid;place-items:center;padding:20px;background:#f5f2ec}
+.login{width:min(100%,760px);min-height:0;display:grid;grid-template-columns:1fr 1.08fr;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--surface);box-shadow:0 20px 60px #432a1712}
+.login-brand,.login form{padding:clamp(24px,5vw,52px)}
+.login-brand{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,#f5eadd,#ede0d1);border-right:1px solid #e5d7c8}
+.login-brand img{display:block;width:40px;height:40px;margin-bottom:16px}
+.login h1{margin:0;font:700 48px/1.15 var(--serif)}
+.login-brand p{margin:12px 0 0;color:var(--muted)}
+.login h2{margin:0 0 22px;font:700 26px/1.35 var(--serif)}
 .login label,.login input,.login button{display:block;width:100%}
+.login label{font-size:14px;font-weight:600}
 .login input{margin:8px 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit}
 .login .mode-button{padding:10px;background:var(--accent);color:white}
+.login .mode-button:hover{background:var(--accent-hover)}
+.login [role=alert]{margin:0 0 12px;color:var(--accent);font-size:14px}
+@media(max-width:580px){
+  .login{grid-template-columns:1fr;max-width:400px}
+  .login-brand{border-right:0;border-bottom:1px solid #e5d7c8}
+  .login-brand img{width:32px;height:32px;margin-bottom:10px}
+  .login h1{font-size:36px}
+}
 </style>
-<main class="login"><h1>知序</h1><form action="/__login" method="post">
+<main class="login"><header class="login-brand">
+${brandIcon ? `<img src="${brandIcon}" alt="">` : ""}<h1>知序</h1><p>知识库与面试练习</p>
+</header><form action="/__login" method="post"><h2>登录</h2>
 <label for="password">访问密码</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 ${message ? `<p role="alert">${message}</p>` : ""}<button class="mode-button" type="submit">登录</button>
 </form></main></html>`);
