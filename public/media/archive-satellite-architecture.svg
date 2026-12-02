@@ -1,132 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="760" viewBox="0 0 1040 760" role="img" aria-labelledby="t d">
-  <title id="t">告警研判 Agent 的 Router 架构</title>
-  <desc id="d">调用方提交任务后，Router 在 PostgreSQL 中受理并冻结能力快照，Dispatcher 以行锁和租约领取 Operation，Worker 运行 Pi 循环并通过 MCP 或本地 Bash 取证，所有进度与终态按同一 Task 行锁和单调令牌回写。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="738" viewBox="0 0 620 738" role="img" aria-labelledby="title desc">
+  <title id="title">告警研判 Agent 的 Router 架构</title>
+  <desc id="desc">调用方经 HTTP 受理任务。Dispatcher 从 PostgreSQL 领取头部 Operation。Worker 运行 Pi，通过只读 MCP 或隔离 Bash 取证，历史和结果归 Task 并按令牌回写。</desc>
   <style>
-    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41;--green-bg:#e2ecdf}
-    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa;--green-bg:#2c3a2e}}
-    text{font:16px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:#24211d;fill:var(--ink,#24211d)}
-    .title{font-size:25px;font-weight:700}.band{font-size:16px;font-weight:650;fill:#57514a;fill:var(--muted,#57514a)}
-    .box{fill:#eee5d8;fill:var(--tint,#eee5d8);stroke:#b9ada0;stroke:var(--rule,#b9ada0);stroke-width:2}
-    .box-b{fill:#dfeef4;fill:var(--blue-bg,#dfeef4);stroke:#216483;stroke:var(--blue,#216483);stroke-width:2}
-    .box-g{fill:#e2ecdf;fill:var(--green-bg,#e2ecdf);stroke:#315f41;stroke:var(--green,#315f41);stroke-width:2}
-    .label{font-weight:650}.big{font-size:18px}
-    .blue{fill:#216483;fill:var(--blue,#216483)}.green{fill:#315f41;fill:var(--green,#315f41)}
-    .note{font-size:14px;fill:#57514a;fill:var(--muted,#57514a)}
-    .flow{fill:none;stroke:#216483;stroke:var(--blue,#216483);stroke-width:2.4;marker-end:url(#a)}
-    .back{fill:none;stroke:#315f41;stroke:var(--green,#315f41);stroke-width:2.4;marker-end:url(#g)}
+    svg { --ink: #202321; --quiet: #515753; --line: #858f88; --soft: #e6eae7; --accent: #285c77; --tint: #e7f1f5; --paper: #fff; }
+    @media (prefers-color-scheme: dark) { svg { --ink: #edf0ed; --quiet: #bec7c2; --line: #727f76; --soft: #3d4540; --accent: #a1d0e7; --tint: #2b3f4b; --paper: #202321; background-color: #202321; } }
+    text { font: 21px "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #202321; fill: var(--ink); }
+    .heading { font-size: 30px; font-weight: 680; }
+    .label { font-size: 23px; font-weight: 650; }
+    .note { font-size: 20.5px; fill: #515753; fill: var(--quiet); }
+    .mark { font-weight: 650; fill: #285c77; fill: var(--accent); }
+    .mono { font-family: "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .line, .flow, .rule, .dashed { fill: none; stroke: #858f88; stroke: var(--line); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .flow { stroke: #285c77; stroke: var(--accent); stroke-width: 2.2; }
+    .rule { stroke: #e6eae7; stroke: var(--soft); }
+    .dashed { stroke-dasharray: 5 6; }
+    .dot { fill: #285c77; fill: var(--accent); }
+    .tint { fill: #e7f1f5; fill: var(--tint); }
+    .soft { fill: #e6eae7; fill: var(--soft); }
+    .hollow { fill: #fff; fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+    .tip { stroke-width: 1.8; }
   </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#216483" style="fill:var(--blue,#216483)"/></marker>
-    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#315f41" style="fill:var(--green,#315f41)"/></marker>
+    <marker id="arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="flow tip" d="m1 1 5 4-5 4"/>
+    </marker>
+    <marker id="gray-arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="line tip" d="m1 1 5 4-5 4"/>
+    </marker>
   </defs>
-  <rect x="1" y="1" width="1038" height="758" rx="16" fill="#fbf8f1" stroke="#b9ada0" style="fill:var(--paper,#fbf8f1);stroke:var(--rule,#b9ada0)"/>
-  <text class="title" x="32" y="44">Router：把一次请求拆成可追踪的 Task 与 Operation</text>
-  <text class="note" x="34" y="72">蓝色实线为请求与执行方向，绿色为回写与回读；同一 Task 同时只有一个持有占用的 Operation</text>
-
-  <text class="band" x="34" y="106">接入与受理</text>
-  <rect class="box" x="34" y="118" width="170" height="88" rx="9"/>
-  <text class="label big" x="48" y="145">调用方</text>
-  <text class="note" x="48" y="170">业务系统或值班台</text>
-  <text class="note" x="48" y="190">带 Key 与幂等键</text>
-
-  <rect class="box-b" x="228" y="118" width="520" height="96" rx="9"/>
-  <text class="label big blue" x="242" y="143">Router HTTP · /api/aaas/v1</text>
-  <text class="note" x="242" y="167">POST /tasks · POST /tasks/{id}/inputs</text>
-  <text class="note" x="242" y="187">GET /tasks/{id} · GET /tasks/{id}/events</text>
-  <text class="note" x="242" y="202">GET /operations/{id} · POST /tasks/{id}/cancel</text>
-
-  <rect class="box" x="34" y="226" width="714" height="96" rx="9"/>
-  <text class="label big" x="48" y="252">受理事务：身份、幂等、快照、凭据与事件一次完成</text>
-  <text class="note" x="48" y="277">Key 校验 → 请求摘要去重（同键同文返回旧 ID，同键异文 409）</text>
-  <text class="note" x="48" y="297">→ 冻结模型、工具 Schema、Skill 与上下文协议 → 凭据按 Operation 密封 → 追加输入事件</text>
-
-  <text class="band" x="34" y="350">调度（Dispatcher）</text>
-  <rect class="box" x="34" y="362" width="188" height="82" rx="9"/>
-  <text class="label" x="48" y="387">队列选择</text>
-  <text class="note" x="48" y="410">for update skip locked</text>
-  <text class="note" x="48" y="430">跳过占用或取消的任务</text>
-
-  <rect class="box" x="238" y="362" width="214" height="82" rx="9"/>
-  <text class="label" x="252" y="387">领取事务</text>
-  <text class="note" x="252" y="410">队头 Operation + 快照 hash</text>
-  <text class="note" x="252" y="430">写 Worker、租约 30 s、令牌</text>
-
-  <rect class="box" x="468" y="362" width="280" height="82" rx="9"/>
-  <text class="label" x="482" y="387">预算边界</text>
-  <text class="note" x="482" y="410">执行 120 s 与凭据到期取较小值</text>
-  <text class="note" x="482" y="430">排队超时或凭据窗口不足即失败</text>
-
-  <text class="band" x="34" y="474">执行</text>
-  <rect class="box-g" x="34" y="486" width="196" height="112" rx="9"/>
-  <text class="label green" x="48" y="511">Pi 执行循环</text>
-  <text class="note" x="48" y="534">会话 ID 即 Operation ID</text>
-  <text class="note" x="48" y="554">ReFold 折叠 + Handoff</text>
-  <text class="note" x="48" y="574">工具结果按调用 ID 配对</text>
-
-  <rect class="box-g" x="246" y="486" width="164" height="112" rx="9"/>
-  <text class="label green" x="260" y="511">MCP 客户端</text>
-  <text class="note" x="260" y="534">按 Server 注入凭据</text>
-  <text class="note" x="260" y="554">按预算检查结果</text>
-  <text class="note" x="260" y="574">逐次写调用审计</text>
-
-  <rect class="box-g" x="428" y="486" width="166" height="112" rx="9"/>
-  <text class="label green" x="442" y="511">MCP Server</text>
-  <text class="note" x="442" y="534">只读取证</text>
-  <text class="note" x="442" y="554">遥测、工单、CMDB</text>
-  <text class="note" x="442" y="574">与知识库</text>
-
-  <rect class="box-g" x="612" y="486" width="136" height="112" rx="9"/>
-  <text class="label green" x="622" y="511">本地 Bash</text>
-  <text class="note" x="622" y="534">Bubblewrap</text>
-  <text class="note" x="622" y="554">运行根只读</text>
-  <text class="note" x="622" y="574">32 KiB / 1000 行</text>
-
-  <text class="band" x="34" y="628">证据</text>
-  <rect class="box" x="34" y="640" width="714" height="60" rx="9"/>
-  <text class="note" x="48" y="664">Task 事件游标 · Operation 结果与用量 · LLM 调用请求响应</text>
-  <text class="note" x="48" y="686">MCP 审计 · 沙箱执行记录 · Handoff 事件</text>
-
-  <rect class="box-b" x="780" y="118" width="228" height="582" rx="10"/>
-  <text class="label big blue" x="794" y="146">PostgreSQL</text>
-  <text class="note" x="794" y="172">router_tasks</text>
-  <text class="note" x="794" y="192">router_operations</text>
-  <text class="note" x="794" y="212">router_task_events</text>
-  <text class="note" x="794" y="232">router_operation_credentials</text>
-  <text class="note" x="794" y="252">router_idempotency</text>
-  <text class="note" x="794" y="272">orchestration_llm_calls</text>
-  <text class="note" x="794" y="292">mcp_call_audits</text>
-  <text class="note" x="794" y="330">写入者都先锁同一 Task 行，</text>
-  <text class="note" x="794" y="350">再校验令牌、占用与 Worker</text>
-  <text class="note" x="794" y="370">身份。过期回调无法覆盖</text>
-  <text class="note" x="794" y="390">新状态；外部动作的幂等</text>
-  <text class="note" x="794" y="410">仍由工具自身契约保证。</text>
-  <text class="note" x="794" y="448">行锁只解决单库并发；</text>
-  <text class="note" x="794" y="468">租约只约束旧写入者；</text>
-  <text class="note" x="794" y="488">二者都不构成分布式事务。</text>
-  <text class="note" x="794" y="526">Task 是历史与事件的唯一</text>
-  <text class="note" x="794" y="546">所有者；Operation 是一次</text>
-  <text class="note" x="794" y="566">输入及其执行，运行时不再</text>
-  <text class="note" x="794" y="586">创建平行的 Run 身份。</text>
-  <text class="note" x="794" y="624">所有查询按 tenant 与 Key</text>
-  <text class="note" x="794" y="644">隔离；游标只增不改，</text>
-  <text class="note" x="794" y="664">支持断点续读。</text>
-
-  <path class="flow" d="M204 162h18"/>
-  <path class="flow" d="M488 214v12"/>
-  <path class="flow" d="M748 268h26"/>
-  <path class="flow" d="M400 322v36"/>
-  <path class="flow" d="M148 444v38"/>
-  <path class="flow" d="M230 528h16"/>
-  <path class="flow" d="M410 528h18"/>
-  <path class="flow" d="M132 598v14H680v-14"/>
-  <path class="back" d="M72 598v41"/>
-  <path class="back" d="M748 667h32"/>
-  <text class="note" x="752" y="258">写库</text>
-  <text class="note" x="90" y="630">终态与进度回填</text>
-  <text class="label" x="48" y="738">1 Task : N Operation</text>
-  <path class="flow" d="M232 732h26"/>
-  <rect class="box-g" x="258" y="714" width="180" height="32" rx="6"/>
-  <text class="note" x="272" y="736">第 1 轮 · 当前占用</text>
-  <rect class="box" x="452" y="714" width="180" height="32" rx="6"/>
-  <text class="note" x="466" y="736">第 2 轮及以后 · 排队</text>
+  <text x="24" y="47" class="heading">从调用请求到可追踪的证据</text>
+  <text x="24" y="85" class="note mono">Router HTTP  /api/aaas/v1</text>
+  <path class="flow" d="M45 124V407" marker-end="url(#arrow)"/>
+  <circle cx="45" cy="128" r="6" class="dot"/>
+  <circle cx="45" cy="207" r="6" class="dot"/>
+  <circle cx="45" cy="298" r="6" class="dot"/>
+  <circle cx="45" cy="397" r="6" class="dot"/>
+  <text x="68" y="135" class="label">调用方</text>
+  <text x="68" y="165" class="note">业务系统 / 值班台 · Key 与幂等键</text>
+  <text x="68" y="215" class="label">受理事务</text>
+  <text x="68" y="245" class="note">校验身份、去重、冻结能力快照</text>
+  <text x="68" y="271" class="note">密封凭据并追加输入事件</text>
+  <text x="68" y="306" class="label">Dispatcher 领取队头</text>
+  <text x="68" y="336" class="note">锁定 Task 行，写入占用、Worker</text>
+  <text x="68" y="362" class="note">身份、租约与令牌</text>
+  <text x="68" y="405" class="label">Worker · Pi 循环</text>
+  <text x="68" y="435" class="note">一个 Operation 对应一个会话</text>
+  <path class="flow" d="M336 215H416" marker-end="url(#arrow)"/>
+  <path class="flow" d="M416 298H327" marker-end="url(#arrow)"/>
+  <path class="dashed" d="M340 397H416" marker-end="url(#gray-arrow)"/>
+  <rect x="426" y="118" width="170" height="330" class="tint"/>
+  <path class="flow" d="M426 118H596"/>
+  <text x="440" y="151" class="label mono">PostgreSQL</text>
+  <text x="441" y="189" class="mark">本次输入</text>
+  <text x="441" y="222" class="note">Task、Operation</text>
+  <text x="441" y="249" class="note">快照、密封凭据</text>
+  <path class="line" d="M441 272H581"/>
+  <text x="441" y="307" class="mark">事件与回写</text>
+  <text x="441" y="340" class="note">历史、结果</text>
+  <text x="441" y="367" class="note">用量、调用审计</text>
+  <text x="441" y="418" class="note">按 Task 校验令牌</text>
+  <path class="flow" d="M199 446V471H99V485" marker-end="url(#arrow)"/>
+  <path class="flow" d="M199 471H387V485" marker-end="url(#arrow)"/>
+  <text x="25" y="517" class="label">MCP 客户端 → Server</text>
+  <text x="25" y="548" class="note">遥测、工单、CMDB、知识库</text>
+  <text x="350" y="517" class="label">本地 Bash</text>
+  <text x="350" y="548" class="note">Bubblewrap 隔离执行</text>
+  <path class="rule" d="M24 575H596"/>
+  <text x="24" y="612" class="label mono">1 Task : N Operation</text>
+  <path class="line" d="M49 646H584" marker-end="url(#gray-arrow)"/>
+  <circle cx="49" cy="646" r="6" class="dot"/>
+  <circle cx="260" cy="646" r="6" class="hollow"/>
+  <circle cx="475" cy="646" r="6" class="hollow"/>
+  <text x="32" y="680" class="note mark">第 1 轮 · 当前占用</text>
+  <text x="249" y="680" class="note">第 2 轮 · 排队</text>
+  <text x="464" y="680" class="note">后续排队</text>
+  <text x="24" y="718" class="note">同一 Task 同时最多一个持有占用的 Operation。</text>
 </svg>

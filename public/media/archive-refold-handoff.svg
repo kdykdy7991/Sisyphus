@@ -1,79 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="640" viewBox="0 0 920 640" role="img" aria-labelledby="t d">
-  <title id="t">两层上下文：一轮内折叠与跨轮交接</title>
-  <desc id="d">ReFold 在当前 Operation 内按稳定边界把已过时的工具组换成卡片，原文仍可从留存历史回读；Handoff 把上一轮结论投影到下一轮，优先完整交接，超出预算后降级为索引或原轨迹重建。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="760" viewBox="0 0 620 760" role="img" aria-labelledby="title desc">
+  <title id="title">ReFold 与 Handoff 的两种上下文投影</title>
+  <desc id="desc">以连续完成九个 Step 为例，稳定边界为六。三到五若符合条件可折为一张卡，原文可从历史回读。跨 Operation 的交接要经五层校验，预算不足时降为索引或原轨迹重建。</desc>
   <style>
-    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41;--green-bg:#e2ecdf}
-    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa;--green-bg:#2c3a2e}}
-    text{font:18px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:#24211d;fill:var(--ink,#24211d)}
-    .title{font-size:26px;font-weight:700}.sub{font-size:19px;font-weight:650;fill:#57514a;fill:var(--muted,#57514a)}
-    .box{fill:#eee5d8;fill:var(--tint,#eee5d8);stroke:#b9ada0;stroke:var(--rule,#b9ada0);stroke-width:2}
-    .box-b{fill:#dfeef4;fill:var(--blue-bg,#dfeef4);stroke:#216483;stroke:var(--blue,#216483);stroke-width:2}
-    .box-g{fill:#e2ecdf;fill:var(--green-bg,#e2ecdf);stroke:#315f41;stroke:var(--green,#315f41);stroke-width:2}
-    .box-r{fill:#f4e1dc;fill:var(--red-bg,#f4e1dc);stroke:#96382c;stroke:var(--red,#96382c);stroke-width:2}
-    .label{font-weight:650}.blue{fill:#216483;fill:var(--blue,#216483)}.green{fill:#315f41;fill:var(--green,#315f41)}.red{fill:#96382c;fill:var(--red,#96382c)}
-    .note{font-size:16px;fill:#57514a;fill:var(--muted,#57514a)}
-    .flow{fill:none;stroke:#216483;stroke:var(--blue,#216483);stroke-width:2.4;marker-end:url(#a)}
-    .back{fill:none;stroke:#315f41;stroke:var(--green,#315f41);stroke-width:2.4;marker-end:url(#g)}
-    .dash{fill:none;stroke:#57514a;stroke:var(--muted,#57514a);stroke-width:2;stroke-dasharray:5 5;marker-end:url(#m)}
+    svg { --ink: #202321; --quiet: #515753; --line: #858f88; --soft: #e6eae7; --accent: #69528d; --tint: #eee9f6; --paper: #fff; }
+    @media (prefers-color-scheme: dark) { svg { --ink: #edf0ed; --quiet: #bec7c2; --line: #727f76; --soft: #3d4540; --accent: #d1b9ef; --tint: #3c334b; --paper: #202321; background-color: #202321; } }
+    text { font: 21px "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #202321; fill: var(--ink); }
+    .heading { font-size: 30px; font-weight: 680; }
+    .label { font-size: 23px; font-weight: 650; }
+    .note { font-size: 20.5px; fill: #515753; fill: var(--quiet); }
+    .mark { font-weight: 650; fill: #69528d; fill: var(--accent); }
+    .mono { font-family: "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .line, .flow, .rule, .dashed { fill: none; stroke: #858f88; stroke: var(--line); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .flow { stroke: #69528d; stroke: var(--accent); stroke-width: 2.2; }
+    .rule { stroke: #e6eae7; stroke: var(--soft); }
+    .dashed { stroke-dasharray: 5 6; }
+    .dot { fill: #69528d; fill: var(--accent); }
+    .tint { fill: #eee9f6; fill: var(--tint); }
+    .soft { fill: #e6eae7; fill: var(--soft); }
+    .hollow { fill: #fff; fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+    .tip { stroke-width: 1.8; }
   </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#216483" style="fill:var(--blue,#216483)"/></marker>
-    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#315f41" style="fill:var(--green,#315f41)"/></marker>
-    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#57514a" style="fill:var(--muted,#57514a)"/></marker>
+    <marker id="arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="flow tip" d="m1 1 5 4-5 4"/>
+    </marker>
+    <marker id="gray-arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="line tip" d="m1 1 5 4-5 4"/>
+    </marker>
   </defs>
-  <rect x="1" y="1" width="918" height="638" rx="16" fill="#fbf8f1" stroke="#b9ada0" style="fill:var(--paper,#fbf8f1);stroke:var(--rule,#b9ada0)"/>
-  <text class="title" x="30" y="42">原文只保留一份，模型看到的是受控投影</text>
-  <text class="note" x="32" y="68">Step = 一次带工具调用的回复及全部配对结果；折叠与交接都不删除 Task 事件</text>
-
-  <text class="sub" x="32" y="102">一个 Operation 内（ReFold）：窗口 3，边界为 3 的倍数</text>
-  <rect class="box" x="32" y="114" width="852" height="112" rx="9"/>
-  <rect class="box-g" x="46" y="132" width="88" height="42" rx="7"/><text x="60" y="159">step 0</text>
-  <rect class="box-g" x="144" y="132" width="88" height="42" rx="7"/><text x="158" y="159">step 1</text>
-  <rect class="box-g" x="242" y="132" width="88" height="42" rx="7"/><text x="256" y="159">step 2</text>
-  <rect class="box-b" x="340" y="132" width="88" height="42" rx="7"/><text x="354" y="159">step 3</text>
-  <rect class="box-b" x="438" y="132" width="88" height="42" rx="7"/><text x="452" y="159">step 4</text>
-  <rect class="box-b" x="536" y="132" width="88" height="42" rx="7"/><text x="550" y="159">step 5</text>
-  <rect class="box" x="634" y="132" width="88" height="42" rx="7"/><text x="648" y="159">step 6</text>
-  <text class="note" x="736" y="152">step 6 只可</text><text class="note" x="736" y="170">标记 3–5</text>
-  <text class="note" x="46" y="200">越界、已完成、可恢复且未被保护的连续组 → 一张卡片；受保护结果保留原文</text>
-  <text class="note" x="46" y="218">保护条件：错误、截断、待续、带来新工具、内容不可解析或超出回读预算</text>
-
-  <path class="dash" d="M426 226v48"/>
-  <text class="sub" x="32" y="262">回读：恢复原工具结果，不重新执行查询</text>
-  <rect class="box" x="32" y="274" width="410" height="96" rx="9"/>
-  <text class="label" x="46" y="300">restore_history（1–10 项）</text>
-  <text class="note" x="46" y="324">{step: n} 读本轮折叠组；{ref} 读已提交的旧事件</text>
-  <text class="note" x="46" y="344">去重、cap、oversized、unavailable 逐项报状态</text>
-  <text class="note" x="46" y="362">只有返回内容哈希与预留一致才计为已交付</text>
-
-  <rect class="box-g" x="474" y="274" width="410" height="96" rx="9"/>
-  <text class="label green" x="488" y="300">为什么必须记账</text>
-  <text class="note" x="488" y="324">未确认的交付可能被宿主替换或丢弃</text>
-  <text class="note" x="488" y="344">恢复消耗 Token 与延迟，必须计入总账</text>
-  <text class="note" x="488" y="362">引用被折叠证据时，回读成本是折叠的代价</text>
-
-  <text class="sub" x="32" y="410">同一 Task 的多个 Operation 之间（Handoff）</text>
-  <rect class="box" x="32" y="422" width="250" height="100" rx="9"/>
-  <text class="label" x="46" y="448">上一轮终态</text>
-  <text class="note" x="46" y="472">结论 + 进展 + 证据序号 +</text>
-  <text class="note" x="46" y="492">未完成项 + 约束 + 回读范围</text>
-  <text class="note" x="46" y="512">+ limitations</text>
-
-  <rect class="box-b" x="306" y="422" width="270" height="100" rx="9"/>
-  <text class="label blue" x="320" y="448">replace 只是候选</text>
-  <text class="note" x="320" y="472">五层校验：结构、终稿一致、</text>
-  <text class="note" x="320" y="492">引用顺序、显式字段和源事件</text>
-
-  <rect class="box-g" x="600" y="422" width="284" height="100" rx="9"/>
-  <text class="label green" x="614" y="448">下一轮投影</text>
-  <text class="note" x="614" y="472">完整交接 → 索引（摘要 + 句柄）</text>
-  <text class="note" x="614" y="492">再降级至原轨迹重建</text>
-
-  <path class="flow" d="M282 466h18"/>
-  <path class="flow" d="M576 466h18"/>
-
-  <rect class="box-r" x="32" y="536" width="852" height="82" rx="9"/>
-  <text class="label red" x="46" y="562">两种失败的代价不同</text>
-  <text class="note" x="46" y="586">折叠误判：模型看不到当时证据，可能重复查询或漏掉反证；可通过回读补救，但增加成本。</text>
-  <text class="note" x="46" y="606">交接误判：下一轮把未验证结论当作事实；因此材料不全时宁可用原轨迹重建，也不接受候选。</text>
+  <text x="24" y="47" class="heading">工具结果从哪里折叠，又从哪里回读</text>
+  <text x="24" y="94" class="label mark">轮内 · ReFold</text>
+  <text x="24" y="127" class="note">示意 t = 9 · 连续完成 9 个 Step</text>
+  <text x="594" y="127" class="note mark" text-anchor="end">稳定边界 = 6</text>
+  <path class="dashed" d="M406 141V308"/>
+  <rect x="217" y="165" width="182" height="37" class="tint" rx="3"/>
+  <rect x="29" y="165" width="55" height="37" class="soft" rx="3"/>
+  <text x="56" y="191" class="mono" text-anchor="middle">0</text>
+  <rect x="92" y="165" width="55" height="37" class="soft" rx="3"/>
+  <text x="119" y="191" class="mono" text-anchor="middle">1</text>
+  <rect x="155" y="165" width="55" height="37" class="soft" rx="3"/>
+  <text x="182" y="191" class="mono" text-anchor="middle">2</text>
+  <text x="245" y="191" class="mono mark" text-anchor="middle">3</text>
+  <text x="308" y="191" class="mono mark" text-anchor="middle">4</text>
+  <text x="371" y="191" class="mono mark" text-anchor="middle">5</text>
+  <rect x="407" y="165" width="55" height="37" class="soft" rx="3"/>
+  <text x="434" y="191" class="mono" text-anchor="middle">6</text>
+  <rect x="470" y="165" width="55" height="37" class="soft" rx="3"/>
+  <text x="497" y="191" class="mono" text-anchor="middle">7</text>
+  <rect x="533" y="165" width="55" height="37" class="soft" rx="3"/>
+  <text x="560" y="191" class="mono" text-anchor="middle">8</text>
+  <text x="226" y="230" class="note mark">待折叠的 3–5</text>
+  <text x="420" y="230" class="note">窗口内保留 6–8</text>
+  <path class="flow" d="M307 237V261" marker-end="url(#arrow)"/>
+  <rect x="217" y="271" width="182" height="37" class="tint" rx="3"/>
+  <text x="307" y="297" class="mark" text-anchor="middle">一张折叠卡片</text>
+  <rect x="29" y="271" width="55" height="37" class="soft" rx="3"/>
+  <text x="56" y="297" class="mono" text-anchor="middle">0</text>
+  <rect x="92" y="271" width="55" height="37" class="soft" rx="3"/>
+  <text x="119" y="297" class="mono" text-anchor="middle">1</text>
+  <rect x="155" y="271" width="55" height="37" class="soft" rx="3"/>
+  <text x="182" y="297" class="mono" text-anchor="middle">2</text>
+  <rect x="407" y="271" width="55" height="37" class="soft" rx="3"/>
+  <text x="434" y="297" class="mono" text-anchor="middle">6</text>
+  <rect x="470" y="271" width="55" height="37" class="soft" rx="3"/>
+  <text x="497" y="297" class="mono" text-anchor="middle">7</text>
+  <rect x="533" y="271" width="55" height="37" class="soft" rx="3"/>
+  <text x="560" y="297" class="mono" text-anchor="middle">8</text>
+  <text x="24" y="346" class="note">只折叠已完成、可恢复、未受保护的完整工具组。</text>
+  <path class="rule" d="M24 371H596"/>
+  <path class="dashed" d="M307 309V324H583V401H258" marker-end="url(#gray-arrow)"/>
+  <text x="24" y="408" class="label">回读走历史事件</text>
+  <text x="24" y="439" class="note">restore_history 取回原文，回读开销计入 Token。</text>
+  <path class="rule" d="M24 464H596"/>
+  <text x="24" y="502" class="label mark">跨轮 · Handoff</text>
+  <text x="24" y="535" class="note">同一 Task 内，上一轮的结论、进展和证据经校验后投影。</text>
+  <path class="flow" d="M40 568H214L251 600H405L441 632H591" marker-end="url(#arrow)"/>
+  <circle cx="43" cy="568" r="5" class="dot"/>
+  <circle cx="253" cy="600" r="5" class="dot"/>
+  <circle cx="444" cy="632" r="5" class="dot"/>
+  <text x="35" y="598" class="label">完整交接</text>
+  <text x="233" y="630" class="note">索引 · 摘要与句柄</text>
+  <text x="429" y="663" class="label">原轨迹重建</text>
+  <text x="24" y="709" class="note">按结构、一致性、引用顺序、显式字段、源事件校验。</text>
+  <text x="24" y="735" class="note">超预算则降级，交接失效时从已提交事件重建。</text>
 </svg>

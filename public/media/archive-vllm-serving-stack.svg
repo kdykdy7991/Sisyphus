@@ -1,90 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="640" viewBox="0 0 940 640" role="img" aria-labelledby="t d">
-  <title id="t">本地推理服务的参数、显存与客户端</title>
-  <desc id="d">不同客户端使用 vLLM 生成、向量服务或独立 Kev 打分；生成服务的四个上限各管不同维度，显存由权重、KV 缓存与运行时余量组成，按启动日志可复算满长序列容量。序列在运行中按需分配 KV 块。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="806" viewBox="0 0 620 806" role="img" aria-labelledby="title desc">
+  <title id="title">本地推理的服务路由及显存、KV 容量</title>
+  <desc id="desc">Router 与 Qwen 评测使用 vLLM 生成端口 8000。RAG 到向量端口 8004 的部署连接待核，Kev 打分经独立端口 18008。下方按 11 月 26 日启动日志绘制预算和权重、KV；Token 容量以另一把刻度展示。</desc>
   <style>
-    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41;--green-bg:#e2ecdf}
-    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa;--green-bg:#2c3a2e}}
-    text{font:18px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:#24211d;fill:var(--ink,#24211d)}
-    .title{font-size:26px;font-weight:700}.sub{font-size:18px;font-weight:650;fill:#57514a;fill:var(--muted,#57514a)}
-    .box{fill:#eee5d8;fill:var(--tint,#eee5d8);stroke:#b9ada0;stroke:var(--rule,#b9ada0);stroke-width:2}
-    .box-b{fill:#dfeef4;fill:var(--blue-bg,#dfeef4);stroke:#216483;stroke:var(--blue,#216483);stroke-width:2}
-    .box-g{fill:#e2ecdf;fill:var(--green-bg,#e2ecdf);stroke:#315f41;stroke:var(--green,#315f41);stroke-width:2}
-    .box-r{fill:#f4e1dc;fill:var(--red-bg,#f4e1dc);stroke:#96382c;stroke:var(--red,#96382c);stroke-width:2}
-    .label{font-weight:650}.blue{fill:#216483;fill:var(--blue,#216483)}.green{fill:#315f41;fill:var(--green,#315f41)}.red{fill:#96382c;fill:var(--red,#96382c)}
-    .note{font-size:13px;fill:#57514a;fill:var(--muted,#57514a)}
-    .flow{fill:none;stroke:#216483;stroke:var(--blue,#216483);stroke-width:2.4;marker-end:url(#a)}
+    svg { --ink: #202321; --quiet: #515753; --line: #858f88; --soft: #e6eae7; --accent: #715724; --tint: #f3ecd9; --paper: #fff; }
+    @media (prefers-color-scheme: dark) { svg { --ink: #edf0ed; --quiet: #bec7c2; --line: #727f76; --soft: #3d4540; --accent: #e4cd92; --tint: #433923; --paper: #202321; background-color: #202321; } }
+    text { font: 21px "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #202321; fill: var(--ink); }
+    .heading { font-size: 30px; font-weight: 680; }
+    .label { font-size: 23px; font-weight: 650; }
+    .note { font-size: 20.5px; fill: #515753; fill: var(--quiet); }
+    .mark { font-weight: 650; fill: #715724; fill: var(--accent); }
+    .mono { font-family: "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .line, .flow, .rule, .dashed { fill: none; stroke: #858f88; stroke: var(--line); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .flow { stroke: #715724; stroke: var(--accent); stroke-width: 2.2; }
+    .rule { stroke: #e6eae7; stroke: var(--soft); }
+    .dashed { stroke-dasharray: 5 6; }
+    .dot { fill: #715724; fill: var(--accent); }
+    .tint { fill: #f3ecd9; fill: var(--tint); }
+    .soft { fill: #e6eae7; fill: var(--soft); }
+    .hollow { fill: #fff; fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+    .tip { stroke-width: 1.8; }
   </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#216483" style="fill:var(--blue,#216483)"/></marker>
+    <marker id="arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="flow tip" d="m1 1 5 4-5 4"/>
+    </marker>
+    <marker id="gray-arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="line tip" d="m1 1 5 4-5 4"/>
+    </marker>
   </defs>
-  <rect x="1" y="1" width="938" height="638" rx="16" fill="#fbf8f1" stroke="#b9ada0" style="fill:var(--paper,#fbf8f1);stroke:var(--rule,#b9ada0)"/>
-  <text class="title" x="30" y="42">同一张卡上的三类推理负载</text>
-  <text class="note" x="32" y="68">端口与模型名是部署契约；服务在线不等于某次工具调用被正确解析</text>
-
-  <rect class="box" x="32" y="96" width="196" height="54" rx="8"/>
-  <text class="label" x="46" y="118">Router Worker</text>
-  <text class="note" x="46" y="137">工具调用与长上下文</text>
-  <rect class="box" x="32" y="157" width="196" height="54" rx="8"/>
-  <text class="label" x="46" y="179">接收机评测 · Qwen</text>
-  <text class="note" x="46" y="198">HTTP · Top-20 logprobs</text>
-  <rect class="box" x="32" y="218" width="196" height="54" rx="8"/>
-  <text class="label" x="46" y="240">RAG 检索</text>
-  <text class="note" x="46" y="259">部署指向待核实</text>
-
-  <rect class="box-b" x="286" y="96" width="286" height="115" rx="9"/>
-  <text class="label blue" x="300" y="119">生成服务 :8000</text>
-  <text class="note" x="300" y="139">Qwen3.8-27B-NVFP4 · vLLM 0.27.1</text>
-  <text class="note" x="300" y="157">TP 1 · FP8 KV · chunked prefill</text>
-  <text class="note" x="300" y="175">Prefix Cache · MTP 2</text>
-  <text class="note" x="300" y="194">单请求 262,144 · 序列 4 · 批 8192</text>
-
-  <rect class="box-g" x="286" y="218" width="286" height="54" rx="9"/>
-  <text class="label green" x="300" y="240">向量服务 :8004</text>
-  <text class="note" x="300" y="259">Qwen3-Embedding-0.6B · FP16</text>
-
-  <rect class="box" x="32" y="279" width="196" height="54" rx="8"/>
-  <text class="label" x="46" y="301">接收机候选打分</text>
-  <text class="note" x="46" y="320">Kev · 本地 HTTP</text>
-  <rect class="box-g" x="286" y="279" width="286" height="54" rx="9"/>
-  <text class="label green" x="300" y="301">Kev 服务 :18008</text>
-  <text class="note" x="300" y="320">非 vLLM，使用同一张卡</text>
-
-  <path class="flow" d="M228 123h58"/>
-  <path class="flow" d="M228 184h58"/>
-  <path class="flow" d="M228 306h58"/>
-  <path class="flow" d="M228 245h58" stroke-dasharray="5 5"/>
-
-  <rect class="box" x="602" y="96" width="302" height="226" rx="9"/>
-  <text class="label" x="616" y="122">生成服务的四项限制</text>
-  <text class="note" x="616" y="148">max-model-len：输入 + 输出长度上限</text>
-  <text class="note" x="616" y="172">max-num-seqs：每步最大序列数</text>
-  <text class="note" x="616" y="196">max-num-batched-tokens：一步的</text>
-  <text class="note" x="640" y="216">Prefill 与 Decode 工作量</text>
-  <text class="note" x="616" y="240">gpu-memory-utilization：实例</text>
-  <text class="note" x="640" y="260">显存预算比例，影响 KV 余量</text>
-  <text class="note" x="616" y="286">序列按 Token 进度使用或复用 KV 块</text>
-
-  <text class="sub" x="32" y="366">11-26 启动日志的显存账 · 生成进程预算约 37.81 GiB</text>
-  <rect x="40" y="382" width="370" height="46" rx="6" fill="#dfeef4" stroke="#216483" stroke-width="2" style="fill:var(--blue-bg,#dfeef4);stroke:var(--blue,#216483)"/>
-  <text x="52" y="412">权重 22.13 GiB</text>
-  <rect x="414" y="382" width="215" height="46" rx="6" fill="#e2ecdf" stroke="#315f41" stroke-width="2" style="fill:var(--green-bg,#e2ecdf);stroke:var(--green,#315f41)"/>
-  <text x="426" y="412">KV 12.87 GiB</text>
-  <rect x="633" y="382" width="270" height="46" rx="6" fill="#eee5d8" stroke="#b9ada0" stroke-width="2" style="fill:var(--tint,#eee5d8);stroke:var(--rule,#b9ada0)"/>
-  <text x="645" y="412">峰值激活 + Graph ≈ 2.06 GiB</text>
-  <text class="note" x="40" y="452">权重 + KV 为 35.00 GiB；约 9.5 GiB 为卡上未划拨预算，另计其他进程占用</text>
-
-  <rect class="box-g" x="32" y="474" width="420" height="132" rx="9"/>
-  <text class="label green" x="46" y="500">启动容量的满长折算</text>
-  <text class="note" x="46" y="526">369,384 ÷ 262,144 ≈ 1.41 个满长序列</text>
-  <text class="note" x="46" y="548">容纳 1 个满长序列，约用 71% 折算容量</text>
-  <text class="note" x="46" y="572">08-12 记录：837,303 ÷ 180,000 ≈ 4.65</text>
-  <text class="note" x="46" y="594">模型、量化和上限有别，均为容量估算</text>
-
-  <rect class="box-r" x="474" y="474" width="430" height="132" rx="9"/>
-  <text class="label red" x="488" y="500">缓存与投机的真实口径</text>
-  <text class="note" x="488" y="526">Prefix Cache 命中按请求读取数计，聚合命中率</text>
-  <text class="note" x="488" y="548">不等于单次 Agent 任务的时延收益</text>
-  <text class="note" x="488" y="572">MTP 需报 draft 数、接受长度与逐位接受率；</text>
-  <text class="note" x="488" y="594">接受率低或服务未饱和时，加速可能不出现</text>
-
+  <text x="24" y="47" class="heading">一张 GPU 上的推理服务与 KV 容量</text>
+  <text x="24" y="98" class="label">Router / Qwen 评测</text>
+  <path class="line" d="M252 91H318" marker-end="url(#gray-arrow)"/>
+  <text x="335" y="98" class="label mark">生成 :8000</text>
+  <text x="335" y="126" class="note">Qwen3.8-27B-NVFP4</text>
+  <text x="24" y="164" class="label">RAG 检索 · 待核</text>
+  <path class="dashed" d="M252 157H318" marker-end="url(#gray-arrow)"/>
+  <text x="335" y="164" class="label mark">向量 :8004</text>
+  <text x="335" y="192" class="note">Qwen3-Embedding-0.6B</text>
+  <text x="24" y="230" class="label">接收机候选打分</text>
+  <path class="line" d="M252 223H318" marker-end="url(#gray-arrow)"/>
+  <text x="335" y="230" class="label mark">Kev :18008</text>
+  <text x="335" y="258" class="note">独立本地 HTTP 服务</text>
+  <path class="rule" d="M24 280H596"/>
+  <text x="24" y="318" class="label">显存预算与日志分项</text>
+  <text x="596" y="317" class="note" text-anchor="end">11-26 启动 · vLLM 0.27.1</text>
+  <rect x="24" y="339" width="572" height="29" class="soft"/>
+  <rect x="24" y="339" width="457.53" height="29" class="tint"/>
+  <text x="32" y="360" class="mark">生成实例预算 37.81 GiB</text>
+  <text x="596" y="399" class="note" text-anchor="end">全卡口径 47.27</text>
+  <text x="24" y="399" class="note mono">0</text>
+  <path class="line" d="M24 371V379M481.53 371V379M596 371V379"/>
+  <rect x="24" y="412" width="267.79" height="21" class="soft"/>
+  <rect x="291.79" y="412" width="155.74" height="21" class="dot"/>
+  <text x="24" y="466" class="label">权重 22.13</text>
+  <text x="299" y="466" class="label mark">KV 12.87</text>
+  <text x="24" y="496" class="note">峰值激活与 Graph 另报约 2.06 GiB。</text>
+  <text x="24" y="524" class="note">卡上未划拨预算约 9.5 GiB，可供其他负载使用。</text>
+  <path class="rule" d="M24 549H596"/>
+  <text x="24" y="587" class="label">KV 池与满长序列的容量折算</text>
+  <text x="24" y="620" class="note mono">0</text>
+  <text x="596" y="620" class="note mono" text-anchor="end">369,384 Token</text>
+  <rect x="24" y="634" width="572" height="27" class="soft"/>
+  <rect x="24" y="634" width="405.94" height="27" class="dot"/>
+  <text x="24" y="696" class="label mark">满长 262,144 Token</text>
+  <text x="596" y="696" class="label" text-anchor="end">容量约 1.41 条</text>
+  <text x="24" y="731" class="note">运行时按 Token 进度分配或复用 KV 块。</text>
+  <text x="24" y="761" class="note">每步最多 4 个序列、8,192 Token，属于调度限制。</text>
+  <text x="24" y="790" class="note">启动容量是估算口径，实际并发表现取决于负载。</text>
 </svg>

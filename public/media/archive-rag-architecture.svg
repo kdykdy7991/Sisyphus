@@ -1,96 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="720" viewBox="0 0 940 720" role="img" aria-labelledby="t d">
-  <title id="t">RAG 系统的摄取、发布与查询链路</title>
-  <desc id="d">文档经解析、分块、变换与父子分组后暂存，持锁发布时依次切换向量库、BM25、父段版本、原文件与完整性记录；查询先做集合授权，再串行执行稠密与稀疏召回并按 RRF 融合，最后受预算裁剪成带出处的证据。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="766" viewBox="0 0 620 766" role="img" aria-labelledby="title desc">
+  <title id="title">RAG 摄取、在线发布与检索链路</title>
+  <desc id="desc">写入先准备新版，发布时按既定顺序写 Chroma、BM25、父段、原文件与 SQLite，期间异常按旧快照补偿。读路径先授权，再串行稠密与稀疏召回，按 RRF 融合并裁剪证据。</desc>
   <style>
-    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41;--green-bg:#e2ecdf}
-    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa;--green-bg:#2c3a2e}}
-    text{font:15px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:#24211d;fill:var(--ink,#24211d)}
-    .title{font-size:26px;font-weight:700}.sub{font-size:18px;font-weight:650;fill:#57514a;fill:var(--muted,#57514a)}
-    .box{fill:#eee5d8;fill:var(--tint,#eee5d8);stroke:#b9ada0;stroke:var(--rule,#b9ada0);stroke-width:2}
-    .box-b{fill:#dfeef4;fill:var(--blue-bg,#dfeef4);stroke:#216483;stroke:var(--blue,#216483);stroke-width:2}
-    .box-g{fill:#e2ecdf;fill:var(--green-bg,#e2ecdf);stroke:#315f41;stroke:var(--green,#315f41);stroke-width:2}
-    .box-r{fill:#f4e1dc;fill:var(--red-bg,#f4e1dc);stroke:#96382c;stroke:var(--red,#96382c);stroke-width:2}
-    .label{font-weight:650}.blue{fill:#216483;fill:var(--blue,#216483)}.green{fill:#315f41;fill:var(--green,#315f41)}.red{fill:#96382c;fill:var(--red,#96382c)}
-    .note{font-size:13px;fill:#57514a;fill:var(--muted,#57514a)}
-    .flow{fill:none;stroke:#216483;stroke:var(--blue,#216483);stroke-width:2.4;marker-end:url(#a)}
-    .back{fill:none;stroke:#315f41;stroke:var(--green,#315f41);stroke-width:2.4;marker-end:url(#g)}
+    svg { --ink: #202321; --quiet: #515753; --line: #858f88; --soft: #e6eae7; --accent: #296d69; --tint: #e3f1ed; --paper: #fff; }
+    @media (prefers-color-scheme: dark) { svg { --ink: #edf0ed; --quiet: #bec7c2; --line: #727f76; --soft: #3d4540; --accent: #a1d8ce; --tint: #283f3a; --paper: #202321; background-color: #202321; } }
+    text { font: 21px "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #202321; fill: var(--ink); }
+    .heading { font-size: 30px; font-weight: 680; }
+    .label { font-size: 23px; font-weight: 650; }
+    .note { font-size: 20.5px; fill: #515753; fill: var(--quiet); }
+    .mark { font-weight: 650; fill: #296d69; fill: var(--accent); }
+    .mono { font-family: "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .line, .flow, .rule, .dashed { fill: none; stroke: #858f88; stroke: var(--line); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .flow { stroke: #296d69; stroke: var(--accent); stroke-width: 2.2; }
+    .rule { stroke: #e6eae7; stroke: var(--soft); }
+    .dashed { stroke-dasharray: 5 6; }
+    .dot { fill: #296d69; fill: var(--accent); }
+    .tint { fill: #e3f1ed; fill: var(--tint); }
+    .soft { fill: #e6eae7; fill: var(--soft); }
+    .hollow { fill: #fff; fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+    .tip { stroke-width: 1.8; }
   </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#216483" style="fill:var(--blue,#216483)"/></marker>
-    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#315f41" style="fill:var(--green,#315f41)"/></marker>
+    <marker id="arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="flow tip" d="m1 1 5 4-5 4"/>
+    </marker>
+    <marker id="gray-arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="line tip" d="m1 1 5 4-5 4"/>
+    </marker>
   </defs>
-  <rect x="1" y="1" width="938" height="718" rx="16" fill="#fbf8f1" stroke="#b9ada0" style="fill:var(--paper,#fbf8f1);stroke:var(--rule,#b9ada0)"/>
-  <text class="title" x="30" y="42">一次可追溯查询背后的三条链路</text>
-  <text class="note" x="32" y="68">写路径先准备、后发布；读路径先授权、后检索；准备期间旧版仍可查询</text>
-
-  <text class="sub" x="32" y="102">管理面</text>
-  <rect class="box" x="32" y="112" width="164" height="56" rx="8"/><text x="46" y="137">Web 控制台</text><text class="note" x="46" y="157">上传、替换、冲突处理</text>
-  <rect class="box" x="208" y="112" width="164" height="56" rx="8"/><text x="222" y="137">Web API</text><text class="note" x="222" y="157">任务、版本、元数据</text>
-  <rect class="box" x="384" y="112" width="164" height="56" rx="8"/><text x="398" y="137">CLI / 脚本</text><text class="note" x="398" y="157">批量导入与校验</text>
-  <rect class="box" x="560" y="112" width="324" height="56" rx="8"/><text x="574" y="137">Connector 增量同步</text><text class="note" x="574" y="157">checkpoint、租约、新增/更新/删除/冲突记账</text>
-
-  <text class="sub" x="32" y="204">准备（不写在线索引）</text>
-  <rect class="box-b" x="32" y="214" width="200" height="76" rx="8"/>
-  <text class="label blue" x="46" y="240">解析</text>
-  <text class="note" x="46" y="263">DocReader gRPC · 11 格式</text>
-  <text class="note" x="46" y="282">可切回旧 Loader</text>
-  <rect class="box-b" x="246" y="214" width="190" height="76" rx="8"/>
-  <text class="label blue" x="260" y="240">分块与变换</text>
-  <text class="note" x="260" y="263">递归 1024 字符 / 重叠 200</text>
-  <text class="note" x="260" y="282">表格整体保护，超长重复表头</text>
-  <rect class="box-b" x="450" y="214" width="200" height="76" rx="8"/>
-  <text class="label blue" x="464" y="240">父子分组</text>
-  <text class="note" x="464" y="263">结构键或 8000 字符成父段</text>
-  <text class="note" x="464" y="282">父段 retrievable=false</text>
-  <rect class="box-b" x="664" y="214" width="220" height="76" rx="8"/>
-  <text class="label blue" x="678" y="240">向量化与暂存</text>
-  <text class="note" x="678" y="263">子段进 staging，父段只进 sidecar</text>
-  <text class="note" x="678" y="282">空段或缺向量不得发布</text>
-
-  <path class="flow" d="M232 252h14"/><path class="flow" d="M436 252h14"/><path class="flow" d="M650 252h14"/>
-
-  <text class="sub" x="32" y="336">发布（每个 collection 一把进程内写锁）</text>
-  <rect class="box-g" x="32" y="346" width="852" height="118" rx="9"/>
-  <text class="note" x="46" y="372">1. 校验旧文件哈希与记录状态 → 2. 取旧向量完整镜像、备份原文件与父段 active 版本</text>
-  <text class="note" x="46" y="396">3. 写入 Dense 新片段并删除旧片段 → 4. 落盘 BM25 → 5. 激活父段版本 → 6. 原子替换原文件</text>
-  <text class="note" x="46" y="420">7. 单事务更新 SQLite 完整性记录（再校验哈希归属）→ 8. 递增 generation，使稀疏检索热缓存失效</text>
-  <text class="note" x="46" y="444">任一步抛错：按固定顺序删新向量、回写旧向量、恢复 BM25、还原文件与父段；补偿失败显式上报“需人工处理”</text>
-
-  <rect class="box" x="700" y="486" width="204" height="200" rx="9"/>
-  <text class="label" x="714" y="512">在线存储</text>
-  <text class="note" x="714" y="536">Chroma：子段向量</text>
-  <text class="note" x="714" y="558">BM25：倒排与片段 ID</text>
-  <text class="note" x="714" y="580">SQLite：文件完整性</text>
-  <text class="note" x="714" y="602">父段 sidecar：staging/active</text>
-  <text class="note" x="714" y="624">原文件：canonical 路径</text>
-  <text class="note" x="714" y="652">同一文档保留来源路径，</text>
-  <text class="note" x="714" y="670">版本号进入片段 ID 与元数据</text>
-
-  <text class="sub" x="32" y="500">查询（MCP 与 Web 共用检索服务）</text>
-  <rect class="box-b" x="32" y="510" width="164" height="70" rx="8"/>
-  <text class="label blue" x="46" y="536">接入与授权</text>
-  <text class="note" x="46" y="552">Key → 集合白名单</text>
-  <text class="note" x="46" y="572">越权在构造检索器前拒绝</text>
-
-  <rect class="box-b" x="208" y="510" width="220" height="70" rx="8"/>
-  <text class="label blue" x="222" y="536">混合召回</text>
-  <text class="note" x="222" y="552">Dense → Sparse，各取 top_k×2</text>
-  <text class="note" x="222" y="572">单路失败记降级，不伪造另一路</text>
-
-  <rect class="box-b" x="440" y="510" width="230" height="70" rx="8"/>
-  <text class="label blue" x="458" y="536">融合与过滤</text>
-  <text class="note" x="458" y="552">RRF：Σ 1/(60+rank)，稳定排序</text>
-  <text class="note" x="458" y="572">阈值先准入，再过滤元数据</text>
-
-  <path class="flow" d="M196 545h12"/><path class="flow" d="M428 545h12"/>
-
-  <rect class="box" x="32" y="600" width="638" height="86" rx="9"/>
-  <text class="label" x="46" y="626">候选 → 证据</text>
-  <text class="note" x="46" y="650">重排默认关闭（backend=none，top_m=30）；启用时异常回退原序并标记 fallback</text>
-  <text class="note" x="46" y="672">响应受预算约束：证据条数、单条字符、分页与总结构化字符量分别设限，超出即显式截断</text>
-
-  <path class="back" d="M700 512h-12v-27H318v25"/>
-  <path class="flow" d="M555 580v20"/>
-  <path class="flow" d="M802 466v20"/>
-  <path class="back" d="M690 290v56"/>
+  <text x="24" y="47" class="heading">读写如何在在线索引衔接</text>
+  <text x="24" y="91" class="label mark">写路径 · 准备新版</text>
+  <text x="24" y="124" class="note">控制台、API、CLI 与 Connector 提交变更</text>
+  <path class="flow" d="M45 159H581" marker-end="url(#arrow)"/>
+  <circle cx="48" cy="159" r="5" class="dot"/>
+  <text x="32" y="195" class="label">解析</text>
+  <text x="32" y="224" class="note">DocReader</text>
+  <circle cx="182" cy="159" r="5" class="dot"/>
+  <text x="166" y="195" class="label">分块与变换</text>
+  <text x="166" y="224" class="note">递归切分</text>
+  <circle cx="339" cy="159" r="5" class="dot"/>
+  <text x="323" y="195" class="label">父子分组</text>
+  <text x="323" y="224" class="note">子段可召回</text>
+  <circle cx="489" cy="159" r="5" class="dot"/>
+  <text x="473" y="195" class="label">向量化暂存</text>
+  <text x="473" y="224" class="note">父段走 sidecar</text>
+  <text x="24" y="256" class="note">分块 1,024 字符，重叠 200。暂存期旧版可读。</text>
+  <path class="rule" d="M24 280H596"/>
+  <text x="24" y="313" class="label mark">发布 · 集合级进程内写锁</text>
+  <text x="24" y="346" class="note">校验并备份旧版。异常时补偿，补偿失败则上报。</text>
+  <path class="flow" d="M41 381H581" marker-end="url(#arrow)"/>
+  <circle cx="53" cy="381" r="5" class="dot"/>
+  <text x="34" y="417" class="label">Chroma</text>
+  <text x="34" y="444" class="note">子段向量</text>
+  <circle cx="168" cy="381" r="5" class="dot"/>
+  <text x="149" y="417" class="label">BM25</text>
+  <text x="149" y="444" class="note">倒排索引</text>
+  <circle cx="281" cy="381" r="5" class="dot"/>
+  <text x="262" y="417" class="label">父段</text>
+  <text x="262" y="444" class="note">激活版本</text>
+  <circle cx="390" cy="381" r="5" class="dot"/>
+  <text x="371" y="417" class="label">原文件</text>
+  <text x="371" y="444" class="note">原子替换</text>
+  <circle cx="503" cy="381" r="5" class="dot"/>
+  <text x="484" y="417" class="label">SQLite</text>
+  <text x="484" y="444" class="note">事务更新</text>
+  <text x="24" y="474" class="note">发布完成后更新 generation，稀疏热缓存失效。</text>
+  <path class="rule" d="M24 499H596"/>
+  <text x="24" y="532" class="label">读路径 · 先授权，再查索引</text>
+  <text x="24" y="564" class="note">MCP / Web → Key 与集合授权 → 通过后才构造检索器</text>
+  <path class="line" d="M47 600H580" marker-end="url(#gray-arrow)"/>
+  <circle cx="53" cy="600" r="5" class="hollow"/>
+  <text x="37" y="638" class="label">Dense</text>
+  <text x="37" y="665" class="note">从 Chroma</text>
+  <circle cx="200" cy="600" r="5" class="hollow"/>
+  <text x="184" y="638" class="label">Sparse</text>
+  <text x="184" y="665" class="note">从 BM25</text>
+  <circle cx="346" cy="600" r="5" class="hollow"/>
+  <text x="330" y="638" class="label">RRF</text>
+  <text x="330" y="665" class="note">融合与过滤</text>
+  <circle cx="489" cy="600" r="5" class="hollow"/>
+  <text x="473" y="638" class="label">证据</text>
+  <text x="473" y="665" class="note">出处与预算</text>
+  <text x="24" y="700" class="note">两路串行，默认各取 top_k × 2。重排默认关闭。</text>
+  <text x="24" y="733" class="note">单路故障显式降级。响应超预算时明确标出截断。</text>
 </svg>

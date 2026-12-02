@@ -1,19 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="370" viewBox="0 0 640 370" role="img" aria-labelledby="t d">
-  <title id="t">一组 R4 配对的 Token 与耗时</title><desc id="d">同一组 R4 对照的总 Token 下降但未命中输入增加，完整任务耗时接近，不能用一项替代其他指标。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="474" viewBox="0 0 620 474" role="img" aria-labelledby="title desc">
+  <title id="title">R4 首个自主轨迹配对的相对变化</title>
+  <desc id="desc">相对保留原文，ReFold V2 总 Token 从 1089727 降到 369290，未命中输入从 139687 升至 199727，任务耗时从 68.0 秒降至 66.4 秒。横坐标为相对原始轨迹的变化。</desc>
   <style>
-    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41}
-    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa}}
-    text{font:24px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:#24211d;fill:var(--ink,#24211d)}
-    .title{font-size:29px;font-weight:700}.label{font-weight:650}.note{font-size:21px;fill:#57514a;fill:var(--muted,#57514a)}.blue{fill:#216483;fill:var(--blue,#216483)}.red{fill:#96382c;fill:var(--red,#96382c)}
-    .rule{fill:none;stroke:#b9ada0;stroke:var(--rule,#b9ada0);stroke-width:2}.flow{fill:none;stroke:#216483;stroke:var(--blue,#216483);stroke-width:3}
+    svg { --ink: #202321; --quiet: #515753; --line: #858f88; --soft: #e6eae7; --accent: #286657; --tint: #e4f0eb; --paper: #fff; }
+    @media (prefers-color-scheme: dark) { svg { --ink: #edf0ed; --quiet: #bec7c2; --line: #727f76; --soft: #3d4540; --accent: #9cd4be; --tint: #294039; --paper: #202321; background-color: #202321; } }
+    text { font: 21px "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #202321; fill: var(--ink); }
+    .heading { font-size: 30px; font-weight: 680; }
+    .label { font-size: 23px; font-weight: 650; }
+    .note { font-size: 20.5px; fill: #515753; fill: var(--quiet); }
+    .mark { font-weight: 650; fill: #286657; fill: var(--accent); }
+    .mono { font-family: "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .line, .flow, .rule, .dashed { fill: none; stroke: #858f88; stroke: var(--line); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .flow { stroke: #286657; stroke: var(--accent); stroke-width: 2.2; }
+    .rule { stroke: #e6eae7; stroke: var(--soft); }
+    .dashed { stroke-dasharray: 5 6; }
+    .dot { fill: #286657; fill: var(--accent); }
+    .tint { fill: #e4f0eb; fill: var(--tint); }
+    .soft { fill: #e6eae7; fill: var(--soft); }
+    .hollow { fill: #fff; fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+    .tip { stroke-width: 1.8; }
   </style>
-  <rect x="1" y="1" width="638" height="368" rx="16" fill="#fbf8f1" stroke="#b9ada0" style="fill:var(--paper,#fbf8f1);stroke:var(--rule,#b9ada0)"/>
-  <text class="title" x="32" y="47">一次 R4 对照，三种结果</text>
-  <text class="note" x="34" y="86">30 个大工具页 · 隔离实验中的首个配对</text>
-  <text class="note" x="365" y="134" text-anchor="end">原始历史</text><text class="blue label" x="603" y="134" text-anchor="end">ReFold V2</text>
-  <path class="rule" d="M34 151h572m-572 57h572m-572 57h572m-572 57h572"/>
-  <text class="label" x="34" y="190">总 Token</text><text x="365" y="190" text-anchor="end">1,089,727</text><text x="603" y="190" text-anchor="end">369,290</text>
-  <text class="label" x="34" y="247">未命中输入</text><text x="365" y="247" text-anchor="end">139,687</text><text x="603" y="247" text-anchor="end">199,727</text>
-  <text class="label" x="34" y="304">任务用时</text><text x="365" y="304" text-anchor="end">68.0 秒</text><text x="603" y="304" text-anchor="end">66.4 秒</text>
-  <text class="note" x="34" y="351">历史试验；不代表生产账单或 SLA。</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="flow tip" d="m1 1 5 4-5 4"/>
+    </marker>
+    <marker id="gray-arrow" viewBox="0 0 8 10" markerWidth="7" markerHeight="9" refX="7" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="line tip" d="m1 1 5 4-5 4"/>
+    </marker>
+  </defs>
+  <text x="24" y="47" class="heading">总 Token 下降，未命中输入增加</text>
+  <text x="24" y="83" class="note">R4 首配对 · 30 个大工具页 · ReFold V2 对保留原文</text>
+  <path class="rule" d="M106.25 127V411"/>
+  <text x="106.25" y="437" class="note mono" text-anchor="middle">−75%</text>
+  <path class="rule" d="M195.5 127V411"/>
+  <text x="195.5" y="437" class="note mono" text-anchor="middle">−50%</text>
+  <path class="rule" d="M284.75 127V411"/>
+  <text x="284.75" y="437" class="note mono" text-anchor="middle">−25%</text>
+  <path class="line" d="M374.0 127V411"/>
+  <text x="374.0" y="437" class="note mono" text-anchor="middle">0%</text>
+  <path class="rule" d="M463.25 127V411"/>
+  <text x="463.25" y="437" class="note mono" text-anchor="middle">+25%</text>
+  <path class="rule" d="M552.5 127V411"/>
+  <text x="552.5" y="437" class="note mono" text-anchor="middle">+50%</text>
+  <text x="24" y="161" class="label">总 Token</text>
+  <text x="24" y="188" class="note">1,089,727 → 369,290</text>
+  <rect x="137.98" y="202" width="236.02" height="12" class="dot" rx="2"/>
+  <circle cx="137.98" cy="208" r="6" class="dot"/>
+  <text x="126.97999999999999" y="216" class="mark mono" text-anchor="end">−66.1%</text>
+  <text x="24" y="255" class="label">未命中输入</text>
+  <text x="24" y="282" class="note">139,687 → 199,727</text>
+  <rect x="374" y="296" width="153.45" height="12" class="dot" rx="2"/>
+  <circle cx="527.45" cy="302" r="6" class="dot"/>
+  <text x="539.45" y="310" class="mark mono" text-anchor="start">+43.0%</text>
+  <text x="24" y="349" class="label">任务用时</text>
+  <text x="24" y="376" class="note">68.0 → 66.4 秒</text>
+  <rect x="365.6" y="390" width="8.4" height="12" class="dot" rx="2"/>
+  <circle cx="365.6" cy="396" r="6" class="dot"/>
+  <text x="354.6" y="404" class="mark mono" text-anchor="end">−2.4%</text>
+  <text x="24" y="464" class="note">相对变化 =（折叠后 − 原始）÷ 原始</text>
 </svg>
