@@ -1,0 +1,9 @@
+{"id":"q-typed-decision-model-boundary","title":"有类型的决策模型适合解决什么问题？怎样验证输出概率？","type":"question","category":"领域决策模型","date":"2026-12-02","summary":"区分限定候选的概率决策、开放生成和经过实证的校准。","tags":[],"related":["calibration","receiver-decision-eval"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q086、Q087；K165–K168","factStatus":"通用原理；示例为教学或验证方案"}
+
+## 参考回答
+
+TypeSafe 的 Jev 官方资料描述的是给定状态和带类型的问题，返回选择、评分或布尔概率等结构结果。适合候选集合明确、要能设阈值的决策，例如路由或人工复核分流。需要收集证据、解释与规划的开放任务仍需要其他环节。结构合法不等于判断正确。
+
+验证时先固定待选动作和样本，比较准确率、可靠性图、按置信阈值拒判后的覆盖率与错误率。Jev 的公开接口只能证明调用契约，不能据此断言内部架构，也不能把自己的候选决策实现描述为原模型复现。以 2026-12-02 查阅的[TypeSafe Jev 公开说明](https://www.typesafeai.org/jev)为产品资料。
+
+延伸阅读：[配套资料](#/doc/calibration)、[配套资料](#/doc/receiver-decision-eval)。

@@ -1,4 +1,4 @@
-{"id":"q-interview-215","title":"你的多 Agent 项目端到端时延是多少？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","多 Agent","测试"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-215","title":"你的多 Agent 项目端到端时延是多少？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"明确端到端延迟边界、统计分位和并行关键路径。","tags":["Agent","多 Agent","测试"],"related":["agent-service-operations","agent-architecture-selection"],"stage":"个人项目","status":"initial","source":"本地原稿 Q171；K223、K226–K232","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+检查候选人能否给出可复核的延迟口径而非一个孤立数字。
 
 ## 参考回答
 
-待编写
+我会从服务接受任务起，计到最终产物可读或业务状态提交，同时声明是否包括排队、人工确认和重试。按任务类型、负载和成功状态分别给出 P50、P95、样本数及超时比例。多 Agent 只在任务无依赖时并行，关键路径还要计入分派、最长子任务和合并。
 
 ## 深入理解
 
-待编写
+首 Token 不是整个任务完成，排除超时样本也容易低估实际等待。
 
 ## 项目实践
 
-待编写
+没有真实 Trace 和时间窗时，说明当前未量化，给出采样计划；原稿里的数值需用实际记录核实后再用于项目答辩。
 
 ## 来源
 

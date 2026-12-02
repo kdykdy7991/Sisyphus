@@ -1,4 +1,4 @@
-{"id":"q-interview-040","title":"介绍一下你做的企业级研发 Agent 平台。这个项目做了多久？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-040-1","q-interview-040-2"]}
+{"id":"q-interview-040","title":"介绍一下你做的企业级研发 Agent 平台。这个项目做了多久？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"按目标、任务链路、个人贡献和证据介绍研发 Agent 平台。","tags":["Agent"],"related":["agent-runtime-loop","agent-service-operations","spec-driven-agent-work"],"stage":"个人项目","status":"initial","followups":["q-interview-040-1","q-interview-040-2"],"source":"本地原稿 Q116、Q166；K185–K188、K237、K249","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+检查项目结构、个人职责及交付进度是否有明确边界。
 
 ## 参考回答
 
-待编写
+介绍时先说谁在什么场景使用平台、原先哪一步耗时。再用一条确实实现的链路解释入口、任务状态、运行时如何管理上下文、工具如何授权、结果如何收尾。挑两项本人负责的改动，用代码或验收来支撑。最后说明实际起止时间、当前阶段和已验证范围。
 
 ## 深入理解
 
-待编写
+大模型能力、框架提供的功能、本人提交以及团队交付是不同证据来源；开发周期不等于上线运行时长。
 
 ## 项目实践
 
-待编写
+填入前先核对提交、任务记录和可公开的验收材料。这个模板不预填历时、上线人数或业务收益。
 
 ## 可能追问
 

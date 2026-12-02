@@ -1,4 +1,4 @@
-{"id":"q-interview-187","title":"如何设计多 Agent 系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","多 Agent"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-187","title":"如何设计多 Agent 系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"为多 Agent 定义分工、通信、状态与终止条件。","tags":["Agent","多 Agent"],"related":["agent-architecture-selection"],"stage":"实现机制","status":"initial","source":"本地原稿 Q024、Q170；K044–K050","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+考查任务拆分和失败恢复，尤其是共享状态的权威位置。
 
 ## 参考回答
 
-待编写
+先画任务依赖图，让可独立验证的步骤并行，有前置条件的顺序执行。由主管分配身份、任务、期限和预算。子任务返回结构化结论、证据引用和未解决项。共享状态按字段指定写入者，最终有副作用的提交由唯一执行方负责。
 
 ## 深入理解
 
-待编写
+通信重试会产生重复消息。稳定任务 ID、幂等接收、超时和取消传播要有契约。
 
 ## 项目实践
 
-待编写
+对照顺序和并行两个版本，测试子任务丢失、迟到、重复和无权限状态。
 
 ## 来源
 

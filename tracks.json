@@ -93,6 +93,29 @@
   "interview-agent": {
     "title": "Agent 工程",
     "questions": [
+      "q-agent-loop-scheduling",
+      "q-agent-router-model-compat",
+      "q-coding-agent-context-selection",
+      "q-agent-skill-boundaries",
+      "q-agent-loop-stop",
+      "q-computer-use-observation",
+      "q-react-loop-execution",
+      "q-agent-clarification-flow",
+      "q-agent-runtime-or-sdk",
+      "q-agent-model-service-failure",
+      "q-agent-sandbox-permission-layers",
+      "q-agent-workflow-boundary",
+      "q-agent-platform-build-or-extend",
+      "q-agent-sdd-deliverable",
+      "q-agent-router-runtime-roles",
+      "q-agent-event-replay-run-config",
+      "q-computer-use-deployment-boundary",
+      "q-computer-use-eval-budget",
+      "q-agent-controlled-learning-loop",
+      "q-pi-session-recovery-compaction",
+      "q-claude-code-runtime-user-boundaries",
+      "q-deepseek-harness-plugin-routing",
+      "q-agent-harness-research-comparison",
       "q-interview-002",
       "q-interview-002-1",
       "q-interview-002-2",
@@ -282,11 +305,19 @@
       "q-interview-extra05-3",
       "q-interview-extra18-2",
       "q-interview-hr09-5"
+    ],
+    "related": [
+      "agent-runtime-loop",
+      "agent-architecture-selection",
+      "agent-framework-evaluation",
+      "agent-sandbox-review",
+      "agent-ui-operation"
     ]
   },
   "interview-context": {
     "title": "Prompt 与上下文工程",
     "questions": [
+      "q-agent-dedup-context-evidence",
       "q-ctx-window",
       "q-ctx-assembly",
       "q-ctx-tool-bloat",
@@ -301,6 +332,8 @@
       "q-ctx-eval",
       "q-ctx-rewrite",
       "q-ctx-negative",
+      "q-prompt-task-contract",
+      "q-agent-session-and-memory",
       "q-interview-005",
       "q-interview-049-2",
       "q-interview-093-1",
@@ -342,12 +375,15 @@
       "ctx-compaction",
       "ctx-memory",
       "record-context",
-      "ref-ctx"
+      "ref-ctx",
+      "prompt-sampling-reliability",
+      "agent-state-memory"
     ]
   },
   "interview-tools": {
     "title": "工具调用与能力扩展",
     "questions": [
+      "q-function-calling-training",
       "q-mcp-role",
       "q-mcp-transport-choice",
       "q-mcp-tool-refresh",
@@ -356,6 +392,8 @@
       "q-tool-failure-policy",
       "q-agent-task-recovery",
       "q-tool-call-eval",
+      "q-agent-tool-granularity",
+      "q-agent-mcp-credential-scope",
       "q-interview-019",
       "q-interview-019-1",
       "q-interview-038-1",
@@ -413,15 +451,23 @@
       "mcp-tool-discovery",
       "tool-injection",
       "tool-call-lifecycle",
-      "tool-retry-safety"
+      "tool-retry-safety",
+      "agent-protocol-interoperability",
+      "mcp-integration-design"
     ]
   },
   "interview-rag": {
     "title": "RAG 与知识检索",
     "questions": [
+      "q-rag-sentence-chunk",
+      "q-rag-vector-store",
+      "q-rag-evidence-integrity",
       "q-rag-chunk-strategy",
       "q-rag-hybrid-rrf",
       "q-rag-rerank",
+      "q-rag-document-layout-ingest",
+      "q-rag-bm25-dense-index",
+      "q-rag-cache-incremental-identity",
       "q-interview-004",
       "q-interview-004-1",
       "q-interview-007",
@@ -486,12 +532,16 @@
     "related": [
       "rag-chunking",
       "rag-hybrid-rrf",
-      "rag-reranking"
+      "rag-reranking",
+      "rag-end-to-end"
     ]
   },
   "interview-inference": {
     "title": "模型推理与部署",
     "questions": [
+      "q-agent-run-cost",
+      "q-llm-inference-sizing",
+      "q-agent-scaling-bottleneck",
       "q-interview-003",
       "q-interview-003-1",
       "q-interview-003-2",
@@ -559,11 +609,19 @@
       "q-interview-338-2",
       "q-interview-357-3",
       "q-interview-exam26-10"
+    ],
+    "related": [
+      "llm-inference-budget",
+      "transformer-attention-basics",
+      "agent-service-operations"
     ]
   },
   "interview-training": {
     "title": "训练与微调",
     "questions": [
+      "q-llm-training-vram-estimate",
+      "q-llm-sft-adapter-selection",
+      "q-llm-sft-preference-learning",
       "q-interview-032",
       "q-interview-059",
       "q-interview-074",
@@ -593,6 +651,9 @@
       "q-interview-hr09-11",
       "q-interview-hr09-7",
       "q-interview-hr09-8"
+    ],
+    "related": [
+      "llm-training-decision"
     ]
   },
   "interview-decision": {
@@ -601,6 +662,7 @@
       "q-receiver-dataset",
       "q-receiver-baselines",
       "q-threshold",
+      "q-typed-decision-model-boundary",
       "q-interview-057",
       "q-interview-058",
       "q-interview-060"
@@ -614,6 +676,12 @@
   "interview-evaluation": {
     "title": "评测与可观测性",
     "questions": [
+      "q-agent-evidence-handoff",
+      "q-agent-eval-sampling",
+      "q-agent-eval-judge",
+      "q-agent-eval-repeated-runs",
+      "q-agent-eval-gate",
+      "q-agent-quality-without-gold",
       "q-interview-022",
       "q-interview-022-1",
       "q-interview-022-2",
@@ -646,6 +714,11 @@
       "q-interview-350-3",
       "q-interview-350-4",
       "q-interview-hr09-4"
+    ],
+    "related": [
+      "agent-eval-lifecycle",
+      "agent-eval-dataset-judge",
+      "agent-service-operations"
     ]
   },
   "interview-testing": {
@@ -689,6 +762,9 @@
   "interview-programming": {
     "title": "编程与计算机基础",
     "questions": [
+      "q-agent-queue-claim-and-commit",
+      "q-database-index-coverage",
+      "q-project-provenance-evidence",
       "q-interview-087",
       "q-interview-104",
       "q-interview-114",
@@ -743,6 +819,10 @@
       "q-interview-exam26-3",
       "q-interview-exam26-4",
       "q-interview-exam26-5"
+    ],
+    "related": [
+      "database-async-foundations",
+      "spec-driven-agent-work"
     ]
   },
   "interview-career": {

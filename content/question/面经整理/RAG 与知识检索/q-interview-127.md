@@ -1,4 +1,4 @@
-{"id":"q-interview-127","title":"项目中如何使用 Ragas 做评估？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["RAG","评测"],"related":[],"stage":"实验评测","status":"initial","followups":["q-interview-127-1"]}
+{"id":"q-interview-127","title":"项目中如何使用 Ragas 做评估？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"把 RAG 的召回与回答质量分开验证。","tags":["RAG","评测"],"related":["rag-end-to-end","agent-eval-dataset-judge"],"stage":"实验评测","status":"initial","followups":["q-interview-127-1"],"source":"本地原稿 Q169；K121、K134、K302","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+检查是否知道 RAG 质量指标的输入与边界。
 
 ## 参考回答
 
-待编写
+我会保留问题、候选上下文、最终回答、参考答案和适用指标所需的人工证据标注。先测检索是否找到必要证据，再测回答相关性和断言是否受上下文支持。对于需要 Judge 的分数，以专家抽样核对评分偏差，和确定性规则分开。
 
 ## 深入理解
 
-待编写
+引用可以存在但并不支持结论；参考答案也不一定唯一。具体评估字段与要求需核对项目所用 Ragas 版本。
 
 ## 项目实践
 
-待编写
+选一组普通查询、跨片段查询和无证据问题，分别比较分块、召回与重排变更。以上为验证方案，未声称已使用某项指标。
 
 ## 可能追问
 

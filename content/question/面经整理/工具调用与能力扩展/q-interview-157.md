@@ -1,4 +1,4 @@
-{"id":"q-interview-157","title":"MCP 和 A2A之间有一些什么样的异同，各自适用于什么样的场景。","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["工具调用","MCP"],"related":[],"stage":"技术对比","status":"initial","followups":["q-interview-157-1","q-interview-157-2"]}
+{"id":"q-interview-157","title":"MCP 和 A2A之间有一些什么样的异同，各自适用于什么样的场景。","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"按工具调用、跨 Agent 任务与内部编排区分协议用途。","tags":["工具调用","MCP"],"related":["agent-protocol-interoperability","mcp-integration-design"],"stage":"技术对比","status":"initial","followups":["q-interview-157-1","q-interview-157-2"],"source":"本地原稿 K052–K060；Q018、Q024","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+考查协议的主要对象、任务生命周期与边界。
 
 ## 参考回答
 
-待编写
+MCP 适合宿主发现和调用外部工具，复用资源等能力；A2A 更适合独立 Agent 之间协商任务、跟踪状态并交付产物。内部单服务的固定流程可以直接编排。两种协议可以组合，例如跨服务委托任务，远端 Agent 自己经 MCP 调用工具。
 
 ## 深入理解
 
-待编写
+两者都不能替代业务授权和终态验收。一次工具调用的成功不等于跨服务任务整体完成。
 
 ## 项目实践
 
-待编写
+以远端是否需要进度、补充输入、取消和多阶段产物为条件，测试超时与重试语义。具体协议字段必须按实际版本核对。
 
 ## 可能追问
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-145-1","title":"面对较短的用户咨询语句，RAG 的 Embedding 模型应如何选型或优化？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["RAG","向量检索"],"related":[],"stage":"技术选型","status":"initial","parent":"q-interview-145"}
+{"id":"q-interview-145-1","title":"面对较短的用户咨询语句，RAG 的 Embedding 模型应如何选型或优化？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"用短查询切片比较向量模型和混合召回。","tags":["RAG","向量检索"],"related":["rag-end-to-end","rag-hybrid-rrf"],"stage":"技术选型","status":"initial","parent":"q-interview-145","source":"本地原稿 Q070；K123、K131","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+考查查询文本与文档表示、领域词和训练目标是否匹配。
 
 ## 参考回答
 
-待编写
+用真实短问句与可验证证据组成评测集，覆盖口语缩写、业务编号、多义词和同义句。比较支持该语言和检索任务的模型，按模型契约处理 query 与 passage，固定索引和候选预算。重要别名可用受控归一化，编号等精确匹配加关键词对照。
 
 ## 深入理解
 
-待编写
+模型平均相似度高不代表召回好。用负样本和命中排名判断；不要把长文档评测结果推广到短问句。
 
 ## 项目实践
 
-待编写
+用同一评测集对比分块、查询改写与 Embedding，记录召回、排序、成本和缓存失效范围。
 
 ## 来源
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-126-1","title":"技术文档的证据跨块时，应如何优化 RAG 分块与召回？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["RAG","分块"],"related":[],"stage":"方案改进","status":"initial","parent":"q-rag-chunk-strategy"}
+{"id":"q-interview-126-1","title":"技术文档的证据跨块时，应如何优化 RAG 分块与召回？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"诊断片段边界造成的证据缺失，用适当窗口复原上下文。","tags":["RAG","分块"],"related":["rag-end-to-end","rag-chunking","q-rag-cross-chunk"],"stage":"方案改进","status":"initial","parent":"q-rag-chunk-strategy","source":"本地原稿 Q062；K125、K126、K128","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+区分召回失败与关联片段未被一同组装。
 
 ## 参考回答
 
-待编写
+先给文档保留稳定片段 ID、父标题和顺序。命中片段缺定义、表头或前置条件时，按证据关系补相邻片段或父段，分数不足时再查其他文档。扩充有预算，去重后保持出处。
 
 ## 深入理解
 
-待编写
+提高 Chunk Size 可能掩盖问题，同时让每个候选混入无关内容。短子片段检索配合父段读取可以解耦两个目标。
 
 ## 项目实践
 
-待编写
+用一组依赖表头、跨段定义和确实无证据的题，比对证据覆盖、误引、Token 和延迟。
 
 ## 来源
 

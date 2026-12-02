@@ -1,4 +1,4 @@
-{"id":"q-interview-113","title":"提到RAG，如何提高召回的准确性？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["RAG"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-113-2"]}
+{"id":"q-interview-113","title":"提到RAG，如何提高召回的准确性？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"诊断候选召回与精排区别，用标注证据验证改动。","tags":["RAG"],"related":["rag-end-to-end","rag-hybrid-rrf"],"stage":"实现机制","status":"initial","followups":["q-interview-113-2"],"source":"本地原稿 Q069、Q070、Q181；K121、K123、K127–K131","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+判断召回目标是否真正进入候选。
 
 ## 参考回答
 
-待编写
+先以人工标注的证据定位漏召回，排查过滤字段、解析缺失和查询表达，再在固定候选数下比较词项与向量召回。对编号、术语类查询保留稀疏候选，对语义改写类测向量召回。两者互补时融合；若正确证据已进入候选但排名靠后，优先改重排或证据组装。
 
 ## 深入理解
 
-待编写
+只调大 Top-K 可能提高部分召回，随后被重复片段挤占上下文。评估到最终证据，而非单看候选。
 
 ## 项目实践
 
-待编写
+按短查询、实体编号和跨段证据分组，对比 Recall@k、最终证据覆盖率及 P95 延迟。
 
 ## 可能追问
 

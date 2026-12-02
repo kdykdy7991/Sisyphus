@@ -1,4 +1,4 @@
-{"id":"q-interview-294","title":"你的 Agent 项目使用哪个底层框架？为什么？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-extra18-2"}
+{"id":"q-interview-294","title":"你的 Agent 项目使用哪个底层框架？为什么？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"用短链路试验验证框架复用是否划算。","tags":["Agent"],"related":["agent-framework-evaluation","agent-runtime-loop"],"stage":"个人项目","status":"initial","parent":"q-interview-extra18-2","source":"本地原稿 Q030、Q117；K061–K070、K254、K262","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+考查选择底层框架的取舍和可迁移边界。
 
 ## 参考回答
 
-待编写
+先列成熟部件和必须掌控的机制，例如模型接入、对话执行循环、流式事件、权限和持久任务。复用成熟实现能减少协议和基础循环工作，但业务任务状态、授权和最终提交仍要能由项目控制。选择之前用同一任务比较自建与复用的适配成本。
 
 ## 深入理解
 
-待编写
+谈项目时需要区分框架原生能力、项目补齐能力，以及仍未验证的扩展。不能把框架提供的能力直接算作项目已上线功能。
 
 ## 项目实践
 
-待编写
+以固定版本复现工具超时、取消和会话恢复，并用实际调用路径证明底层选型。具体框架名称需查项目依赖。
 
 ## 来源
 

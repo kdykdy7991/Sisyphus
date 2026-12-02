@@ -1,4 +1,4 @@
-{"id": "q-context", "title": "告警研判 Agent 如何压缩历史，又保留关键证据？", "type": "question", "category": "Prompt 与上下文工程", "date": "2026-12-01", "summary": "围绕告警研判 Agent 的模拟项目答辩，考察历史压缩与证据回溯。", "tags": ["上下文压缩", "项目推演", "证据回读"], "related": ["context", "ctx-compaction", "q-ctx-conflict", "q-ctx-evidence-task"], "stage": "个人项目", "status": "initial", "source": "既有题 q-context；原始题设补充", "factStatus": "设计假设", "followups": []}
+{"id": "q-context", "title": "告警研判 Agent 如何压缩历史，又保留关键证据？", "type": "question", "category": "Prompt 与上下文工程", "date": "2026-12-01", "summary": "围绕告警研判 Agent 的模拟项目答辩，考察历史压缩与证据回溯。", "tags": ["上下文压缩", "项目推演", "证据回读"], "related": ["context", "ctx-compaction", "q-ctx-conflict", "q-ctx-evidence-task", "agent-state-memory", "cache"], "stage": "个人项目", "status": "initial", "source": "既有题 q-context；原始题设补充；本地原问答 Q002、技术知识 K003、K004", "factStatus": "设计假设", "followups": []}
 
 ## 参考回答
 
@@ -7,6 +7,8 @@
 做法是分层处理。任务约束、当前目标和最新观测原文常驻；长日志移到会话外归档；已经确认的结论写入工作状态，记录设备、时间、观测值、单位以及证据位置；已处理完的工具输出折叠成简短状态；过时的中间猜测移出可见上下文，但不删原始记录。模型给出诊断时，可以通过证据编号回读原文片段，报告里也标明结论依据的是哪条观测。
 
 如果两条观测互相冲突，我不会让摘要替它们选一个答案，而是各自保留时间和来源，把“尚待确认”显式写进诊断，等下一次查询消除歧义。压缩是渐进触发的，按上下文使用量和信息价值决定，不是到固定 token 数就整体总结一次。
+
+静态指令和工具描述可以合并重复，但安全规则与终止条件显式保留。运行时优先结构化裁剪工具结果。保持公共提示前缀稳定有利于[缓存复用](#/doc/cache)，缓存减少重复输入计算，本身不会减少模型看见的历史。对比实验应一起记录关键证据保留、任务通过率和首 Token 延迟。
 
 ## 证据边界
 

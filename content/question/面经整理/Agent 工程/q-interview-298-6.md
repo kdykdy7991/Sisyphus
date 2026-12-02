@@ -1,4 +1,4 @@
-{"id":"q-interview-298-6","title":"你做的日历 Agent 在哪些环节有自主决策能力，哪些环节仍是固定流程？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","智能日历"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-298"}
+{"id":"q-interview-298-6","title":"你做的日历 Agent 在哪些环节有自主决策能力，哪些环节仍是固定流程？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"用日历操作的固定规则和开放判断展示自主决策边界。","tags":["Agent","智能日历"],"related":["agent-architecture-selection","q-agent-workflow-boundary"],"stage":"实现机制","status":"initial","parent":"q-interview-298","source":"本地原稿 Q047、Q048、Q052；K101–K105","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+考查候选人能否用可观察动作说明自主性。
 
 ## 参考回答
 
-待编写
+在教学场景中，会议权限、时间区间重叠和保存操作由规则或服务决定。遇到地点缺失、意图歧义或多个等价候选时，模型可以决定补查、澄清或给出方案。是否提交改期仍是明确的业务条件或人审。
 
 ## 深入理解
 
-待编写
+如果所有路径都在模板里预先固定，说成工作流就足够。允许模型选择步骤时也要有边界与失败出口。
 
 ## 项目实践
 
-待编写
+用信息充分、数据缺失和无法执行的任务展示三条路径。实际项目需用 Trace 或运行记录核对。
 
 ## 来源
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-159-1","title":"Agent 上线后，怎样收集能够用于评估的线上数据？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","评测","可观测性"],"related":[],"stage":"实验评测","status":"initial","parent":"q-interview-159"}
+{"id":"q-interview-159-1","title":"Agent 上线后，怎样收集能够用于评估的线上数据？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"靠 Trace 和分层抽样找到可复现的线上坏例。","tags":["Agent","评测","可观测性"],"related":["agent-eval-lifecycle","agent-eval-dataset-judge"],"stage":"实验评测","status":"initial","parent":"q-interview-159","source":"本地原稿 Q042–Q044；K096–K100、K305","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+考查从线上观测到离线回归的链路。
 
 ## 参考回答
 
-待编写
+先为任务生成 trace ID，记录版本、各步骤状态、耗时、证据引用和反馈。用规则识别缺引用、超时、错误终态，再对正常和失败任务分层抽样；高风险及低频异常单列。脱敏并还原当时可见的输入，复核失败原因，最小化复现后回灌回归集。
 
 ## 深入理解
 
-待编写
+只看用户主动反馈会漏掉未反馈的失败，成功日志也不等于业务成功。
 
 ## 项目实践
 
-待编写
+预先确定证据保留和权限边界，复核留样可重放性、覆盖率和代表性。
 
 ## 来源
 

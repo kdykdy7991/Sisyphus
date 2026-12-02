@@ -1,4 +1,4 @@
-{"id":"q-interview-072","title":"多 Agent 系统如何分工、通信并协作？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["Agent","多 Agent"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-072","title":"多 Agent 系统如何分工、通信并协作？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"用清晰的任务契约和状态所有权完成跨 Agent 协作。","tags":["Agent","多 Agent"],"related":["agent-architecture-selection"],"stage":"实现机制","status":"initial","source":"本地原稿 Q024、Q170；K048、K049、K054–K058","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+区分角色分工、通信机制与共享状态治理。
 
 ## 参考回答
 
-待编写
+角色按任务及权限分工。交接传任务 ID、期望产物、证据引用、预算和错误状态，避免传整段历史。任务用依赖图组织，主管记录每个工作单元状态。跨服务协作还要处理身份、超时、重传和取消。
 
 ## 深入理解
 
-待编写
+用任务结果和权威数据合并，不直接拼接自然语言结论。相同资源的写入交给单一提交者或有明确并发控制的服务。
 
 ## 项目实践
 
-待编写
+在教学环境模拟一个工作单元超时、一个返回不完整证据，检查主管能否给出有边界的部分结果。
 
 ## 来源
 

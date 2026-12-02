@@ -1,4 +1,4 @@
-{"id":"q-interview-118","title":"你是在哪些场景下会使用到A2A协议？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["工具调用"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-118","title":"你是在哪些场景下会使用到A2A协议？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"判断何时按跨 Agent 任务契约做互操作。","tags":["工具调用"],"related":["agent-protocol-interoperability"],"stage":"个人项目","status":"initial","source":"本地原稿 K052–K060；Q024、Q170","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+区分引入协议的必要性和简单工具的接入成本。
 
 ## 参考回答
 
-待编写
+当独立团队的 Agent 要公开能力、接收长任务、反馈状态并交付产物，我会考虑 A2A。若只是一次结构化查询，API 或 MCP 更简单。同进程固定工作流也不必引入跨 Agent 协议。
 
 ## 深入理解
 
-待编写
+取消请求发出后仍需确认远端状态；断开连接不等于任务已取消。
 
 ## 项目实践
 
-待编写
+验收时模拟异步任务、重复投递、远端需要补充信息和取消后迟到的结果。
 
 ## 来源
 

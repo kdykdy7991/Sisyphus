@@ -1,4 +1,4 @@
-{"id":"q-interview-303","title":"你了解哪些业界 Agent 框架？请分享你的认识。","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-303","title":"你了解哪些业界 Agent 框架？请分享你的认识。","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"按模型接入、持久编排和部署需求比较框架。","tags":["Agent"],"related":["agent-framework-evaluation","agent-architecture-selection"],"stage":"个人项目","status":"initial","source":"本地原稿 Q025、Q026；K061–K066","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+看是否能从业务需求出发比较框架，而非罗列名称。
 
 ## 参考回答
 
-待编写
+我会先区分模型 SDK、图或状态机运行时、通用 Harness 和业务平台。简单单步任务用模型 SDK 加确定性工具足够；任务若需要暂停恢复、分支和人工确认，可以评估有持久化的状态编排；还需要租户和资源治理时，再看平台层。
 
 ## 深入理解
 
-待编写
+同一生态可以同时提供上层工具组件与底层运行时。能力、工作量和运行代价需要在实际版本、相同任务下比较。
 
 ## 项目实践
 
-待编写
+统一用一条短任务链做样例，包括流式输出、工具超时和跨进程恢复，记录自定义代码与可观测边界。
 
 ## 来源
 

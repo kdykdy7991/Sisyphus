@@ -1,4 +1,4 @@
-{"id":"q-interview-165","title":"什么场景值得使用多 Agent，而不是单 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 3 份面经。","tags":["Agent","多 Agent"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-198","followups":["q-interview-374-1"]}
+{"id":"q-interview-165","title":"什么场景值得使用多 Agent，而不是单 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"比较单 Agent、确定性编排与多 Agent 的收益和代价。","tags":["Agent","多 Agent"],"related":["agent-architecture-selection"],"stage":"个人项目","status":"initial","parent":"q-interview-198","followups":["q-interview-374-1"],"source":"本地原稿 Q050、Q170；K043–K050、K198","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -7,19 +7,19 @@
 
 ## 考察意图
 
-待编写
+判断新增 Agent 是否来自任务可拆分性、职责和权限差异。
 
 ## 参考回答
 
-待编写
+我会先用单 Agent 加工具做基线。检索、数据清洗等步骤路径固定时，可用确定性并行编排。子任务确实能独立验收、需要不同权限或能减少上下文冲突时，再考虑多个 Agent，并给每个角色明确责任、输入和终态。
 
 ## 深入理解
 
-待编写
+多个 Agent 都要反复读取同一证据时，并行可能换来更多成本和更慢的合并。
 
 ## 项目实践
 
-待编写
+在同一组任务比较成功率、调用数、P95 时延和交接漏项。见[架构选型](#/doc/agent-architecture-selection)。
 
 ## 可能追问
 
