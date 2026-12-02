@@ -23,8 +23,8 @@ const login = (res, status = 200, message = "") => res.writeHead(status, {
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>登录 · 知序</title>
 ${stylesheet ? `<link rel="stylesheet" href="${stylesheet}">` : ""}
 <style>
-body{min-height:100vh;display:grid;place-items:center;padding:24px}
-.login{width:min(100%,380px);padding:32px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+body{min-height:100dvh;display:grid;place-items:center;padding:16px}
+.login{width:min(100%,380px);min-height:0;padding:clamp(20px,6vw,32px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
 .login h1{margin:0 0 24px;font:700 36px var(--serif)}
 .login label,.login input,.login button{display:block;width:100%}
 .login input{margin:8px 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit}
