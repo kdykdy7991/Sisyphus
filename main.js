@@ -130,7 +130,7 @@ function restoreListScroll(view) {
     if (view.hash === location.hash) scrollTo(0, view.scrollY);
   });
 }
-function readerSidebar({ item, items, title, label, backHref, backLabel, context = "" }) {
+function readerSidebar({ title, label, backHref, backLabel }) {
   const expanded = matchMedia("(min-width: 661px)").matches;
   return `<aside class="bank-sidebar reader-sidebar">
     <a class="reader-back" href="${esc(backHref)}">${icon("back")}<span>${backLabel}</span></a>
@@ -138,11 +138,39 @@ function readerSidebar({ item, items, title, label, backHref, backLabel, context
     <details${expanded ? " open" : ""}>
       <summary>${esc(title)}</summary>
       <nav aria-label="${esc(title)}${label}">
-        <ol class="reader-sidebar-items">${items.map((entry, index) =>
-          `<li>${numberedLink(href(entry.id) + (context ? "?" + context : ""), entry.title, index, entry.id === item.id)}</li>`).join("")}</ol>
+        <ol class="reader-sidebar-items"></ol>
       </nav>
+      <div class="reader-sidebar-pages"></div>
     </details>
   </aside>`;
+}
+function mountSidebar(aside, { item, items, context = "" }) {
+  const list = aside.querySelector(".reader-sidebar-items");
+  const controls = aside.querySelector(".reader-sidebar-pages");
+  const last = Math.max(1, Math.ceil(items.length / listPageSize));
+  let page = 1 + Math.floor(Math.max(0, items.indexOf(item)) / listPageSize);
+  const show = () => {
+    const offset = (page - 1) * listPageSize;
+    list.innerHTML = items.slice(offset, offset + listPageSize).map((entry, index) =>
+      `<li>${numberedLink(href(entry.id) + (context ? "?" + context : ""), entry.title, offset + index, entry === item)}</li>`).join("");
+    list.scrollTop = 0;
+    if (last > 1) {
+      controls.innerHTML = `<nav aria-label="目录分页">
+        <button type="button" data-step="-1"${page === 1 ? " disabled" : ""}>上一页</button>
+        <span aria-live="polite">${page} / ${last}</span>
+        <button type="button" data-step="1"${page === last ? " disabled" : ""}>下一页</button>
+      </nav>`;
+    }
+  };
+  controls.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-step]");
+    if (!button || button.disabled) return;
+    const step = Number(button.dataset.step);
+    page += step;
+    show();
+    (controls.querySelector(`[data-step="${step}"]:enabled`) || controls.querySelector("button:enabled")).focus();
+  });
+  show();
 }
 function home() {
   const last = byId(localStorage.getItem("ink-last-read"));
@@ -312,6 +340,10 @@ function searchView() {
     ${select("kind", "内容类型", [["", "全部内容"], ...["knowledge", "question", "record", "reference"].map((key) => [key, names[key]])])}
     </div><div id="search-results" aria-live="polite"></div></div>`;
 }
+function matchesQuestionFilters(item, ratings, score, favorite) {
+  return (!score || (ratings.get(item.id) || 0) === Number(score)) &&
+    (!favorite || api.fav(item.id) === (favorite === "saved"));
+}
 function render() {
   const [k, action] = route().split("?");
   if (k.startsWith("doc/")) {
@@ -346,6 +378,7 @@ function render() {
   const inQuestionBank = k === "question" || track || project || other;
   const d = current();
   let content;
+  let sidebarConfig;
   let active = k;
   let title = d?.title || names[k];
   if (d) {
@@ -360,26 +393,31 @@ function render() {
     const sequence = inSequence ? requested : defaultTrack ? withFollowups(sequenceItems(defaultTrack)) : [];
     const context = inSequence ? kind + "/" + id : "";
     const reader = renderReader(d, docs, api, sequence, context);
-    let sidebar = "";
     if (d.type === "knowledge") {
       const project = d.archiveProject;
-      sidebar = readerSidebar({
+      sidebarConfig = {
         item: d, items: project ? projectArticles(project) : knowledgeCategories.get(d.category),
         title: project ? archiveProjects[project] : d.category, label: "文章目录",
         backHref: knowledgeListViews.get(project || d.category)?.hash || (project ? archiveHref(project) : categoryHref(d.category)),
         backLabel: project ? "返回项目档案" : "返回知识库",
-      });
+      };
     } else if (d.type === "question") {
       const scope = context || "question";
       const group = kind === "project" ? projects[id] : tracks[id];
-      sidebar = readerSidebar({
-        item: d, items: inSequence ? requested : withFollowups(mainQuestions),
+      const backHref = questionListViews.get(scope)?.hash || "#/" + scope;
+      const items = inSequence ? requested : withFollowups(mainQuestions);
+      const params = new URLSearchParams(backHref.split("?")[1]);
+      const ratings = readRatings(contentHashes);
+      const filtered = items.filter((entry) =>
+        matchesQuestionFilters(entry, ratings, params.get("score"), params.get("favorite")));
+      sidebarConfig = {
+        item: d, items: filtered.includes(d) ? filtered : items,
         title: inSequence ? group?.title || "其他技术问题" : "全部问答", label: "题目目录",
-        backHref: questionListViews.get(scope)?.hash || "#/" + scope, backLabel: "返回题库", context,
-      });
+        backHref, backLabel: "返回题库", context,
+      };
     }
-    content = sidebar
-      ? `<div class="catalog bank-content with-bank-sidebar">${sidebar}${reader}</div>`
+    content = sidebarConfig
+      ? `<div class="catalog bank-content with-bank-sidebar">${readerSidebar(sidebarConfig)}${reader}</div>`
       : `<div class="spread">${reader}</div>`;
     localStorage.setItem("ink-last-read", d.id);
   } else if (k === "knowledge" || k.startsWith("knowledge/")) {
@@ -417,6 +455,7 @@ function render() {
       <span id="copy-status" class="visually-hidden" role="status"></span>
     </main>`;
   const main = document.querySelector("main");
+  if (sidebarConfig) mountSidebar(main.querySelector(".reader-sidebar"), sidebarConfig);
   const knowledgeList = main.querySelector(".knowledge-articles");
   if (main.querySelector(".knowledge-catalog") && knowledgeList) {
     knowledgeList.addEventListener("click", (event) => {
@@ -502,11 +541,10 @@ function render() {
       return values.size ? "?" + values : "";
     };
     const matchScore = (ratings, id) => !filter.value || (ratings.get(id) || 0) === Number(filter.value);
-    const matchFavorite = (id) => !favorite.value || api.fav(id) === (favorite.value === "saved");
     const emptyQuestions = empty("没有符合条件的问题");
     const refresh = (ratings = readRatings(contentHashes)) => {
       const found = candidates.filter((item) =>
-        matchScore(ratings, item.id) && matchFavorite(item.id));
+        matchesQuestionFilters(item, ratings, filter.value, favorite.value));
       const saved = k === "question" && favorite.value === "saved" && !filter.value
         ? docs.filter((item) => item.type !== "question" && api.fav(item.id)) : [];
       const pageParams = new URLSearchParams(filterQuery());

@@ -371,3 +371,15 @@ input[type="search"]::-webkit-search-cancel-button:hover { background-color: var
 }
 .list-pagination a:hover { background: var(--hover); }
 .list-pagination [aria-current] { background: var(--selected); color: var(--accent); font-weight: 650; }
+
+.reader-sidebar-items { max-height: min(55dvh, 500px); overflow-y: auto; }
+.reader-sidebar-pages nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 4px; padding-top: 8px; color: var(--muted); font-size: 13px;
+}
+.reader-sidebar-pages button {
+  min-height: 38px; padding-inline: 6px; border: 0;
+  border-radius: var(--radius-small); background: transparent; color: var(--body);
+}
+.reader-sidebar-pages button:enabled:hover { background: var(--hover); }
+.reader-sidebar-pages button:disabled { opacity: .42; }
