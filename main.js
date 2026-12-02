@@ -5,6 +5,7 @@ import tracks from "./tracks.json";
 import projects from "./projects.json";
 import { paintRatings, parseRatings, contentHash, ratingControl, ratingFile, ratingKey, ratingLabels, readRatings, saveRatings } from "./ratings.js";
 import { docHref as href } from "./content-links.js";
+import { archiveCategory, archiveProjects } from "./project-archives.js";
 import { writeClipboard } from "./content-id.js";
 const files = import.meta.glob([
   "./content/{knowledge,question,record,reference}/**/*.md",
@@ -87,6 +88,10 @@ const firstCategory = knowledgeCategories.has("模型推理与部署") ? "模型
 const knowledgeListViews = new Map();
 const questionListViews = new Map();
 const categoryHref = (category) => "#/knowledge/" + encodeURIComponent(category);
+const archiveHref = (project) => categoryHref(archiveCategory) + "/" + project;
+const archiveArticles = groups(knowledgeCategories.get(archiveCategory) || [], "archiveProject");
+const projectArticles = (id) => [...(archiveArticles.get(id) || [])].sort((a, b) =>
+  Number(b.id === "archive-" + id) - Number(a.id === "archive-" + id));
 const mainQuestions = questions.filter((d) => !d.parent);
 function withFollowups(items) {
   const seen = new Set(items.map((item) => item.id));
@@ -160,19 +165,24 @@ function home() {
 function numberedLink(url, title, index, active = false) {
   return `<a class="numbered-link" href="${url}"${active ? ' aria-current="page"' : ""}><span class="list-number">${index + 1}.</span><span>${esc(title)}</span></a>`;
 }
-function knowledge(category) {
-  const items = knowledgeCategories.get(category);
+function knowledge(category, project) {
+  const archive = category === archiveCategory;
+  const items = archive ? project && projectArticles(project) : knowledgeCategories.get(category);
   const sidebar = knowledgeSidebar(category);
+  const projectNav = archive ? `<nav class="archive-projects" aria-label="档案项目">
+    ${Object.entries(archiveProjects).map(([id, name]) => link(archiveHref(id), name, "", id === project)).join("")}
+  </nav>` : "";
   const entries = items?.length ? `<ol class="knowledge-articles" role="list">${items.map((d, index) => `
     <li class="article-line">
       <div class="bank-row"><h3>${numberedLink(href(d.id), d.title, index)}</h3></div>
-    </li>`).join("")}</ol>` : empty("暂无知识文章");
+    </li>`).join("")}</ol>` : empty(archive ? (project ? "本期未整理该项目档案。" : "选择一个项目，查看实现与验收记录。") : "暂无知识文章");
   return `<div class="catalog knowledge-catalog">
     ${heading(names.knowledge)}
     <div class="bank-content${sidebar ? " with-bank-sidebar" : ""}">
       ${sidebar}
       <div class="bank-list">
         ${category ? `<div class="bank-list-header"><h2>${esc(category)}</h2></div>` : ""}
+        ${projectNav}
         ${entries}
       </div>
     </div>
@@ -250,7 +260,7 @@ function searchResults(query, type) {
   const tokens = query.trim().split(/\s+/).map(normalize).filter(Boolean);
   if (!tokens.length) return "";
   const items = docs.filter((d) => (!type || d.type === type) && tokens.every((token) =>
-    normalize([d.id, d.title, d.summary, d.category, ...d.tags, d.company, d.role, d.round,
+    normalize([d.id, d.title, d.summary, d.category, archiveProjects[d.archiveProject], ...d.tags, d.company, d.role, d.round,
       d.result, d.date, d.body].join(" ")).includes(token)));
   const priority = (d) => d.id === query.trim().toLowerCase() ? 2 :
     Number(tokens.every((token) => normalize(d.title).includes(token)));
@@ -311,9 +321,12 @@ function render() {
     const reader = renderReader(d, docs, api, sequence, context);
     let sidebar = "";
     if (d.type === "knowledge") {
+      const project = d.archiveProject;
       sidebar = readerSidebar({
-        item: d, items: knowledgeCategories.get(d.category), title: d.category, label: "文章目录",
-        backHref: knowledgeListViews.get(d.category)?.hash || categoryHref(d.category), backLabel: "返回知识库",
+        item: d, items: project ? projectArticles(project) : knowledgeCategories.get(d.category),
+        title: project ? archiveProjects[project] : d.category, label: "文章目录",
+        backHref: project ? archiveHref(project) : knowledgeListViews.get(d.category)?.hash || categoryHref(d.category),
+        backLabel: project ? "返回项目档案" : "返回知识库",
       });
     } else if (d.type === "question") {
       const scope = context || "question";
@@ -330,11 +343,14 @@ function render() {
     localStorage.setItem("ink-last-read", d.id);
   } else if (k === "knowledge" || k.startsWith("knowledge/")) {
     active = "knowledge";
-    const category = k === "knowledge" ? firstCategory : categoryNames.find((name) => decodeURIComponent(categoryHref(name).slice(2)) === k);
+    const archiveRoute = k.match(/^knowledge\/项目档案\/([a-z-]+)$/);
+    const project = archiveRoute && Object.hasOwn(archiveProjects, archiveRoute[1]) ? archiveRoute[1] : undefined;
+    const category = project ? archiveCategory : k === "knowledge" ? firstCategory :
+      categoryNames.find((name) => "knowledge/" + name === k);
     if (k === "knowledge" || knowledgeCategories.has(category)) {
-      title = category || names.knowledge;
-      content = knowledge(category);
-      restoreListScroll(knowledgeListViews.get(category));
+      title = project ? archiveProjects[project] : category || names.knowledge;
+      content = knowledge(category, project);
+      restoreListScroll(knowledgeListViews.get(project || category));
     }
   } else if (inQuestionBank) {
     active = "question";
@@ -365,7 +381,7 @@ function render() {
     knowledgeList.addEventListener("click", (event) => {
       const articleLink = event.target.closest("a");
       const article = articleLink && byId(articleLink.hash.slice("#/doc/".length));
-      if (article) knowledgeListViews.set(article.category, { hash: location.hash, scrollY });
+      if (article) knowledgeListViews.set(article.archiveProject || article.category, { hash: location.hash, scrollY });
     });
   }
   let copyFeedback;

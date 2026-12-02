@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 428" role="img" aria-labelledby="title description">
+  <title id="title">PDF 异构页面到同一证据视图</title>
+  <desc id="description">双栏页读完左栏再读右栏；扫描表格与续表由原始页号和跨页表头关联。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--active:#1e6584;--active-bg:#dfedf3;--ok:#315f41;--ok-bg:#e1ece2;--stop:#96382c;--stop-bg:#f4e1dc}
+    @media (prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--active:#99d4ef;--active-bg:#293e49;--ok:#a3d3aa;--ok-bg:#293d32;--stop:#f1a096;--stop-bg:#452e2c}}
+    text{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:24px;fill:var(--ink)}
+    .label{font-weight:650}.title{font-size:28px;font-weight:700}.note{font-size:21px;fill:var(--muted)}
+    .line{fill:none;stroke:var(--rule);stroke-width:2}.active{fill:none;stroke:var(--active);stroke-width:3}
+    .key{fill:var(--active)}.ok{fill:var(--ok)}.stop{fill:var(--stop)}
+  </style>
+  <rect x="1" y="1" width="638" height="426" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="49">三页 PDF 的证据关系</text>
+  <text class="label" x="119" y="98" text-anchor="middle">双栏文本</text>
+  <text class="label" x="320" y="98" text-anchor="middle">扫描表格</text>
+  <text class="label" x="521" y="98" text-anchor="middle">续表与例外</text>
+  <rect x="55" y="115" width="128" height="132" rx="6" fill="var(--tint)" stroke="var(--rule)"/>
+  <rect x="256" y="115" width="128" height="132" rx="6" fill="var(--tint)" stroke="var(--rule)"/>
+  <rect x="457" y="115" width="128" height="132" rx="6" fill="var(--tint)" stroke="var(--rule)"/>
+  <path class="line" d="M71 139h38m-38 48h38m-38 14h38m24-62h34m-34 48h34m-34 14h34"/>
+  <text class="key label" x="77" y="173">1</text><text class="key label" x="139" y="173">2</text>
+  <rect x="271" y="145" width="98" height="22" fill="var(--active-bg)"/>
+  <path class="line" d="M271 145h98v76h-98zM271 167h98m-98 26h98m-65-48v76m32-76v76"/>
+  <path class="line" d="M472 145h98v48h-98zM472 169h98m-65-24v48m32-48v48"/>
+  <path class="active" d="M472 207h78m-78 13h58"/>
+  <text class="note" x="119" y="280" text-anchor="middle">第 1 页</text><text class="note" x="320" y="280" text-anchor="middle">第 2 页</text><text class="note" x="521" y="280" text-anchor="middle">第 3 页</text>
+  <path class="line" d="M119 293v27h402v-27M320 293v54"/>
+  <rect x="60" y="348" width="520" height="52" rx="8" fill="var(--active-bg)"/>
+  <text class="key label" x="320" y="381" text-anchor="middle">证据块保留页码 · 续表关联第 2 页表头</text>
+</svg>

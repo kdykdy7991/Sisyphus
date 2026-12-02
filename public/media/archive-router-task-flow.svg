@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 378" role="img" aria-labelledby="t d">
+  <title id="t">一个 Task 内的 Operation 执行</title><desc id="d">调用方受理后可查询，Task 保留两个 Operation。当前 Worker 获得占用与令牌才调用 Pi，回写检查相同令牌。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41}
+    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa}}
+    text{font:24px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .title{font-size:29px;font-weight:700}.label{font-weight:650}.note{font-size:21px;fill:var(--muted)}.blue{fill:var(--blue)}.red{fill:var(--red)}
+    .rule{fill:none;stroke:var(--rule);stroke-width:2}.flow{fill:none;stroke:var(--blue);stroke-width:3}
+  </style>
+  <rect x="1" y="1" width="638" height="376" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="47">任务受理与执行解耦</text>
+  <text class="note" x="34" y="85">持久化受理后返回 ID；调用方可再查询状态</text>
+  <rect x="34" y="115" width="572" height="116" rx="10" fill="var(--tint)" stroke="var(--rule)"/>
+  <text class="label" x="50" y="150">PostgreSQL · 同一个 Task</text>
+  <rect x="50" y="167" width="254" height="47" rx="7" fill="var(--blue-bg)"/>
+  <text x="177" y="199" text-anchor="middle" class="blue">第 1 轮 · 已领取</text>
+  <rect x="325" y="167" width="265" height="47" rx="7" fill="var(--paper)"/>
+  <text x="457" y="199" text-anchor="middle">第 2 轮 · 排队</text>
+  <path class="flow" d="M177 231v45m-8-8 8 8 8-8"/>
+  <text class="note" x="198" y="262">登记占用、租约和令牌</text>
+  <rect x="34" y="286" width="572" height="63" rx="8" fill="var(--blue-bg)"/>
+  <text class="label blue" x="320" y="325" text-anchor="middle">Worker 运行 Pi · 按当前令牌回写</text>
+</svg>

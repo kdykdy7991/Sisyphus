@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 318" role="img" aria-labelledby="title description">
+  <title id="title">会话存储树与当前回放路径</title>
+  <desc id="description">A、B 是共享历史。C、D 保留在原分支。当前位置为 F 时只取 A、B、E、F。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--active:#1e6584;--active-bg:#dfedf3;--ok:#315f41;--ok-bg:#e1ece2;--stop:#96382c;--stop-bg:#f4e1dc}
+    @media (prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--active:#99d4ef;--active-bg:#293e49;--ok:#a3d3aa;--ok-bg:#293d32;--stop:#f1a096;--stop-bg:#452e2c}}
+    text{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:24px;fill:var(--ink)}
+    .label{font-weight:650}.title{font-size:28px;font-weight:700}.note{font-size:21px;fill:var(--muted)}
+    .line{fill:none;stroke:var(--rule);stroke-width:2}.active{fill:none;stroke:var(--active);stroke-width:3}
+    .key{fill:var(--active)}.ok{fill:var(--ok)}.stop{fill:var(--stop)}
+  </style>
+  <rect x="1" y="1" width="638" height="316" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="49">存储保留两条分支</text>
+  <text class="note" x="32" y="84">实线：模型回放路径　虚线：另一条保留分支</text>
+  <path class="active" d="M82 166h148l137 48h137"/>
+  <path class="line" d="M230 166l137-48h137" stroke-dasharray="7 6"/>
+  <circle cx="82" cy="166" r="24" fill="var(--active-bg)" stroke="var(--active)"/><circle cx="230" cy="166" r="24" fill="var(--active-bg)" stroke="var(--active)"/>
+  <circle cx="367" cy="214" r="24" fill="var(--active-bg)" stroke="var(--active)"/><circle cx="504" cy="214" r="24" fill="var(--active-bg)" stroke="var(--active)"/>
+  <circle cx="367" cy="118" r="24" fill="var(--tint)" stroke="var(--rule)"/><circle cx="504" cy="118" r="24" fill="var(--tint)" stroke="var(--rule)"/>
+  <text class="label" x="82" y="174" text-anchor="middle">A</text><text class="label" x="230" y="174" text-anchor="middle">B</text>
+  <text x="367" y="126" text-anchor="middle">C</text><text x="504" y="126" text-anchor="middle">D</text>
+  <text class="label" x="367" y="222" text-anchor="middle">E</text><text class="label" x="504" y="222" text-anchor="middle">F</text>
+  <text class="key label" x="34" y="283">当前视图：A → B → E → F</text>
+</svg>

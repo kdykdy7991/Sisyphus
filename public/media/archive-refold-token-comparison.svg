@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-labelledby="t d">
+  <title id="t">一组 R4 配对的 Token 与耗时</title><desc id="d">同一组 R4 对照的总 Token 下降但未命中输入增加，完整任务耗时接近，不能用一项替代其他指标。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41}
+    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa}}
+    text{font:24px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .title{font-size:29px;font-weight:700}.label{font-weight:650}.note{font-size:21px;fill:var(--muted)}.blue{fill:var(--blue)}.red{fill:var(--red)}
+    .rule{fill:none;stroke:var(--rule);stroke-width:2}.flow{fill:none;stroke:var(--blue);stroke-width:3}
+  </style>
+  <rect x="1" y="1" width="638" height="368" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="47">一次 R4 对照，三种结果</text>
+  <text class="note" x="34" y="86">30 个大工具页 · 隔离实验中的首个配对</text>
+  <text class="note" x="365" y="134" text-anchor="end">原始历史</text><text class="blue label" x="603" y="134" text-anchor="end">ReFold V2</text>
+  <path class="rule" d="M34 151h572m-572 57h572m-572 57h572m-572 57h572"/>
+  <text class="label" x="34" y="190">总 Token</text><text x="365" y="190" text-anchor="end">1,089,727</text><text x="603" y="190" text-anchor="end">369,290</text>
+  <text class="label" x="34" y="247">未命中输入</text><text x="365" y="247" text-anchor="end">139,687</text><text x="603" y="247" text-anchor="end">199,727</text>
+  <text class="label" x="34" y="304">任务用时</text><text x="365" y="304" text-anchor="end">68.0 秒</text><text x="603" y="304" text-anchor="end">66.4 秒</text>
+  <text class="note" x="34" y="351">历史试验；不代表生产账单或 SLA。</text>
+</svg>

@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import assert from "node:assert/strict";
 import { Marked } from "marked";
 import { idPattern, internalDocId, isAnswerHeading, publicAsset } from "../content-links.js";
+import { archiveCategory, archiveProjects } from "../project-archives.js";
 
 const privateDirs = new Set(["private", "inbox", "sources", "raw", "maintenance"]);
 const types = ["knowledge", "question", "record", "reference"];
@@ -52,6 +53,9 @@ async function loadDoc(path, type) {
   assert.match(d.id, idPattern, path + " ID 格式无效");
   assert(!docs.has(d.id), path + " 重复 ID " + d.id);
   assert.equal(d.type, type, path + " 类型与目录不符");
+  if (d.category === archiveCategory || Object.hasOwn(d, "archiveProject"))
+    assert(type === "knowledge" && d.category === archiveCategory && typeof d.archiveProject === "string" &&
+      Object.hasOwn(archiveProjects, d.archiveProject), path + " 项目档案分类无效");
   assert(typeof d.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date) &&
     !Number.isNaN(Date.parse(d.date)) && new Date(d.date).toISOString().startsWith(d.date), path + " 日期无效");
   assert(Array.isArray(d.tags) && d.tags.every(nonempty), path + " 标签字段无效");

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" role="img" aria-labelledby="title description">
+  <title id="title">缩图坐标到原图坐标</title>
+  <desc id="description">缩图和原图均以左上角为零点。宽高都乘 2，对应坐标从 600、300 转为 1200、600。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--active:#1e6584;--active-bg:#dfedf3;--ok:#315f41;--ok-bg:#e1ece2;--stop:#96382c;--stop-bg:#f4e1dc}
+    @media (prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--active:#99d4ef;--active-bg:#293e49;--ok:#a3d3aa;--ok-bg:#293d32;--stop:#f1a096;--stop-bg:#452e2c}}
+    text{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:24px;fill:var(--ink)}
+    .label{font-weight:650}.title{font-size:28px;font-weight:700}.note{font-size:21px;fill:var(--muted)}
+    .line{fill:none;stroke:var(--rule);stroke-width:2}.active{fill:none;stroke:var(--active);stroke-width:3}
+    .key{fill:var(--active)}.ok{fill:var(--ok)}.stop{fill:var(--stop)}
+  </style>
+  <rect x="1" y="1" width="638" height="356" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="49">一个按钮，两套像素坐标</text>
+  <text class="label" x="157" y="94" text-anchor="middle">模型截图</text>
+  <text class="label" x="483" y="94" text-anchor="middle">桌面原图</text>
+  <rect x="37" y="113" width="240" height="135" rx="6" fill="var(--tint)" stroke="var(--rule)"/>
+  <rect x="363" y="113" width="240" height="135" rx="6" fill="var(--tint)" stroke="var(--rule)"/>
+  <path class="line" d="M217 113v135M37 203h240m266-90v135m-180-45h240" stroke-dasharray="5 5"/>
+  <circle cx="217" cy="203" r="8" fill="var(--active)"/><circle cx="543" cy="203" r="8" fill="var(--active)"/>
+  <path class="active" d="M289 180h62m-9-9 9 9-9 9"/><text class="key label" x="320" y="157" text-anchor="middle">×2</text>
+  <text class="note" x="157" y="282" text-anchor="middle">800×450</text><text class="note" x="483" y="282" text-anchor="middle">1600×900</text>
+  <text class="key label" x="157" y="329" text-anchor="middle">(600, 300)</text><text class="key label" x="483" y="329" text-anchor="middle">(1200, 600)</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" role="img" aria-labelledby="title description">
+  <title id="title">7B 全参训练的固定显存拆账</title>
+  <desc id="description">在给定精度假设下，用同一横轴标明权重 14 GB、梯度 28 GB、优化器状态 56 GB，总计 98 GB。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--active:#1e6584;--active-bg:#dfedf3;--ok:#315f41;--ok-bg:#e1ece2;--stop:#96382c;--stop-bg:#f4e1dc}
+    @media (prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--active:#99d4ef;--active-bg:#293e49;--ok:#a3d3aa;--ok-bg:#293d32;--stop:#f1a096;--stop-bg:#452e2c}}
+    text{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:24px;fill:var(--ink)}
+    .label{font-weight:650}.title{font-size:28px;font-weight:700}.note{font-size:21px;fill:var(--muted)}
+    .line{fill:none;stroke:var(--rule);stroke-width:2}.active{fill:none;stroke:var(--active);stroke-width:3}
+    .key{fill:var(--active)}.ok{fill:var(--ok)}.stop{fill:var(--stop)}
+  </style>
+  <rect x="1" y="1" width="638" height="370" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="49">7B 全参训练 · 固定项</text>
+  <text class="note" x="32" y="84">权重 2 字节，梯度和状态为 FP32</text>
+  <text class="label" x="34" y="135">BF16 权重</text><text x="605" y="135" text-anchor="end">14 GB</text>
+  <rect x="34" y="148" width="78.4" height="14" rx="4" fill="var(--active)"/>
+  <text class="label" x="34" y="198">FP32 梯度</text><text x="605" y="198" text-anchor="end">28 GB</text>
+  <rect x="34" y="211" width="156.8" height="14" rx="4" fill="var(--active)"/>
+  <text class="label" x="34" y="261">Adam 两份 FP32 状态</text><text x="605" y="261" text-anchor="end">56 GB</text>
+  <rect x="34" y="274" width="313.6" height="14" rx="4" fill="var(--active)"/>
+  <path class="line" d="M34 307H605"/>
+  <text class="label" x="34" y="342">合计 98 GB</text><text class="note" x="605" y="342" text-anchor="end">不含激活及运行时开销</text>
+</svg>

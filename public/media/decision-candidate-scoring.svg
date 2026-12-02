@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 404" role="img" aria-labelledby="title description">
+  <title id="title">限定候选内的概率归一化</title>
+  <desc id="description">同一题候选供电、网络和设备的 logits 为 1、2、0，Softmax 后约为 0.245、0.665 和 0.090。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--active:#1e6584;--active-bg:#dfedf3;--ok:#315f41;--ok-bg:#e1ece2;--stop:#96382c;--stop-bg:#f4e1dc}
+    @media (prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--active:#99d4ef;--active-bg:#293e49;--ok:#a3d3aa;--ok-bg:#293d32;--stop:#f1a096;--stop-bg:#452e2c}}
+    text{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:24px;fill:var(--ink)}
+    .label{font-weight:650}.title{font-size:28px;font-weight:700}.note{font-size:21px;fill:var(--muted)}
+    .line{fill:none;stroke:var(--rule);stroke-width:2}.active{fill:none;stroke:var(--active);stroke-width:3}
+    .key{fill:var(--active)}.ok{fill:var(--ok)}.stop{fill:var(--stop)}
+  </style>
+  <rect x="1" y="1" width="638" height="402" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="49">同一题内的候选打分</text>
+  <text class="note" x="32" y="85">状态：供电稳定，网络抖动，设备日志缺失</text>
+  <text class="note" x="43" y="132">候选</text><text class="note" x="170" y="132">分数</text><text class="note" x="598" y="132" text-anchor="end">Softmax</text>
+  <path class="line" d="M34 146h574"/>
+  <text x="44" y="180">供电</text><text x="187" y="180">1</text><rect x="260" y="158" width="68.6" height="29" rx="5" fill="var(--active-bg)" stroke="var(--active)"/>
+  <text x="598" y="180" text-anchor="end">0.245</text>
+  <text x="44" y="236">网络</text><text x="187" y="236">2</text><rect x="260" y="214" width="186.2" height="29" rx="5" fill="var(--active)"/>
+  <text class="key label" x="598" y="236" text-anchor="end">0.665</text>
+  <text x="44" y="292">设备</text><text x="187" y="292">0</text><rect x="260" y="270" width="25.2" height="29" rx="5" fill="var(--active-bg)" stroke="var(--active)"/>
+  <text x="598" y="292" text-anchor="end">0.090</text>
+  <path class="line" d="M34 322h574"/>
+  <text class="note" x="34" y="363">输出概率还要校准；实际处置另行验权。</text>
+</svg>
