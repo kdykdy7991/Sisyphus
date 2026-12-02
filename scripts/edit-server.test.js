@@ -23,15 +23,24 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
       server.once("exit", (code) => fail(new Error(`服务提前退出: ${code}`)));
       server.once("error", fail);
     });
+    let cookie;
     const call = (path, data, authenticated = true, origin = `http://127.0.0.1:${port}`) => new Promise((ok, fail) => {
       const req = request({ hostname: "127.0.0.1", port, path, method: data ? "POST" : "GET", headers: {
-        ...(authenticated ? { Authorization: "Basic " + Buffer.from(`editor:${password}`).toString("base64") } : {}),
-        ...(data ? { "Content-Type": "application/json", Origin: origin } : {}),
-      } }, (res) => { let body = ""; res.on("data", (chunk) => body += chunk); res.on("end", () => ok({ status: res.statusCode, body })); });
+        ...(authenticated && cookie ? { Cookie: cookie } : {}),
+        ...(data ? { "Content-Type": typeof data === "string" ? "application/x-www-form-urlencoded" : "application/json", Origin: origin } : {}),
+      } }, (res) => { let body = ""; res.on("data", (chunk) => body += chunk); res.on("end", () => ok({ status: res.statusCode, body, headers: res.headers })); });
       req.on("error", fail);
-      req.end(data && JSON.stringify(data));
+      req.end(typeof data === "string" ? data : data && JSON.stringify(data));
     });
-    assert.equal((await call("/", null, false)).status, 401);
+    const page = await call("/");
+    assert.match(page.body, /type="password"/);
+    assert.equal(page.headers["www-authenticate"], undefined);
+    assert.equal((await call("/__question-documents")).status, 401);
+    assert.equal((await call("/__login", "password=wrong")).status, 401);
+    const loggedIn = await call("/__login", new URLSearchParams({ password }).toString());
+    assert.equal(loggedIn.status, 303);
+    cookie = loggedIn.headers["set-cookie"][0].split(";")[0];
+    assert.equal((await call("/")).body, "hello");
     const read = { id: "test", action: "read" };
     assert.equal((await call("/__question-editor", read, true, "https://example.com")).status, 403);
     const current = JSON.parse((await call("/__question-editor", read)).body);
