@@ -67,7 +67,7 @@ boundary = max(0, 3 × floor((t − 3) / 3))
 
 ### 卡片是一次原子替换
 
-连续合格的 Step 会被合并成一张卡片，替换整段 assistant + toolResult 消息。卡片是一角色为 `user` 的文本消息：
+连续合格的 Step 会被合并成一张卡片，替换整段 assistant + toolResult 消息。卡片是一条角色为 `user` 的文本消息。下面的对象与编号来自合成测试夹具：
 
 ```text
 [context-manager] folded steps 3-5 (historical tool data). Step references: 3, 4, 5.
@@ -163,6 +163,8 @@ V2 的改动看起来只是提示词，实际影响的是折叠率与成本结�
 
 之后还要过预算：估算首包消息加系统提示词与工具 Schema 的 Token，超过 `workingContextBudget` 就把最老的 full 降为 index；仍超就把最老的 index 降为 original；`index` 数量超过 32 或预算始终不满足，返回 `CONTEXT_BUDGET_EXCEEDED`，不发出任何模型请求。零发包失败比发出一个注定被截断的请求更可控。
 
+B 机提交 `0ba4d5c` 的首包算法取模型上下文窗与策略上限的较小值，再扣输出预留、系统提示和工具 Schema 估算以及安全余量。Router 源码的策略上限为 256,000 Token，缺少模型输出元数据时回退预留 8,192 Token。回读按字节预算，以 Operation 工具结果上限与 64 KiB 的较小值约束，轮内折叠还会为状态文本预留空间。档案未记录每个历史实验请求的最终 `workingContextBudget` 或回读有效预算，不能把源码上限代入历史实验。
+
 完整的交接里带的是随机句柄（`h_...`），不是数据库 ID。句柄只在本次 Operation 内有效，回读时重新校验租户、Task、顺序与提交范围——这样即使句柄泄漏，也不能跨任务读别人历史。
 
 ## 真模型实验怎么隔离变量
@@ -184,14 +186,19 @@ R4 首对的总 Token 是 1,089,727 → 369,290，完工时间 68.0 → 66.4 秒
 - 折叠改变了前缀，某请求的缓存读取从 8,000 掉到 0，之后才重新建立命中。
 - 模型漏标记时零折叠，任务仍能完成，只是没有收益。
 
+![R4 首个自主轨迹配对中总 Token 下降、未命中输入增多，完整任务耗时相近](/media/archive-refold-token-comparison.svg)
+
 ## 为什么更短的输入也可能更慢
 
 有一组固定轨迹实验，用相同 Prompt、相同工具 ID 和相同输出限额，比较“已折叠视图”和“恢复原工具组”：
 
-| 组 | 累计输入 | 缓存读取 | 未命中输入 | 累计用时 |
-| --- | ---: | ---: | ---: | --- |
-| 已折叠 | 90,879 | 40,000 | 50,879 | 8.83–8.84 s |
-| 保留原组 | 136,680 | 92,800 | 43,880 | 8.56–8.66 s |
+| 组 | 累计输入 | 缓存读取 | 未命中输入 | 命中率 | 累计用时 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 已折叠，组内 warm | 90,879 | 40,000 | 50,879 | 44.0% | 8.83–8.84 s |
+| 已折叠，每次 cold | 90,879 | 0 | 90,879 | 0% | 15.01–15.12 s |
+| 保留原工具组，组内 warm | 136,680 | 92,800 | 43,880 | 67.9% | 8.56–8.66 s |
+
+90,879 是 R4/V2 固定投影的 10 次请求输入累计。[推理档案](#/doc/archive-local-vllm)的 90,871 来自 R4/1/C 的第 2–11 个实际请求重放，是每条重放序列总输入。两者使用不同对照设计，不能合成同一观测。
 
 折叠省了 45,801 个输入 Token，但少命中 52,800 个缓存 Token，未命中净增 6,999。未命中输入的单价更高，于是总输入变少、耗时反而略长。
 
@@ -216,6 +223,7 @@ R4 首对的总 Token 是 1,089,727 → 369,290，完工时间 68.0 → 66.4 秒
 
 - `runtimes/pi/packages/server/src/orchestration/context-folding/folding-state.ts`（Step、边界、卡片）、`restore-history.ts`（回读与交付确认）、`fold-protocol.ts`（V1/V2 文本与解析）。
 - `context-handoff.ts`（交接生成与五层校验）、`router-task-context.ts`（投影与预算降级）、`runtime/pi-runtime-adapter.ts`（协议注入）。
-- `specs/005-context-management/evidence/context-management-final-review.md`、`context-management-performance-review.md`、`refold-protocol-version-review.md`、`refold-v12-runs.json`。性能与版本验收归档于 `19895d5`；整理时未重新执行真模型负载。
+- B 机 `Debussy @ 0ba4d5c` 包含 `19895d5` 的实验归档。预算实现见 `runtime/compaction-drive.ts` 和 `context-folding/recovery-content.ts`。
+- `specs/005-context-management/evidence/context-management-final-review.md`、`context-management-performance-review.md`、`refold-protocol-version-review.md`、`refold-v12-runs.json`。逐 Operation 统计见同目录 `performance/operations.csv`。性能与版本验收归档于 `19895d5`；整理时未重新执行真模型负载。
 - 正文中的案例编号已脱敏（示例形式：`S**`），不对应真实工单或站点；原始取值只保留在源仓库记录中。
 - 通用机制见[上下文压缩](#/doc/ctx-compaction)与[KV Cache 与 Prefix Cache](#/doc/cache)；引擎侧参数见[本地推理档案](#/doc/archive-local-vllm)。

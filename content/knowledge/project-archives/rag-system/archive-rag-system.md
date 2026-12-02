@@ -14,13 +14,13 @@
 
 ## 全景：写路径与读路径
 
-![文档经解析、变换、分块与父子分组后暂存，持锁发布时依次切换五处存储；查询先做集合授权，再混合召回并按 RRF 融合，最后受预算裁剪](/media/archive-rag-architecture.svg)
+![文档经解析、分块、变换与向量化后暂存，持锁发布依次切换五处存储；查询先做集合授权，再混合召回并按 RRF 融合，最后受预算裁剪](/media/archive-rag-architecture.svg)
 
 | 层 | 组件 | 职责 |
 | --- | --- | --- |
 | 接入 | Web 控制台、Web API、CLI、Connector | 上传、替换、任务与元数据、增量同步 |
 | 解析 | `document_parser` 工厂 + DocReader gRPC | 按格式路由，返回结构化文本与来源 |
-| 加工 | 变换、递归分块、表格保护、父子分组 | 生成可检索子段与不可直接召回的父段 |
+| 加工 | 递归分块、表格保护、变换和父子分组 | 生成可检索子段与不可直接召回的父段 |
 | 索引 | Chroma、BM25、SQLite、父段 sidecar、原文件 | 五处存储，各有独立职责 |
 | 查询 | 检索服务、融合、可选重排、预算裁剪 | 候选 → 有限证据 |
 | 对外 | MCP 只读工具、Web API | 版本化契约、集合授权 |
@@ -28,6 +28,8 @@
 写路径的关键词是“先准备、后发布”：解析、分块、向量化都在 staging 完成，不碰在线索引；发布在一个写锁内切换五处存储。读路径的关键词是“先授权、后检索”：集合白名单在构造 embedding、向量库、BM25、reranker 之前就校验。
 
 ## 解析：格式路由与 DocReader 契约
+
+下列实现口径以 A 机归档为主。B 机 Mimir 提交 `1cb5122` 可核对解析迁移、检索骨架与 MCP v1 契约。它不含 A 机 `4056dd3`，父子分块、文档替换及 Connector 的后续实现以历史证据为限。
 
 `build_document_parser` 支持三种后端：`docreader`（默认）、`legacy`、`disabled`。默认路径启动时会 `probe()` 一次真实往返：等 channel ready、列引擎、确认 builtin 引擎可用且 11 种格式齐全（pdf、md、markdown、txt、csv、docx、xlsx、pptx、epub、xmind、html）。探测失败就抛 `EngineUnavailableError`，而不是等到第一个用户上传才报错。
 
@@ -37,9 +39,13 @@
 
 历史迁移材料里 `a80499a` 之后 legacy DOC 可用 LibreOffice 与 antiword 回退，但这个结论不能外推到旧 XLS/PPT：那是不同的加载器和不同的失败模式。
 
+迁移以 WeKnora 固定版本的 DocReader 为参考。来源矩阵区分原样迁移、裁剪和重写。上游的多栏布局与阅读顺序算法保留，PDF 页字符提取、页型分类和扫描渲染接入 PyMuPDF，解析接口仍由本项目适配现有摄取链。上游支持的格式范围不能直接列为本项目的交付清单。
+
 ### 解析质量怎么验
 
 2026-09-09 与 09-10 用 7 个合成 PDF/Markdown 小样本对比迁移前后：扫描页字符数增 21，跨页表字符数不变、行数减 36。两组都用普通递归对照，每个样本少于 1,024 字符且只有一个块。
+
+迁移整改补齐了容器入口、启动探活、真实镜像内 PDF gRPC 冒烟、指标生成和格式白名单。留存样本覆盖单双栏、带框或无框表、跨页表与扫描件。这里引用仓库中的归档对照，未重测。
 
 这个实验只能衡量“解析形态变化”，不能衡量真实表格准确率、长文分块或最终召回。验收文档解析应该按页码、单元格、阅读顺序逐项回对，通用方法见[PDF 入库与证据](#/doc/rag-document-ingest-lifecycle)。
 
@@ -88,7 +94,7 @@ sparse = sparse_retriever.retrieve(query, fetch_k)   # 不接收 filters
 
 这里有一处**配置与实现的偏差**，容易被面试追问：`config/settings.yaml` 写着 `top_k_dense=20`、`top_k_sparse=20`、`top_k_final=10`，但这三个值只被 dashboard 读取，不参与真实检索。真实候选数是 `top_k × 2`，融合后再截 `top_k`。默认 `top_k=10`（MCP `SearchRequest`）或 5（部分内部调用）时，实际取的是 20 或 10 条候选。
 
-偏差本身不是 bug，但它意味着“改配置调召回”这个直觉不成立。要么改 `retrieval_multiplier` 与调用方 `top_k`，要么把配置接进实现——两者必须选一个，否则运维会以为调了参。
+B 机 `1cb5122` 的 `HybridSearch` 同样按运行时 `top_k × retrieval_multiplier` 取候选。普通路径先调用 Dense，再用规则处理得到的关键词调用 Sparse，两路串行且各自记录耗时。两路非空时做 RRF，单路有结果时直通，之后复核显式元数据过滤并截断。更改 dashboard 展示的 20/20/10 不会改变该调用链。下文的稠密阈值与重排细节来自 A 机后续归档。
 
 ### RRF 融合
 
@@ -142,7 +148,7 @@ if dense_min_similarity is not None:
 
 实际注册表是 10 个注册函数，其中 `data_sources` 一个函数注册 3 个工具（`list_data_sources`、`get_sync_status`、`list_sync_failures`），合计 12 个；发布报告里也写“MCP inventory（12 tools）”。**文档没有同步**。
 
-这不是致命问题，但影响两类读者：客户端按文档做能力发现，会漏掉数据源/同步状态；审计按“9 只”核对，会对不上 12。正确说法是“9 只只读检索工具 + 3 只数据源与同步只读工具”，而不是含糊地说“九个工具”。
+9 与 12 是 A 机后续版本文档与实际注册之间的差异。B 机 `1cb5122` 处在 Task 02 的冻结契约，`readonly_v1_inventory.json` 与默认注册代码均列出 5 个工具，无数据源三项。客户端应以同一版本的 `tools/list` 和能力声明为准。
 
 ### 鉴权与集合授权
 
@@ -179,13 +185,11 @@ if dense_min_similarity is not None:
 
 ## 文档更新：准备与发布分开
 
-![新版本准备期间旧版照常可读；发布持锁切换多存储，失败按旧快照补偿](/media/archive-rag-replacement.svg)
-
 同一来源更新保留 canonical source path 与文档身份。HTTP 更新不覆写任意 CLI 导入位置；请求受理后先取原文档视图与任务标识。
 
 **准备阶段**（不写在线索引）：解析 → 分块 → 变换 → 向量化 → 父段写 staging。空片段或未完成向量化的新版不得发布；准备失败就 `delete_staging`。
 
-**发布阶段**在一个 collection 级的 `RLock` 内执行（读路径也取同一把锁，所以是“写时阻塞读、读时阻塞写”的单进程互斥）：
+**发布阶段**在 A 机归档中使用 collection 级进程内 `RLock`，保护同一集合的写入。B 机 `bm25_write_lock` 明确用于串行化写者的 load → mutate → atomic save → cache invalidate，查询入口按集合选取检索器，没有看到查询共用该写锁。A 机后续替换实现未在 B 机找到，不能据此宣称写入期间阻塞全部读：
 
 1. 校验旧记录存在且 `file_hash` 等于预期哈希，否则视为“已变更或已删除”。
 2. 检查新哈希没有被别的 path 占用，新片段 ID 不与别的文档冲突。
@@ -198,15 +202,17 @@ if dense_min_similarity is not None:
 
 任一步抛错，按固定顺序补偿：删新向量 → 回写旧向量 → 恢复 BM25 → 还原文件 → 恢复父段版本。补偿本身失败会抛 `RuntimeError("…restoration needs attention")`，让故障可见，而不是假装成功。
 
-这套机制的边界很明确：它依赖**单进程部署**。进程被强杀、两个进程同时写同一 collection、或存储持续损坏，内存里的补偿逻辑都救不了。跨文档冲突靠哈希与 path 校验，不靠数据库唯一约束。
+这套机制的边界很明确：它依赖**单进程部署**。这些异常补偿路径不构成跨存储 ACID。要覆盖强杀或重启期间的半发布，还需要发布日志或启动对账，归档没有证实这些能力已经交付。进程被强杀、两个进程同时写同一 collection、或存储持续损坏，内存里的补偿逻辑都救不了。跨文档冲突靠哈希与 path 校验，不靠数据库唯一约束。
 
 针对性测试覆盖了准备期旧版可查、删除后不可复活、跨文档不覆盖、BM25 热缓存失效、真实 Chroma 快照恢复、各发布步骤注入异常，以及前端失败重试。
 
 ### Connector 同步与替换如何配合
 
-增量同步从 checkpoint 枚举、抓取、交给摄取写入，按新增、更新、删除、冲突记账。遍历中核对 Worker 租约，跑完按已知 checkpoint revision 更新；异常会结束为失败记录，不能把失败前的数据宣告成整批成功。旧版本在此期间继续可查，人工冲突单列。
+A 机归档把增量同步分为两条受控进度：Worker 在遍历和抓取时核对租约，写入交给摄取路径，新增、更新、删除和人工冲突分别记账。批次完成后以已知 checkpoint revision 更新游标。异常记为失败，已产生的部分写入不能据此算成整批成功，也不能据此推断已整批回滚。旧版在准备期间仍可查询。
 
-运维手册要求备份 SQLite 与原始文件、演练重启与暂停。同步能力由源码与历史 Gate 证明，**外部数据源已生产自动运行尚无记录**。
+B 机保留 Task 08 计划，明确提出持久租约、心跳、重启回收过期租约及 Connector 的 list/fetch/revision/checkpoint 契约。当前提交未包含 A 机归档指向的 Connector 实现。租约粒度、TTL、续租及接管条件，部分写入重演或回退语义，以及失败台账字段待回 A 机按实际代码核实。
+
+运维手册要求备份 SQLite 与原始文件、演练重启与暂停。A 机历史 Gate 只能证明记录中的验证范围。外部数据源已生产自动运行仍无记录。
 
 ## 两种回归：排名快照与运行契约
 
@@ -216,7 +222,7 @@ if dense_min_similarity is not None:
 
 容差分两级：CI 档 `metric_tolerance=0`、`rank_slack=0`、结果集严格相等；release 档放宽到 0.05 / 2。基线级另有 Dense 1 位 / 0.02、Sparse 与 Hybrid 严格、no-answer 允许 1 条误召回。
 
-已知问题被如实记录：Dense 与 Hybrid 在该例有无答案误召回，Sparse 为空；默认无重排模型，所以 “Hybrid + Rerank” 快照实际是 `skipped/degraded`。把降级结果当正常基线，是这类回归最容易犯的错。
+已知问题被如实记录：Dense 与 Hybrid 在该例有无答案误召回，Sparse 为空；默认无重排模型，所以 “Hybrid + Rerank” 快照实际是 `skipped/degraded`。这套确定性假向量基线验证排名与降级契约，无法作为业务检索精度。若后续做真实验收，应固定同一查询集、真实模型版本、门槛和排序口径，另录 P95。
 
 ### 运行契约
 
@@ -235,7 +241,7 @@ if dense_min_similarity is not None:
 
 ## 资料定位
 
-- 仓库：`SKDY-RAG-SERVER @ 4056dd3`、`config/settings.yaml`、`TEAM_RESPONSIBILITIES.md`。
+- 历史基线：`SKDY-RAG-SERVER @ 4056dd3`。B 机交叉核对：`Mimir @ 1cb5122` 的 `config/settings.yaml`、`TEAM_RESPONSIBILITIES.md`、`src/application/services/query_service.py`、`tests/fixtures/mcp_contract/readonly_v1_inventory.json` 和 Task 08 计划。
 - 解析：`src/document_parser/factory.py`、`grpc_transport.py`、`client.py`、`loader_factory.py`；`services/docreader/docreader/parser/`；`docs/implementation-status/document-parser-migration.md`、`docs/baselines/document-parsing/`。
 - 分块：`src/ingestion/chunking/parent_child.py`、`table_protection.py`、`document_chunker.py`、`recursive_splitter.py`。
 - 检索：`src/core/query_engine/hybrid_search.py`、`fusion.py`、`reranker.py`、`src/application/services/search_service.py`、`contracts/search.py`。

@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-labelledby="t d">
   <title id="t">Operation 的状态、令牌与异常收尾</title>
   <desc id="d">Operation 从排队到运行需要领取事务写入租约和单调令牌，每条回写先锁 Task 行再校验令牌与 Worker 身份；失败取消排队项，取消中止运行并保留收尾状态，失联 Worker 必须凭进程退出证据清理。</desc>
   <style>
     svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41;--green-bg:#e2ecdf}
     @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa;--green-bg:#2c3a2e}}
-    text{font:16px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+    text{font:16px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:#24211d;fill:var(--ink,#24211d)}
     .title{font-size:25px;font-weight:700}
-    .box{fill:var(--tint);stroke:var(--rule);stroke-width:2}
-    .box-b{fill:var(--blue-bg);stroke:var(--blue);stroke-width:2}
-    .box-g{fill:var(--green-bg);stroke:var(--green);stroke-width:2}
-    .box-r{fill:var(--red-bg);stroke:var(--red);stroke-width:2}
-    .label{font-weight:650}.big{font-size:18px}.blue{fill:var(--blue)}.green{fill:var(--green)}.red{fill:var(--red)}
-    .note{font-size:15px;fill:var(--muted)}
-    .flow{fill:none;stroke:var(--blue);stroke-width:2.4;marker-end:url(#a)}
-    .bad{fill:none;stroke:var(--red);stroke-width:2.4;marker-end:url(#r)}
-    .good{fill:none;stroke:var(--green);stroke-width:2.4;marker-end:url(#g)}
+    .box{fill:#eee5d8;fill:var(--tint,#eee5d8);stroke:#b9ada0;stroke:var(--rule,#b9ada0);stroke-width:2}
+    .box-b{fill:#dfeef4;fill:var(--blue-bg,#dfeef4);stroke:#216483;stroke:var(--blue,#216483);stroke-width:2}
+    .box-g{fill:#e2ecdf;fill:var(--green-bg,#e2ecdf);stroke:#315f41;stroke:var(--green,#315f41);stroke-width:2}
+    .box-r{fill:#f4e1dc;fill:var(--red-bg,#f4e1dc);stroke:#96382c;stroke:var(--red,#96382c);stroke-width:2}
+    .label{font-weight:650}.big{font-size:18px}.blue{fill:#216483;fill:var(--blue,#216483)}.green{fill:#315f41;fill:var(--green,#315f41)}.red{fill:#96382c;fill:var(--red,#96382c)}
+    .note{font-size:15px;fill:#57514a;fill:var(--muted,#57514a)}
+    .flow{fill:none;stroke:#216483;stroke:var(--blue,#216483);stroke-width:2.4;marker-end:url(#a)}
+    .bad{fill:none;stroke:#96382c;stroke:var(--red,#96382c);stroke-width:2.4;marker-end:url(#r)}
+    .good{fill:none;stroke:#315f41;stroke:var(--green,#315f41);stroke-width:2.4;marker-end:url(#g)}
   </style>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--blue)"/></marker>
-    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--red)"/></marker>
-    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--green)"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#216483" style="fill:var(--blue,#216483)"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#96382c" style="fill:var(--red,#96382c)"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#315f41" style="fill:var(--green,#315f41)"/></marker>
   </defs>
-  <rect x="1" y="1" width="1038" height="618" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <rect x="1" y="1" width="1038" height="618" rx="16" fill="#fbf8f1" stroke="#b9ada0" style="fill:var(--paper,#fbf8f1);stroke:var(--rule,#b9ada0)"/>
   <text class="title" x="32" y="44">同一 Task 只有一个有效写入者</text>
   <text class="note" x="34" y="72">令牌在每次领取时加一；所有回写先锁 Task 行，再比对令牌、占用标记、Worker 与租约</text>
 
@@ -68,7 +68,7 @@
   <text class="note" x="532" y="458">取消：持久状态立即改变，Abort 传到运行时并禁止追加</text>
   <text class="note" x="532" y="480">外部已发生的动作要另行核对与补偿，令牌无法回滚它们</text>
 
-  <path class="flow" d="M122 220v16"/>
+  <path class="flow" d="M122 190v46"/>
   <path class="flow" d="M336 366v20"/>
 
   <rect class="box-g" x="34" y="522" width="972" height="72" rx="9"/>

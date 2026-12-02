@@ -30,13 +30,24 @@
 3. 解析当前 Key 的有效能力，生成不可变快照（模型、工具 Schema、Skill、上下文协议版本），写入 hash。
 4. 追加 `task.created`、`user.message` 事件，写 `router_operations` 的 `queued` 行，密封凭据。
 5. 事务提交后立即返回 201，带 `task_id`、`operation_id`、序号和 `duplicate` 标记。
-6. Dispatcher 每 250 ms 轮询一次，在一个事务里选中 Task、取队头 Operation、写占用与租约。
+6. Dispatcher 每 250 ms 轮询一次（Debussy `router-runtime.ts`），在一个事务里选中 Task、取队头 Operation、写占用与租约。
 7. Worker 读取已提交历史与冻结配置，打开 Pi 会话，会话 ID 就是 `operation_id`。
 8. 模型发起工具调用，MCP 客户端注入该 Server 的凭据，结果经过大小与敏感值检查后回填。
 9. 每轮进度、工具调用、工具结果、用量写回数据库；写入前都要重新校验令牌。
 10. 终态写入结果或错误码，释放占用，删除该 Operation 的凭据。
 11. 若协议启用 Handoff，同一事务里再写一份交接事件，供下一轮投影。
-12. 调用方用 `GET /tasks/{id}` 或 `GET /tasks/{id}/events?after=游标` 取结果，游标可续读。
+12. 调用方用下表的查询入口取结果，公开事件可用 `?after=游标` 续读。
+
+| 操作 | Router 公共路由 |
+| --- | --- |
+| 创建 | `POST /api/aaas/v1/tasks` |
+| 追加 | `POST /api/aaas/v1/tasks/{task_id}/inputs` |
+| 查 Task | `GET /api/aaas/v1/tasks/{task_id}` |
+| 查 Operation | `GET /api/aaas/v1/operations/{operation_id}` |
+| 查事件 | `GET /api/aaas/v1/tasks/{task_id}/events` |
+| 取消 | `POST /api/aaas/v1/tasks/{task_id}/cancel` |
+
+另有列表、详情两条 MCP 发现入口 `GET /api/aaas/v1/mcp-servers` 和 `GET /api/aaas/v1/mcp-servers/{server_id}`。
 
 为什么要把一次调用拆成两层？因为模型跑一轮可能要几十秒到两分钟，中间有多次模型调用和几十次工具调用。同步 HTTP 一旦断连，调用方拿不到结果，服务端也不知道该不该继续；重试又会重复执行工具。拆成 Task 与 Operation 之后，受理是一次短事务，执行是异步的，查询靠稳定递增的事件游标。
 
@@ -60,6 +71,20 @@
 
 管理侧改配置只影响后续受理。已受理的 Operation 保留原快照与原 hash，这一点在上下文协议从 V1 迁到 V2 时同样成立，详见[上下文专篇](#/doc/archive-satellite-context)。
 
+### Pi 怎样从首包走到终稿
+
+B 机 `Debussy @ 0ba4d5c` 的 Pi Agent 循环先转换上下文及模型消息，再把系统提示、消息和工具定义送给 Provider。工具定义包含名称、描述及参数 Schema，MCP 工具注册来自本次授权快照。一个助手消息可以发出多个工具调用。若配置串行或其中有工具要求串行，批次按序执行，否则进入并行分支。完成后逐个用原 `toolCallId` 回填 `toolResult`，常规工具执行错误以 `isError` 回喂。若模型因输出达长度上限被截断，相关工具调用只回填错误，不执行不完整参数。
+
+```text
+为本次 Operation 装载冻结配置与可用工具
+流式请求模型，接收一条 assistant 消息
+    模型报错或中止 → 结束并记录错误
+    有可执行工具调用 → 验参、授权、执行、按调用 ID 回填，再进入下一轮
+    无后续工具或排队引导／追加消息 → 结束 Pi 循环，由 Router 确认终态
+```
+
+限额由不同层负责：模型输出限额控制生成，Router 在首包按工作上下文预算检查，另有 Operation 截止时间与中止信号。B 机 Router 构建 RuntimeSpec 时填入 `maxTurns=100`，但已核查的 Pi 循环没有直接用该字段累计调用，不能宣称线上硬限制为 100 次模型调用。Router 代码中的 30 秒租约与 120 秒执行预算是源码常量，实际截止时间还与凭据窗口取较早者。
+
 ### 幂等键为什么要和正文绑定
 
 幂等记录的作用域分两种：创建任务用 `(key_id, task.create)`，追加输入用 `(key_id, operation.input, task_id)`。受理时对归一化后的正文做摘要，同一作用域下同键同摘要返回原 `task_id` 与 `operation_id`，`duplicate: true`；同键不同摘要返回 409 `IDEMPOTENCY_CONFLICT`。
@@ -68,13 +93,15 @@
 
 ### 凭据的三层边界
 
-凭据不是“解密后交给模型”，而是按 Operation 密封、按维度取用、按到期删除：
+凭据按 Operation 密封、按维度取用、按到期删除。B 机已提交源码的 `WorkCredentialBox` 使用 32 字节主密钥、随机 12 字节 nonce 和 AES-256-GCM，作用域作为附加认证数据，主密钥不进 RuntimeSpec 或模型历史。Router 业务 API Key 更换与密文主密钥轮换是不同机制，现有证据未证实主密钥在线轮换或旧密文自动重封。
 
 - 密文的作用域是 `tenant:operation:dimension`，维度要么是某个 Server 的连接凭据，要么是某个工具的参数凭据。另一个 Operation 即使拿到密文行也打不开。
 - 取用时先查 `expires_at`，缺省视为已过期（fail-closed）；过期直接 `CREDENTIAL_EXPIRED`，不做“先跑完再说”。
 - 释放占用时删除该 Operation 的凭据；排队项被取消时也一并清理。
 
 业务参数凭据由平台按绑定规则注入，模型只看到工具契约。这也是为什么“模型能调工具”和“模型知道密钥”必须分开：前者是能力，后者是泄露面。
+
+在 B 机已提交的 MCP 客户端中，冻结 Server Revision 与认证要求决定实际工具连接。SDK 使用 Streamable HTTP，连接凭据在传输层以该 Server 适用的认证头注入，工具参数凭据由运行时按冻结绑定补入。授权或凭据在调用边界复检。连接、握手、认证和结果拦截故障走运行时边界，MCP 成功响应里的 `isError` 则表示工具自身失败，可在检查后回喂，不能用 HTTP 状态替代业务成功判断。
 
 ## 调度与并发：谁有权开始，谁有权结束
 
@@ -105,7 +132,7 @@ limit 1 for update skip locked;
 
 ### 取消、失败与失联是三条不同的路径
 
-- **取消**：`POST /tasks/{id}/cancel` 先锁 Task，写 `canceled_at`，把排队项批量置为 `canceled`，再向运行中的控制器发 Abort。返回 `cleanup_pending` 表示还有占用没释放。已取消的任务禁止再追加输入（409 `TASK_CANCELED`），重复取消保留原时间。
+- **取消**：`POST /api/aaas/v1/tasks/{task_id}/cancel` 先锁 Task，写 `canceled_at`，把排队项批量置为 `canceled`，再向运行中的控制器发 Abort。返回 `cleanup_pending` 表示还有占用没释放。已取消的任务禁止再追加输入（409 `TASK_CANCELED`），重复取消保留原时间。
 - **失败**：Operation 失败会连带取消该 Task 的排队项，避免后续输入在错误前提上继续跑；这是产品选择，不是数据库约束。
 - **失联**：租约到期后，清理路径要求“进程确实已退出”的证据才释放占用，否则返回 `INSUFFICIENT_EXIT_EVIDENCE`。宁可让任务停在那里等人工，也不让两个 Worker 同时认为自己拥有它。
 
@@ -113,7 +140,7 @@ limit 1 for update skip locked;
 
 ## 工具取证：把“查到”与“证明”分开
 
-取证通常分四步：定位工单和外部对象；用元数据把外部标识绑定到内部网元与指标；取事件窗趋势和同期告警；查关联工单、依赖和处置知识。不同步骤用的工具不同，返回的证据强度也不同。
+取证通常分五步：定位对象、绑定指标、核验事件窗口、检查影响及关联、查找相似案例。不同步骤用的工具不同，返回的证据强度也不同。
 
 | 步骤 | 典型工具 | 能支持什么结论 | 常见缺口 |
 | --- | --- | --- | --- |
@@ -123,13 +150,13 @@ limit 1 for update skip locked;
 | 影响与关联 | CMDB 影响、同期告警、卫星/地球站档案 | 依赖关系、同源告警 | 缺登记时无法断言影响 |
 | 相似案例 | 已解决工单、处置知识 | 可核实的假设 | 历史处置成功不能反推本次原因 |
 
-以 Consul 健康告警为例：`m*_consul_up` 从 1 降到 0 又回到 1，事件窗口内 11 个样本，告警持续约 11 分钟，工单后续自动关闭。系统查了趋势、CMDB 依赖和关联工单，能确认“监控状态确实变化过、工单被关闭”，但不能区分进程退出、资源不足还是网络问题——缺进程日志。报告于是把三件事分开写：观察到什么、可能是什么、还缺什么证据。
+以 Consul 健康告警为例：`m*_consul_up` 从 1 降到 0 又回到 1，事件窗口内观测到 11 个样本。告警持续约 11 分钟，工单后续自动关闭。样本数与持续时间分别来自历史记录。系统查了趋势、CMDB 依赖和关联工单，能确认“监控状态确实变化过、工单被关闭”，但缺少进程日志，无法区分进程退出、资源不足或网络问题。CMDB 关系可提供影响核对线索，无法单凭依赖关系断定下游已中断。报告于是把三件事分开写：观察到什么、可能是什么、还缺什么证据。
 
 ### 工具成功不等于有证据
 
 MCP 返回 200 只说明服务端处理了请求。返回体可能是空列表，也可能有记录但字段缺失。真实样本里出现过几种典型情况：
 
-- 查询历史工单返回 8 条（3 条 OPEN、5 条 CLOSED），但同星飞轮告警只能作为线索，关联性需要额外证据。
+- 查询历史工单返回 8 条（3 条 OPEN、5 条 CLOSED），同一卫星上的部件告警提供了排查线索，事件间的关联仍需额外证据。
 - 指标查询成功，但平台没有返回参数单位与有效区间，`TM***** ≈ 1.915` 无法直接判读。
 - 工单描述的是事件期回传成功率 1.86%，查询时 `backwardRate` 已是 1.0；两个时点的状态必须分开陈述。
 
@@ -137,7 +164,7 @@ MCP 返回 200 只说明服务端处理了请求。返回体可能是空列表�
 
 ### 一次被拦截的查询
 
-有一条 Router 任务查询 `critical` 告警、单页 50 条，结果检查返回 `MCP_RESULT_BLOCKED`，随后的模型调用被中止。拦截发生在结果进入上下文之前，属于“不可检查或超限就不交付”的失败关闭策略：上限是 256 KiB，同时扫描本次 Operation 的已知敏感值。这样做的代价是任务失败，收益是不会把超长或含密的结果送进模型与历史。
+有一条 Router 任务查询 `critical` 告警、单页 50 条，结果检查返回 `MCP_RESULT_BLOCKED`，随后的模型调用被中止。归档以 Task → Operation → LLM Call 与 MCP 审计定位断点。拦截发生在结果进入上下文之前，属于“不可检查或超限就不交付”的失败关闭策略，也会扫描本次 Operation 的已知敏感值。历史案例中的 256 KiB 不作为当前源码默认上限。B 机提交中 Router 的工具结果策略为 64 KiB，原案例的实际生效配置待回源。这样做的代价是任务失败，收益是不会把超长或含密的结果送进模型与历史。
 
 同一条链路上还能看到另一种边界：某次 S** 追问显式传了 `mcp_servers: []`，于是模型没有查历史工单的能力，只能基于已有信息作答；另一条启用 MCP 的任务则查到了记录。**能力是每次受理时冻结的，追问不自动继承上一轮的工具。**
 
@@ -157,7 +184,7 @@ Router 除了远端 MCP，还有受限的本地执行路径。它不是在宿主
 
 运行根由部署方用固定版本清单准备：Python 由系统包提供，Node 复制指定二进制，六个核心依赖用 `==` 固定版本装进共享目录，Pillow 保持 dpkg 版本。模型看到的工具描述里写明“运行时只读、不要 pip/npm 安装、无网络”，缺库就改用标准库或说明无法完成。
 
-2026-11-19 的隔离验收用了真实 Router、PostgreSQL、Pi 和 Bubblewrap：两个 Bash 执行重叠 164 ms，一个被取消、一个成功；两套 bwrap 的 PID 与网络命名空间 inode 不同，互相看不到对方文件，写入共享运行根失败。另有两次本机 Qwen 自主选择 Bash，分别运行 Python 与 Node，留下 `77`、`87` 的结果文件。这组证据支持“指定环境内的隔离执行与结果记录”，不支持“每个业务 Key 都授权 Bash”，也不代表远端 MCP 受本地文件沙箱约束。
+2026-11-19 的隔离验收用了真实 Router、PostgreSQL、Pi 和 Bubblewrap：两个 Bash 执行重叠 164 ms，一个被取消、一个成功；两套 bwrap 的 PID 与网络命名空间 inode 不同，互相看不到对方文件，写入共享运行根失败。另有两次本机 Qwen 自主选择 Bash，分别运行 Python 解析并求和与 Node 算式，输出数值 `77`、`87`，并写入各自的工作区文件；这两个数只用于检验脚本结果。这组证据支持“指定环境内的隔离执行与结果记录”，不支持“每个业务 Key 都授权 Bash”，也不代表远端 MCP 受本地文件沙箱约束。
 
 ## 验收记录分别支持哪些结论
 
@@ -166,14 +193,16 @@ Router 除了远端 MCP，还有受限的本地执行路径。它不是在宿主
 | 11-24 局域网交接 | 创建 201、追加 202；模型两轮完成；事件游标续读，非法游标 400；重复取消保留原时间，取消后追加 409；缺认证 401；幂等重放保留 ID；成功轮次可查 Usage | 部署主机经 LAN 代理，监控平台真实调用节点尚无同链路验收 |
 | Worker 退出隔离脚手架 | 正常退出、强退、失联、连接级故障与身份观测均有记录 | 空隔离库，不涉及在途 Operation 收尾 |
 | 截至 11-26 的开发库筛选 | 旧 Integration 3 条业务告警有报告；旧 AaaS 11 条带工单 Run 中 9 条有报告且 MCP 成功；Router 16 个 Task、19 个 Operation，18 完成、1 失败；14 个调用 MCP，88 次调用中 87 成功 | 排除聊天、测试、调试、评测、重放及部分关联缺失的旧批次 |
+| 11-19 隔离沙箱与本地真模型验收 | 两次 Bash 执行重叠 164 ms，取消与成功均有记录，PID/网络命名空间不同。模型自行选择 Bash 的两次请求有可核对输出 | 指定 Router、PostgreSQL、Pi 与 Bubblewrap 环境，证明授权与隔离边界 |
 
-三组证据的分辨率不同。第一组证明接口契约和生命周期；第二组证明并发与清理逻辑；第三组只说明“可辨认样本里发生了什么”，既不是随机生产抽样，也不是研判准确率。要把“减少了多少人工处理时间”写成结论，还需要业务方的调用记录、人工复核结果和有口径的长期评估。
+四组证据分别覆盖接入契约、退出清理、开发库历史样本和隔离工具执行。开发库筛选既非随机生产抽样，也不能作为研判准确率。要把“减少了多少人工处理时间”写成结论，还需要业务方的调用记录、人工复核结果和有口径的长期评估。
 
 ## 资料定位
 
+- B 机 `Debussy @ 0ba4d5c`，含 `490de32` 和 `19895d5`，不含 A 机 `9ad39c8`。上文新增机制以已提交源码为准。工作区未提交的 Provider、能力及协议改动不作为部署证据。
 - `skdy-agent-acceptance`：`9ad39c8`、`490de32`、`ae8f6b6`、`19895d5`；`docs/project/operations-diagnostics.md`。
-- Router：`runtimes/pi/packages/server/src/orchestration/router-runtime.ts`（受理、领取、令牌、取消、清理），`router-operation-execution.ts`（一次执行归属），`router-operation-credentials.ts`（凭据与 MCP 边界），`router-task-context.ts`（跨轮投影）。公开契约在 `specs/002-router-v1/`。
+- Router：`runtimes/pi/packages/server/src/orchestration/router-runtime.ts`（受理、领取、令牌、取消、清理），`router-operation-execution.ts`（一次执行归属），`router-operation-credentials.ts`（凭据与 MCP 边界），`router-task-context.ts`（跨轮投影）。公开契约在 `specs/002-router-v1/`，六个主路由及发现入口见 `runtimes/pi/docs/router-api-integration-guide.md`。Pi 事件循环见 `runtimes/pi/packages/agent/src/agent-loop.ts`，MCP 注入与密封见 `publishing/mcp/{secure-client,runtime-tools}.ts` 和 `orchestration/credentials.ts`。
 - 沙箱：`runtime/sandbox.ts`、`docs/deployment/router-sandbox.md`、迁移 0037 与 `sandbox.execution` 统计。
 - 验收：`specs/002-router-v1/evidence/router-api-handoff-verification.md`、`evidence/worker-exit/README.md`。
-- 正文中的指标名、遥测点号与案例编号已脱敏（示例形式：`m*_consul_up`、`TM*****`、`S**`），不对应真实对象、工单或站点；原始取值只保留在源仓库记录中。
+- 正文中的指标名、遥测点号与案例编号已脱敏（示例形式：`m*_consul_up`、`TM*****`、`S**`）。同星告警已泛化部件类型。原始标识及部件描述保留在源记录中。
 - 若要确认生产上线范围、终态正确率或人工处理节省，仍需业务方调用记录和有口径的长期评估。通用异步服务化原理见[异步任务服务化](#/doc/agent-service-operations)。

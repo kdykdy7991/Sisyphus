@@ -152,6 +152,20 @@ for (const href of assets) {
   assert.equal(await realpath(asset).catch(() => ""), asset, "静态资源不存在或为符号链接 " + href);
   assert((await stat(asset)).isFile(), "静态资源不是文件 " + href);
 }
+async function findUnreferencedMedia(directory = "media") {
+  const unused = [];
+  for (const entry of await readdir("public/" + directory, { withFileTypes: true })) {
+    if (entry.name.startsWith(".")) continue;
+    const path = directory + "/" + entry.name;
+    if (entry.isDirectory()) unused.push(...await findUnreferencedMedia(path));
+    else if (!assets.has("/" + path)) unused.push("public/" + path);
+  }
+  return unused;
+}
+
+for (const path of (await findUnreferencedMedia()).sort())
+  console.warn("正式内容未引用的媒体资源：" + path);
+
 await checkSequences("tracks.json", "other");
 await checkSequences("projects.json");
 console.log("内容结构、专题、项目与引用校验通过，共 " + docs.size + " 条。");
