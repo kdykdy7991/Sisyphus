@@ -146,6 +146,10 @@
 }
 @media (max-width: 660px) {
   .r-head { padding-bottom: 8px; margin-bottom: 13px; }
+  .r-head h1, .r-next a, .reader-back span { overflow-wrap: anywhere; }
+  .r-record-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; overflow-wrap: anywhere; }
+  .r-next { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .r-next > span { display: none; }
   .r-prose { font-size: 16px; line-height: 1.9; }
   .r-prose h2 { font-size: 20px; margin-top: 30px; }
   .r-prose h2:first-child { margin-top: 0; }
