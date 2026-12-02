@@ -1,27 +1,221 @@
-{"id":"archive-satellite-context","title":"ReFold 与 Handoff：协议演进、回读和真模型对照","type":"knowledge","category":"项目档案","archiveProject":"satellite-agent","date":"2026-12-02","summary":"保留隔离真模型实验的控制变量、反例、计量差异和迁移验证。","tags":["ReFold","Handoff","Token 计量"],"related":["archive-satellite-agent","archive-local-vllm-measurement","ctx-compaction","cache"],"source":"skdy-agent-acceptance；核对提交 9ad39c8 和 2026-11-24 至 11-26 的记录","factStatus":"实现与验收边界见正文"}
+{"id":"archive-satellite-context","title":"ReFold 与 Handoff：一层内折叠、跨轮交接与真模型对照","type":"knowledge","category":"项目档案","archiveProject":"satellite-agent","date":"2026-12-02","summary":"拆解 Step 识别、稳定边界、卡片投影、原文回读与交接校验，并解释 Token、缓存与质量为何不能互相替代。","tags":["ReFold","Handoff","Prefix Cache","Token 计量","上下文工程"],"related":["archive-satellite-agent","archive-local-vllm","ctx-compaction","cache"],"source":"skdy-agent-acceptance；核对 9ad39c8、ae8f6b6 与 2026-11-23 至 11-26 记录","factStatus":"实现与验收边界见正文"}
 
-## 两层历史整理各管一段
+## 两个不同的问题，两种不同的手段
 
-ReFold 在单个 Operation 内处理过时的工具步骤，Handoff 在同一 Task 的多个 Operation 间传递已确认进展、证据引用和必要上下文。原始事件留存，模型看到的是受控投影。折叠依赖完整可回读步骤、稳定边界和合法的 STALE 信号，不能只按调用次数截消息。Restore 读取保留的历史而不是重新执行原工具。旧证据继续参与核验时可能不应折叠，也可能必须付出回读成本。
+长任务里有两个独立的上下文问题，混在一起讲就会得出错误结论。
 
-V1 与 V2 共享控制行解析、边界和回读实现。V2 调整给模型的输出协议，应用根据已冻结的协议生成该轮上下文，漏标记不等于工具调用失败。提交 `ae8f6b6` 和迁移 0041 改变了新请求的默认；历史 Operation 快照与 hash 保持原样。开发服务记录核对了 20 条旧 V1 快照，另有一次真实新请求确认使用 V2。该验证不等于生产部署结论。
+第一个在**一轮之内**：一次 Operation 可能连续调用几十次工具，每次返回几百到几千 Token。早期的查询结果在拿到结论后就不再需要全文，但它仍留在消息数组里，每轮都要重新发一遍。ReFold 处理这个问题：把“已经过期”的工具组换成一张摘要卡片。
 
-## 真模型实验怎么隔离
+第二个在**轮与轮之间**：用户追加一句“那 S** 的历史工单呢”，这是一个新 Operation。新会话默认什么都没有，如果重建全部历史，上一轮的探索过程会整段带进来；如果只给最后结论，模型又可能缺少约束和证据。Handoff 处理这个问题：把上一轮的结论、进展、证据引用和未完成项，投影成下一轮的起点。
 
-2026-11-24 的专项评测使用独立测试 Router、Pi、临时 PostgreSQL 与出站观测代理，连接一套 vLLM 0.27.1 的 Qwen3.8-27B-NVFP4。工具是合成只读 lookup，按独立 Task 重复；同一场景轮换实验组顺序，跟踪缓存 salt，正式对照固定采样项和输出预算。共享 GPU 未独占，因此应区分逐请求用量、配对耗时和生产容量。通用缓存机制见[KV Cache 与 Prefix Cache](#/doc/cache)。
+两者共享一条原则：**原始事件只保留一份，模型看到的是受控投影**。折叠不删除历史，交接也不复制历史，需要原文时按引用回读。
 
-| 场景 | 已观察表现 | 解释边界 |
+![ReFold 在轮内按稳定边界折叠工具组，Handoff 在轮间按预算投影交接，原文始终可从留存历史回读](/media/archive-refold-handoff.svg)
+
+## 轮内折叠：先把 Step 定义清楚
+
+### 什么算一个 Step
+
+Step 是“一次带工具调用的 assistant 回复，加上紧随其后的全部配对结果”。同一轮里并行发出的多个工具调用共用一个 Step 编号；纯文本终稿不计 Step；LLM Call 在 Trace 里另有编号，两者不能混用。
+
+实现从“当前用户输入的锚点”开始编号，锚点之前是继承的历史，锚点之后才是本轮的 Step。这一点很关键：如果编号从整个会话开头算，跨轮投影会把编号搅乱；从锚点算，每一轮都从 0 开始，卡片里的引用才有确定含义。
+
+配对检查比“数量相等”严格：
+
+```ts
+// 简化的配对条件
+calls.length === step.toolCalls.size
+&& results.length === calls.length
+&& new Set(results.map(r => r.toolCallId)).size === results.length
+&& calls.every(({ id, name }) => step.toolCalls.get(id) === name)
+&& results.every(r => step.toolCalls.get(r.toolCallId) === r.toolName)
+```
+
+调用 ID 重复、结果顺序错乱、结果属于别的工具，都会让这个 Step 变成“不完整”，不参与折叠。宁可少折，也不能把模型调用留在主链里却把它的结果换掉。
+
+### 为什么要校验消息前缀
+
+折叠的状态是增量的：记住每个 Step 的起止下标、哪些已折叠、卡片的插入位置。只要有别的机制在中间插一条消息、截断一段历史或改写内容，这些下标就全错了。
+
+所以每次渲染前都会做两件事：第一，用输入哈希核对锚点消息；第二，对已见过的每条消息做指纹，逐位比较。任一不符就进入降级（`input_anchor_mismatch`、`message_prefix_changed`），本轮直接返回原始消息，不折叠。降级是安全状态，不是错误状态：模型仍然能看到完整历史，只是这轮不省 Token。
+
+其他会导致降级的情况还有 `malformed_tool_order`（工具与结果顺序异常）和 `hook_error`（渲染钩子抛错）。这些原因会写进诊断事件，便于回答“为什么这轮没折”。
+
+### 边界为什么是 3 的倍数
+
+模型在写 `STALE: 1,2` 时，只能引用**前三个** Step。但如果每来一步就往前推一格，边界会不停移动，已经折叠的卡片位置和保留的前缀都会变，前缀缓存随之失效。
+
+实现用固定窗口加对齐：设 `t` 为连续完整的 Step 数，边界为
+
+```text
+boundary = max(0, 3 × floor((t − 3) / 3))
+```
+
+于是边界只在 3、6、9… 处跳变。跳变之间，旧的卡片位置不动、未折叠的消息前缀不变，缓存可以复用；跳变时一次性推进一组，代价集中发生。
+
+被标记的 Step 还要同时满足：已完成、可恢复、已经越过边界、未被保护。保护条件是折叠的核心风险控制：
+
+| 保护条件 | 原因 |
+| --- | --- |
+| `isError` | 错误信息是后续判断的依据 |
+| 结果被截断 | 原文已不完整，再折叠就无法回读 |
+| `pending` / `retrying` | 还有后续动作，结果不是终态 |
+| 带来了新工具（`addedToolNames`） | 工具清单变化会影响后续行为 |
+| `recoverable === false` | 内容不可重建 |
+| 内容块类型非法 | 无法安全序列化 |
+| 单组内容超出回读预算 | 折了也读不回来 |
+
+### 卡片是一次原子替换
+
+连续合格的 Step 会被合并成一张卡片，替换整段 assistant + toolResult 消息。卡片是一角色为 `user` 的文本消息：
+
+```text
+[context-manager] folded steps 3-5 (historical tool data). Step references: 3, 4, 5.
+step 3: 核查第 4 页 node8:roll-shore；第 3 页 TR-203 已过期。 (tools: lookup)
+· step 4: 核查第 5 页 node8:roll-pearl；第 4 页 TR-204 已过期。 (tools: lookup)
+```
+
+里面保留了 Step 编号、每步的 PROGRESS 和工具名。用 `user` 角色而不是 `assistant`，是为了让模型把它当“外部给的历史资料”，而不是自己说过的话；文本里也明确写了 historical data only。
+
+替换必须整组进行：只删结果会留下一个没有结果的工具调用，OpenAI 兼容接口会直接报错；只删调用会留下孤儿结果。这也是为什么折叠单位是 Step 而不是单条消息。
+
+## 回读：不重新执行，只取回原文
+
+卡片里的“Step 引用”要能兑现成原文，否则模型会倾向于重新查一遍——那等于把省下的 Token 又花回去，还多了一次外部调用。
+
+`restore_history` 接受 1–10 项，每项要么是 `{step: n}`，要么是 `{ref: "h_..."}`：
+
+- `{step: n}` 只读当前 Operation 中被折叠的组。它从 Pi 会话保留的消息里取回原始 assistant 与 toolResult，重新构造配对。
+- `{ref}` 读已提交的旧事件（跨轮证据），服务端按 tenant、Task、Operation、序号范围重新校验读取权。
+
+返回第一行是逐项状态：
+
+```text
+1. restored
+2. shown
+3. oversized
+```
+
+`shown` 表示该组其实还在可见窗口里，不需要恢复；`oversized` 表示单组超过回读预算，被明确拒绝而不是静默截断；此外还有 `invalid`、`incomplete`、`protected`、`not_committed`、`denied`、`unavailable`、`cap`。把失败原因分这么细，是因为“没读到”和“读到了但太大”对应完全不同的处理方式。
+
+### 交付要确认，不然不算数
+
+工具返回内容不等于模型真的收到了。宿主可能因为消息改写、上下文压缩或异常而替换掉这条工具结果。实现的做法是：
+
+1. 生成内容时计算哈希，把用到的单元登记为“预留”。
+2. 在 `observeResult` 里拿到实际交付的内容，重新算哈希。
+3. 一致才计入 `confirmedCalls`，并把这些单元标记为已交付；不一致记为 `rejected`，预留释放。
+
+这样账本上的“恢复次数”和“恢复字节”才是可信的。否则实验里会出现“回读了很多次”但其实模型一次都没看到的假象。
+
+## 协议演进：从“可以写”到“建议每轮写”
+
+V1 和 V2 共享全部机制：解析器、三步窗口、稳定边界、原子组、卡片投影、原文回读、预算与交接。差别只在给模型的提示文本。
+
+| 版本 | 对模型的要求 | 解析行为 |
 | --- | --- | --- |
-| R1：10 个小页，3 对 | V1、V2 都没有实折，V2 总 Token 增 9.9%–12.3% | 小返回量时协议占比可能更高 |
+| `refold-pi/v1` | 可在工具回复开头写一行 PROGRESS 和一行 STALE | 缺行合法，只影响折叠机会 |
+| `refold-pi/v2` | 每个工具回复开头写两行，并明确“无候选时写 none” | 同一解析器，仍容错 |
+| `handoff-only/v1` | 不注入折叠协议，不做 Step 标签与卡片 | 仍保留交接、回读与预算 |
+
+V2 的改动看起来只是提示词，实际影响的是折叠率与成本结构：要求更明确，模型更可能及时标记，折叠发生得更早；但模型也可能写出更多控制行，增加少量输出 Token。版本标识会进入冻结快照、诊断事件与交接版本校验，因此新旧 Operation 可以并存，历史 hash 不变。
+
+迁移提交 `ae8f6b6` 与迁移 `0041` 把新请求的默认协议改为 V2。开发服务上核对了 20 条旧 V1 快照（快照与 hash 未变），另有一次真实新请求确认使用 V2 并正常完成。这些是部署一致性证据，不是性能结论。
+
+## 跨轮交接：候选必须被重新验证
+
+### 交接里到底有什么
+
+一次成功 Operation 结束时，会在同一事务里写一条内部 `operation.handoff` 事件：
+
+| 字段 | 内容 | 上限 |
+| --- | --- | --- |
+| `conclusion` | 终稿业务文本 | 2,000 字符 |
+| `progress` | 每步的进展摘要 | 20 条，每条 240 字符 |
+| `evidenceRefs` | 指向具体 `tool.result` 的事件序号 | 50 条 |
+| `openItems` / `constraints` | 未完成事项与约束 | 各 10 条 |
+| `readBackRange` | 本轮历史区间 | — |
+| `limitations` | 已知缺陷，如 `unfinished_tool_calls` | 枚举 |
+
+生成时先做一轮“能不能替换”的判断：终稿是否为空、是否超长、最后一条 assistant 是否与交付文本一致、是否有未完成的工具调用、终稿是否含已知密钥、显式字段是否齐全。任一项不满足就标成 `fallback`，只保留结论与进展，不承诺它是完整交接。
+
+### replace 只是候选
+
+读端拿到 `mode = replace` 的交接时，不能直接信。校验分五层：
+
+1. **结构**：严格 schema，字段多一个都算无效。
+2. **一致性**：`conclusion` 必须等于该 Operation 记录的 `result`。
+3. **引用顺序**：`sequenceStart ≤ sequenceEnd < 交接事件序号 ≤ 提交点序号`，且证据序号不重复。
+4. **显式字段**：从结论正文里解析“证据:”“未完成事项:”“约束:”，必须与结构字段逐字一致。
+5. **源事件**：重读该 Operation 的已提交事件，工具调用必须成对、内容可解码、证据文本能在指定序号的结果里精确命中。
+
+任一层失败就落到 `fallback_handoff` 或 `invalid_handoff`，并记录具体原因（`conclusion_mismatch`、`invalid_references`、`explicit_fields_mismatch`、`invalid_sources`…）。这不是不信任模型，而是**同一份材料在被下游使用前必须能对上原文**：一个被改写过的结论如果被当作事实继承，后面几轮都会建立在错误前提上。
+
+### 下一轮怎么花这份交接
+
+投影按“尽量完整、超预算就降级”的顺序进行：
+
+```text
+最近 3 份交接         → full（结论 + 进展 + 约束 + 证据引用）
+更早但字段齐全的交接   → index（摘要 + 句柄，按需回读）
+字段不全或校验失败     → original（从已提交事件重建原轨迹）
+```
+
+之后还要过预算：估算首包消息加系统提示词与工具 Schema 的 Token，超过 `workingContextBudget` 就把最老的 full 降为 index；仍超就把最老的 index 降为 original；`index` 数量超过 32 或预算始终不满足，返回 `CONTEXT_BUDGET_EXCEEDED`，不发出任何模型请求。零发包失败比发出一个注定被截断的请求更可控。
+
+完整的交接里带的是随机句柄（`h_...`），不是数据库 ID。句柄只在本次 Operation 内有效，回读时重新校验租户、Task、顺序与提交范围——这样即使句柄泄漏，也不能跨任务读别人历史。
+
+## 真模型实验怎么隔离变量
+
+2026-11-24 的专项评测使用独立测试 Router、Pi、临时 PostgreSQL 和出站观测代理，连接一套 vLLM 0.27.1 的 Qwen3.8-27B-NVFP4。工具是合成的只读 `lookup`，按独立 Task 重复；同一场景轮换实验组顺序；跟踪缓存 salt；正式对照固定采样项与输出预算。共享 GPU 未独占，所以只能解释逐请求用量与配对耗时，不能外推生产容量。
+
+| 场景 | 观察到的结果 | 解释边界 |
+| --- | --- | --- |
+| R1：10 个小页，3 对 | V1、V2 都没有实际折叠，V2 总 Token 增 9.9%–12.3% | 返回量小时，协议文本占比更高 |
 | R4：30 个大页，3 对 | V2 实折 30、27、29 个 Step，含回读后总 Token 减 65.6%–67.7% | 未命中输入反而增加，耗时差 −1.6 到 +1.9 秒 |
-| H1n：只需前序结论 | 报告列举一对首包和累计均下降，累计 141,254 → 63,410 | 前序信息不需要完整复查才容易摊销 |
+| H1n：只需前序结论 | 报告列举一对首包与累计均下降，累计 141,254 → 63,410 | 前序信息不需要完整复查时才容易摊销 |
 | H2r：末轮复核原文 | 首个完整配对实际跨轮恢复，累计 520,958 → 174,871 | 需同时确认终稿、工具次数与回读交付 |
 
-![R4 首对同时比较总 Token、未命中输入与任务用时：总量下降，未命中增加，耗时接近](/media/archive-refold-token-comparison.svg)
+R4 首对的总 Token 是 1,089,727 → 369,290，完工时间 68.0 → 66.4 秒。省下的主要是历史工具的重复输入，不是生成；耗时的变化很小，因为生成与工具调用的串行部分没有变。
 
-R4 首对总 Token 1,089,727 → 369,290，完工 68.0 → 66.4 秒。折叠时前缀改变，某请求缓存读取从 8,000 到 0，后续又建立新命中。不能用总 Token 降幅替代账单折扣、吞吐提升或质量结论。报告保留质量不等价和零折叠情形，协议发布验收与全量性能复跑也应分开。
+同一批实验里保留了反例：
+
+- 首对 71,110 → 73,844，同时“合格操作”从 3 次变成 5 次。这不是“同质量更贵”，而是质量本身变了，不能拿来算成本退化。
+- 折叠改变了前缀，某请求的缓存读取从 8,000 掉到 0，之后才重新建立命中。
+- 模型漏标记时零折叠，任务仍能完成，只是没有收益。
+
+## 为什么更短的输入也可能更慢
+
+有一组固定轨迹实验，用相同 Prompt、相同工具 ID 和相同输出限额，比较“已折叠视图”和“恢复原工具组”：
+
+| 组 | 累计输入 | 缓存读取 | 未命中输入 | 累计用时 |
+| --- | ---: | ---: | ---: | --- |
+| 已折叠 | 90,879 | 40,000 | 50,879 | 8.83–8.84 s |
+| 保留原组 | 136,680 | 92,800 | 43,880 | 8.56–8.66 s |
+
+折叠省了 45,801 个输入 Token，但少命中 52,800 个缓存 Token，未命中净增 6,999。未命中输入的单价更高，于是总输入变少、耗时反而略长。
+
+这组数字是整篇文章最值得记住的一处：**优化“上下文长度”与优化“账单/时延”不是同一件事**。前缀缓存、prompt caching 的计价方式、GPU 是否饱和，都会改变结论。要报收益，必须同时给出命中输入、未命中输入、生成 Token、回读 Token 与任务质量。
+
+## 计量口径：先确定分子和事件
+
+- 正式输入、输出与缓存读取来自 Provider 的 SSE 用量；峰值是单请求实报输入。Pi 侧的消息 before/after 只是估算，不能混用。
+- 每个 Task 覆盖 Router、工具、模型与测试轮询；首可见增量还包含排队与网络，不能等同模型 Prefill。
+- 质量验收逐轮检查业务工具顺序、回执、必要的早期复核和终稿关单条件。`completed` 只表示执行完成，不表示业务完整。
+- 缓存 salt 影响命中，实验必须固定或显式轮换；同一条请求在不同 salt 下的“命中”不可比。
+
+## 这套机制的真实边界
+
+- 折叠依赖模型配合。模型不写 STALE 时不会折叠，系统不会为了省 Token 去猜。
+- 回读有预算上限，超大的单组结果折了也读不回来，因此被保护而不折。
+- 交接只在同一 Task 内有效，跨 Task 不继承；能力（工具、模型）也不继承。
+- 前缀缓存的收益依赖引擎与部署，服务重启、缓存淘汰、salt 变化都会让“理论可复用”变成“实际未命中”。
+- 现有证据来自隔离环境与合成工具，尚未覆盖生产负载下的长期命中率、SLA 和多租户竞争。
 
 ## 来源
 
-- `runtimes/pi/packages/server/src/orchestration/context-folding/`、`context-handoff.ts`、`runtimes/pi/packages/server/src/runtime/pi-runtime-adapter.ts`。
-- `specs/005-context-management/evidence/context-management-performance-review.md` 及同目录 `performance/operations.csv`、`refold-protocol-version-review.md`。性能和版本验收归档于 `19895d5`；未在整理时再执行真模型负载。
+- `runtimes/pi/packages/server/src/orchestration/context-folding/folding-state.ts`（Step、边界、卡片）、`restore-history.ts`（回读与交付确认）、`fold-protocol.ts`（V1/V2 文本与解析）。
+- `context-handoff.ts`（交接生成与五层校验）、`router-task-context.ts`（投影与预算降级）、`runtime/pi-runtime-adapter.ts`（协议注入）。
+- `specs/005-context-management/evidence/context-management-final-review.md`、`context-management-performance-review.md`、`refold-protocol-version-review.md`、`refold-v12-runs.json`。性能与版本验收归档于 `19895d5`；整理时未重新执行真模型负载。
+- 正文中的案例编号已脱敏（示例形式：`S**`），不对应真实工单或站点；原始取值只保留在源仓库记录中。
+- 通用机制见[上下文压缩](#/doc/ctx-compaction)与[KV Cache 与 Prefix Cache](#/doc/cache)；引擎侧参数见[本地推理档案](#/doc/archive-local-vllm)。

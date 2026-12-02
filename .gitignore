@@ -8,3 +8,10 @@ private/
 inbox/
 *.local
 .DS_Store
+
+# 本机凭据：远程主机地址与密码，绝不入库
+server.cfg
+*.server.cfg
+
+# 交付用的临时快照压缩包，内容已在仓库内
+zhixu-project-archives*.zip

@@ -5,3 +5,15 @@ export const archiveProjects = Object.freeze({
   "rag-system": "RAG 检索增强系统",
   "local-vllm": "本地模型部署与 vLLM 推理优化",
 });
+
+export const archiveAliases = Object.freeze({
+  "archive-satellite-router": "archive-satellite-agent",
+  "archive-satellite-operations": "archive-satellite-agent",
+  "archive-rag-retrieval": "archive-rag-system",
+  "archive-rag-parsing": "archive-rag-system",
+  "archive-rag-publication": "archive-rag-system",
+  "archive-rag-mcp": "archive-rag-system",
+  "archive-local-vllm-measurement": "archive-local-vllm",
+});
+
+export const archiveDocumentId = (id) => Object.hasOwn(archiveAliases, id) ? archiveAliases[id] : id;

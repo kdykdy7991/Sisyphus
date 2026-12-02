@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 640" role="img" aria-labelledby="t d">
+  <title id="t">本地推理服务的参数、显存与客户端</title>
+  <desc id="d">三类客户端分别访问生成服务与向量服务；生成服务的四个上限各管不同维度，显存由权重、KV 缓存与运行时余量组成，按日志实测可复算单请求上限与并发倍数。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41;--green-bg:#e2ecdf}
+    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa;--green-bg:#2c3a2e}}
+    text{font:18px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .title{font-size:26px;font-weight:700}.sub{font-size:18px;font-weight:650;fill:var(--muted)}
+    .box{fill:var(--tint);stroke:var(--rule);stroke-width:2}
+    .box-b{fill:var(--blue-bg);stroke:var(--blue);stroke-width:2}
+    .box-g{fill:var(--green-bg);stroke:var(--green);stroke-width:2}
+    .box-r{fill:var(--red-bg);stroke:var(--red);stroke-width:2}
+    .label{font-weight:650}.blue{fill:var(--blue)}.green{fill:var(--green)}.red{fill:var(--red)}
+    .note{font-size:13px;fill:var(--muted)}
+    .flow{fill:none;stroke:var(--blue);stroke-width:2.4;marker-end:url(#a)}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--blue)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="938" height="638" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="30" y="42">同一张卡上的三类推理负载</text>
+  <text class="note" x="32" y="68">端口与模型名是部署契约；服务在线不等于某次工具调用被正确解析</text>
+
+  <rect class="box" x="32" y="96" width="196" height="66" rx="8"/>
+  <text class="label" x="46" y="121">Router Worker</text>
+  <text class="note" x="46" y="145">工具调用与长上下文</text>
+  <rect class="box" x="32" y="176" width="196" height="66" rx="8"/>
+  <text class="label" x="46" y="201">接收机评测</text>
+  <text class="note" x="46" y="225">Top-20 logprobs / 本地服务</text>
+  <rect class="box" x="32" y="256" width="196" height="66" rx="8"/>
+  <text class="label" x="46" y="281">RAG 检索</text>
+  <text class="note" x="46" y="305">Embedding pooling</text>
+
+  <rect class="box-b" x="286" y="96" width="286" height="146" rx="9"/>
+  <text class="label blue" x="300" y="122">生成服务 :8000</text>
+  <text class="note" x="300" y="146">Qwen3.8-27B-NVFP4 · vLLM 0.27.1</text>
+  <text class="note" x="300" y="168">TP 1 · FP8 KV · chunked prefill</text>
+  <text class="note" x="300" y="190">Prefix Cache · MTP 2</text>
+  <text class="note" x="300" y="212">单请求 262,144 · 序列 4 · 批 8192</text>
+
+  <rect class="box-g" x="286" y="256" width="286" height="66" rx="9"/>
+  <text class="label green" x="300" y="281">向量服务 :8004</text>
+  <text class="note" x="300" y="305">Qwen3-Embedding-0.6B · FP16</text>
+
+  <path class="flow" d="M228 129h50"/>
+  <path class="flow" d="M228 209h50"/>
+  <path class="flow" d="M228 289h50"/>
+
+  <rect class="box" x="602" y="96" width="302" height="226" rx="9"/>
+  <text class="label" x="616" y="122">四个上限不是同一件事</text>
+  <text class="note" x="616" y="148">max-model-len：单请求输入 + 输出</text>
+  <text class="note" x="616" y="172">max-num-seqs：同时被调度的序列数</text>
+  <text class="note" x="616" y="196">max-num-batched-tokens：一步的</text>
+  <text class="note" x="640" y="216">Prefill 与 Decode 工作量</text>
+  <text class="note" x="616" y="240">gpu-memory-utilization：进程可占</text>
+  <text class="note" x="640" y="260">的显存比例，决定 KV 余量</text>
+  <text class="note" x="616" y="286">短请求可多并发；长请求受 KV 约束</text>
+
+  <text class="sub" x="32" y="366">11-26 启动日志的显存账（RTX PRO 5000 Blackwell，48,935 MiB）</text>
+  <rect x="40" y="382" width="370" height="46" rx="6" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/>
+  <text x="52" y="412">权重 22.13 GiB</text>
+  <rect x="414" y="382" width="215" height="46" rx="6" fill="var(--green-bg)" stroke="var(--green)" stroke-width="2"/>
+  <text x="426" y="412">KV 12.87 GiB</text>
+  <rect x="633" y="382" width="270" height="46" rx="6" fill="var(--tint)" stroke="var(--rule)" stroke-width="2"/>
+  <text x="645" y="412">激活、图捕获与运行时余量</text>
+  <text class="note" x="40" y="452">权重加 KV 已占约 35 GiB；余量决定能否启动，KV 决定能同时服务多少 Token</text>
+
+  <rect class="box-g" x="32" y="474" width="420" height="132" rx="9"/>
+  <text class="label green" x="46" y="500">可复算的容量结论</text>
+  <text class="note" x="46" y="526">369,384 ÷ 262,144 = 1.41 → 一个满长请求</text>
+  <text class="note" x="46" y="548">几乎吃满全部 KV，4 条序列不是 4 个满长请求</text>
+  <text class="note" x="46" y="572">08-12 记录：837,303 ÷ 180,000 = 4.65，</text>
+  <text class="note" x="46" y="594">模型、量化与上限都不同，不能横比“优化收益”</text>
+
+  <rect class="box-r" x="474" y="474" width="430" height="132" rx="9"/>
+  <text class="label red" x="488" y="500">缓存与投机的真实口径</text>
+  <text class="note" x="488" y="526">Prefix Cache 命中按请求读取数计，聚合命中率</text>
+  <text class="note" x="488" y="548">不等于单次 Agent 任务的时延收益</text>
+  <text class="note" x="488" y="572">MTP 需报 draft 数、接受长度与逐位接受率；</text>
+  <text class="note" x="488" y="594">接受率低或服务未饱和时，加速可能不出现</text>
+
+</svg>

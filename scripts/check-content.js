@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import assert from "node:assert/strict";
 import { Marked } from "marked";
 import { idPattern, internalDocId, isAnswerHeading, publicAsset } from "../content-links.js";
-import { archiveCategory, archiveProjects } from "../project-archives.js";
+import { archiveCategory, archiveProjects, archiveAliases } from "../project-archives.js";
 
 const privateDirs = new Set(["private", "inbox", "sources", "raw", "maintenance"]);
 const types = ["knowledge", "question", "record", "reference"];
@@ -130,6 +130,9 @@ async function checkSequences(file, reservedId) {
 }
 
 for (const type of types) await loadDirectory("content/" + type, type);
+for (const [old, target] of Object.entries(archiveAliases))
+  assert(idPattern.test(old) && !docs.has(old) && docs.get(target)?.category === archiveCategory,
+    "项目档案旧链接无效：" + old + " → " + target);
 for (const d of docs.values()) {
   for (const id of [...d.related, ...d.links]) assert(docs.has(id), d.path + " 引用不存在 " + id);
   if (d.parent) assert(docs.get(d.parent)?.followups?.includes(d.id),

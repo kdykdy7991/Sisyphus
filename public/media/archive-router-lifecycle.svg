@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" role="img" aria-labelledby="t d">
+  <title id="t">Operation 的状态、令牌与异常收尾</title>
+  <desc id="d">Operation 从排队到运行需要领取事务写入租约和单调令牌，每条回写先锁 Task 行再校验令牌与 Worker 身份；失败取消排队项，取消中止运行并保留收尾状态，失联 Worker 必须凭进程退出证据清理。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41;--green-bg:#e2ecdf}
+    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa;--green-bg:#2c3a2e}}
+    text{font:16px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .title{font-size:25px;font-weight:700}
+    .box{fill:var(--tint);stroke:var(--rule);stroke-width:2}
+    .box-b{fill:var(--blue-bg);stroke:var(--blue);stroke-width:2}
+    .box-g{fill:var(--green-bg);stroke:var(--green);stroke-width:2}
+    .box-r{fill:var(--red-bg);stroke:var(--red);stroke-width:2}
+    .label{font-weight:650}.big{font-size:18px}.blue{fill:var(--blue)}.green{fill:var(--green)}.red{fill:var(--red)}
+    .note{font-size:15px;fill:var(--muted)}
+    .flow{fill:none;stroke:var(--blue);stroke-width:2.4;marker-end:url(#a)}
+    .bad{fill:none;stroke:var(--red);stroke-width:2.4;marker-end:url(#r)}
+    .good{fill:none;stroke:var(--green);stroke-width:2.4;marker-end:url(#g)}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--blue)"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--red)"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--green)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="618" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="44">同一 Task 只有一个有效写入者</text>
+  <text class="note" x="34" y="72">令牌在每次领取时加一；所有回写先锁 Task 行，再比对令牌、占用标记、Worker 与租约</text>
+
+  <rect class="box" x="34" y="100" width="176" height="90" rx="9"/>
+  <text class="label big" x="48" y="127">queued</text>
+  <text class="note" x="48" y="152">输入事件已落库</text>
+  <text class="note" x="48" y="173">快照与凭据已冻结</text>
+
+  <rect class="box-b" x="232" y="100" width="208" height="90" rx="9"/>
+  <text class="label big blue" x="246" y="127">running</text>
+  <text class="note" x="246" y="152">占用 + 租约 30 s</text>
+  <text class="note" x="246" y="173">截止取 120 s 与凭据</text>
+
+  <rect class="box-g" x="462" y="100" width="168" height="90" rx="9"/>
+  <text class="label big green" x="476" y="127">completed</text>
+  <text class="note" x="476" y="152">终稿写入 result</text>
+  <text class="note" x="476" y="173">提交点游标随事件记录</text>
+
+  <rect class="box-r" x="662" y="100" width="344" height="90" rx="9"/>
+  <text class="label big red" x="676" y="127">failed / canceled</text>
+  <text class="note" x="676" y="152">保留错误码或取消原因</text>
+  <text class="note" x="676" y="173">失败会连带取消该 Task 的排队项</text>
+
+  <path class="flow" d="M210 145h16"/>
+  <path class="good" d="M440 145h16"/>
+  <path class="bad" d="M336 190v22h496v-22"/>
+
+  <rect class="box" x="34" y="236" width="972" height="130" rx="9"/>
+  <text class="label big" x="48" y="262">领取事务（单事务，不等待模型 I/O）</text>
+  <text class="note" x="48" y="288">1. 选 Task：未取消、无占用、有排队项，order by created_at 且 skip locked</text>
+  <text class="note" x="48" y="312">2. 取队头：核对排队与凭据截止，校验快照 hash 与 Key 归属；过期直接失败并结束</text>
+  <text class="note" x="48" y="336">3. 写占用标记、Worker 身份、租约、执行截止；Task 令牌加一，并同步到 Operation</text>
+  <text class="note" x="48" y="357">租约到期只说明写入权可以被接管，不代表在途工具已经停止</text>
+
+  <rect class="box" x="34" y="386" width="470" height="116" rx="9"/>
+  <text class="label" x="48" y="411">回写路径（进度、工具结果、用量、终态）</text>
+  <text class="note" x="48" y="436">锁 Task 行 → 令牌不符或非本 Worker 则静默丢弃</text>
+  <text class="note" x="48" y="458">校验通过才追加事件、刷新进度、释放占用</text>
+  <text class="note" x="48" y="480">诊断写入用独立 savepoint，失败不改变业务结果</text>
+
+  <rect class="box-r" x="518" y="386" width="488" height="116" rx="9"/>
+  <text class="label red" x="532" y="411">失联与取消不是同一种收尾</text>
+  <text class="note" x="532" y="436">租约到期：清理要求进程退出证据，否则拒绝释放</text>
+  <text class="note" x="532" y="458">取消：持久状态立即改变，Abort 传到运行时并禁止追加</text>
+  <text class="note" x="532" y="480">外部已发生的动作要另行核对与补偿，令牌无法回滚它们</text>
+
+  <path class="flow" d="M122 220v16"/>
+  <path class="flow" d="M336 366v20"/>
+
+  <rect class="box-g" x="34" y="522" width="972" height="72" rx="9"/>
+  <text class="label green" x="48" y="548">不变量：不同 Task 可并行；同一 Task 同时最多一个持有占用的 Operation，后续输入按序号排队</text>
+  <text class="note" x="48" y="574">租约与令牌保证“旧写入不覆盖新状态”，但不保证外部工具只执行一次，也不构成跨库事务</text>
+</svg>

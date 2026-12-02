@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 760" role="img" aria-labelledby="t d">
+  <title id="t">告警研判 Agent 的 Router 架构</title>
+  <desc id="d">调用方提交任务后，Router 在 PostgreSQL 中受理并冻结能力快照，Dispatcher 以行锁和租约领取 Operation，Worker 运行 Pi 循环并通过 MCP 或本地 Bash 取证，所有进度与终态按同一 Task 行锁和单调令牌回写。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41;--green-bg:#e2ecdf}
+    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa;--green-bg:#2c3a2e}}
+    text{font:16px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .title{font-size:25px;font-weight:700}.band{font-size:16px;font-weight:650;fill:var(--muted)}
+    .box{fill:var(--tint);stroke:var(--rule);stroke-width:2}
+    .box-b{fill:var(--blue-bg);stroke:var(--blue);stroke-width:2}
+    .box-g{fill:var(--green-bg);stroke:var(--green);stroke-width:2}
+    .label{font-weight:650}.big{font-size:18px}
+    .blue{fill:var(--blue)}.green{fill:var(--green)}
+    .note{font-size:14px;fill:var(--muted)}
+    .flow{fill:none;stroke:var(--blue);stroke-width:2.4;marker-end:url(#a)}
+    .back{fill:none;stroke:var(--green);stroke-width:2.4;marker-end:url(#g)}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--blue)"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--green)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="758" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="44">Router：把一次模型调用拆成可追踪的 Task 与 Operation</text>
+  <text class="note" x="34" y="72">蓝色实线为请求与执行方向，绿色为回写与回读；同一 Task 同时只有一个持有占用的 Operation</text>
+
+  <text class="band" x="34" y="106">接入与受理</text>
+  <rect class="box" x="34" y="118" width="170" height="88" rx="9"/>
+  <text class="label big" x="48" y="145">调用方</text>
+  <text class="note" x="48" y="170">业务系统或值班台</text>
+  <text class="note" x="48" y="190">带 Key 与幂等键</text>
+
+  <rect class="box-b" x="228" y="118" width="520" height="88" rx="9"/>
+  <text class="label big blue" x="242" y="143">Router HTTP（六条路由）</text>
+  <text class="note" x="242" y="167">POST /tasks · POST /tasks/{id}/inputs</text>
+  <text class="note" x="242" y="187">GET /tasks/{id} · GET /tasks/{id}/events · POST /tasks/{id}/cancel</text>
+  <text class="note" x="242" y="202">GET /operations/{id}</text>
+
+  <rect class="box" x="34" y="226" width="714" height="96" rx="9"/>
+  <text class="label big" x="48" y="252">受理事务：身份、幂等、快照、凭据与事件一次完成</text>
+  <text class="note" x="48" y="277">Key 校验 → 请求摘要去重（同键同文返回旧 ID，同键异文 409）</text>
+  <text class="note" x="48" y="297">→ 冻结模型、工具 Schema、Skill 与上下文协议 → 凭据按 Operation 密封 → 追加输入事件</text>
+
+  <text class="band" x="34" y="350">调度</text>
+  <rect class="box" x="34" y="362" width="188" height="82" rx="9"/>
+  <text class="label" x="48" y="387">队列选择</text>
+  <text class="note" x="48" y="410">for update skip locked</text>
+  <text class="note" x="48" y="430">跳过已占用或已取消的 Task</text>
+
+  <rect class="box" x="238" y="362" width="214" height="82" rx="9"/>
+  <text class="label" x="252" y="387">领取事务</text>
+  <text class="note" x="252" y="410">队头 Operation + 快照 hash</text>
+  <text class="note" x="252" y="430">写 Worker、租约 30 s、令牌</text>
+
+  <rect class="box" x="468" y="362" width="280" height="82" rx="9"/>
+  <text class="label" x="482" y="387">预算边界</text>
+  <text class="note" x="482" y="410">执行 120 s 与凭据到期取较小值</text>
+  <text class="note" x="482" y="430">排队超时或凭据窗口不足即失败</text>
+
+  <text class="band" x="34" y="474">执行</text>
+  <rect class="box-g" x="34" y="486" width="228" height="112" rx="9"/>
+  <text class="label green" x="48" y="511">Pi 执行循环</text>
+  <text class="note" x="48" y="534">会话 ID 即 Operation ID</text>
+  <text class="note" x="48" y="554">ReFold 折叠 + Handoff</text>
+  <text class="note" x="48" y="574">并行工具按调用 ID 配对</text>
+
+  <rect class="box-g" x="280" y="486" width="190" height="112" rx="9"/>
+  <text class="label green" x="294" y="511">MCP 客户端</text>
+  <text class="note" x="294" y="534">按 Server 注入凭据</text>
+  <text class="note" x="294" y="554">结果检查 256 KiB</text>
+  <text class="note" x="294" y="574">逐次写调用审计</text>
+
+  <rect class="box-g" x="488" y="486" width="260" height="112" rx="9"/>
+  <text class="label green" x="502" y="511">本地 Bash</text>
+  <text class="note" x="502" y="534">每次调用启动 Bubblewrap</text>
+  <text class="note" x="502" y="554">只读运行根 + Task 工作区</text>
+  <text class="note" x="502" y="574">输出 32 KiB / 1000 行</text>
+
+  <text class="band" x="34" y="628">证据</text>
+  <rect class="box" x="34" y="640" width="714" height="60" rx="9"/>
+  <text class="note" x="48" y="664">Task 事件游标 · Operation 结果与用量 · LLM 调用请求响应</text>
+  <text class="note" x="48" y="686">MCP 审计 · 沙箱执行记录 · Handoff 事件</text>
+
+  <rect class="box-b" x="780" y="118" width="228" height="582" rx="10"/>
+  <text class="label big blue" x="794" y="146">PostgreSQL</text>
+  <text class="note" x="794" y="172">router_tasks</text>
+  <text class="note" x="794" y="192">router_operations</text>
+  <text class="note" x="794" y="212">router_task_events</text>
+  <text class="note" x="794" y="232">router_operation_credentials</text>
+  <text class="note" x="794" y="252">router_idempotency</text>
+  <text class="note" x="794" y="272">orchestration_llm_calls</text>
+  <text class="note" x="794" y="292">mcp_call_audits</text>
+  <text class="note" x="794" y="330">写入者都先锁同一 Task 行，</text>
+  <text class="note" x="794" y="350">再校验令牌、占用与 Worker</text>
+  <text class="note" x="794" y="370">身份。过期回调无法覆盖</text>
+  <text class="note" x="794" y="390">新状态；外部动作的幂等</text>
+  <text class="note" x="794" y="410">仍由工具自身契约保证。</text>
+  <text class="note" x="794" y="448">行锁只解决单库并发；</text>
+  <text class="note" x="794" y="468">租约只约束旧写入者；</text>
+  <text class="note" x="794" y="488">二者都不构成分布式事务。</text>
+  <text class="note" x="794" y="526">Task 是历史与事件的唯一</text>
+  <text class="note" x="794" y="546">所有者；Operation 是一次</text>
+  <text class="note" x="794" y="566">输入及其执行，运行时不再</text>
+  <text class="note" x="794" y="586">创建平行的 Run 身份。</text>
+  <text class="note" x="794" y="624">所有查询按 tenant 与 Key</text>
+  <text class="note" x="794" y="644">隔离；游标只增不改，</text>
+  <text class="note" x="794" y="664">支持断点续读。</text>
+
+  <path class="flow" d="M204 162h18"/>
+  <path class="flow" d="M488 206v14"/>
+  <path class="flow" d="M748 268h26"/>
+  <path class="flow" d="M400 322v36"/>
+  <path class="flow" d="M148 444v38"/>
+  <path class="flow" d="M262 528h12"/>
+  <path class="flow" d="M470 528h12"/>
+  <path class="flow" d="M748 540h26"/>
+  <path class="back" d="M148 598v38"/>
+  <text class="note" x="500" y="334">受理后立即可查</text>
+  <text class="note" x="752" y="258">写库</text>
+  <text class="note" x="752" y="494">回写</text>
+  <text class="note" x="180" y="620">终态与进度回填</text>
+</svg>

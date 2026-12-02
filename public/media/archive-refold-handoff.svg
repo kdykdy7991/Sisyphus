@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" role="img" aria-labelledby="t d">
+  <title id="t">两层上下文：一轮内折叠与跨轮交接</title>
+  <desc id="d">ReFold 在当前 Operation 内按稳定边界把已过时的工具组换成卡片，原文仍可从留存历史回读；Handoff 把上一轮结论投影到下一轮，优先完整交接，超出预算后降级为索引或原轨迹重建。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--blue:#216483;--blue-bg:#dfeef4;--red:#96382c;--red-bg:#f4e1dc;--green:#315f41;--green-bg:#e2ecdf}
+    @media(prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--blue:#99d4ef;--blue-bg:#293e49;--red:#f1a096;--red-bg:#452e2c;--green:#a3d3aa;--green-bg:#2c3a2e}}
+    text{font:18px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .title{font-size:26px;font-weight:700}.sub{font-size:19px;font-weight:650;fill:var(--muted)}
+    .box{fill:var(--tint);stroke:var(--rule);stroke-width:2}
+    .box-b{fill:var(--blue-bg);stroke:var(--blue);stroke-width:2}
+    .box-g{fill:var(--green-bg);stroke:var(--green);stroke-width:2}
+    .box-r{fill:var(--red-bg);stroke:var(--red);stroke-width:2}
+    .label{font-weight:650}.blue{fill:var(--blue)}.green{fill:var(--green)}.red{fill:var(--red)}
+    .note{font-size:16px;fill:var(--muted)}
+    .flow{fill:none;stroke:var(--blue);stroke-width:2.4;marker-end:url(#a)}
+    .back{fill:none;stroke:var(--green);stroke-width:2.4;marker-end:url(#g)}
+    .dash{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 5;marker-end:url(#m)}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--blue)"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--green)"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--muted)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="638" rx="16" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="30" y="42">原文只保留一份，模型看到的是受控投影</text>
+  <text class="note" x="32" y="68">Step = 一次工具回复及其配对结果；折叠与交接都不删除 Task 事件</text>
+
+  <text class="sub" x="32" y="102">一轮内（ReFold）：窗口 3，边界为 3 的倍数</text>
+  <rect class="box" x="32" y="114" width="852" height="112" rx="9"/>
+  <rect class="box-g" x="46" y="132" width="88" height="42" rx="7"/><text x="60" y="159">step 0</text>
+  <rect class="box-g" x="144" y="132" width="88" height="42" rx="7"/><text x="158" y="159">step 1</text>
+  <rect class="box-g" x="242" y="132" width="88" height="42" rx="7"/><text x="256" y="159">step 2</text>
+  <rect class="box-b" x="340" y="132" width="88" height="42" rx="7"/><text x="354" y="159">step 3</text>
+  <rect class="box-b" x="438" y="132" width="88" height="42" rx="7"/><text x="452" y="159">step 4</text>
+  <rect class="box-b" x="536" y="132" width="88" height="42" rx="7"/><text x="550" y="159">step 5</text>
+  <rect class="box" x="634" y="132" width="88" height="42" rx="7"/><text x="648" y="159">step 6</text>
+  <text class="note" x="736" y="152">step 6 只可</text><text class="note" x="736" y="170">标记 3–5</text>
+  <text class="note" x="46" y="200">越界、已完成、可恢复且未被保护的连续组 → 一张卡片；受保护结果保留原文</text>
+  <text class="note" x="46" y="218">保护条件：错误、截断、待续、带来新工具、内容不可解析或超出回读预算</text>
+
+  <text class="sub" x="32" y="262">回读：恢复原工具结果，不重新执行查询</text>
+  <rect class="box" x="32" y="274" width="410" height="96" rx="9"/>
+  <text class="label" x="46" y="300">restore_history（1–10 项）</text>
+  <text class="note" x="46" y="324">{step: n} 读本轮折叠组；{ref} 读已提交的旧事件</text>
+  <text class="note" x="46" y="344">去重、cap、oversized、unavailable 逐项报状态</text>
+  <text class="note" x="46" y="362">只有返回内容哈希与预留一致才计为已交付</text>
+
+  <rect class="box-g" x="474" y="274" width="410" height="96" rx="9"/>
+  <text class="label green" x="488" y="300">为什么必须记账</text>
+  <text class="note" x="488" y="324">未确认的交付可能被宿主替换或丢弃</text>
+  <text class="note" x="488" y="344">恢复消耗 Token 与延迟，必须计入总账</text>
+  <text class="note" x="488" y="362">引用被折叠证据时，回读成本是折叠的代价</text>
+
+  <text class="sub" x="32" y="410">跨轮（Handoff）：先验证，再按预算选择形态</text>
+  <rect class="box" x="32" y="422" width="250" height="88" rx="9"/>
+  <text class="label" x="46" y="448">上一轮终态</text>
+  <text class="note" x="46" y="472">结论 + 进展 + 证据序号 +</text>
+  <text class="note" x="46" y="492">未完成项 + 约束 + 回读范围</text>
+
+  <rect class="box-b" x="306" y="422" width="270" height="88" rx="9"/>
+  <text class="label blue" x="320" y="448">replace 只是候选</text>
+  <text class="note" x="320" y="472">校验终稿一致、引用与源事件</text>
+
+  <rect class="box-g" x="600" y="422" width="284" height="88" rx="9"/>
+  <text class="label green" x="614" y="448">下一轮投影</text>
+  <text class="note" x="614" y="472">最近 3 份完整交接 → 索引卡片 →</text>
+  <text class="note" x="614" y="492">原轨迹重建；超预算逐级降级</text>
+
+  <path class="flow" d="M282 466h18"/>
+  <path class="flow" d="M576 466h18"/>
+
+  <rect class="box-r" x="32" y="536" width="852" height="82" rx="9"/>
+  <text class="label red" x="46" y="562">两种失败的代价不同</text>
+  <text class="note" x="46" y="586">折叠误判：模型看不到当时证据，可能重复查询或漏掉反证；可通过回读补救，但增加成本。</text>
+  <text class="note" x="46" y="606">交接误判：下一轮把未验证结论当作事实；因此材料不全时宁可用原轨迹重建，也不接受候选。</text>
+</svg>

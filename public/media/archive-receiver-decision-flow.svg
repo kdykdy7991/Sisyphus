@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-labelledby="title desc">
+  <title id="title">接收机策略选择的验证链路</title>
+  <desc id="desc">决策时点可见的 State、问题与候选输入 Kev 后产生候选分数与概率。独立校准和验收支持建议或拒判；真实执行仍由业务端授权。</desc>
+  <style>
+    svg{--bg:#fbf8f1;--text:#24211d;--muted:#57514a;--rule:#b9ada0;--blue:#216483;--blue-bg:#dfeef4;--tint:#eee5d8}
+    @media(prefers-color-scheme:dark){svg{--bg:#202324;--text:#f1eee8;--muted:#cac1b5;--rule:#82786f;--blue:#99d4ef;--blue-bg:#293e49;--tint:#363332}}
+    text{font:24px system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--text)}
+    .title{font-size:28px;font-weight:700}.head{font-weight:650}.note{font-size:21px;fill:var(--muted)}.blue{fill:var(--blue)}
+    .flow{fill:none;stroke:var(--blue);stroke-width:3}
+  </style>
+  <rect x="1" y="1" width="638" height="388" rx="16" fill="var(--bg)" stroke="var(--rule)"/>
+  <text class="title" x="32" y="46">从时点证据到候选建议</text>
+  <rect x="34" y="73" width="192" height="49" rx="8" fill="var(--tint)"/>
+  <rect x="240" y="73" width="166" height="49" rx="8" fill="var(--tint)"/>
+  <rect x="420" y="73" width="186" height="49" rx="8" fill="var(--tint)"/>
+  <text x="130" y="105" text-anchor="middle">可见 State</text>
+  <text x="323" y="105" text-anchor="middle">问题</text>
+  <text x="513" y="105" text-anchor="middle">有效候选</text>
+  <path class="flow" d="M130 122v21h383v-21M323 122v47m-7-7 7 7 7-7"/>
+  <rect x="34" y="174" width="572" height="56" rx="8" fill="var(--blue-bg)"/>
+  <text x="320" y="211" text-anchor="middle" class="head blue">Kev 编码 → 候选评分 → 概率</text>
+  <path class="flow" d="M320 230v36m-7-7 7 7 7-7"/>
+  <text x="320" y="304" text-anchor="middle" class="head">结合预定阈值 · 给建议或拒判</text>
+  <path d="M34 322h572" stroke="var(--rule)" stroke-width="2"/>
+  <text x="34" y="357" class="note">标签与事后证据仅用于评测；执行另行授权。</text>
+</svg>

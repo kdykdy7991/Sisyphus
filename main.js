@@ -5,7 +5,7 @@ import tracks from "./tracks.json";
 import projects from "./projects.json";
 import { paintRatings, parseRatings, contentHash, ratingControl, ratingFile, ratingKey, ratingLabels, readRatings, saveRatings } from "./ratings.js";
 import { docHref as href } from "./content-links.js";
-import { archiveCategory, archiveProjects } from "./project-archives.js";
+import { archiveCategory, archiveProjects, archiveAliases, archiveDocumentId } from "./project-archives.js";
 import { writeClipboard } from "./content-id.js";
 const files = import.meta.glob([
   "./content/{knowledge,question,record,reference}/**/*.md",
@@ -22,7 +22,7 @@ const docs = Object.entries(files)
     path: path.replace(/^\.\//, ""),
   }))
   .sort((a, b) => b.date.localeCompare(a.date));
-const byId = (id) => docs.find((d) => d.id === id);
+const byId = (id) => docs.find((d) => d.id === archiveDocumentId(id));
 const names = {
   home: "首页", knowledge: "知识库", question: "题库", record: "面经",
   search: "搜索", recent: "最近更新", reference: "外部面经",
@@ -57,6 +57,13 @@ let memory = JSON.parse(localStorage.getItem("ink-study") || "{}");
 function save() {
   localStorage.setItem("ink-study", JSON.stringify(memory));
 }
+let archiveFavoritesChanged = false;
+for (const [old, target] of Object.entries(archiveAliases)) {
+  if (!memory[old]?.fav || memory[target]?.fav !== undefined) continue;
+  memory[target] = { ...memory[target], fav: true };
+  archiveFavoritesChanged = true;
+}
+if (archiveFavoritesChanged) save();
 const api = {
   fav: (id) => !!memory[id]?.fav,
   toggle(id) {
@@ -281,6 +288,14 @@ function searchView() {
 }
 function render() {
   const [k, action] = route().split("?");
+  if (k.startsWith("doc/")) {
+    const id = k.slice(4);
+    const target = archiveDocumentId(id);
+    if (target !== id) {
+      history.replaceState(null, "", href(target));
+      return render();
+    }
+  }
   if (k === "review" || k === "favorites") {
     const filter = k === "favorites" ? "?favorite=saved" : "";
     history.replaceState(null, "", "#/question" + filter);
