@@ -17,7 +17,7 @@ npm run dev
 
 ### 远程编辑站点
 
-远程编辑需要 Node.js、已构建的 `dist/` 和独立的访问密码。运行 `npm run build` 后，在仓库目录设置 `EDIT_PASSWORD`（至少 16 位），然后运行 `node scripts/edit-server.js`。默认只监听 `127.0.0.1:8080`；需要外部访问时设置 `EDIT_HOST` 和 `EDIT_PORT`，并配置防火墙。打开网站，在知序登录页输入 `EDIT_PASSWORD`。不要把密码提交到仓库。HTTP 连接不加密，密码和编辑内容可能被网络中的其他人读取。
+远程编辑需要 Node.js、已构建的 `dist/` 和独立的访问密码。运行 `npm run build` 后，在仓库目录设置 `EDIT_PASSWORD`，然后运行 `node scripts/edit-server.js`。默认只监听 `127.0.0.1:8080`；需要外部访问时设置 `EDIT_HOST` 和 `EDIT_PORT`，并配置防火墙。打开网站，在知序登录页输入 `EDIT_PASSWORD`。不要把密码提交到仓库。HTTP 连接不加密，密码和编辑内容可能被网络中的其他人读取。
 
 此服务直接修改服务器仓库中的题目 Markdown；页面、搜索和题库会读取最新题目，其他内容仍来自构建产物。保存不会自动提交或同步 Git，拉取前应先检查并妥善保存远程修改。原有静态站点仍只显示上次构建的内容。
 

@@ -9,7 +9,7 @@ import { test } from "node:test";
 test("远程编辑需要认证，保存后更新内容并拒绝过期修改", async () => {
   const root = await mkdtemp(join(tmpdir(), "zhixu-edit-test-"));
   const port = 20000 + Math.floor(Math.random() * 20000);
-  const password = "test-password-123456";
+  const password = "test-password";
   let server;
   try {
     await mkdir(join(root, "dist"));

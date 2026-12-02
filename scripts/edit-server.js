@@ -7,8 +7,8 @@ import { questionDocuments, questionEditorMiddleware } from "./question-editor.j
 const root = await realpath(process.cwd());
 const dist = await realpath(join(root, "dist"));
 const { EDIT_PASSWORD } = process.env;
-if (!EDIT_PASSWORD || EDIT_PASSWORD.length < 16)
-  throw new Error("设置 EDIT_PASSWORD（至少 16 位）。");
+if (!EDIT_PASSWORD)
+  throw new Error("设置 EDIT_PASSWORD。");
 const digest = (value) => createHash("sha256").update(value).digest();
 const expected = digest(EDIT_PASSWORD);
 const secret = randomBytes(32);
