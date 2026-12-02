@@ -359,3 +359,15 @@ input[type="search"]::-webkit-search-cancel-button:hover { background-color: var
   font: 550 13px/1.5 var(--sans); text-align: center;
 }
 .notice[data-tone="error"] { color: var(--accent); background: var(--selected); }
+
+.list-pagination {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--divider);
+  color: var(--muted); font-size: 14px;
+}
+.list-pagination > :is(a, span) {
+  min-width: 32px; min-height: 40px; padding: 8px;
+  display: inline-grid; place-items: center; border-radius: var(--radius-small);
+}
+.list-pagination a:hover { background: var(--hover); }
+.list-pagination [aria-current] { background: var(--selected); color: var(--accent); font-weight: 650; }

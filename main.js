@@ -172,16 +172,41 @@ function home() {
 function numberedLink(url, title, index, active = false) {
   return `<a class="numbered-link" href="${url}"${active ? ' aria-current="page"' : ""}><span class="list-number">${index + 1}.</span><span>${esc(title)}</span></a>`;
 }
-function knowledge(category, project) {
+const listPageSize = 30;
+function paginate(items, route, query) {
+  const params = new URLSearchParams(query);
+  const last = Math.max(1, Math.ceil(items.length / listPageSize));
+  const page = Math.min(last, Math.max(1, parseInt(params.get("page"), 10) || 1));
+  const offset = (page - 1) * listPageSize;
+  const pageHref = (number) => {
+    const next = new URLSearchParams(params);
+    if (number > 1) next.set("page", number);
+    else next.delete("page");
+    return "#/" + route + (next.size ? "?" + next : "");
+  };
+  const numbers = [...new Set([1, page - 1, page, page + 1, last])]
+    .filter((number) => number >= 1 && number <= last).sort((a, b) => a - b);
+  const nav = last > 1 ? `<nav class="list-pagination" aria-label="列表分页">
+    ${page > 1 ? link(pageHref(page - 1), "上一页") : ""}
+    ${numbers.map((number, index) =>
+      (index && number - numbers[index - 1] > 1 ? '<span aria-hidden="true">…</span>' : "") +
+      (number === page ? `<span aria-current="page" aria-label="第 ${number} 页">${number}</span>` :
+        `<a href="${esc(pageHref(number))}" aria-label="第 ${number} 页">${number}</a>`)).join("")}
+    ${page < last ? link(pageHref(page + 1), "下一页") : ""}
+  </nav>` : "";
+  return { entries: items.slice(offset, offset + listPageSize), offset, nav, url: pageHref(page) };
+}
+function knowledge(category, project, query) {
   const archive = category === archiveCategory;
-  const items = archive ? project && projectArticles(project) : knowledgeCategories.get(category);
+  const items = archive ? (project ? projectArticles(project) : []) : knowledgeCategories.get(category) || [];
+  const { entries: pageItems, offset, nav } = paginate(items, project ? archiveHref(project).slice(2) : categoryHref(category).slice(2), query);
   const sidebar = knowledgeSidebar(category);
   const projectNav = archive ? `<nav class="archive-projects" aria-label="档案项目">
     ${Object.entries(archiveProjects).map(([id, name]) => link(archiveHref(id), name, "", id === project)).join("")}
   </nav>` : "";
-  const entries = items?.length ? `<ol class="knowledge-articles" role="list">${items.map((d, index) => `
+  const entries = items?.length ? `<ol class="knowledge-articles" role="list">${pageItems.map((d, index) => `
     <li class="article-line">
-      <div class="bank-row"><h3>${numberedLink(href(d.id), d.title, index)}</h3></div>
+      <div class="bank-row"><h3>${numberedLink(href(d.id), d.title, offset + index)}</h3></div>
     </li>`).join("")}</ol>` : empty(archive ? (project ? "本期未整理该项目档案。" : "选择一个项目，查看实现与验收记录。") : "暂无知识文章");
   return `<div class="catalog knowledge-catalog">
     ${heading(names.knowledge)}
@@ -191,15 +216,16 @@ function knowledge(category, project) {
         ${category ? `<div class="bank-list-header"><h2>${esc(category)}</h2></div>` : ""}
         ${projectNav}
         ${entries}
+        ${nav}
       </div>
     </div>
   </div>`;
 }
-function questionRun(items, sequence) {
+function questionRun(items, sequence, offset) {
   return items.map((d, index) => `<section class="question-line" id="item-${esc(d.id)}" aria-labelledby="title-${esc(d.id)}">
     <div class="bank-row">
       <h3 id="title-${esc(d.id)}" tabindex="-1">
-        ${numberedLink(href(d.id) + (sequence ? "?" + sequence : ""), d.title, index)}
+        ${numberedLink(href(d.id) + (sequence ? "?" + sequence : ""), d.title, offset + index)}
       </h3>
       ${ratingControl(d.id)}
     </div>
@@ -340,7 +366,7 @@ function render() {
       sidebar = readerSidebar({
         item: d, items: project ? projectArticles(project) : knowledgeCategories.get(d.category),
         title: project ? archiveProjects[project] : d.category, label: "文章目录",
-        backHref: project ? archiveHref(project) : knowledgeListViews.get(d.category)?.hash || categoryHref(d.category),
+        backHref: knowledgeListViews.get(project || d.category)?.hash || (project ? archiveHref(project) : categoryHref(d.category)),
         backLabel: project ? "返回项目档案" : "返回知识库",
       });
     } else if (d.type === "question") {
@@ -364,7 +390,7 @@ function render() {
       categoryNames.find((name) => "knowledge/" + name === k);
     if (k === "knowledge" || knowledgeCategories.has(category)) {
       title = project ? archiveProjects[project] : category || names.knowledge;
-      content = knowledge(category, project);
+      content = knowledge(category, project, query);
       restoreListScroll(knowledgeListViews.get(project || category));
     }
   } else if (inQuestionBank) {
@@ -478,19 +504,18 @@ function render() {
     const matchScore = (ratings, id) => !filter.value || (ratings.get(id) || 0) === Number(filter.value);
     const matchFavorite = (id) => !favorite.value || api.fav(id) === (favorite.value === "saved");
     const emptyQuestions = empty("没有符合条件的问题");
-    const removeRow = (row, control) => {
-      const next = row.nextElementSibling || row.previousElementSibling;
-      if (row.contains(document.activeElement)) (next?.querySelector("h3") || control).focus({ preventScroll: true });
-      row.remove();
-      if (!results.firstElementChild) results.innerHTML = emptyQuestions;
-    };
     const refresh = (ratings = readRatings(contentHashes)) => {
       const found = candidates.filter((item) =>
         matchScore(ratings, item.id) && matchFavorite(item.id));
       const saved = k === "question" && favorite.value === "saved" && !filter.value
         ? docs.filter((item) => item.type !== "question" && api.fav(item.id)) : [];
-      results.innerHTML = (questionRun(found, k !== "question" ? k : "") +
-        (saved.length ? `<section class="index-section"><h2>其他收藏</h2>${list(saved)}</section>` : "")) || emptyQuestions;
+      const pageParams = new URLSearchParams(filterQuery());
+      const requestedPage = new URLSearchParams(location.hash.split("?")[1]).get("page");
+      if (requestedPage) pageParams.set("page", requestedPage);
+      const { entries, offset, nav, url } = paginate(found, k, pageParams);
+      if (requestedPage && url !== location.hash) history.replaceState(null, "", url);
+      results.innerHTML = (questionRun(entries, k !== "question" ? k : "", offset) + nav +
+        (saved.length && !offset ? `<section class="index-section"><h2>其他收藏</h2>${list(saved)}</section>` : "")) || emptyQuestions;
       paintRatings(results, ratings);
     };
     const updateScopeLinks = () => {
@@ -506,7 +531,12 @@ function render() {
     ratingsChanged = (ratings, id) => {
       if (filter.value && !id) return refresh(ratings);
       const row = id && document.getElementById("item-" + id);
-      if (row && !matchScore(ratings, id)) removeRow(row, filter);
+      if (row && !matchScore(ratings, id)) {
+        const hadFocus = row.contains(document.activeElement);
+        refresh(ratings);
+        if (hadFocus) (results.querySelector(".question-line h3") || filter).focus({ preventScroll: true });
+        return;
+      }
       paintRatings(results, ratings);
     };
     const file = document.querySelector("#ratings-file");
