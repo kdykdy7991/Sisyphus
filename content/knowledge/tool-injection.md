@@ -1,4 +1,4 @@
-{"id": "tool-injection", "title": "工具定义如何进入上下文：Function Calling、MCP 与注入策略", "type": "knowledge", "category": "工具调用与能力扩展", "date": "2026-12-01", "summary": "用一个跨类型样本验证网站承载工具协议类知识的能力，并连接到上下文与前缀缓存。", "tags": ["MCP", "Function Calling", "工具治理", "Prefix Cache"], "related": ["cache", "context", "q-ctx-tools", "ref-cache"]}
+{"id":"tool-injection","title":"工具定义如何进入上下文：Function Calling、MCP 与注入策略","type":"knowledge","category":"工具调用与能力扩展","date":"2026-12-01","summary":"用一个跨类型样本验证网站承载工具协议类知识的能力，并连接到上下文与前缀缓存。","tags":["MCP","Function Calling","工具治理","Prefix Cache"],"related":["cache","context","q-agent-tool-granularity","q-ctx-prefix-fold","ref-cache"]}
 
 ## 三个概念不要混为一谈
 

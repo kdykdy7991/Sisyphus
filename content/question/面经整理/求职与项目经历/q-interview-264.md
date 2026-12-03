@@ -1,4 +1,4 @@
-{"id":"q-interview-264","title":"项目介绍","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-264-2"]}
+{"id":"q-interview-264","title":"项目介绍","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":[],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 
@@ -24,7 +24,7 @@
 ## 可能追问
 
 - [请介绍一个项目中最难的问题，以及你如何解决它。](#/doc/q-interview-131)（`21_盛大AI.md:40`，原条目 `264-1`）
-- [你的 Agent 系统如何组织和调用工具？](#/doc/q-interview-264-2)（`21_盛大AI.md:48`，原条目 `264-2`）
+- [如何设计工具粒度、描述、Schema，并管理大规模工具集合？](#/doc/q-agent-tool-granularity)（`21_盛大AI.md:48`，原条目 `264-2`）
 
 ## 来源
 

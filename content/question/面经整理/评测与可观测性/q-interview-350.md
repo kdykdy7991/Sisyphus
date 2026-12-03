@@ -1,4 +1,4 @@
-{"id":"q-interview-350","title":"如何解读本地小模型评测中的通过数量和总用例数？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["端侧部署","评测","可观测性"],"related":[],"stage":"实验评测","status":"initial","followups":["q-interview-350-1","q-interview-350-2","q-interview-350-3","q-interview-350-4"]}
+{"id":"q-interview-350","title":"如何解读本地小模型评测中的通过数量和总用例数？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["端侧部署","评测","可观测性"],"related":[],"stage":"实验评测","status":"initial","followups":["q-interview-350-2","q-interview-350-3","q-interview-350-4"]}
 
 ## 题目信息
 
@@ -23,7 +23,7 @@
 
 ## 可能追问
 
-- [本地小模型的评测是否基于工具调用的实际结果？](#/doc/q-interview-350-1)（`24_拓竹科技.md:95`，原条目 `350-1`）
+- [如何评估工具调用能力，并定位调用成功但任务失败的原因？](#/doc/q-tool-call-eval)（`24_拓竹科技.md:95`，原条目 `350-1`）
 - [你如何评测本地小模型对工单的理解能力？](#/doc/q-interview-350-2)（`24_拓竹科技.md:97`，原条目 `350-2`）
 - [怎样判断模型从工单中抽取的信息是正确的？](#/doc/q-interview-350-3)（`24_拓竹科技.md:99`，原条目 `350-3`）
 - [评测结构化抽取结果时，应该用 Exact Match 还是其他比较方式？](#/doc/q-interview-350-4)（`24_拓竹科技.md:101`，原条目 `350-4`）

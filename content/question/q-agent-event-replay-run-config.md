@@ -1,4 +1,4 @@
-{"id":"q-agent-event-replay-run-config","title":"为什么 Agent 平台要冻结 Run 配置？事件重放可以复现哪些内容，不能保证什么？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区分状态事件重建、重新推理与再次执行真实写入。","tags":[],"related":["agent-framework-evaluation","agent-runtime-loop"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q204、Q206、Q207；K257、K261、K285、K288、K297；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
+{"id":"q-agent-event-replay-run-config","title":"为什么 Agent 平台要冻结 Run 配置？事件重放可以复现哪些内容，不能保证什么？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区分状态事件重建、重新推理与再次执行真实写入。","tags":[],"related":["agent-framework-evaluation","agent-runtime-loop"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q204、Q206、Q207；K257、K261、K285、K288、K297；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 
@@ -43,3 +43,7 @@ Reducer：按顺序将事件应用到当前状态的确定性函数。Event sour
 - [Microsoft Azure — Event Sourcing Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)
 
 > 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
+
+## 补充追问
+
+修改工具配置做对照时，固定任务输入、模型、采样、历史和其他配置，唯一变更工具 Revision/描述/schema；先用历史结果或隔离 fixture 做回放，记录模型输出及工具选择差异。若真实重跑，需重新授权，写操作用测试服务、业务幂等键和独立数据，禁止把生产副作用当成普通可重放事件。Run 快照能还原输入条件，不保证模型或外部状态完全确定性复现。工具评测见 [q-tool-call-eval](#/doc/q-tool-call-eval)。

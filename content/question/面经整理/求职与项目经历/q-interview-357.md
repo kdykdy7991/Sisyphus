@@ -1,4 +1,4 @@
-{"id":"q-interview-357","title":"请介绍一下简历中的研发 Agent 平台和 MCP 集成这两个项目。","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","MCP"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-357-1","q-interview-357-2","q-interview-357-3","q-interview-357-4"]}
+{"id":"q-interview-357","title":"请介绍一下简历中的研发 Agent 平台和 MCP 集成这两个项目。","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","MCP"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-357-3"]}
 
 ## 题目信息
 
@@ -23,10 +23,10 @@
 
 ## 可能追问
 
-- [研发 Agent 平台和 MCP 集成项目分别如何设计？各有哪些技术亮点？](#/doc/q-interview-357-1)（`25_字节跳动火山引擎.md:19`，原条目 `357-1`）
-- [研发 Agent 平台或 MCP 集成中遇到了哪些工程难题？如何解决？](#/doc/q-interview-357-2)（`25_字节跳动火山引擎.md:23`，原条目 `357-2`）
+- [介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值](#/doc/q-interview-002)（`25_字节跳动火山引擎.md:19`，原条目 `357-1`）
+- [Agent 平台最难的技术环节是什么？你如何解决和验证？](#/doc/q-interview-030-1)（`25_字节跳动火山引擎.md:23`，原条目 `357-2`）
 - [研发 Agent 使用的本地模型部署在用户电脑还是组织内部服务器？](#/doc/q-interview-357-3)（`25_字节跳动火山引擎.md:25`，原条目 `357-3`）
-- [请进一步介绍研发 Agent 或 MCP 集成的工程难点和优化。](#/doc/q-interview-357-4)（`25_字节跳动火山引擎.md:29`，原条目 `357-4`）
+- [Agent 平台最难的技术环节是什么？你如何解决和验证？](#/doc/q-interview-030-1)（`25_字节跳动火山引擎.md:29`，原条目 `357-4`）
 
 ## 来源
 

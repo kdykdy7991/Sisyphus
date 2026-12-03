@@ -1,4 +1,4 @@
-{"id":"q-agent-skill-boundaries","title":"什么样的能力适合封装为 Agent Skill？如何区分 Skill、Prompt、Tool 和确定性工作流？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"将可复用工作方法写成按需加载、可验收的规则。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q101、Q102；K140、K143、K145、K255；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03"}
+{"id":"q-agent-skill-boundaries","title":"什么样的能力适合封装为 Agent Skill？如何区分 Skill、Prompt、Tool 和确定性工作流？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"将可复用工作方法写成按需加载、可验收的规则。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q101、Q102；K140、K143、K145、K255；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 
@@ -43,3 +43,7 @@ Agent Skills 规范描述了渐进披露：先发现元数据，需要时加载 
 ## 补充追问
 
 **追问：Skill、Workflow、Agent 如何组合？** Skill 提供可复用操作经验；Workflow 用程序控制步骤；Agent 根据反馈动态选择动作。告警系统可用固定 Workflow 做受理和校验，用 Skill 提供排查知识，让 Agent 决定调查路径。三者不是互斥替代关系。
+
+## 补充追问
+
+Skill 与 MCP 不存在普遍的优劣关系：Skill 提供可复用任务方法、步骤、规则、示例和资源，MCP 提供标准化能力接入，Function Calling 是模型表达动作的机制，实际执行由 Harness/工具服务承担。OpenAPI 测试生成例子：Host 提供已允许的 Skill 元数据；模型或程序选择 API 测试 Skill，加载正文与按需引用；读取 OpenAPI，生成正常、边界、非法参数及权限测试，调用测试工具执行并产出报告。Skill 指令不能自动扩大工具权限；执行验收以实际测试结果为准，而不是 Skill 文字。不要把 A2A Agent Card 中的 skills 描述和 SKILL.md 实现强行等同。

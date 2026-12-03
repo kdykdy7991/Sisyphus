@@ -1,4 +1,4 @@
-{"id":"q-interview-021-3","title":"如何设计 Agent 平台与外部工单系统的异步集成？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：如何设计 Agent 平台与外部工单系统的异步集成？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:12:33.000Z","source":"用户提供的第二批面经审核稿"}
+{"id":"q-interview-021-3","title":"如何设计 Agent 平台与外部工单系统的异步集成？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：如何设计 Agent 平台与外部工单系统的异步集成？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:27:00.000Z","source":"用户提供的第二批面经审核稿"}
 
 ## 参考回答
 外部工单系统可以传工单 ID、必要的结构化快照，或经授权的资源引用，不应该只传一个任意链接让模型自行访问。Router 提供统一异步任务接口，认证调用方后接收输入、绑定配置并创建 Task/Operation，立即返回任务标识。Worker 后台领取，通过已注册且授权的 MCP 工具取得工单详情和其他运行证据，最终生成结构化报告。调用方通过查询任务/Operation 以及事件接口取得结果，并将报告关联到原工单。
@@ -59,3 +59,7 @@ Router 应从认证上下文识别调用方，不信任请求自行声明的 sou
 
 ### 知识检索可否独立做成 MCP Server？
 可以将 search(query, filters, limit) 和 read_evidence(evidence_id) 封装为工具；MCP Server 负责协议暴露与输入校验，检索服务仍负责身份、ACL、版本、候选与引用。Agent 调用方不能自行扩大过滤范围，凭据由平台注入，结果带来源和大小限制。MCP 不是数据库，也不决定检索算法；现有项目是否将知识服务暴露为独立 MCP Server，需按实际实现回答。
+
+## 补充追问
+
+独立知识检索能力可通过 MCP 包装 search/read_evidence 等接口，调用时由服务端身份确定资源范围并执行权限过滤，不让模型自己填写租户身份。Router 的 Task/Operation API 是异步业务任务入口，MCP 是外部能力协议，两者可以并存。是否已有独立 MCP 检索 Server 按实际部署回答。

@@ -1,4 +1,4 @@
-{"id":"q-interview-309-3","title":"企业使用云端 LLM 时，如何进行数据出端治理与隐私保护？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：企业使用云端 LLM 时，如何进行数据出端治理与隐私保护？","tags":["Agent"],"related":[],"stage":"异常与边界","status":"initial","updatedAt":"2026-12-03T05:58:09.000Z","source":"用户提供的第五批面经审核稿"}
+{"id":"q-interview-309-3","title":"企业使用云端 LLM 时，如何进行数据出端治理与隐私保护？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：企业使用云端 LLM 时，如何进行数据出端治理与隐私保护？","tags":["Agent"],"related":[],"stage":"异常与边界","status":"initial","updatedAt":"2026-12-03T07:27:00.000Z","source":"用户提供的第五批面经审核稿"}
 
 ## 参考回答
 
@@ -82,3 +82,7 @@ async def model_call(request, trusted_identity):
 
 - [OWASP Sensitive Information Disclosure](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/)
 - [NIST AI RMF: Generative Artificial Intelligence Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+
+## 补充追问
+
+第三方 MCP Server 是独立信任边界，不只检查模型出端，也检查工具向外部发送的参数、日志与结果。按数据分类、资源授权、连接凭据 scope、网络目的地 allowlist 控制，防止工具返回恶意指令诱导下一轮外发。工具描述和 annotations 不能当作可信认证依据。凭据双层隔离见 [q-agent-mcp-credential-scope](#/doc/q-agent-mcp-credential-scope)。

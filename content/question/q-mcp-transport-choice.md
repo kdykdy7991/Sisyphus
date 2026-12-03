@@ -1,7 +1,48 @@
-{"id":"q-mcp-transport-choice","title":"本地 stdio 和远程 Streamable HTTP 的 MCP 服务怎么选？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"对比部署、依赖、授权和 HTTP 流式响应。","tags":["MCP","工具接入"],"related":["mcp-transport-versioning","q-interview-155-1"],"stage":"技术选型","status":"initial","factStatus":"通用原理","source":"K027/K028，外部面经 10 第 132 题、12 第 155 题\nraw_result3 面经出现频次：1 份面经，1 处原问\n12_字节跳动抖音.md:17，原条目 155。\n　MCP有本地模式和远程模式，他们有一些什么区别，开发的时候如何选择？","followups":["q-mcp-version-compat","q-interview-155-1"]}
+{"id":"q-mcp-transport-choice","title":"stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","tags":["MCP","工具接入"],"related":["mcp-transport-versioning"],"stage":"技术选型","status":"initial","factStatus":"通用原理","source":"K027/K028，外部面经 10 第 132 题、12 第 155 题\nraw_result3 面经出现频次：1 份面经，1 处原问\n12_字节跳动抖音.md:17，原条目 155。\n　MCP有本地模式和远程模式，他们有一些什么区别，开发的时候如何选择？；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
+stdio 通常适合由 Host 启动本地子进程，通过标准输入输出交换 MCP JSON-RPC 消息，部署简单但需要管理依赖、进程和权限。传统 HTTP+SSE 传输使用 SSE 接收服务端消息、HTTP POST 发送请求；后续 Streamable HTTP 通过统一 MCP endpoint 处理请求，响应可以是 JSON 或 SSE 流，适合远程共享服务、统一认证和独立部署。
 
-如果能力跟本地文件、工具链或用户环境绑定，我会优先考虑由客户端启动 stdio 子进程。接入时检查可执行路径、运行依赖、工作目录和文件访问范围。协议走标准输入输出，普通日志走 stderr，避免混入协议消息。
+选择不是看 SSE 是否更快，而是看部署拓扑、身份管理、并发、生命周期和协议兼容。还要区分 2025 年的初始化握手与 2026 年 7 月 28 日新版无状态核心，不能只判断 SDK 版本号相同就认为兼容。通过版本协商、实际能力检测和契约测试确认，再在适配层统一调用。
 
-多人共享的知识或业务能力更适合集中部署，用 Streamable HTTP 接入。这样便于统一发布，也要处理网络、超时、认证和授权。Streamable HTTP 的 POST 可以返回 JSON 或 SSE。独立 GET 流是否存在要看协议版本。传输、部署位置和工具实际访问的资源分别判断。
+## 深入理解
+![三种传输方式对比](/media/batch10-mcp-transport.svg)
+
+| 方式 | 通信机制 | 适用情形 | 注意事项 |
+|---|---|---|---|
+| stdio | stdin/stdout JSON-RPC，通常按行分隔 | 本机工具、离线服务 | stdout 留给协议，日志走 stderr，最小环境与进程回收 |
+| 旧 HTTP+SSE | GET SSE 流与 POST endpoint | 旧版远程 MCP 服务 | 兼容旧端点与连接管理 |
+| Streamable HTTP | 统一 endpoint，POST，按版本及能力使用 SSE 等 | 远程服务、多调用方 | 认证、Origin 验证、超时、代理和版本适配 |
+
+SSE 是服务端向客户端推送事件的 HTTP 流式机制；Streamable HTTP 也可以使用 SSE，不能说新版完全删除 SSE。网络部署不一定是公网，内网 HTTP 服务也适合独立运行。
+
+### 3.1 版本差异（明确协议修订）
+| 维度 | 2025-11-25 等历史版 | 2026-07-28 |
+|---|---|---|
+| 生命周期 | initialize/initialized 协商、能力声明 | 无状态协议核心、每请求携带相关元信息 |
+| HTTP 状态 | 可有 session ID、服务端会话 | 核心不依赖隐式 session；跨调用状态可用显式句柄 |
+| 列表变更 | list_changed 通知（支持时） | subscriptions/listen 订阅机制 |
+| 网关路由 | 通常解析请求体 | 新版支持 Mcp-Method / Mcp-Name 等 HTTP 请求头 |
+
+具体 SDK 负责 wire-level 兼容，不能直接复制旧版代码到新版并假定成功。版本与能力都要验证。新版无状态并不等于业务状态消失，复杂任务仍可由服务端持久化或通过扩展处理。
+
+### 3.2 本地 Server 如何保证可运行
+注册时固定可执行文件绝对路径、参数数组、工作目录、最小环境变量、依赖版本和资源限制。离线部署提前准备依赖包；禁止将不可信字符串拼接 shell。启动后进行协议探测、工具发现及安全只读健康测试；stdout 污染、进程退出、子进程泄漏分别有明确处理。远程服务需验证 TLS、认证、超时、网络访问范围及协议版本。
+
+### 3.3 兼容流程
+![接入兼容测试流程](/media/batch10-mcp-compat.svg)
+先识别 endpoint/transport，使用支持双方协议修订的 SDK，执行对应协商/探测；检验工具发现、分页、输入 schema 和结果类型，测试通知/订阅、取消和错误语义是否符合需要。认证失败应直接处理，不应自动降级为旧版绕过认证。无共同版本或必需能力缺失时拒绝接入或通过受控适配服务转换。做 contract tests：真实只读工具、失败请求、异常 schema、并发和断连。
+
+## 项目实践
+平台是离线内网单机部署，stdio 适合本地依赖工具，远程 HTTP 适合已部署业务服务。具体已注册 Server 的传输和 SDK 版本应以项目配置回答；不宣称已支持 2026 新版。
+
+## 可能追问
+- **stdio 一定只能一人用？** 不一定；可由平台管理进程或连接池，但共享身份、隔离和并发能力要自行控制。
+- **SDK 版本不同能不能接入？** 看共同协议修订与必需能力，而非包版本相同。
+- **HTTP 断线如何恢复？** 依据协议修订、服务端支持及任务句柄/持久状态恢复；写操作不能因为断线盲重试。
+
+## 参考来源
+- [MCP Transports 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+- [MCP 2026-07-28 规范发布](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
+- [MCP TypeScript SDK 协议版本](https://ts.sdk.modelcontextprotocol.io/v2/protocol-versions)
+- [MCP Go SDK 生命周期](https://go.sdk.modelcontextprotocol.io/protocol/)

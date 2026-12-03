@@ -1,4 +1,4 @@
-{"id":"q-react-loop-execution","title":"一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"第二批面经整理：一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","tags":[],"related":["agent-runtime-loop","tool-call-lifecycle"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q006、Q007；K009–K011；用户提供的第二批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:08:36.000Z"}
+{"id":"q-react-loop-execution","title":"一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"第二批面经整理：一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","tags":[],"related":["agent-runtime-loop","tool-call-lifecycle"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q006、Q007；K009–K011；用户提供的第二批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 ReAct 的思想是将推理、行动与环境反馈交替进行。工程上，Runtime 先构造消息和工具定义，调用模型；模型可以生成最终文本，也可以返回结构化的工具调用。Runtime 解析完整工具参数并校验权限，然后执行工具，将结果按对应调用 ID 加入上下文，重新请求模型。模型依据新证据继续行动或给出最终回答。这个过程由 Runtime 循环驱动，不是模型在一次请求里直接访问数据库。
@@ -67,3 +67,11 @@ return stop_with_partial_result(history, reason="step_limit")
 **追问：如果使用 Pi，Agent Loop 是自己写的吗？模型、Agent、Harness 分别是什么？**
 
 模型产生文本或结构化工具请求；Loop 是程序驱动的“模型响应 → 工具执行 → 观察结果 → 下一次模型请求”；Agent 是具有目标、上下文、工具与动态决策能力的执行实例或系统；Harness 是承载这种执行的程序环境，包含 Loop、消息构造、工具执行、权限、预算、会话与外部集成等。术语在各项目中有重叠，先声明口径。使用 Pi 时基础 Loop 与工具反馈机制来自内核，我们在其外构建业务接口、Worker、运行策略与上下文管理等，不宣称整个 Loop 从零自研。详细消息和调用 ID 已在原题中解释，无需重复创建文档。
+
+## 补充追问
+
+### Tool call ID 和乱序结果
+模型产生一组调用后，先持久化或记录每个 call ID 与模型请求 ID、工具名、参数。并发执行时按 ID 存结果，而非按响应到达顺序匹配；传统下一轮批次可等待所有必需结果，包括明确的失败结果，再按该 API 的消息规则构造请求。Responses API 的输出项 `function_call` 包含 `call_id`、`name`、JSON 编码的 `arguments`；回填用 `function_call_output` 和原 `call_id`。Chat Completions 用 `tool_call_id`。MCP JSON-RPC id 由客户端管理，业务幂等键另外持久化。流式参数未完整解析前不要执行。对于依赖项先完成前置调用再生成依赖参数，不把模型一次给出的多个调用默认当成无依赖并发。
+
+### 模型轮数和开源代码阅读
+无工具回答可能一次模型调用；若执行 N 个决策阶段，每阶段可请求多工具，通常还有一轮生成最终回答，次数随实际轨迹变化而非工具数固定公式。模型服务重试另计。现场读代码先定位入口、session/loop、模型适配、工具 registry、executor 和消息回填；新增工具需注册名称、说明、schema 和 handler，并增加参数、权限、错误和回填测试。具体文件路径以给定仓库为准，不猜测其实现。

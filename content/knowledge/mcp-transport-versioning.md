@@ -1,4 +1,4 @@
-{"id": "mcp-transport-versioning", "title": "MCP 的传输与版本兼容：从 initialize 到请求级元数据", "type": "knowledge", "category": "工具调用与能力扩展", "date": "2026-12-01", "summary": "区分协议、传输和部署，用两个协议版本解释远程接入与兼容性排查。", "tags": ["MCP", "Streamable HTTP", "版本兼容"], "related": ["tool-call-lifecycle", "mcp-tool-discovery", "q-mcp-transport-choice", "q-mcp-version-compat"]}
+{"id":"mcp-transport-versioning","title":"MCP 的传输与版本兼容：从 initialize 到请求级元数据","type":"knowledge","category":"工具调用与能力扩展","date":"2026-12-01","summary":"区分协议、传输和部署，用两个协议版本解释远程接入与兼容性排查。","tags":["MCP","Streamable HTTP","版本兼容"],"related":["tool-call-lifecycle","mcp-tool-discovery","q-mcp-transport-choice"]}
 
 ## 从哪一层开始排查
 

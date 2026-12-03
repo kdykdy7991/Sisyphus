@@ -1,4 +1,4 @@
-{"id":"q-interview-214","title":"Agent 如何并行执行多个工具或子任务，并处理依赖关系、资源冲突和死锁？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：Agent 如何并行执行多个工具或子任务，并处理依赖关系、资源冲突和死锁？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T05:58:09.000Z","source":"用户提供的第五批面经审核稿"}
+{"id":"q-interview-214","title":"Agent 如何并行执行多个工具或子任务，并处理依赖关系、资源冲突和死锁？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：Agent 如何并行执行多个工具或子任务，并处理依赖关系、资源冲突和死锁？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:27:00.000Z","source":"用户提供的第五批面经审核稿"}
 
 ## 参考回答
 
@@ -86,3 +86,7 @@ while not all_terminal(plan):
 ## 补充追问
 
 本批新题的 3.4 已完整吸收死锁、依赖环和逻辑循环。模型切换部分分流至 [q-agent-router-model-compat](#/doc/q-agent-router-model-compat) 与 [q-agent-model-service-failure](#/doc/q-agent-model-service-failure)，不需要重复创建混合题。
+
+## 补充追问
+
+并行 tool call 需按稳定 call ID 关联，不以工具名或结果到达顺序匹配（同一工具可被调用两次）。将每个调用的状态和结果写入映射；对于普通批次执行，收齐结果或生成明确失败后按模型协议回填，依赖任务用 DAG 调度。超时或取消后迟到结果不能覆盖已经终止的任务；有外部副作用时使用独立业务幂等键，不拿 RPC id 或模型 call ID 代替。

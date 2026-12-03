@@ -1,4 +1,4 @@
-{"id": "tool-call-lifecycle", "title": "Function Calling：从模型请求到工具结果回填", "type": "knowledge", "category": "工具调用与能力扩展", "date": "2026-12-01", "summary": "拆解调用闭环、多个结果的关联、错误归因与终止条件。", "tags": ["Function Calling", "MCP", "Harness"], "related": ["tool-injection", "context", "tool-retry-safety", "q-tool-call-lifecycle", "q-tool-call-correlation", "q-tool-call-eval"]}
+{"id":"tool-call-lifecycle","title":"Function Calling：从模型请求到工具结果回填","type":"knowledge","category":"工具调用与能力扩展","date":"2026-12-01","summary":"拆解调用闭环、多个结果的关联、错误归因与终止条件。","tags":["Function Calling","MCP","Harness"],"related":["tool-injection","context","tool-retry-safety","q-react-loop-execution","q-interview-214","q-tool-call-eval"]}
 
 ## 一次调查如何完成
 

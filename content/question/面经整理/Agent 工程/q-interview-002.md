@@ -1,4 +1,4 @@
-{"id":"q-interview-002","title":"介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03T07:12:33.000Z","source":"用户提供的第二批面经审核稿"}
+{"id":"q-interview-002","title":"介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03T07:27:00.000Z","source":"用户提供的第二批面经审核稿"}
 
 ## 参考回答
 我负责建设的是面向卫星物联网告警研判的企业 Agent 平台。以前工单到达后，运维人员需要在测运控、卫星参数、PaaS 节点及终端通信等系统间查询信息，根据经验定位原因，调查链路随故障而变化，固定流程很难覆盖所有证据组合。平台希望把多源信息调查和初步研判自动化，向工单系统返回原因、证据和处置建议，由人员审核与分派，而不是由模型直接执行高风险操作。
@@ -74,3 +74,7 @@
 
 ### 如何介绍 RAG 项目与 Agent 的关系
 可区分独立知识库系统与 Agent 中使用的检索能力：独立知识库解决资料分散、手册与业务知识难检索；告警研判 Agent 通过知识检索补充故障排查依据，并结合实时设备状态和日志形成报告。已确认的检索机制是 BM25、向量召回、RRF 和来源引用。说明自己在两套系统中的真实角色、使用范围与试运行状态，不把他人的研发发布助手或日历业务当成自身项目。若面试官问准确性或成本，先交代可验证的指标，具体评测见 [q-interview-082](#/doc/q-interview-082)。知识问答与告警自主调查的区别见 [q-agent-workflow-boundary](#/doc/q-agent-workflow-boundary)；存储和 Embedding 分别见 [q-interview-081](#/doc/q-interview-081)、[q-interview-094](#/doc/q-interview-094)。
+
+## 补充追问
+
+项目开场时区分 Pi 内核、平台治理和外部能力接入：内核执行模型与工具循环；平台实现任务 API、授权、凭据注入、持久化、调度与上下文管理；MCP 只是外部工具协议，不是自研 Agent 的全部。RAG 检索是补充证据的能力，不应把面经当事人的操作系统发布助手当作自己的项目。具体亮点可转至 [q-agent-mcp-credential-scope](#/doc/q-agent-mcp-credential-scope)。

@@ -1,4 +1,4 @@
-{"id":"q-rag-cache-incremental-identity","title":"如何设计 RAG 缓存及增量索引的版本、权限和数据一致性机制？","type":"question","category":"RAG 与知识检索","date":"2026-12-02","summary":"第九批面经整理：如何设计 RAG 缓存及增量索引的版本、权限和数据一致性机制？","tags":[],"related":["rag-end-to-end"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q184、Q185；K122、K125、K135、K250；用户提供的第九批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:12:33.000Z"}
+{"id":"q-rag-cache-incremental-identity","title":"如何设计 RAG 缓存及增量索引的版本、权限和数据一致性机制？","type":"question","category":"RAG 与知识检索","date":"2026-12-02","summary":"第九批面经整理：如何设计 RAG 缓存及增量索引的版本、权限和数据一致性机制？","tags":[],"related":["rag-end-to-end"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q184、Q185；K122、K125、K135、K250；用户提供的第九批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 RAG 缓存不能只用 query 字符串做 key，因为同一个问题在不同用户、知识库、Embedding 模型或索引版本下可能有不同答案。我会区分解析缓存、Embedding 缓存、检索缓存和答案缓存，为每层设计与其实际依赖匹配的身份标识。缓存命中后仍需检查当前权限，敏感结果不得跨租户复用。
@@ -46,3 +46,7 @@ else:
 ## 参考来源
 - [Azure AI Search：文档权限与安全最佳实践](https://learn.microsoft.com/en-us/azure/search/search-security-best-practices)
 - [pgvector：向量索引与过滤](https://github.com/pgvector/pgvector)
+
+## 补充追问
+
+个人 MCP 检索服务的缓存键与索引发布必须包含授权范围、租户、语料版本及 Embedding 配置；同一文档不同权限视图不应共享未经筛选的召回结果。授权撤销实时生效，旧索引结果在输出前复核，索引切换与缓存失效用版本控制。测试 A 用户不能通过猜 chunk_id、搜索提示或命中 B 的缓存获取 B 的内容。
