@@ -1,4 +1,4 @@
-{"id":"q-interview-072","title":"多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","tags":["Agent","多 Agent"],"related":["agent-architecture-selection"],"stage":"实现机制","status":"initial","source":"本地原稿 Q024、Q170；K048、K049、K054–K058；用户提供的第三批面经审核稿","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03"}
+{"id":"q-interview-072","title":"多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","tags":["Agent","多 Agent"],"related":["agent-architecture-selection"],"stage":"实现机制","status":"initial","source":"本地原稿 Q024、Q170；K048、K049、K054–K058；用户提供的第三批面经审核稿","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T05:20:33.000Z"}
 
 ## 参考回答
 我会先用单 Agent 加工具建立基线。如果任务能够拆成相对独立的子任务，需要并行检索、不同工具权限、独立上下文或专业验证，再引入多 Agent。对于强依赖、频繁共享状态的小任务，多 Agent 可能增加通信成本、重复推理和协调风险。

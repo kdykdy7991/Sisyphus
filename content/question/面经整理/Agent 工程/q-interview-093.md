@@ -1,4 +1,4 @@
-{"id":"q-interview-093","title":"如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-093-1","q-interview-093-3"],"updatedAt":"2026-12-03","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-093","title":"如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-093-1","q-interview-093-3"],"updatedAt":"2026-12-03T05:20:33.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 我会把对话系统分为交互层、会话管理层、Agent 执行层和业务工具层。前端发送用户消息，服务端按用户身份和 conversation_id 读取历史，构造模型输入并由 Runtime 运行工具循环。模型输出文字或结构化工具请求，工具执行器检查授权和参数后调用业务服务，将结果追加到当前执行上下文，再由模型生成回复。

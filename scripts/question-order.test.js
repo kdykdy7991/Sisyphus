@@ -12,3 +12,10 @@ test("按更新日期倒序，缺失时使用原日期，同日保留原顺序",
   assert.deepEqual(sortQuestions(items, "rating-desc", ratings).map((item) => item.id), ["a", "b", "c"]);
   assert.deepEqual(items.map((item) => item.id), ["a", "b", "c"]);
 });
+
+test("同一天按具体更新时间排序，只有日期的旧数据仍可排序", () => {
+  const items = [{ id: "old", date: "2026-12-03", updatedAt: "2026-12-03" },
+    { id: "later", date: "2026-12-01", updatedAt: "2026-12-03T05:20:33.000Z" },
+    { id: "earlier", date: "2026-12-01", updatedAt: "2026-12-03T02:00:00.000Z" }];
+  assert.deepEqual(sortQuestions(items, "", new Map()).map((item) => item.id), ["later", "earlier", "old"]);
+});

@@ -1,4 +1,4 @@
-{"id":"q-interview-043-1","title":"Agent 执行期间收到新指令，如何处理任务变更、中断和恢复？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：Agent 执行期间收到新指令，如何处理任务变更、中断和恢复？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-043-1","title":"Agent 执行期间收到新指令，如何处理任务变更、中断和恢复？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：Agent 执行期间收到新指令，如何处理任务变更、中断和恢复？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T05:20:33.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 我会先区分补充信息、改变目标、取消任务三种用户意图。它们不应直接拼进正在生成的模型请求，因为执行中的模型调用和工具调用基于既有上下文，随意修改会导致结果与任务目标不一致。

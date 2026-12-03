@@ -1,4 +1,4 @@
-{"id":"q-interview-086","title":"如何设计一个具备自主检索、证据验证与报告生成能力的 Deep Research Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何设计一个具备自主检索、证据验证与报告生成能力的 Deep Research Agent？","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-086","title":"如何设计一个具备自主检索、证据验证与报告生成能力的 Deep Research Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何设计一个具备自主检索、证据验证与报告生成能力的 Deep Research Agent？","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03T05:20:33.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 Deep Research 与普通 RAG 的主要区别是任务执行过程可以根据证据反馈持续调整查询和研究计划。普通 RAG 常针对一个问题检索相关文档并生成答案，而复杂研究往往需要拆分子问题、跨来源检索、发现矛盾并补充证据。

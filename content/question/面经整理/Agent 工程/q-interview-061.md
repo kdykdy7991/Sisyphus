@@ -1,4 +1,4 @@
-{"id":"q-interview-061","title":"如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-061","title":"如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T05:20:33.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 我会区分三个层面：输出格式是否符合协议、语义结果是否正确、同一输入多次运行是否稳定。JSON 格式正确不代表字段合法，更不代表结论正确。

@@ -134,7 +134,7 @@ async function saveQuestion(root, question, parts, input) {
 
   const newline = question.raw.indexOf("\n");
   const eol = question.raw[newline - 1] === "\r" ? "\r\n" : "\n";
-  const updatedAt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
+  const updatedAt = new Date().toISOString();
   const header = JSON.stringify({ ...question.meta, title, updatedAt });
   let body = question.raw.slice(newline + 1);
   if (answer !== parts.answer) {

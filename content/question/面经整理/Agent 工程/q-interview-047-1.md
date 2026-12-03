@@ -1,4 +1,4 @@
-{"id":"q-interview-047-1","title":"如何设计支持 500 人并发使用的企业 Agent 平台？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何设计支持 500 人并发使用的企业 Agent 平台？","tags":["Agent","并发"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-047-1","title":"如何设计支持 500 人并发使用的企业 Agent 平台？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何设计支持 500 人并发使用的企业 Agent 平台？","tags":["Agent","并发"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T05:20:33.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 我首先会澄清 500 人并发是同时在线、同时提交任务，还是同时执行 500 个模型请求，以及业务允许的排队时间和任务时长。Agent 的一次任务通常包含多次模型推理和工具 I/O，不能按传统 HTTP QPS 直接估算 GPU 数量。
