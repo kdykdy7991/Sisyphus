@@ -7,7 +7,7 @@ import { paintRatings, contentHash, ratingControl, ratingKey, ratingLabels, read
 import { docHref as href } from "./content-links.js";
 import { archiveCategory, archiveProjects, archiveAliases, archiveDocumentId } from "./project-archives.js";
 import { writeClipboard } from "./content-id.js";
-import { newestQuestions } from "./question-order.js";
+import { sortQuestions } from "./question-order.js";
 const files = import.meta.glob([
   "./content/{knowledge,question,record,reference}/**/*.md",
   "!**/{private,inbox,sources,raw,maintenance}/**",
@@ -292,7 +292,7 @@ function questionIndex(title, route) {
       </nav>
       <div class="filters">
         ${select("quality-filter", "问答评分", [["", "问答评分"], ...ratingLabels.map((label, n) => [n, n ? n + " 星 · " + label : "未评分"])])}
-        ${select("sort-filter", "排序方式", [["", "默认顺序"], ["updated", "最近更新"]])}
+        ${select("sort-filter", "排序方式", [["", "时间倒序"], ["time-asc", "时间正序"], ["rating-asc", "星级正序"], ["rating-desc", "星级倒序"]])}
       </div>
     </div>
     <div class="bank-content${sidebar ? " with-bank-sidebar" : ""}">
@@ -536,9 +536,8 @@ function render() {
     const matchScore = (ratings, id) => !filter.value || (ratings.get(id) || 0) === Number(filter.value);
     const emptyQuestions = empty("没有符合条件的问题");
     const refresh = (ratings = readRatings(contentHashes)) => {
-      let found = candidates.filter((item) =>
-        matchesQuestionFilters(item, ratings, filter.value, favorite.value));
-      if (filters.sort.value === "updated") found = newestQuestions(found);
+      const found = sortQuestions(candidates.filter((item) =>
+        matchesQuestionFilters(item, ratings, filter.value, favorite.value)), filters.sort.value, ratings);
       const saved = k === "question" && favorite.value === "saved" && !filter.value
         ? docs.filter((item) => item.type !== "question" && api.fav(item.id)) : [];
       const pageParams = new URLSearchParams(filterQuery());
@@ -561,6 +560,7 @@ function render() {
       refresh();
     };
     ratingsChanged = (ratings, id) => {
+      if (filters.sort.value.startsWith("rating")) return refresh(ratings);
       if (filter.value && !id) return refresh(ratings);
       const row = id && document.getElementById("item-" + id);
       if (row && !matchScore(ratings, id)) {
