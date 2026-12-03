@@ -1,4 +1,4 @@
-{"id":"q-interview-079-5","title":"如何评估智能日历 Agent 的工具调用路径是否正确？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","评测","可观测性","智能日历"],"related":[],"stage":"实验评测","status":"initial"}
+{"id":"q-interview-079-5","title":"如何评估智能日历 Agent 的工具调用路径是否正确？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","评测","可观测性","智能日历"],"related":["q-agent-sandbox-permission-layers"],"stage":"实验评测","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `06_安克创新.md:79`，原条目 `079-5`。该出处的上级提问为 [用户请求删除受保护的重要日程时，智能日历 Agent 应怎样处理？](#/doc/q-interview-079)。
+- `06_安克创新.md:79`，原条目 `079-5`。该出处的上级提问为 用户请求删除受保护的重要日程时，智能日历 Agent 应怎样处理？。
 
   > 怎么去监测这个路径是否正确呢？

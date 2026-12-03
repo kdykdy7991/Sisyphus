@@ -1,4 +1,4 @@
-{"id":"q-interview-005","title":"长时间运行的 Agent 如何管理和压缩上下文？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 4 份面经。","tags":["Agent","上下文管理","压缩","提示词"],"related":["q-interview-049","q-interview-359"],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-005","title":"长时间运行的 Agent 如何管理和压缩上下文？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 4 份面经。","tags":["Agent","上下文管理","压缩","提示词"],"related":["q-interview-030-1","q-interview-359"],"stage":"实现机制","status":"initial"}
 
 ## 题目信息
 
@@ -27,7 +27,7 @@
 
   > 能详细讲讲你们怎么管理和压缩上下文吗？（15:46）
 
-- `03_字节一面.md:347`，原条目 `049-1`。该出处的上级提问为 [实现自动 Bug 修复平台时，你认为最有挑战的环节是什么？](#/doc/q-interview-049)。
+- `03_字节一面.md:347`，原条目 `049-1`。该出处的上级提问为 实现自动 Bug 修复平台时，你认为最有挑战的环节是什么？。
 
   > 你提到了上下文压缩。具体是怎么压缩的？（37:46）
 

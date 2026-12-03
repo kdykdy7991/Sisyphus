@@ -1,4 +1,4 @@
-{"id":"q-interview-042-2","title":"负责工单分类的本地模型如何约定 JSON 输出？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["端侧部署"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-042-2","title":"负责工单分类的本地模型如何约定 JSON 输出？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["端侧部署"],"related":["q-interview-021-3"],"stage":"实现机制","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `03_字节一面.md:198`，原条目 `042-2`。该出处的上级提问为 [研发 Agent 从收到 Bug 工单到输出结果，依次执行哪些步骤？](#/doc/q-interview-042)。
+- `03_字节一面.md:198`，原条目 `042-2`。该出处的上级提问为 研发 Agent 从收到 Bug 工单到输出结果，依次执行哪些步骤？。
 
   > 追问2：第三层就是负责分类的本地小模型吗？它有标准的 JSON 输出，对吧？（13:39–13:59）

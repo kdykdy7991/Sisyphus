@@ -1,4 +1,4 @@
-{"id":"q-agent-harness-research-comparison","title":"你调研过哪些 Agent Harness？如何从架构和工程边界比较它们，并解释为什么选择 Pi？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用可复现的产品能力与实际任务来比较运行框架和持久化。","tags":[],"related":["agent-framework-evaluation","spec-driven-agent-work","q-deepseek-harness-plugin-routing"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q110、Q157、Q158、Q161、Q208、Q209；K241–K246、K253–K291、K298；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
+{"id":"q-agent-harness-research-comparison","title":"你调研过哪些 Agent Harness？如何从架构和工程边界比较它们，并解释为什么选择 Pi？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用可复现的产品能力与实际任务来比较运行框架和持久化。","tags":[],"related":["agent-framework-evaluation","spec-driven-agent-work"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q110、Q157、Q158、Q161、Q208、Q209；K241–K246、K253–K291、K298；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:29:43.000Z"}
 
 ## 参考回答
 
@@ -21,7 +21,7 @@
 
 ## 项目实践与事实边界
 
-资料记录：我们的平台基于 Pi，增加 Router、MCP 管理、Skills、运行时限制和持久化任务。上述比较为公开资料调研与选型解释，并非四者同条件实测。原题已有 [Super-agent 原型执行说明](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/003-execution.md)作为线索；其与 Harness 官方架构的关系及当前版本仍需核实，详见[原题](#/doc/q-deepseek-harness-plugin-routing)。
+资料记录：我们的平台基于 Pi，增加 Router、MCP 管理、Skills、运行时限制和持久化任务。上述比较为公开资料调研与选型解释，并非四者同条件实测。原题已有 [Super-agent 原型执行说明](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/003-execution.md)作为线索；其与 Harness 官方架构的关系及当前版本仍需核实。插件负责装配能力，原型中的任务路由属于另一层决策；不能假定所有部署均启用该路由。
 
 ## 可能追问
 

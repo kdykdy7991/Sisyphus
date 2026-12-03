@@ -1,4 +1,4 @@
-{"id":"q-interview-021-1","title":"同事通过网页、独立客户端还是 IDE 插件使用研发 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-021-1","title":"同事通过网页、独立客户端还是 IDE 插件使用研发 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":["q-interview-002"],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `02_二面.md:83`，原条目 `021-1`。该出处的上级提问为 [企业研发 Agent 平台具备哪些能力？哪些能力让它成为一个平台？](#/doc/q-interview-021)。
+- `02_二面.md:83`，原条目 `021-1`。该出处的上级提问为 企业研发 Agent 平台具备哪些能力？哪些能力让它成为一个平台？。
 
   > 追问1：别人怎么用？是打开网页、安装客户端，还是在常用的 IDE 里加载插件？（15:29）

@@ -1,4 +1,4 @@
-{"id":"q-interview-079-2","title":"智能日历 Agent 集成了哪些工具？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","智能日历"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-079-2","title":"智能日历 Agent 集成了哪些工具？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","智能日历"],"related":["q-agent-sandbox-permission-layers"],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `06_安克创新.md:67`，原条目 `079-2`。该出处的上级提问为 [用户请求删除受保护的重要日程时，智能日历 Agent 应怎样处理？](#/doc/q-interview-079)。
+- `06_安克创新.md:67`，原条目 `079-2`。该出处的上级提问为 用户请求删除受保护的重要日程时，智能日历 Agent 应怎样处理？。
 
   > 你这个Agent中集成了哪些工具？

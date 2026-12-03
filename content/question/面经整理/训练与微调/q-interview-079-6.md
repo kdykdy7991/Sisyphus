@@ -1,4 +1,4 @@
-{"id":"q-interview-079-6","title":"如何构建用于智能日历 Agent 路径评估的数据集？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","微调","评测","智能日历"],"related":[],"stage":"实验评测","status":"initial"}
+{"id":"q-interview-079-6","title":"如何构建用于智能日历 Agent 路径评估的数据集？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","微调","评测","智能日历"],"related":["q-agent-sandbox-permission-layers"],"stage":"实验评测","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `06_安克创新.md:85`，原条目 `079-6`。该出处的上级提问为 [用户请求删除受保护的重要日程时，智能日历 Agent 应怎样处理？](#/doc/q-interview-079)。
+- `06_安克创新.md:85`，原条目 `079-6`。该出处的上级提问为 用户请求删除受保护的重要日程时，智能日历 Agent 应怎样处理？。
 
   > 数据集是怎么构建的？
