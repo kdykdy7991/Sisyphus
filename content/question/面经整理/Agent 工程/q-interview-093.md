@@ -1,4 +1,4 @@
-{"id":"q-interview-093","title":"如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-093-1","q-interview-093-3"],"updatedAt":"2026-12-03T05:20:33.000Z","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-093","title":"如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-093-1","q-interview-093-3"],"updatedAt":"2026-12-03T06:08:36.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 我会把对话系统分为交互层、会话管理层、Agent 执行层和业务工具层。前端发送用户消息，服务端按用户身份和 conversation_id 读取历史，构造模型输入并由 Runtime 运行工具循环。模型输出文字或结构化工具请求，工具执行器检查授权和参数后调用业务服务，将结果追加到当前执行上下文，再由模型生成回复。
@@ -64,3 +64,25 @@
 ## 参考来源
 - [OpenAI — Conversation state](https://developers.openai.com/api/docs/guides/conversation-state)
 - [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 补充追问
+
+**追问：使用同一个 Agent Runtime 服务多个会话时，如何确保消息、工具结果和运行状态不串会话？**
+
+不要用全局可变 `messages` 或 `current_session`。平台为每个 Operation 创建独立的 Session 实例及运行上下文，通过可信 task_id/operation_id 加载已经提交、归属正确的历史。模型供应商客户端可以复用连接池，但请求级消息、工具许可、凭据、取消信号及事件订阅必须独立。工具结果必须绑定调用所属的 Run/Operation 及 call_id，不可只按 call_id 全局匹配。
+
+```python
+# 伪代码，使用可信认证与已受理的任务映射
+async def execute(operation_id, principal):
+    op = await store.load_authorized_operation(operation_id, principal)
+    history = await store.committed_history(op.task_id, principal)
+    session = core.new_session(history=history, profile=op.run_snapshot)
+    ctx = RunContext(op.id, op.run_id, principal, cancellation_for(op.id))
+    return await session.run(executor=ScopedExecutor(ctx))
+```
+
+同一 Task 的多个输入也不能同时改写共享历史；按照任务内顺序执行或以版本条件提交，避免旧结果覆盖。数据库查询、文件工作区、向量检索、缓存、工具服务和 SSE 订阅应按真实身份/任务资源授权，必要时以 RLS 等机制作为纵深防护（注意数据库 owner 或 BYPASSRLS 角色可能绕过普通策略）。不能因 UUID 难猜就省略授权。现有 Router 每 Operation 独立 Pi Session、从 PostgreSQL 重建历史；更完整的多租户 namespace、RLS 和事件访问策略是扩展方向。
+
+验证：两个 Task 并行处理各自带有唯一标记的消息；检查模型输入、工具参数、结果和事件没有交叉；测试错误 task_id、重连订阅、缓存命中、旧 Worker 回传，确保未授权读取被拒绝。
+
+参考：[PostgreSQL Row Security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)。

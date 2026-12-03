@@ -1,4 +1,4 @@
-{"id":"q-interview-328","title":"我们只聊 AI 的项目——你在现司这边有部分项目跟 AI 有关，涉及 MCP、RAG，主要是智能日历系统对吧？还有别的项目吗？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["MCP","RAG","智能日历"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-328-1","q-interview-328-2"]}
+{"id":"q-interview-328","title":"我们只聊 AI 的项目——你在现司这边有部分项目跟 AI 有关，涉及 MCP、RAG，主要是智能日历系统对吧？还有别的项目吗？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["MCP","RAG","智能日历"],"related":[],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 
@@ -23,8 +23,8 @@
 
 ## 可能追问
 
-- [RAG MCP Server 是正式业务项目，还是面向团队内部提效的项目？](#/doc/q-interview-328-1)（`23_米连科技.md:70`，原条目 `328-1`）
-- [你做的哪些 AI 能力实际进入了产品，哪些属于个人或比赛项目？](#/doc/q-interview-328-2)（`23_米连科技.md:72`，原条目 `328-2`）
+- [介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值](#/doc/q-interview-002)（`23_米连科技.md:70`，原条目 `328-1`）
+- [介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值](#/doc/q-interview-002)（`23_米连科技.md:72`，原条目 `328-2`）
 
 ## 来源
 

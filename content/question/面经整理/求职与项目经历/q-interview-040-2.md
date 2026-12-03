@@ -1,4 +1,4 @@
-{"id":"q-interview-040-2","title":"你在自动修复 Bug Agent 中负责哪些开发工作？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 3 份面经。","tags":["Agent","自动修复"],"related":[],"stage":"工程实践","status":"initial","parent":"q-interview-040","followups":["q-interview-373-1","q-interview-373-2"]}
+{"id":"q-interview-040-2","title":"你在自动修复 Bug Agent 中负责哪些开发工作？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 3 份面经。","tags":["Agent","自动修复"],"related":[],"stage":"工程实践","status":"initial","parent":"q-interview-040"}
 
 ## 题目信息
 
@@ -23,8 +23,8 @@
 
 ## 可能追问
 
-- [参与 Bug 修复 Agent 项目的团队有多少人？](#/doc/q-interview-373-1)（`26_英伟达Agent测试开发.md:271`，原条目 `373-1`）
-- [研发 Bug 修复 Agent 与研发发布助手是并行进行的吗？](#/doc/q-interview-373-2)（`26_英伟达Agent测试开发.md:273`，原条目 `373-2`）
+- [介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值](#/doc/q-interview-002)（`26_英伟达Agent测试开发.md:271`，原条目 `373-1`）
+- 研发 Bug 修复 Agent 与研发发布助手是并行进行的吗？（`26_英伟达Agent测试开发.md:273`，原条目 `373-2`）
 
 ## 来源
 

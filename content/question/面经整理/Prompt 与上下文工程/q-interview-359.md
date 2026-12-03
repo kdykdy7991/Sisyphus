@@ -1,4 +1,4 @@
-{"id":"q-interview-359","title":"长时间运行的研发 Agent 如何组织和维护会话？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","上下文管理","提示词"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-359-1"]}
+{"id":"q-interview-359","title":"长时间运行的研发 Agent 如何组织和维护会话？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","上下文管理","提示词"],"related":[],"stage":"实现机制","status":"initial"}
 
 ## 题目信息
 
@@ -23,7 +23,7 @@
 
 ## 可能追问
 
-- [研发 Agent 如何隔离不同会话的上下文？](#/doc/q-interview-359-1)（`25_字节跳动火山引擎.md:43`，原条目 `359-1`）
+- [如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？](#/doc/q-interview-093)（`25_字节跳动火山引擎.md:43`，原条目 `359-1`）
 - [长时间运行的 Agent 如何管理和压缩上下文？](#/doc/q-interview-005)（`25_字节跳动火山引擎.md:45`，原条目 `359-2`）
 - [一次 Agent 推理前，上下文里应该放什么、按什么顺序放？](#/doc/q-ctx-assembly)（`25_字节跳动火山引擎.md:47`，原条目 `359-3`）
 

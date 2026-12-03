@@ -1,4 +1,4 @@
-{"id":"q-react-loop-execution","title":"一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"第二批面经整理：一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","tags":[],"related":["agent-runtime-loop","tool-call-lifecycle"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q006、Q007；K009–K011；用户提供的第二批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:58:09.000Z"}
+{"id":"q-react-loop-execution","title":"一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"第二批面经整理：一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","tags":[],"related":["agent-runtime-loop","tool-call-lifecycle"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q006、Q007；K009–K011；用户提供的第二批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:08:36.000Z"}
 
 ## 参考回答
 ReAct 的思想是将推理、行动与环境反馈交替进行。工程上，Runtime 先构造消息和工具定义，调用模型；模型可以生成最终文本，也可以返回结构化的工具调用。Runtime 解析完整工具参数并校验权限，然后执行工具，将结果按对应调用 ID 加入上下文，重新请求模型。模型依据新证据继续行动或给出最终回答。这个过程由 Runtime 循环驱动，不是模型在一次请求里直接访问数据库。
@@ -61,3 +61,9 @@ return stop_with_partial_result(history, reason="step_limit")
 ## 补充追问
 
 **追问：一个完整 Agent 的最小核心能力是什么？** 模型依据目标和上下文选择动作，运行时调用工具、接收观察、更新状态并继续，直到任务完成或达到停止条件。规划、长时记忆、多 Agent、沙箱、检索不是所有 Agent 的必要组件；按业务风险和任务长短引入。生产环境还需权限、状态管理、错误恢复、预算与观测，但应区分最小决策闭环和生产平台能力。
+
+## 补充追问
+
+**追问：如果使用 Pi，Agent Loop 是自己写的吗？模型、Agent、Harness 分别是什么？**
+
+模型产生文本或结构化工具请求；Loop 是程序驱动的“模型响应 → 工具执行 → 观察结果 → 下一次模型请求”；Agent 是具有目标、上下文、工具与动态决策能力的执行实例或系统；Harness 是承载这种执行的程序环境，包含 Loop、消息构造、工具执行、权限、预算、会话与外部集成等。术语在各项目中有重叠，先声明口径。使用 Pi 时基础 Loop 与工具反馈机制来自内核，我们在其外构建业务接口、Worker、运行策略与上下文管理等，不宣称整个 Loop 从零自研。详细消息和调用 ID 已在原题中解释，无需重复创建文档。

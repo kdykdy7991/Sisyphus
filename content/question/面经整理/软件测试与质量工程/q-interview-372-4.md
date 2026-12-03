@@ -1,4 +1,4 @@
-{"id":"q-interview-372-4","title":"自动修复的产品是什么类型？验证修复前是否必须部署产品？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"基础定义","status":"initial","parent":"q-interview-371"}
+{"id":"q-interview-372-4","title":"自动修复的产品是什么类型？验证修复前是否必须部署产品？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":["q-interview-002"],"stage":"基础定义","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `26_英伟达Agent测试开发.md:259`，原条目 `372-4`。该出处的上级提问为 [你做的企业级研发 Agent 平台，是一个什么样的平台？](#/doc/q-interview-371)。
+- `26_英伟达Agent测试开发.md:259`，原条目 `372-4`。该出处的上级提问为 你做的企业级研发 Agent 平台，是一个什么样的平台？。
 
   > 被修复、被验证的产品是什么样的？不需要部署就能直接验证吗？（00:15:59）
