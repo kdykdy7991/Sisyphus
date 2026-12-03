@@ -1,4 +1,4 @@
-{"id":"q-interview-hr17-6","title":"收到多个 Offer、还有其他流程在进行时，你如何做选择？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":[],"stage":"工程实践","status":"initial","followups":["q-interview-026"]}
+{"id":"q-interview-hr17-6","title":"收到多个 Offer、还有其他流程在进行时，你如何做选择？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":[],"stage":"工程实践","status":"initial"}
 
 ## 题目信息
 
@@ -23,7 +23,7 @@
 
 ## 可能追问
 
-- [你的期望薪酬是多少？](#/doc/q-interview-026)（`17_阿里夸克千问.md:263`，原条目 `hr17-6.1`）
+- [如何回答当前薪酬与期望薪酬？](#/doc/q-interview-013)（`17_阿里夸克千问.md:263`，原条目 `hr17-6.1`）
 
 ## 来源
 

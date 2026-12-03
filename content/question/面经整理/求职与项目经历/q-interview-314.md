@@ -1,4 +1,4 @@
-{"id":"q-interview-314","title":"当前职级是什么？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["求职"],"related":[],"stage":"工程实践","status":"initial","parent":"q-interview-023","followups":["q-interview-013","q-interview-314-2","q-interview-314-3","q-interview-314-4"]}
+{"id":"q-interview-314","title":"当前职级是什么？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["求职"],"related":["q-interview-002"],"stage":"工程实践","status":"initial","followups":["q-interview-013","q-interview-314-2","q-interview-314-3","q-interview-314-4"]}
 
 ## 题目信息
 
@@ -34,6 +34,6 @@
 
   > 你现在在微软是什么级别？
 
-- `23_米连科技.md:48`，原条目 `325-3`。该出处的上级提问为 [目前的团队负责什么业务，人员组成和职责如何划分？](#/doc/q-interview-023)。
+- `23_米连科技.md:48`，原条目 `325-3`。该出处的上级提问为 目前的团队负责什么业务，人员组成和职责如何划分？。
 
   > 你现在在职几级，方便说吗？（当然方便，这个面试官还挺客气的^=）

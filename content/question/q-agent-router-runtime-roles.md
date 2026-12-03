@@ -1,4 +1,4 @@
-{"id":"q-agent-router-runtime-roles","title":"在异步 Agent 服务中，Router、Worker、Agent Runtime 和 Agent Loop 的职责如何划分？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用请求生命周期区分入口分发、任务调度和执行决策。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q118、Q145、Q147；K193、K219、K223、K237；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:58:09.000Z"}
+{"id":"q-agent-router-runtime-roles","title":"在异步 Agent 服务中，Router、Worker、Agent Runtime 和 Agent Loop 的职责如何划分？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用请求生命周期区分入口分发、任务调度和执行决策。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q118、Q145、Q147；K193、K219、K223、K237；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:04:14.000Z"}
 
 ## 参考回答
 
@@ -60,3 +60,8 @@ Router 不是单纯的 LLM 模型路由，也不是同义于 HTTP 反向代理�
 ## 补充追问
 
 核心执行架构已包含 Router、调度 Worker、Agent Runtime/Loop、工具执行器、持久化和观测组件。可补充一次告警从工单入口、任务排队、冻结快照、Worker 领取、工具调查到结构化报告的顺序，说明架构图描述静态职责，时序图描述动态执行。删除当事人日历函数级组件追问，不新增架构主问题。
+
+## 补充追问
+
+### 从输入到信息提取的执行顺序
+以告警工单为例：Router 校验调用权限及输入、创建任务与 Operation，Worker 领取并恢复运行配置和有效交互历史，内核根据工单及工具结果逐轮推理，Tool Executor 按授权执行 MCP 查询，最终形成结构化报告并持久化。信息提取只是可能出现的一步，证据不完整时还需要按需补证；不应把整个执行链描述为一次固定的文本抽取。消息级执行参考 [q-react-loop-execution](#/doc/q-react-loop-execution)。

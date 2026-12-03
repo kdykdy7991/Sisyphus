@@ -1,4 +1,4 @@
-{"id":"q-interview-233-1","title":"如何进行 LLM 选型、量化部署与推理成本评估？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：如何进行 LLM 选型、量化部署与推理成本评估？","tags":["Agent","量化","评测"],"related":[],"stage":"实验评测","status":"initial","parent":"q-interview-233","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第五批面经审核稿"}
+{"id":"q-interview-233-1","title":"如何进行 LLM 选型、量化部署与推理成本评估？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：如何进行 LLM 选型、量化部署与推理成本评估？","tags":["Agent","量化","评测"],"related":[],"stage":"实验评测","status":"initial","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第五批面经审核稿"}
 
 ## 参考回答
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-317-1","title":"你碰到的最大难点属于 Agent 架构，还是系统的其他部分？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"工程实践","status":"initial","parent":"q-interview-131"}
+{"id":"q-interview-317-1","title":"你碰到的最大难点属于 Agent 架构，还是系统的其他部分？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":["q-interview-030-1"],"stage":"工程实践","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `22_深圳边端智能研究院.md:386`，原条目 `317-1`。该出处的上级提问为 [请介绍一个项目中最难的问题，以及你如何解决它。](#/doc/q-interview-131)。
+- `22_深圳边端智能研究院.md:386`，原条目 `317-1`。该出处的上级提问为 请介绍一个项目中最难的问题，以及你如何解决它。。
 
   > 你说的架构是 Agent 的架构，还是其他的？

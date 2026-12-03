@@ -1,4 +1,4 @@
-{"id":"q-interview-232","title":"如何设计一个基于 LLM 的上市公司研究与估值系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：如何设计一个基于 LLM 的上市公司研究与估值系统？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T05:58:09.000Z","source":"用户提供的第五批面经审核稿"}
+{"id":"q-interview-232","title":"如何设计一个基于 LLM 的上市公司研究与估值系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：如何设计一个基于 LLM 的上市公司研究与估值系统？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T08:04:14.000Z","source":"用户提供的第五批面经审核稿"}
 
 ## 参考回答
 
@@ -93,3 +93,8 @@ def enterprise_value(fcff, wacc, g):
 - [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
 - [Damodaran: FCFF valuation](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/fcff.html)
 - [Damodaran: Financial measures and ratios](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/definitions.html)
+
+## 补充追问
+
+### 金融行业 LLM 应用的价值与边界
+可从投研资料检索与引用、财报结构化抽取、研究辅助、合规文档处理、客户服务等场景切入。可核验数字、估值公式和交易风控应优先由确定性计算、规则或经评估的判别模型处理；生成模型辅助理解资料和形成有证据的报告。不要声称自己已有金融机构项目，若被问兴趣，可将真实运维证据链、RAG、权限治理经验迁移到金融系统设计。实时欺诈检测参考 [q-interview-054](#/doc/q-interview-054)。

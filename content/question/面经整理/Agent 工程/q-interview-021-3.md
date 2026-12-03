@@ -1,4 +1,4 @@
-{"id":"q-interview-021-3","title":"如何设计 Agent 平台与外部工单系统的异步集成？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：如何设计 Agent 平台与外部工单系统的异步集成？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第二批面经审核稿"}
+{"id":"q-interview-021-3","title":"如何设计 Agent 平台与外部工单系统的异步集成？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：如何设计 Agent 平台与外部工单系统的异步集成？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T08:04:14.000Z","source":"用户提供的第二批面经审核稿"}
 
 ## 参考回答
 外部工单系统可以传工单 ID、必要的结构化快照，或经授权的资源引用，不应该只传一个任意链接让模型自行访问。Router 提供统一异步任务接口，认证调用方后接收输入、绑定配置并创建 Task/Operation，立即返回任务标识。Worker 后台领取，通过已注册且授权的 MCP 工具取得工单详情和其他运行证据，最终生成结构化报告。调用方通过查询任务/Operation 以及事件接口取得结果，并将报告关联到原工单。
@@ -68,3 +68,8 @@ Router 应从认证上下文识别调用方，不信任请求自行声明的 sou
 
 ### Web 端是否意味着云端 Agent？
 区分展示入口、业务控制面（Router/Worker）、推理服务和数据存储。浏览器可访问内网服务，本地客户端也可能访问公网推理；部署边界由实际进程和网络数据流决定，而非 UI 形态。我们的工单系统调用 Router，Worker 调用同一内网 vLLM 服务。可通过请求 ID 贯通用户、Task、Operation 和模型请求。
+
+## 补充追问
+
+### Agent 项目由什么事件触发？
+告警研判平台由外部工单系统提交任务，而不是要求人工一直保持对话窗口，也不需要以 LLM 循环代替定时调度。Router 接收并持久化任务及初始 Operation，Worker 领取执行，调查结果通过接口供业务系统取得或回传。对于回传重试与崩溃恢复，见 [q-agent-task-recovery](#/doc/q-agent-task-recovery)。不要将未确认的 Webhook、消息队列或自动分派实现写成既有功能。

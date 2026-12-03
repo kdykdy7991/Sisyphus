@@ -1,4 +1,4 @@
-{"id":"q-react-loop-execution","title":"一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"第二批面经整理：一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","tags":[],"related":["agent-runtime-loop","tool-call-lifecycle"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q006、Q007；K009–K011；用户提供的第二批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-react-loop-execution","title":"一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"第二批面经整理：一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","tags":[],"related":["agent-runtime-loop","tool-call-lifecycle"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q006、Q007；K009–K011；用户提供的第二批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:04:14.000Z"}
 
 ## 参考回答
 ReAct 的思想是将推理、行动与环境反馈交替进行。工程上，Runtime 先构造消息和工具定义，调用模型；模型可以生成最终文本，也可以返回结构化的工具调用。Runtime 解析完整工具参数并校验权限，然后执行工具，将结果按对应调用 ID 加入上下文，重新请求模型。模型依据新证据继续行动或给出最终回答。这个过程由 Runtime 循环驱动，不是模型在一次请求里直接访问数据库。
@@ -75,3 +75,8 @@ return stop_with_partial_result(history, reason="step_limit")
 
 ### 模型轮数和开源代码阅读
 无工具回答可能一次模型调用；若执行 N 个决策阶段，每阶段可请求多工具，通常还有一轮生成最终回答，次数随实际轨迹变化而非工具数固定公式。模型服务重试另计。现场读代码先定位入口、session/loop、模型适配、工具 registry、executor 和消息回填；新增工具需注册名称、说明、schema 和 handler，并增加参数、权限、错误和回填测试。具体文件路径以给定仓库为准，不猜测其实现。
+
+## 补充追问
+
+### 一次简单工具查询需要几轮模型调用？
+例如查询演唱会时间，首轮模型接收用户消息和工具定义，返回工具调用；运行时执行只读查询，将对应 tool_call_id 的结果回填；下一轮模型根据证据生成回答。这个简单情形通常是两次模型调用，外部工具请求是另一类调用。如果需要先消歧、搜索不同来源或补证，可能多轮；如果缓存、规则或结构化业务输出可直接满足要求，也可能不需要第二次模型生成。不能把 ReAct 固定为两轮。

@@ -1,4 +1,4 @@
-{"id":"q-interview-321-1","title":"为什么考虑接受当前面试公司的机会？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":[],"stage":"工程实践","status":"initial","parent":"q-interview-263"}
+{"id":"q-interview-321-1","title":"为什么考虑接受当前面试公司的机会？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":["q-interview-012"],"stage":"工程实践","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `22_深圳边端智能研究院.md:406`，原条目 `321-1`。该出处的上级提问为 [你为什么从上一家公司离职？](#/doc/q-interview-263)。
+- `22_深圳边端智能研究院.md:406`，原条目 `321-1`。该出处的上级提问为 你为什么从上一家公司离职？。
 
   > 那如果来我们这，你又是怎么想的？
