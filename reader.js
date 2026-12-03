@@ -12,6 +12,7 @@ import { icon } from "./icons.js";
 import { docHref, internalDocId, isAnswerHeading, publicAsset } from "./content-links.js";
 import { ratingControl } from "./ratings.js";
 import { contentId, writeClipboard } from "./content-id.js";
+import { answerHeading, headingMarkup } from "./heading-markup.js";
 import "./reader.css";
 
 for (const [name, grammar] of Object.entries({
@@ -70,6 +71,9 @@ const md = new Marked({
     keyEmphasis,
   ],
   renderer: {
+    heading({ tokens, depth }) {
+      return `<h${depth}>${headingMarkup(this.parser.parseInline(tokens), depth)}</h${depth}>`;
+    },
     html({ text }) {
       return esc(text);
     },
@@ -127,7 +131,7 @@ function questionAnswer(d, docs, { ancestors = [] } = {}) {
   const followups = (d.followups || []).map((id) => docs.find((item) => item.id === id))
     .filter((item) => item && !path.includes(item.id));
   return `${prompt.trim() ? `<div class="r-prose question-prompt">${prose(prompt)}</div>` : ""}
-    <div class="r-prose answer-text">${prose(answer)}
+    <div class="r-prose answer-text"><h2>${headingMarkup(answerHeading(answer), 2)}</h2>${prose(answer)}
       ${ratingControl(d.id)}
     </div>
     ${followups.length ? `<section class="r-follow" aria-label="连续追问"><p class="follow-label">连续追问</p>
