@@ -1,4 +1,4 @@
-{"id": "ref-ctx", "title": "上下文管理相关面经摘录（他人经历）", "type": "reference", "category": "他人面经", "date": "2026-12-01", "summary": "从 26 份原始面经中提取与本专题相关的真实考点，保留来源性质。", "tags": ["外部面经", "上下文压缩", "来源说明"], "related": ["q-ctx-rewrite", "q-ctx-handoff", "q-ctx-tools", "q-cache-ttft"]}
+{"id":"ref-ctx","title":"上下文管理相关面经摘录（他人经历）","type":"reference","category":"他人面经","date":"2026-12-01","summary":"从 26 份原始面经中提取与本专题相关的真实考点，保留来源性质。","tags":["外部面经","上下文压缩","来源说明"],"related":["q-context","q-ctx-handoff","q-ctx-tools","q-cache-ttft"]}
 
 ## 来源与性质
 
@@ -18,8 +18,8 @@
 
 ## 已反哺到题库的考点
 
-- 问题 005 / 375 → [q-ctx-handoff](q-ctx-handoff)、[q-ctx-folding](q-ctx-folding)
-- 问题 298 系列 → [q-ctx-rewrite](q-ctx-rewrite)、[q-ctx-three-features](q-ctx-three-features)
+- 问题 005 / 375 → [q-ctx-handoff](q-ctx-handoff)、[q-ctx-folding](#/doc/q-context)
+- 问题 298 系列 → [q-ctx-rewrite](#/doc/q-context)、[q-ctx-three-features](#/doc/q-agent-workflow-boundary)
 - 问题 201 与缓存追问 → [q-cache-ttft](q-cache-ttft)
 - 问题 379 → [q-ctx-tools](q-ctx-tools)
 

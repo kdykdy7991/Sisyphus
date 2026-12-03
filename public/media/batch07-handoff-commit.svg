@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 345" width="960" height="345">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#72849A"/></marker></defs>
+<rect width="960" height="345" rx="12" fill="#FFFFFF"/>
+<text x="30" y="35" font-family="Noto Sans CJK SC, sans-serif" font-size="23" fill="#20334A" text-anchor="start" font-weight="700">提交边界：旧结果不能覆盖新状态</text>
+<text x="30" y="59" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">建议事务设计；慢模型压缩在事务外完成，短事务检查版本和取消。</text>
+<rect x="32" y="100" width="250" height="80" rx="7" fill="#E8F2FB" stroke="#D5DEE8"/>
+<text x="157.0" y="140.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#3375B5" text-anchor="middle" font-weight="700">候选 Handoff</text>
+<text x="157.0" y="163.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">基于 history_revision = 12</text>
+<rect x="355" y="100" width="250" height="80" rx="7" fill="#F9F0E0" stroke="#D5DEE8"/>
+<text x="480.0" y="140.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#B97A27" text-anchor="middle" font-weight="700">条件提交</text>
+<text x="480.0" y="163.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">当前版本、Operation、取消</text>
+<line x1="282" y1="140" x2="355" y2="140" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="677" y="86" width="250" height="70" rx="7" fill="#E6F5F1" stroke="#D5DEE8"/>
+<text x="802.0" y="121.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#16877E" text-anchor="middle" font-weight="700">条件成立</text>
+<text x="802.0" y="144.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">提交 Turn 与 Handoff</text>
+<rect x="677" y="205" width="250" height="70" rx="7" fill="#FCECEF" stroke="#D5DEE8"/>
+<text x="802.0" y="240.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#B34B58" text-anchor="middle" font-weight="700">条件失败</text>
+<text x="802.0" y="263.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">丢弃迟到或过期结果</text>
+<line x1="605" y1="140" x2="677" y2="121" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="605" y1="140" x2="677" y2="240" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="35" y="302" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#62748B" text-anchor="start" font-weight="400">失败 / 取消的记录可以审计，但不自动混入后续有效 History。</text>
+</svg>

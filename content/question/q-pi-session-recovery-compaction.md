@@ -1,4 +1,4 @@
-{"id":"q-pi-session-recovery-compaction","title":"Pi 如何通过会话树和上下文压缩管理长会话？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"第二批面经整理：Pi 如何通过会话树和上下文压缩管理长会话？","tags":[],"related":["ctx-compaction","agent-framework-evaluation"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q186、Q187；K257–K259、K263；用户提供的第二批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
+{"id":"q-pi-session-recovery-compaction","title":"Pi 如何通过会话树和上下文压缩管理长会话？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"第二批面经整理：Pi 如何通过会话树和上下文压缩管理长会话？","tags":[],"related":["ctx-compaction","agent-framework-evaluation"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q186、Q187；K257–K259、K263；用户提供的第二批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:26:05.000Z"}
 
 ## 参考回答
 Pi 将会话记录为树状条目，每个条目有 ID 和父节点 ID，当前叶节点确定本次上下文所在的路径。回到某个历史节点继续生成时，可以形成新分支而不删除旧分支，适合尝试不同排查方案。上下文压缩则解决有限上下文窗口的问题：把较早的消息总结成摘要，保留近期原始消息，并通过压缩条目记录保留历史的起点。历史记录与模型当前实际接收的消息因此可以分离。
@@ -40,3 +40,5 @@ Pi 会话恢复只负责对话层。若 Worker 崩溃，平台还需判断 Turn 
 - [Pi Compaction](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/compaction.md)
 - [Pi SDK](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md)
 - [SessionManager 源码](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/src/core/session-manager.ts)
+
+## 补充追问

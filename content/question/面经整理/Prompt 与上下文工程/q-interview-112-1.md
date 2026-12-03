@@ -1,4 +1,4 @@
-{"id":"q-interview-112-1","title":"Agent 的长期记忆持续增长时，如何管理和检索？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["Agent","上下文管理","Agent 记忆","提示词"],"related":["q-interview-093","q-interview-112"],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-112-1","title":"Agent 的长期记忆持续增长时，如何管理和检索？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["Agent","上下文管理","Agent 记忆","提示词"],"related":["q-interview-093","q-interview-134"],"stage":"实现机制","status":"initial"}
 
 ## 题目信息
 
@@ -27,6 +27,6 @@
 
   > 那这个记忆会越来越长，要怎么办呢？
 
-- `09_京东零售平台算法开发.md:53`，原条目 `112-1`。该出处的上级提问为 [Agent 长期记忆如何实现，状态如何读写和存储？](#/doc/q-interview-112)。
+- `09_京东零售平台算法开发.md:53`，原条目 `112-1`。该出处的上级提问为 Agent 长期记忆如何实现，状态如何读写和存储？。
 
   > 长期记忆信息量很大的时候，你怎么处理？

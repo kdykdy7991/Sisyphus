@@ -1,4 +1,4 @@
-{"id": "record-context", "title": "Agent 上下文管理 · 技术二面（模拟记录）", "type": "record", "category": "技术二面", "date": "2026-12-01", "summary": "明确标注的模拟个人面试复盘，验证“记录 → 复盘 → 更新题库 → 补知识”的闭环。", "tags": ["模拟", "复盘", "上下文压缩", "反馈闭环"], "related": ["q-ctx-folding", "q-ctx-eval", "ctx-compaction", "q-ctx-negative"], "company": "示例科技", "role": "AI Agent 工程师", "round": "技术二面", "result": "待定", "simulated": true}
+{"id":"record-context","title":"Agent 上下文管理 · 技术二面（模拟记录）","type":"record","category":"技术二面","date":"2026-12-01","summary":"明确标注的模拟个人面试复盘，验证“记录 → 复盘 → 更新题库 → 补知识”的闭环。","tags":["模拟","复盘","上下文压缩","反馈闭环"],"related":["q-context","q-ctx-eval","ctx-compaction"],"company":"示例科技","role":"AI Agent 工程师","round":"技术二面","result":"待定","simulated":true}
 
 ## 性质说明
 
@@ -22,7 +22,7 @@
 
 原回答有三个问题：把外部实现的水位当成本项目配置；没有讲切点和证据编号；把未经验证的收益说成既定结论。
 
-优化表达应为：在轮次边界检查真实 `usage`，超过“窗口减预留”的水位才触发；保留最近原文，切点避开工具调用对；摘要里只写证据编号，原文可回读；验证时拆成 token、缓存命中、回读成功率和报告质量四个目标，固定模型与任务集做对照，**如实说明既有 A/B 未观察到整 Task token 明显下降**。对应完善后的题目见 [q-ctx-folding](q-ctx-folding) 与 [q-ctx-eval](q-ctx-eval)。
+优化表达应为：在轮次边界检查真实 `usage`，超过“窗口减预留”的水位才触发；保留最近原文，切点避开工具调用对；摘要里只写证据编号，原文可回读；验证时拆成 token、缓存命中、回读成功率和报告质量四个目标，固定模型与任务集做对照，**如实说明既有 A/B 未观察到整 Task token 明显下降**。对应完善后的题目见 [q-ctx-folding](#/doc/q-context) 与 [q-ctx-eval](q-ctx-eval)。
 
 ## 知识盲区与改进
 

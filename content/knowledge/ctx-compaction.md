@@ -1,4 +1,4 @@
-{"id": "ctx-compaction", "title": "上下文压缩方法图谱：从滑动窗口到局部折叠", "type": "knowledge", "category": "Prompt 与上下文工程", "date": "2026-12-01", "summary": "比较五种压缩与恢复手段的触发、代价和证据边界，区分启动水位与摘要预算。", "tags": ["上下文压缩", "Compaction", "Folding", "Handoff"], "related": ["context", "cache", "ctx-memory", "q-ctx-methods", "q-ctx-folding", "q-ctx-async"]}
+{"id":"ctx-compaction","title":"上下文压缩方法图谱：从滑动窗口到局部折叠","type":"knowledge","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"比较五种压缩与恢复手段的触发、代价和证据边界，区分启动水位与摘要预算。","tags":["上下文压缩","Compaction","Folding","Handoff"],"related":["context","cache","ctx-memory","q-context"]}
 
 ## 五种方法各自解决什么
 

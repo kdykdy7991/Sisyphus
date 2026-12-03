@@ -1,4 +1,4 @@
-{"id": "q-tool-failure-policy", "title": "Agent 调用的外部工具失败后，怎样决定重试、熔断还是降级？", "type": "question", "category": "工具调用与能力扩展", "date": "2026-12-01", "summary": "结合错误类型、业务副作用、依赖健康和任务预算选择动作。", "tags": ["Agent", "工具调用"], "related": ["tool-retry-safety", "q-ctx-conflict"], "stage": "工程实践", "status": "initial", "source": "原问答 Q031/Q033、技术知识库 K072–K075", "factStatus": "通用原理", "followups": ["q-tool-write-timeout"]}
+{"id":"q-tool-failure-policy","title":"Agent 调用的外部工具失败后，怎样决定重试、熔断还是降级？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"结合错误类型、业务副作用、依赖健康和任务预算选择动作。","tags":["Agent","工具调用"],"related":["tool-retry-safety","q-context"],"stage":"工程实践","status":"initial","source":"原问答 Q031/Q033、技术知识库 K072–K075","factStatus":"通用原理","followups":["q-tool-write-timeout"]}
 
 ## 参考回答
 

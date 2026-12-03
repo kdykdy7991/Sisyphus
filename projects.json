@@ -4,7 +4,6 @@
     "questions": [
       "q-ctx-tool-bloat",
       "q-context",
-      "q-ctx-conflict",
       "q-agent-task-recovery",
       "q-interview-002",
       "q-interview-006",
@@ -24,12 +23,10 @@
   "router-agent": {
     "title": "Router Agent",
     "questions": [
-      "q-ctx-folding",
+      "q-context",
       "q-ctx-handoff",
       "q-ctx-prefix-fold",
       "q-ctx-eval",
-      "q-ctx-rewrite",
-      "q-ctx-negative",
       "q-pi-session-recovery-compaction",
       "q-react-loop-execution",
       "q-interview-030-1",

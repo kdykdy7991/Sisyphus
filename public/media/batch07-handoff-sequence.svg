@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#72849A"/></marker></defs>
+<rect width="960" height="420" rx="12" fill="#FFFFFF"/>
+<text x="30" y="35" font-family="Noto Sans CJK SC, sans-serif" font-size="23" fill="#20334A" text-anchor="start" font-weight="700">Handoff：跨 Operation 恢复任务</text>
+<text x="30" y="59" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">独立 Session；权威历史与有效状态由数据库管理。</text>
+<rect x="12" y="80" width="196" height="46" rx="7" fill="#F4F7FB" stroke="#D5DEE8"/>
+<text x="110.0" y="109.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="middle" font-weight="700">Router</text>
+<line x1="110" y1="126" x2="110" y2="386" stroke="#D5DEE8" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="257" y="80" width="196" height="46" rx="7" fill="#F4F7FB" stroke="#D5DEE8"/>
+<text x="355.0" y="109.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="middle" font-weight="700">Worker / O1</text>
+<line x1="355" y1="126" x2="355" y2="386" stroke="#D5DEE8" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="502" y="80" width="196" height="46" rx="7" fill="#F4F7FB" stroke="#D5DEE8"/>
+<text x="600.0" y="109.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="middle" font-weight="700">PostgreSQL</text>
+<line x1="600" y1="126" x2="600" y2="386" stroke="#D5DEE8" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="747" y="80" width="196" height="46" rx="7" fill="#F4F7FB" stroke="#D5DEE8"/>
+<text x="845.0" y="109.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="middle" font-weight="700">Worker / O2</text>
+<line x1="845" y1="126" x2="845" y2="386" stroke="#D5DEE8" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="110" y1="150" x2="355" y2="150" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="232.5" y="141" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#20334A" text-anchor="middle" font-weight="400">创建 O1</text>
+<line x1="355" y1="195" x2="600" y2="195" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="477.5" y="186" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#20334A" text-anchor="middle" font-weight="400">提交有效 Turn + Handoff</text>
+<line x1="110" y1="251" x2="845" y2="251" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="477.5" y="242" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#20334A" text-anchor="middle" font-weight="400">收到新输入，创建 O2</text>
+<line x1="845" y1="296" x2="600" y2="296" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="722.5" y="287" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#20334A" text-anchor="middle" font-weight="400">读取最新有效状态</text>
+<line x1="600" y1="340" x2="845" y2="340" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="722.5" y="331" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#20334A" text-anchor="middle" font-weight="400">历史 + Handoff + 引用</text>
+<text x="845" y="394" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#16877E" text-anchor="middle" font-weight="700">重建 Session / 重新校验</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 325" width="960" height="325">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#72849A"/></marker></defs>
+<rect width="960" height="325" rx="12" fill="#FFFFFF"/>
+<text x="30" y="35" font-family="Noto Sans CJK SC, sans-serif" font-size="23" fill="#20334A" text-anchor="start" font-weight="700">必须回读旧证据：反事实配对</text>
+<text x="30" y="59" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">只改变原始日志时间；若模型不读原文，摘要不足以支持判断。</text>
+<rect x="35" y="102" width="260" height="88" rx="7" fill="#F9F0E0" stroke="#D5DEE8"/>
+<text x="165.0" y="146.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#B97A27" text-anchor="middle" font-weight="700">共同折叠摘要</text>
+<text x="165.0" y="169.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">存在网关重连，引用 ev-42</text>
+<rect x="350" y="88" width="270" height="80" rx="7" fill="#E8F2FB" stroke="#D5DEE8"/>
+<text x="485.0" y="128.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#3375B5" text-anchor="middle" font-weight="700">样本 A 原文</text>
+<text x="485.0" y="151.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">09:05:10 网关重连</text>
+<rect x="350" y="195" width="270" height="80" rx="7" fill="#F2EDF8" stroke="#D5DEE8"/>
+<text x="485.0" y="235.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#7756A9" text-anchor="middle" font-weight="700">样本 B 原文</text>
+<text x="485.0" y="258.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">09:05:50 网关重连</text>
+<line x1="295" y1="146" x2="350" y2="128" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="295" y1="146" x2="350" y2="235" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="675" y="88" width="250" height="80" rx="7" fill="#E6F5F1" stroke="#D5DEE8"/>
+<text x="800.0" y="128.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#16877E" text-anchor="middle" font-weight="700">重连先发生</text>
+<text x="800.0" y="151.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">终端 09:05:30 断流</text>
+<rect x="675" y="195" width="250" height="80" rx="7" fill="#FCECEF" stroke="#D5DEE8"/>
+<text x="800.0" y="235.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#B34B58" text-anchor="middle" font-weight="700">重连后发生</text>
+<text x="800.0" y="258.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">终端 09:05:30 断流</text>
+<line x1="620" y1="128" x2="675" y2="128" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="620" y1="235" x2="675" y2="235" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

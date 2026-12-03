@@ -1,4 +1,4 @@
-{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用真实任务的分支和可观测收益证明自主决策的必要性。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:58:09.000Z"}
+{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用真实任务的分支和可观测收益证明自主决策的必要性。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:26:05.000Z"}
 
 ## 参考回答
 
@@ -41,3 +41,5 @@
 ## 补充追问
 
 **追问：时间与空间冲突为何更适合确定性计算？** 先由模型或解析器把自然语言变成结构化事件，程序按时间区间检测重叠：`start_a < end_b and start_b < end_a`（半开区间）；相邻日程用 `gap = next.start - prev.end`。如果地点明确，则通过受授权的地图服务查询对应出行方式和时间的 ETA，加上明确的安全缓冲，与 gap 比较。缺失地点或 ETA 超出可预测范围时，标注不确定而不是让 LLM 编造路程。模型适合解析模糊地点、解释冲突及提出备选，不负责替代区间、距离或授权规则。无需为每个步骤都建 Agent。
+
+## 补充追问

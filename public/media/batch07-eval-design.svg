@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#72849A"/></marker></defs>
+<rect width="960" height="350" rx="12" fill="#FFFFFF"/>
+<text x="30" y="35" font-family="Noto Sans CJK SC, sans-serif" font-size="23" fill="#20334A" text-anchor="start" font-weight="700">两类评测回答不同问题</text>
+<text x="30" y="59" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">固定轨迹验证机制；自主任务验证真实行为变化。</text>
+<rect x="32" y="88" width="435" height="220" rx="7" fill="#EAF3FB" stroke="#D5DEE8"/>
+<rect x="493" y="88" width="435" height="220" rx="7" fill="#E9F5F2" stroke="#D5DEE8"/>
+<text x="54" y="125" font-family="Noto Sans CJK SC, sans-serif" font-size="21" fill="#3375B5" text-anchor="start" font-weight="700">机制评测</text>
+<text x="515" y="125" font-family="Noto Sans CJK SC, sans-serif" font-size="21" fill="#16877E" text-anchor="start" font-weight="700">端到端任务评测</text>
+<text x="54" y="165" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">• 同一工具轨迹与决策点</text>
+<text x="54" y="201" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">• 无压缩 / 摘要 / Folding</text>
+<text x="54" y="237" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">• 输入、回读与缓存成本</text>
+<text x="54" y="273" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">• 不用于证明自主任务完成率</text>
+<text x="515" y="165" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">• 同一任务集与工具权限</text>
+<text x="515" y="201" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">• 允许模型自主改变路径</text>
+<text x="515" y="237" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">• 质量、完成率、总成本与延迟</text>
+<text x="515" y="273" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">• 配对比较；保留失败样本</text>
+</svg>

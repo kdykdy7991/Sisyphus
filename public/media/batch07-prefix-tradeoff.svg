@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#72849A"/></marker></defs>
+<rect width="960" height="320" rx="12" fill="#FFFFFF"/>
+<text x="30" y="35" font-family="Noto Sans CJK SC, sans-serif" font-size="23" fill="#20334A" text-anchor="start" font-weight="700">输入更短，未缓存 token 可能更多</text>
+<text x="30" y="59" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">单次请求演算，单位 k tokens；不是端到端耗时预测。</text>
+<text x="32" y="128" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="start" font-weight="700">未压缩</text>
+<rect x="168" y="98" width="480" height="48" rx="0" fill="#16877E" stroke="none"/>
+<text x="408" y="127" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">16k</text>
+<rect x="648" y="98" width="120" height="48" rx="0" fill="#B97A27" stroke="none"/>
+<text x="708" y="127" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">4k</text>
+<text x="782" y="128" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">合计 20k</text>
+<text x="32" y="205" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="start" font-weight="700">折叠后</text>
+<rect x="168" y="175" width="60" height="48" rx="0" fill="#16877E" stroke="none"/>
+<text x="198" y="204" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">2k</text>
+<rect x="228" y="175" width="240" height="48" rx="0" fill="#B97A27" stroke="none"/>
+<text x="348" y="204" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">8k</text>
+<text x="482" y="205" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#20334A" text-anchor="start" font-weight="400">合计 10k</text>
+<rect x="168" y="253" width="16" height="16" rx="7" fill="#16877E" stroke="none"/>
+<text x="191" y="266" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">命中</text>
+<rect x="300" y="253" width="16" height="16" rx="7" fill="#B97A27" stroke="none"/>
+<text x="323" y="266" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">未缓存</text>
+<text x="480" y="266" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#B34B58" text-anchor="start" font-weight="700">未缓存量 4k → 8k</text>
+</svg>

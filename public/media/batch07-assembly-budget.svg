@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#72849A"/></marker></defs>
+<rect width="960" height="320" rx="12" fill="#FFFFFF"/>
+<text x="30" y="35" font-family="Noto Sans CJK SC, sans-serif" font-size="23" fill="#20334A" text-anchor="start" font-weight="700">上下文预算：先预留，再分配</text>
+<text x="30" y="59" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">示例：262,144 token 窗口；实际预算由模型与请求参数共同决定。</text>
+<rect x="40" y="100" width="818.125" height="48" rx="0" fill="#3375B5" stroke="none"/>
+<text x="449.0625" y="130" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">输入上限 243,712</text>
+<rect x="858.125" y="100" width="55.0" height="48" rx="0" fill="#B97A27" stroke="none"/>
+<text x="885.625" y="130" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700"></text>
+<rect x="913.125" y="100" width="6.875" height="48" rx="0" fill="#B34B58" stroke="none"/>
+<text x="916.5625" y="130" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700"></text>
+<text x="40" y="178" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#62748B" text-anchor="start" font-weight="400">输出预留 16,384  +  安全余量 2,048</text>
+<text x="40" y="220" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#B34B58" text-anchor="start" font-weight="700">输入示例：250,000（超限 6,288）</text>
+<text x="40" y="254" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#62748B" text-anchor="start" font-weight="400">系统/工具 8k · 目标/Skill 4k · Handoff 4k · 历史 210k · 最新结果 24k</text>
+<text x="40" y="285" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#20334A" text-anchor="start" font-weight="400">先缩减可选内容或折叠完整旧组；不可删除关键目标和待完成工具关联。</text>
+</svg>

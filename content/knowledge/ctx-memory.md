@@ -1,4 +1,4 @@
-{"id": "ctx-memory", "title": "Agent 三层记忆与证据回读", "type": "knowledge", "category": "Agent 工程", "date": "2026-12-01", "summary": "区分本次推理、当前任务与跨会话三个层次，说明什么该持久化、什么只能按需检索。", "tags": ["Agent Memory", "Working State", "Durable Memory", "会话恢复"], "related": ["context", "ctx-compaction", "q-ctx-handoff", "q-ctx-memory", "q-ctx-evidence-task"]}
+{"id":"ctx-memory","title":"Agent 三层记忆与证据回读","type":"knowledge","category":"Agent 工程","date":"2026-12-01","summary":"区分本次推理、当前任务与跨会话三个层次，说明什么该持久化、什么只能按需检索。","tags":["Agent Memory","Working State","Durable Memory","会话恢复"],"related":["context","ctx-compaction","q-ctx-handoff","q-interview-134","q-ctx-eval"]}
 
 ## 三层各管什么
 

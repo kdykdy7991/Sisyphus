@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#72849A"/></marker></defs>
+<rect width="960" height="420" rx="12" fill="#FFFFFF"/>
+<text x="30" y="35" font-family="Noto Sans CJK SC, sans-serif" font-size="23" fill="#20334A" text-anchor="start" font-weight="700">Folding 的触发、提交与失败处理</text>
+<text x="30" y="59" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">在下一次模型请求前检查预算；通过版本条件发布新的投影视图。</text>
+<rect x="32" y="98" width="200" height="72" rx="7" fill="#F4F7FB" stroke="#D5DEE8"/>
+<text x="132.0" y="134.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="middle" font-weight="700">追加完整交互</text>
+<text x="132.0" y="157.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">工具结果已返回</text>
+<rect x="274" y="98" width="192" height="72" rx="7" fill="#E8F2FB" stroke="#D5DEE8"/>
+<text x="370.0" y="134.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#3375B5" text-anchor="middle" font-weight="700">Token 检查</text>
+<text x="370.0" y="157.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">软阈值 / 硬上限</text>
+<rect x="510" y="98" width="190" height="72" rx="7" fill="#F9F0E0" stroke="#D5DEE8"/>
+<text x="605.0" y="134.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#B97A27" text-anchor="middle" font-weight="700">选择旧交互组</text>
+<text x="605.0" y="157.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">保留关键与近期</text>
+<rect x="742" y="98" width="184" height="72" rx="7" fill="#F9F0E0" stroke="#D5DEE8"/>
+<text x="834.0" y="134.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#B97A27" text-anchor="middle" font-weight="700">生成压缩表示</text>
+<text x="834.0" y="157.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">摘要 / 确定性投影</text>
+<line x1="232" y1="134" x2="274" y2="134" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="466" y1="134" x2="510" y2="134" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="700" y1="134" x2="742" y2="134" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="274" y="251" width="192" height="72" rx="7" fill="#E6F5F1" stroke="#D5DEE8"/>
+<text x="370.0" y="287.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#16877E" text-anchor="middle" font-weight="700">无需压缩</text>
+<text x="370.0" y="310.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">原视图合法</text>
+<line x1="370" y1="170" x2="370" y2="251" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="510" y="251" width="190" height="72" rx="7" fill="#E6F5F1" stroke="#D5DEE8"/>
+<text x="605.0" y="287.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#16877E" text-anchor="middle" font-weight="700">校验与版本提交</text>
+<text x="605.0" y="310.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">有效引用、确实缩短</text>
+<line x1="834" y1="170" x2="834" y2="210" stroke="#62748B" stroke-width="2"/>
+<line x1="834" y1="210" x2="605" y2="210" stroke="#62748B" stroke-width="2"/>
+<line x1="605" y1="210" x2="605" y2="251" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="742" y="251" width="184" height="72" rx="7" fill="#FCECEF" stroke="#D5DEE8"/>
+<text x="834.0" y="287.0" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#B34B58" text-anchor="middle" font-weight="700">失败或版本过期</text>
+<text x="834.0" y="310.0" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#62748B" text-anchor="middle" font-weight="400">保留原视图</text>
+<line x1="834" y1="210" x2="834" y2="251" stroke="#62748B" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="480" y="369" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#B34B58" text-anchor="middle" font-weight="700">原视图也超出硬预算 → 有界降级，仍不满足则明确失败</text>
+</svg>

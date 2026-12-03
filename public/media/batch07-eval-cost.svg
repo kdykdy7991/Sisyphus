@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#72849A"/></marker></defs>
+<rect width="960" height="340" rx="12" fill="#FFFFFF"/>
+<text x="30" y="35" font-family="Noto Sans CJK SC, sans-serif" font-size="23" fill="#20334A" text-anchor="start" font-weight="700">主模型输入节省 ≠ 全任务 Token 节省</text>
+<text x="30" y="59" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">假设数据，单位 k tokens；缓存命中不重复计入总量。</text>
+<text x="30" y="135" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="start" font-weight="700">基线</text>
+<rect x="135" y="105" width="660.0" height="45" rx="0" fill="#3375B5" stroke="none"/>
+<text x="465.0" y="133" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">120</text>
+<rect x="795.0" y="105" width="44.0" height="45" rx="0" fill="#16877E" stroke="none"/>
+<text x="817.0" y="133" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">8</text>
+<text x="849.0" y="133" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="start" font-weight="700">128k</text>
+<text x="30" y="207" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="start" font-weight="700">折叠</text>
+<rect x="135" y="177" width="357.5" height="45" rx="0" fill="#3375B5" stroke="none"/>
+<text x="313.75" y="205" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">65</text>
+<rect x="492.5" y="177" width="187.0" height="45" rx="0" fill="#B97A27" stroke="none"/>
+<text x="586.0" y="205" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">34</text>
+<rect x="679.5" y="177" width="66.0" height="45" rx="0" fill="#7756A9" stroke="none"/>
+<text x="712.5" y="205" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">12</text>
+<rect x="745.5" y="177" width="44.0" height="45" rx="0" fill="#16877E" stroke="none"/>
+<text x="767.5" y="205" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">8</text>
+<text x="799.5" y="205" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#20334A" text-anchor="start" font-weight="700">119k</text>
+<rect x="136" y="250" width="14" height="14" rx="2" fill="#3375B5" stroke="none"/>
+<text x="156" y="262" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">主输入</text>
+<rect x="296" y="250" width="14" height="14" rx="2" fill="#16877E" stroke="none"/>
+<text x="316" y="262" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">主输出</text>
+<rect x="456" y="250" width="14" height="14" rx="2" fill="#B97A27" stroke="none"/>
+<text x="476" y="262" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">压缩</text>
+<rect x="616" y="250" width="14" height="14" rx="2" fill="#7756A9" stroke="none"/>
+<text x="636" y="262" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#62748B" text-anchor="start" font-weight="400">回读</text>
+<text x="135" y="302" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#20334A" text-anchor="start" font-weight="400">主输入 -45.8%；全任务约 -7.0%。额外回读再增 10k 时，总量将反超。</text>
+</svg>

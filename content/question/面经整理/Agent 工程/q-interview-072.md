@@ -1,4 +1,4 @@
-{"id":"q-interview-072","title":"多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","tags":["Agent","多 Agent"],"related":["agent-architecture-selection"],"stage":"实现机制","status":"initial","source":"本地原稿 Q024、Q170；K048、K049、K054–K058；用户提供的第三批面经审核稿","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T06:08:36.000Z"}
+{"id":"q-interview-072","title":"多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","tags":["Agent","多 Agent"],"related":["agent-architecture-selection"],"stage":"实现机制","status":"initial","source":"本地原稿 Q024、Q170；K048、K049、K054–K058；用户提供的第三批面经审核稿","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T06:26:05.000Z"}
 
 ## 参考回答
 我会先用单 Agent 加工具建立基线。如果任务能够拆成相对独立的子任务，需要并行检索、不同工具权限、独立上下文或专业验证，再引入多 Agent。对于强依赖、频繁共享状态的小任务，多 Agent 可能增加通信成本、重复推理和协调风险。
@@ -77,3 +77,5 @@ Runtime 根据父任务允许范围和服务端策略求交集得到子任务权
 **追问：增加子 Agent 的开销如何评估？**
 
 同时测质量和成本，不仅看并发数量。假设三个独立调查每个耗时 8 秒，串行 24 秒；并行理想关键路径为 8 秒，再加主 Agent 分解和汇总各 2 秒，共约 12 秒；如果模型并发能力不足或调查具有依赖关系，实际会更慢。总 Token 包含多个 Session 重复输入、子 Agent 输出和主控汇总，不会随墙钟时间下降而必然降低。用同一任务集比较单 Agent、确定性并行工具和多 Agent，测试任务成功率、证据覆盖、P95 时延与单位成功任务成本。如果收益不足，优先选择单 Agent 或程序 DAG。
+
+## 补充追问
