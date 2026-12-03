@@ -1,7 +1,41 @@
-{"id":"q-agent-controlled-learning-loop","title":"持续型 Agent、定时循环和自改进有哪些区别？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区别周期触发、有状态任务和可验证的策略更新。","tags":[],"related":["spec-driven-agent-work","agent-runtime-loop"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q159、Q160、Q162–Q165；K243–K249","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-controlled-learning-loop","title":"如何区分持续运行的 Agent、定时任务和基于反馈的自改进机制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区别周期触发、有状态任务和可验证的策略更新。","tags":[],"related":["spec-driven-agent-work","agent-runtime-loop"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q159、Q160、Q162–Q165；K243–K249；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
 
 ## 参考回答
 
-持续型系统可以由事件触发，只在需要推断时调用模型。循环执行同一策略是自动化，观察失败并提出、验证、上线策略修改才构成有边界的自改进；一次固定数据集的模型训练也不能证明递归改进。把收集、提出、评估和批准分开，固定基线，用独立留出集和风险门禁，保留版本和回滚记录。只有确实验证的闭环写入项目经历。
+持续型 Agent 描述生命周期：系统能跨多次执行保留状态，在事件到来时继续工作，不代表模型必须一直运行。定时任务描述触发方式：按时钟启动一次检查或执行，它既可以调用普通程序，也可以启动 Agent。Agent Loop 则是在一次执行中根据模型决策和工具反馈迭代。
 
-延伸阅读：[配套资料](#/doc/spec-driven-agent-work)、[配套资料](#/doc/agent-runtime-loop)。
+自改进描述的是跨次执行利用历史反馈改变未来行为，例如更新记忆、优化 Skill、调整检索策略，或者通过离线训练更新模型参数。前几种改变的是外部状态与行为配置，不等同于模型训练。
+
+生产环境应该将这三者解耦：调度器负责唤醒，Runtime 负责有界执行，改进机制负责收集反馈、生成候选变更、离线评测和版本发布。不能让 Agent 在缺乏评测、权限和回滚的情况下直接修改生产策略。
+
+## 深入理解
+
+| 维度 | 典型机制 | 判定依据 |
+|---|---|---|
+| 持续性 | 持久任务、事件唤醒 | 能否跨运行延续状态 |
+| 调度 | cron、事件队列 | 何时启动 |
+| 执行循环 | 推理、工具、观察 | 一次任务如何推进 |
+| 改进 | 记忆、Skill、离线训练 | 后续行为是否因反馈改变 |
+
+Hermes 官方文档描述了记忆整理、Skill 创建与改进、定时自动化等能力。这是外部记忆与技能演化的实例，不能仅凭产品描述认定模型权重会在线更新。
+
+## 项目实践与事实边界
+
+纯专题题。可类比 Agent 平台的持久 Task 与 Operation，但平台是否具备自动学习闭环尚无证据，不列为项目已实现。
+
+## 可能追问
+
+**Q1：Agent 持续工作一定需要常驻 GPU 吗？**
+
+不需要，持久状态和事件触发可让 Agent 间歇执行；推理服务的部署方式是另外一项资源决策。
+
+**Q2：怎样安全上线自动生成的 Skill？**
+
+先进入候选版本，进行人工/规则审查和回归评测，再灰度发布；固定已运行任务的 Skill 版本，出现退化能回滚。
+
+## 参考来源
+
+- [Hermes Agent 官方文档](https://hermes-agent.nousresearch.com/docs)
+- [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+
+> 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。

@@ -1,11 +1,48 @@
-{"id":"q-agent-harness-research-comparison","title":"怎么比较 Pi、Hermes、Claude Code 和 DeepSeek Harness？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用可复现的产品能力与实际任务来比较运行框架和持久化。","tags":[],"related":["agent-framework-evaluation","spec-driven-agent-work"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q110、Q157、Q158、Q161、Q208、Q209；K241–K246、K253–K291、K298","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-harness-research-comparison","title":"你调研过哪些 Agent Harness？如何从架构和工程边界比较它们，并解释为什么选择 Pi？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用可复现的产品能力与实际任务来比较运行框架和持久化。","tags":[],"related":["agent-framework-evaluation","spec-driven-agent-work","q-deepseek-harness-plugin-routing"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q110、Q157、Q158、Q161、Q208、Q209；K241–K246、K253–K291、K298；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
 
 ## 参考回答
 
-先明确比较的是 SDK/可嵌入运行时、交互产品，还是可自托管平台。Pi 的公开资料适合研究会话压缩与扩展；Hermes 公开说明涵盖跨会话记忆及可按需加载的技能，这类学习体现为记忆和工作方法沉淀，不能据此推断模型权重改变。Claude Code 可作为产品层的上下文、权限与子代理参考；DeepSeek Harness 提供插件装配案例。商业工具的对照也应给出所用入口和版本，例如 Codex 的公开产品说明以独立线程和工作树组织任务。
+我不会简单比较哪个 Agent 更强，而会先区分产品定位和可作为工程底座的程度。Pi 是可扩展的轻量 Harness，公开仓库提供多模型接口、Agent Core、Coding Agent 及 SDK，适合在现有执行机制上增加自己的业务服务。Hermes 更强调跨会话记忆、技能演化和定时自动化等持续型能力。Claude Code 是成熟的 Coding Agent 产品，公开文档说明了上下文管理、子代理、Skills 和权限控制，但不能把这些用户可见行为直接等同于内部源码实现。DeepSeek Harness 的公开架构基于 Cordis，模型适配器、工具注册、会话日志甚至 Agent Loop 都可通过插件组合和替换。
 
-这些资料支持一个判断：可持续使用的 Agent 要有状态、权限、验收与迁移策略。几款产品或个别实验不能证明整个行业已经实现递归自改进。要评估成熟度，应检查自动改了什么、如何在独立数据上验证、谁批准上线、失败时怎样回滚。以同一工作任务对照恢复、证据保留和工具成本，公开调研与本人实际使用记录分开陈述。
+针对我们的内网告警研判需求，更重要的是能否接入本地模型和 MCP、嵌入自己的业务 API，并由平台控制任务持久化、并发、授权和恢复。我选择复用 Pi 的执行能力，外部建设 Router 与业务治理层，而不是重新开发完整工具调用循环，也不直接把面向交互式编程的 CLI 当企业服务。
 
-2026-12-02 的资料快照：[Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/compaction.md)、[Hermes](https://hermes-agent.nousresearch.com/ai-agent-platform)、[Claude Code](https://code.claude.com/docs/en/how-claude-code-works)、[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)、[Codex 产品说明](https://openai.com/index/introducing-the-codex-app/)。
+如果做进一步选型，会使用同一模型、工具和真实任务集，测试成功率、恢复行为、资源开销、扩展复杂度和权限隔离，而不是用不同默认模型的单次效果判断 Harness 优劣。
 
-延伸阅读：[配套资料](#/doc/agent-framework-evaluation)、[配套资料](#/doc/spec-driven-agent-work)。
+## 深入理解
+
+| 对象 | 公开可验证定位 | 工程上重点核查 |
+|---|---|---|
+| Pi | 可嵌入、扩展的 Agent 工具包 | SDK/API 稳定性、扩展点、权限与部署由谁承担 |
+| Hermes | 记忆、技能演化和持续自动化 | 改进机制的发布控制、记忆生命周期 |
+| Claude Code | 面向软件工程的成品 Agent | 公开 API/权限/上下文能力与企业接入限制 |
+| DeepSeek Harness | Cordis 插件化、可配置组合 | 插件契约、依赖、生命周期、兼容性和隔离 |
+
+插件化并不等于 Agent 每一步都要动态选择插件。插件是宿主组装或扩展能力的机制；运行时选工具或路由子 Agent 是另一层决策。开放源码也不天然意味着安全或易维护。Pi 当前上游仓库的能力和包名可能与项目使用的旧版本不同，须以项目锁定版本为准。
+
+## 项目实践与事实边界
+
+资料记录：我们的平台基于 Pi，增加 Router、MCP 管理、Skills、运行时限制和持久化任务。上述比较为公开资料调研与选型解释，并非四者同条件实测。原题已有 [Super-agent 原型执行说明](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/docs/003-execution.md)作为线索；其与 Harness 官方架构的关系及当前版本仍需核实，详见[原题](#/doc/q-deepseek-harness-plugin-routing)。
+
+## 可能追问
+
+**Q1：为什么不用 Claude Code 直接做告警 Agent？**
+
+需求核心是内网服务化、业务工具权限和可持久化任务，而不是交互式代码编辑。应比较嵌入能力、离线约束和可控制的治理接口。
+
+**Q2：插件架构有什么代价？**
+
+依赖与生命周期复杂化、接口版本兼容、诊断和安全边界都需要治理；没有稳定契约时，插件只是把耦合从代码移到配置。
+
+**Q3：你做过四者同条件评测吗？**
+
+当前无已确认的对照实验，应明确这是架构调研和自身项目适配经验，不能把结论包装成量化实测。
+
+## 参考来源
+
+- [Pi 官方仓库（原 badlogic/pi-mono 跳转至 earendil-works/pi）](https://github.com/earendil-works/pi)
+- [Hermes Agent 官方文档](https://hermes-agent.nousresearch.com/docs)
+- [Claude Code — How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works)
+- [DeepSeek Harness 官方架构](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)
+- [DeepSeek Harness — Cordis tutorial](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/index.md)
+
+> 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。

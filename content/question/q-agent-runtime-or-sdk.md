@@ -1,7 +1,41 @@
-{"id":"q-agent-runtime-or-sdk","title":"什么情况下直接用模型 SDK，什么情况下值得引入 Agent 框架？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按模型调用、检索组件和可恢复状态编排的实际需求选型。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q027、Q028、Q029；K061–K066","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-runtime-or-sdk","title":"一个 LLM 应用什么时候用模型 SDK 就够了，什么时候需要 Agent Runtime 或框架？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按模型调用、检索组件和可恢复状态编排的实际需求选型。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q027、Q028、Q029；K061–K066；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
 
 ## 参考回答
 
-简单问答和一次工具调用用模型 SDK 加本地校验就能验证。知识检索需要可替换的数据与索引组件，若出现暂停恢复、状态分支和人工确认，再评估具备持久状态的编排层。比较 LangChain、LangGraph、LlamaIndex 等生态时先明确正在比较的组件和版本；用一个真实但可控的任务测恢复、成本及迁移难度，避免按产品名称推断能力。
+如果只是文本抽取、分类、一次结构化输出或固定步骤的 RAG，直接用模型 SDK 配合普通程序通常更简单，控制流清晰、调试方便，框架开销也更小。即使有一两次工具调用，也未必需要引入完整框架。
 
-延伸阅读：[配套资料](#/doc/agent-framework-evaluation)。
+当任务需要模型反复决定下一步工具、动态收集证据、管理多轮上下文、处理工具异常和执行中止时，就需要明确的 Agent Runtime 能力。可以自己用 SDK 实现小循环，也可以复用成熟框架。选择框架的理由应该是它能够复用复杂但通用的机制，而不是框架名气。
+
+我会关注框架是否暴露关键状态与事件，是否支持模型适配、工具校验、取消、权限、可观测以及上下文管理。如果框架隐藏了必须掌控的行为，或依赖不满足内网部署条件，就要考虑轻量实现或其他底座。先做最简单的可验证方案，再根据复杂度演进。
+
+## 深入理解
+
+| 应用 | 合理起点 |
+|---|---|
+| 文本分类/提取 | SDK + schema 校验 |
+| 固定 RAG | 检索器 + SDK + 引用验证 |
+| 动态工具排查 | Agent Loop + Runtime |
+| 跨次任务恢复与治理 | 持久化调度 + Runtime + 平台策略 |
+
+框架不保证更高任务成功率；需要同模型同任务对照。用 SDK 自己写循环时，开发者承担工具执行、终止、恢复等职责；框架提供这些能力也仍需核验其保证范围。
+
+## 项目实践与事实边界
+
+资料记录：告警研判任务路径不固定，需要动态选择工具，故采用 Pi 作为执行底座。简单业务任务仍可通过普通代码或 SDK 实现，不必都进入 Agent。
+
+## 可能追问
+
+**Q1：RAG 是否一定是 Agent？**
+
+不是。固定检索后生成是确定性编排；只有当模型动态控制检索与工具路径时才体现 Agent 式执行。
+
+**Q2：框架越轻越好吗？**
+
+不一定。轻量有利于可控，但成熟组件可能降低重复实现成本；按关键需求与维护能力选型。
+
+## 参考来源
+
+- [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Pi 官方仓库（原 badlogic/pi-mono 跳转至 earendil-works/pi）](https://github.com/earendil-works/pi)
+
+> 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。

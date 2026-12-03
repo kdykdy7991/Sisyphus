@@ -1,7 +1,48 @@
-{"id":"q-agent-router-runtime-roles","title":"事件 Router、Worker 和 Agent Loop 的职责如何划分？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用请求生命周期区分入口分发、任务调度和执行决策。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q118、Q145、Q147；K193、K219、K223、K237","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-router-runtime-roles","title":"在异步 Agent 服务中，Router、Worker、Agent Runtime 和 Agent Loop 的职责如何划分？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用请求生命周期区分入口分发、任务调度和执行决策。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q118、Q145、Q147；K193、K219、K223、K237；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
 
 ## 参考回答
 
-网关统一入口身份和限额，负载均衡分流可用实例，部署编排管理实例生命周期；业务 Router 决定事件应进入哪个任务和优先级。队列和 Worker 持久化推进任务状态，Agent Loop 根据观察决定下一步。最终提交由有权限的业务接口或固定工作节点执行。术语在不同项目会重叠，答辩时最好用一条真实请求标出每层输入与故障责任。
+我将平台拆成入口、调度执行和模型决策三个主要层次，并由 Runtime 管理每次执行的边界。Router 是业务入口，接收任务或补充输入，做认证、参数检查、配置绑定，持久化任务与执行请求，并提供查询、事件和取消接口。它不直接在 HTTP 请求内完成长时间推理。
 
-延伸阅读：[配套资料](#/doc/agent-runtime-loop)、[配套资料](#/doc/agent-service-operations)。
+Worker 负责从持久化任务队列领取 Operation，获得执行所有权，构造运行环境，启动 Agent Runtime，并提交结果或异常状态。Runtime 负责会话构建、工具权限、调用轮次、超时、取消和执行事件等控制；Agent Loop 负责根据模型响应调用工具、接收结果、继续推理直至完成或触发限制。
+
+在我们的设计里 Task 是跨输入持续存在的业务任务，Operation 是一次输入对应的执行单元，Run 绑定实际执行的配置快照。多个 Worker 通过 PostgreSQL 行锁和 SKIP LOCKED 领取工作项。取消先持久化，再停止执行；迟到结果不能覆盖取消状态。这样可以将不确定的模型决策放在确定性的执行控制中。
+
+## 深入理解
+
+`FOR UPDATE SKIP LOCKED` 允许并发 Worker 跳过已经被其他事务锁住的工作项。领取应在短事务内原子变更状态，不宜长时间持有数据库事务覆盖完整推理过程。若需要防止崩溃或租约过期后的旧 Worker 提交，使用 attempt/version 条件更新等 fencing（隔离旧执行）机制；是否已实现需核实。
+
+| 层次 | 负责 | 不负责 |
+|---|---|---|
+| Router | 接收、认证、受理、状态查询 | 模型自由决策 |
+| Worker | 领取、运行、提交、恢复协调 | 业务推理路径 |
+| Runtime | 策略、上下文、工具权限、终止 | 改写业务事实 |
+| Loop | 模型与工具交互 | 全局调度、授权决策 |
+
+Router 不是单纯的 LLM 模型路由，也不是同义于 HTTP 反向代理。
+
+![Agent 机制示意图](/media/batch01-router.svg)
+
+## 项目实践与事实边界
+
+资料记录：Task/Operation/History、PostgreSQL 行锁与 SKIP LOCKED、多 Worker、5 态工作项、Run 冻结、取消先落事实、执行期间新输入进入下一 Turn。未确认具体租约/心跳或 fencing 实现，不冒充既有功能。
+
+## 可能追问
+
+**Q1：为什么不用 Redis 或 MQ？**
+
+当前单机内网及规模下，数据库持久化状态与原子领取能降低运维复杂度；高吞吐、独立消费组或跨服务解耦需求上升时重新评估 MQ。
+
+**Q2：SKIP LOCKED 是否保证不重复执行？**
+
+只保证领取事务期间的行锁互斥，无法独立覆盖崩溃、重领与外部副作用；还需状态更新条件和幂等设计。
+
+**Q3：新输入为什么不直接注入正在执行的 Turn？**
+
+避免并发修改正在使用的上下文及执行策略；在明确的下一执行边界合并，并在需要时支持显式取消。
+
+## 参考来源
+
+- [Microsoft Azure — Event Sourcing Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)
+
+> 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
