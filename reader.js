@@ -114,7 +114,6 @@ export function prose(body) {
     FORBID_ATTR: ["style"],
   });
 }
-const statusNames = { initial: "初步回答", "needs-research": "待深入研究", verified: "已验证" };
 function questionParts(d) {
   const tokens = md.lexer(d.body);
   const at = tokens.findIndex(isAnswerHeading);
@@ -125,12 +124,10 @@ function questionParts(d) {
 function questionAnswer(d, docs, { ancestors = [] } = {}) {
   const [prompt, answer] = questionParts(d);
   const path = [...ancestors, d.id];
-  const fields = [d.factStatus, statusNames[d.status], d.source].filter(Boolean);
   const followups = (d.followups || []).map((id) => docs.find((item) => item.id === id))
     .filter((item) => item && !path.includes(item.id));
   return `${prompt.trim() ? `<div class="r-prose question-prompt">${prose(prompt)}</div>` : ""}
     <div class="r-prose answer-text">${prose(answer)}
-      ${fields.length ? `<p class="r-source"><strong>来源与核实状态</strong> ${fields.map(esc).join(" · ")}</p>` : ""}
       ${ratingControl(d.id)}
     </div>
     ${followups.length ? `<section class="r-follow" aria-label="连续追问"><p class="follow-label">连续追问</p>

@@ -98,11 +98,6 @@
 }
 
 .question-prompt { margin-bottom: 16px; }
-.r-prose .r-source {
-  margin: 18px 0 0; padding: 11px 15px; background: var(--r-tint);
-  border-radius: var(--radius-small); font-size: 14px; line-height: 1.65; white-space: pre-line;
-}
-.r-source strong { margin-right: .35em; }
 .follow-item .answer-text h2 { font-size: 19px; margin-top: 25px; }
 .r-follow { margin-top: 28px; }
 .r-follow { padding: 14px 18px; background: var(--quote); border-radius: var(--radius); }
