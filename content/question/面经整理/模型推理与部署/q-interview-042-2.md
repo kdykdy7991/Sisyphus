@@ -1,4 +1,4 @@
-{"id":"q-interview-042-2","title":"负责工单分类的本地模型如何约定 JSON 输出？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["端侧部署"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-042"}
+{"id":"q-interview-042-2","title":"负责工单分类的本地模型如何约定 JSON 输出？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["端侧部署"],"related":[],"stage":"实现机制","status":"initial"}
 
 ## 题目信息
 

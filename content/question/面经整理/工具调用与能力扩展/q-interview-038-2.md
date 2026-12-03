@@ -1,4 +1,4 @@
-{"id":"q-interview-038-2","title":"如果拿 Skill 和 MCP 对比，Skill 有哪些优势？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["工具调用","MCP","Skill"],"related":[],"stage":"技术对比","status":"initial","parent":"q-interview-038"}
+{"id":"q-interview-038-2","title":"如果拿 Skill 和 MCP 对比，Skill 有哪些优势？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["工具调用","MCP","Skill"],"related":[],"stage":"技术对比","status":"initial"}
 
 ## 题目信息
 

@@ -51,3 +51,7 @@ Handoff 不等于把整个对话总结一遍：它服务下一次 Operation，�
 - [Pi Compaction](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/compaction.md)
 - [vLLM Automatic Prefix Caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html)
 - [Anthropic — Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
+
+## 补充追问
+
+原题仍使用上下文管理与压缩作为主要答辩方向，不新增重复题。面试若问最难环节，按问题→方案→取舍→验证展开，而非罗列技术名词。

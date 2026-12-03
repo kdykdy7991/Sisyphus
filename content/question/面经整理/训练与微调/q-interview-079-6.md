@@ -1,4 +1,4 @@
-{"id":"q-interview-079-6","title":"如何构建用于智能日历 Agent 路径评估的数据集？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","微调","评测","智能日历"],"related":[],"stage":"实验评测","status":"initial","parent":"q-interview-079"}
+{"id":"q-interview-079-6","title":"如何构建用于智能日历 Agent 路径评估的数据集？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","微调","评测","智能日历"],"related":[],"stage":"实验评测","status":"initial"}
 
 ## 题目信息
 

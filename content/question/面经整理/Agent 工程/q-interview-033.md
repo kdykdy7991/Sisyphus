@@ -49,3 +49,7 @@ acceptance:
 - [Git worktree](https://git-scm.com/docs/git-worktree)
 - [GitHub Reusing workflow configurations](https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations)
 - [Anthropic — Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
+
+## 补充追问
+
+**追问：修改、编译、测试的顺序由谁决定？何时算完成？** 先复现并固定验收条件，再修改候选版本，按依赖图构建，运行单元、契约、集成和 E2E 测试。失败返回日志，限次修复；全部必要验收通过且候选版本一致才能标记成功。模型输出 final answer 或轮次耗尽只代表 Loop 停止，不等于业务验收成功。跨仓库有不同构建依赖，不能机械串行。验证 Agent 的角色见本批 [q-interview-072](#/doc/q-interview-072)。

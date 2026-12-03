@@ -39,3 +39,7 @@ Agent Skills 规范描述了渐进披露：先发现元数据，需要时加载 
 - [Anthropic — Steering Claude Code](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more)
 
 > 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
+
+## 补充追问
+
+**追问：Skill、Workflow、Agent 如何组合？** Skill 提供可复用操作经验；Workflow 用程序控制步骤；Agent 根据反馈动态选择动作。告警系统可用固定 Workflow 做受理和校验，用 Skill 提供排查知识，让 Agent 决定调查路径。三者不是互斥替代关系。

@@ -48,3 +48,7 @@ Prompt 可以指导模型优先通过授权工具补证、对安全步骤声明�
 ## 参考来源
 
 - [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 补充追问
+
+**追问：用户描述的日程或设备匹配多个对象怎么办？** 查询候选对象并展示可区分信息，要求用户确认唯一 ID；执行器必须校验目标确认依据。等待期间状态变化需重新查询，不能凭旧候选直接执行。这与用户此前补充的 `request_clarification`、工具执行校验、Task 等待输入设计一致。

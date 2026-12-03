@@ -50,3 +50,7 @@ WHERE id = :op_id AND status = 'running'
 ## 参考来源
 - [Anthropic — Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - [PostgreSQL SELECT（SKIP LOCKED）](https://www.postgresql.org/docs/current/sql-select.html)
+
+## 补充追问
+
+**追问：怎样保持系统持续运行？** 区分进程可用性（服务管理、重启、健康检查）与任务可靠性（状态持久化、恢复、幂等、取消、验收）。服务进程恢复并不代表中断任务已恢复；需要基于已提交事实决定继续、重试或失败终止。大规模扩展另见本批 [q-interview-047-1](#/doc/q-interview-047-1)。

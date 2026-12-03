@@ -1,4 +1,4 @@
-{"id":"q-interview-038-1","title":"什么样的任务适合封装成 Skill？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["工具调用","Skill"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-038"}
+{"id":"q-interview-038-1","title":"什么样的任务适合封装成 Skill？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["工具调用","Skill"],"related":[],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 

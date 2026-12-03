@@ -1,28 +1,5 @@
-{"id":"q-interview-043-2","title":"修复 Agent 执行中，新的用户指令具体如何影响正在运行的任务？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-043"}
-
-## 题目信息
-
-- 问题类型：实现机制
-- 出现频次：1 份面经，1 处原问
-
-## 考察意图
-
-待编写
+{"id":"q-interview-043-2","title":"修复 Agent 执行中，新的用户指令具体如何影响正在运行的任务？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"内容已合并，保留原题入口。","tags":["Agent"],"related":["q-interview-043-1"],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03"}
 
 ## 参考回答
 
-待编写
-
-## 深入理解
-
-待编写
-
-## 项目实践
-
-待编写
-
-## 来源
-
-- `03_字节一面.md:220`，原条目 `043-2`。该出处的上级提问为 [为什么自动 Bug 修复场景会出现用户改口、否定或局部更新？](#/doc/q-interview-043)。
-
-  > 第四层已经在执行了。这句新指令具体怎么影响正在跑的任务？
+本题的相关内容已整理至[Agent 执行期间收到新指令，如何处理任务变更、中断和恢复？](#/doc/q-interview-043-1)。原题来自外部面经，项目背景与本人经历需区分。

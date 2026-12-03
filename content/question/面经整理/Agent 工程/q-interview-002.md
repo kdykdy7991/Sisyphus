@@ -41,3 +41,7 @@
 
 ## 关联题
 [q-agent-workflow-boundary](#/doc/q-agent-workflow-boundary)、[q-agent-router-runtime-roles](#/doc/q-agent-router-runtime-roles)、[q-interview-021-3](#/doc/q-interview-021-3)、[q-interview-006](#/doc/q-interview-006)。
+
+## 补充追问
+
+**追问：Agent 系统与传统后端架构有哪些不同？** 常规后端的身份认证、事务、数据一致性、限流、监控仍适用；新增的难点是模型非确定性、动态工具路径、长上下文、提示注入、Token 预算、结果证据与语义验收。架构上把 LLM 决策置于确定性 Runtime 内；业务状态以数据库/工具服务为准，模型输出不能直接改变权限或宣告验收成功。项目实际采用 Pi 执行底座、多 Worker 调度，不把它等同于多 Agent 协作。关联 [q-interview-006](#/doc/q-interview-006)、[q-interview-061](#/doc/q-interview-061)、[q-interview-072](#/doc/q-interview-072)。

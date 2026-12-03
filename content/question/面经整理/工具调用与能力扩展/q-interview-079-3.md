@@ -1,4 +1,4 @@
-{"id":"q-interview-079-3","title":"一次日历任务会有几次模型调用？请结合你的实现说明。","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["工具调用","智能日历"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-079"}
+{"id":"q-interview-079-3","title":"一次日历任务会有几次模型调用？请结合你的实现说明。","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["工具调用","智能日历"],"related":[],"stage":"实现机制","status":"initial"}
 
 ## 题目信息
 

@@ -1,33 +1,5 @@
-{"id":"q-interview-045","title":"自动修复系统完成工单分类并拿到 Bug ID 后，主控 Agent 和验证子 Agent 如何协作完成修复？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","多 Agent","自动修复"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-045-1","q-interview-045-2"]}
-
-## 题目信息
-
-- 问题类型：实现机制
-- 出现频次：1 份面经，1 处原问
-
-## 考察意图
-
-待编写
+{"id":"q-interview-045","title":"自动修复系统完成工单分类并拿到 Bug ID 后，主控 Agent 和验证子 Agent 如何协作完成修复？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"内容已合并，保留原题入口。","tags":["Agent","多 Agent","自动修复"],"related":["q-interview-072"],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03"}
 
 ## 参考回答
 
-待编写
-
-## 深入理解
-
-待编写
-
-## 项目实践
-
-待编写
-
-## 可能追问
-
-- [在从根因定位到验证的自动修复链路中，改代码、编译和测试如何排序？](#/doc/q-interview-045-1)（`03_字节一面.md:283`，原条目 `045-1`）
-- [自动 Bug 修复怎样判定任务已全部完成，何时结束执行？](#/doc/q-interview-045-2)（`03_字节一面.md:287`，原条目 `045-2`）
-
-## 来源
-
-- `03_字节一面.md:277`，原条目 `045`。
-
-  > 现在我只给你一个 Bug ID。前面几层已经完成分类，进入第四层之后，主控 Agent 和验证子 Agent 具体怎么把这个 Bug 修完？
+本题的相关内容已整理至[多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？](#/doc/q-interview-072)。原题来自外部面经，项目背景与本人经历需区分。

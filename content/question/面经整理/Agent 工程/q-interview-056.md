@@ -1,28 +1,5 @@
-{"id":"q-interview-056","title":"实时交易欺诈检测 Agent 应拆分成哪些模块或节点？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial"}
-
-## 题目信息
-
-- 问题类型：实现机制
-- 出现频次：1 份面经，1 处原问
-
-## 考察意图
-
-待编写
+{"id":"q-interview-056","title":"实时交易欺诈检测 Agent 应拆分成哪些模块或节点？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"内容已合并，保留原题入口。","tags":["Agent"],"related":["q-interview-054"],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03"}
 
 ## 参考回答
 
-待编写
-
-## 深入理解
-
-待编写
-
-## 项目实践
-
-待编写
-
-## 来源
-
-- `04_滴滴Agent开发.md:76`，原条目 `056`。
-
-  > 模块拆解：Agent 需要包含什么样的架构 / 节点？从头到尾你觉得有哪些模块？
+本题的相关内容已整理至[如何设计实时交易欺诈检测系统？Agent 应该承担什么职责？](#/doc/q-interview-054)。原题来自外部面经，项目背景与本人经历需区分。

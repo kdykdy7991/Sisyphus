@@ -1,4 +1,4 @@
-{"id":"q-interview-079-5","title":"如何评估智能日历 Agent 的工具调用路径是否正确？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","评测","可观测性","智能日历"],"related":[],"stage":"实验评测","status":"initial","parent":"q-interview-079"}
+{"id":"q-interview-079-5","title":"如何评估智能日历 Agent 的工具调用路径是否正确？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","评测","可观测性","智能日历"],"related":[],"stage":"实验评测","status":"initial"}
 
 ## 题目信息
 

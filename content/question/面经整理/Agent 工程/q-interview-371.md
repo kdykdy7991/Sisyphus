@@ -1,4 +1,4 @@
-{"id":"q-interview-371","title":"你做的企业级研发 Agent 平台，是一个什么样的平台？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-372-1","q-interview-042","q-interview-372-3","q-interview-372-4","q-interview-372-5","q-interview-372-6","q-interview-372-7"]}
+{"id":"q-interview-371","title":"你做的企业级研发 Agent 平台，是一个什么样的平台？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-372-1","q-interview-372-3","q-interview-372-4","q-interview-372-5","q-interview-372-6","q-interview-372-7"]}
 
 ## 题目信息
 

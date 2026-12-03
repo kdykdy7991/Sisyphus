@@ -1,28 +1,5 @@
-{"id":"q-interview-079-1","title":"删除或修改日程时，用户描述模糊且匹配到多个类似事件，如何确定目标？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","智能日历"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-079"}
-
-## 题目信息
-
-- 问题类型：实现机制
-- 出现频次：1 份面经，1 处原问
-
-## 考察意图
-
-待编写
+{"id":"q-interview-079-1","title":"删除或修改日程时，用户描述模糊且匹配到多个类似事件，如何确定目标？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"内容已合并，保留原题入口。","tags":["Agent","智能日历"],"related":["q-agent-clarification-flow"],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03"}
 
 ## 参考回答
 
-待编写
-
-## 深入理解
-
-待编写
-
-## 项目实践
-
-待编写
-
-## 来源
-
-- `06_安克创新.md:61`，原条目 `079-1`。该出处的上级提问为 [用户请求删除受保护的重要日程时，智能日历 Agent 应怎样处理？](#/doc/q-interview-079)。
-
-  > 如果用户输入了某个事件，可能是一个模糊的情况，会有多个类似的事件，怎么确定是哪一个。
+本题的相关内容已整理至[Agent 遇到不完整或有歧义的输入时，如何决定继续、澄清还是终止？](#/doc/q-agent-clarification-flow)。原题来自外部面经，项目背景与本人经历需区分。

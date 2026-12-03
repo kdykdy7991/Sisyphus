@@ -1,4 +1,4 @@
-{"id":"q-interview-044-3","title":"Bug 修复的验证子 Agent 何时运行，是每步验证还是修复结束后集中验证？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","多 Agent","自动修复"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-044"}
+{"id":"q-interview-044-3","title":"Bug 修复的验证子 Agent 何时运行，是每步验证还是修复结束后集中验证？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","多 Agent","自动修复"],"related":[],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 

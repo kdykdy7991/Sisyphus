@@ -40,3 +40,7 @@ Router 应从认证上下文识别调用方，不信任请求自行声明的 sou
 
 ## 关联题
 [q-agent-router-runtime-roles](#/doc/q-agent-router-runtime-roles)、[q-agent-clarification-flow](#/doc/q-agent-clarification-flow)、[q-agent-model-service-failure](#/doc/q-agent-model-service-failure)。
+
+## 补充追问
+
+**追问：一次告警工单从受理到交付如何执行？** 外部工单系统提供业务 ID 和必要内容；Router 受理并返回任务标识，Worker 领取，Agent 查询告警关联证据、动态调整调查路径，提交原因/证据/建议，工单系统查询结果并人工审核。不要把原面经的自动改代码、编译和部署说成我们的实际业务。

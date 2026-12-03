@@ -33,7 +33,11 @@
       "q-pi-session-recovery-compaction",
       "q-react-loop-execution",
       "q-interview-030-1",
-      "q-agent-router-runtime-roles"
+      "q-agent-router-runtime-roles",
+      "q-interview-043-1",
+      "q-interview-047-1",
+      "q-interview-061",
+      "q-interview-093"
     ]
   }
 }

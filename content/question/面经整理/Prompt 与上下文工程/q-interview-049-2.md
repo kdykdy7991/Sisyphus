@@ -1,4 +1,4 @@
-{"id":"q-interview-049-2","title":"Agent 历史压缩后有没有出现遗忘目标或丢失关键信息的情况？请举实际例子。","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","上下文管理","压缩","提示词"],"related":[],"stage":"异常与边界","status":"initial","parent":"q-interview-049"}
+{"id":"q-interview-049-2","title":"Agent 历史压缩后有没有出现遗忘目标或丢失关键信息的情况？请举实际例子。","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","上下文管理","压缩","提示词"],"related":[],"stage":"异常与边界","status":"initial"}
 
 ## 题目信息
 

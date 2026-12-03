@@ -1,4 +1,4 @@
-{"id":"q-interview-079-2","title":"智能日历 Agent 集成了哪些工具？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","智能日历"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-079"}
+{"id":"q-interview-079-2","title":"智能日历 Agent 集成了哪些工具？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","智能日历"],"related":[],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 

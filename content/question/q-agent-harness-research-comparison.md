@@ -52,3 +52,7 @@
 **追问：你最熟悉哪一个 Agent 的内部实现？**
 
 重点回答 Pi，因为它是项目底座。可以从 AgentSession、SessionManager、模型工具循环、扩展事件和压缩边界说明，并进一步解释 Router 为什么每次 Operation 独立创建 Session。其他产品可谈公开文档或公开源码所支持的能力，不把产品行为当作闭源内部实现，也不声称四者同条件性能实测。关联第二批 [q-pi-session-recovery-compaction](#/doc/q-pi-session-recovery-compaction)。
+
+## 补充追问
+
+框架名称本身不单独设题。面试回答应围绕执行协议、上下文、工具扩展、权限、持久化和适配成本比较；项目中以实际采用的 Pi 作为熟悉底座。

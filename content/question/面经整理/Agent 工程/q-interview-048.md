@@ -1,36 +1,5 @@
-{"id":"q-interview-048","title":"为什么自动修复 Bug 用 Agent，而不直接使用固定 Workflow？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","Workflow","自动修复"],"related":[],"stage":"技术选型","status":"initial"}
-
-## 题目信息
-
-- 问题类型：技术选型
-- 出现频次：1 份面经，3 处原问
-
-## 考察意图
-
-待编写
+{"id":"q-interview-048","title":"为什么自动修复 Bug 用 Agent，而不直接使用固定 Workflow？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"内容已合并，保留原题入口。","tags":["Agent","Workflow","自动修复"],"related":["q-agent-workflow-boundary"],"stage":"技术选型","status":"initial","updatedAt":"2026-12-03"}
 
 ## 参考回答
 
-待编写
-
-## 深入理解
-
-待编写
-
-## 项目实践
-
-待编写
-
-## 来源
-
-- `03_字节一面.md:325`，原条目 `048`。
-
-  > 从根因定位、修复、编译到端到端验证，在我看来就是个典型的 Workflow。为什么不直接用 Workflow 做？
-
-- `03_字节一面.md:329`，原条目 `048-1`。
-
-  > 就算找根因要借助大模型，这一步也可以放在流程里。为什么这就不算 Workflow 了？
-
-- `03_字节一面.md:333`，原条目 `048-2`。
-
-  > 先修复、再编译、再做端到端测试，这个顺序是固定的，不还是 Workflow 吗？
+本题的相关内容已整理至[为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？](#/doc/q-agent-workflow-boundary)。原题来自外部面经，项目背景与本人经历需区分。

@@ -52,3 +52,7 @@ Router 不是单纯的 LLM 模型路由，也不是同义于 HTTP 反向代理�
 **追问：画出你们 Agent 的核心执行链路。**
 
 工单输入 → Router 认证与持久化 Task/Operation → Worker 原子领取 → Run 配置绑定及 Pi Session 初始化 → 模型/工具循环（Runtime 执行授权、参数与预算检查）→ Turn 提交及报告生成 → 工单系统查询并审核。关键是区分模型决策、业务状态的权威存储、执行控制和任务调度，不把 Router 误解为模型选择器。关联第二批 [q-interview-021-3](#/doc/q-interview-021-3)（外部系统接入）。
+
+## 补充追问
+
+**追问：模块分层与执行时序有何区别？** 分层描述静态职责与依赖，时序描述一次任务的动态调用顺序。Router 受理 → Worker 领取 → Runtime 初始化 → 模型/工具循环 → Turn 提交 → 结果查询。Runtime 与工具层的校验在每次调用中反复发生，不是按模块只执行一次。新输入的详细机制见本批 [q-interview-043-1](#/doc/q-interview-043-1)。
