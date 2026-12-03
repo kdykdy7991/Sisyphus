@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="650" viewBox="0 0 800 650" role="img" aria-labelledby="title desc">
+<title id="title">任务调度层、运行时与 Agent Loop 的职责边界</title><desc id="desc">调度器触发任务，运行时约束 Agent Loop，模型推理、工具执行、观察结果循环，最后持久化结果。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#64748b"/></marker><marker id="looparrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#087f78"/></marker></defs>
+<rect width="800" height="650" rx="16" fill="#fff"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#172b3b">
+<rect x="166" y="24" width="468" height="78" rx="10" fill="#edf2f8" stroke="#94a3b8"/>
+<text x="400" y="55" font-size="22" font-weight="700">任务调度层 Scheduler</text><text x="400" y="81" font-size="16" fill="#475569">定时触发 · 事件触发 · 任务投递</text>
+<path d="M400 103 V135" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="76" y="140" width="648" height="410" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="400" y="175" font-size="22" font-weight="700">Agent Runtime</text><text x="400" y="202" font-size="16" fill="#475569">超时 · 权限 · 轮次 · 预算 · 取消</text>
+<rect x="148" y="222" width="504" height="278" rx="12" fill="#f0faf7" stroke="#0d9488" stroke-width="1.5"/>
+<text x="400" y="253" font-size="20" font-weight="700" fill="#087f78">Agent Loop</text>
+<g fill="#dcefe9" stroke="#b6d9ce"><rect x="244" y="273" width="312" height="48" rx="7"/><rect x="244" y="350" width="312" height="48" rx="7"/><rect x="244" y="427" width="312" height="48" rx="7"/></g>
+<g font-size="18" font-weight="500"><text x="400" y="303">LLM 推理与决策</text><text x="400" y="380">工具调用与执行</text><text x="400" y="457">观察结果与更新上下文</text></g>
+<g fill="none" stroke="#087f78" stroke-width="2" marker-end="url(#looparrow)"><path d="M400 321 V345"/><path d="M400 398 V422"/><path d="M244 451 H198 V297 H239"/></g>
+<text x="400" y="530" font-size="16" fill="#475569">运行时检查终止条件</text>
+<path d="M400 550 V581" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="244" y="586" width="312" height="42" rx="7" fill="#edf2f8" stroke="#94a3b8"/><text x="400" y="613" font-size="18" font-weight="600">任务结果与状态持久化</text>
+</g></svg>
