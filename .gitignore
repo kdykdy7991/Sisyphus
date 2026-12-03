@@ -15,3 +15,6 @@ server.cfg
 
 # 交付用的临时快照压缩包，内容已在仓库内
 zhixu-project-archives*.zip
+
+# 本地 CodeBuddy 工具配置
+.codebuddy/
