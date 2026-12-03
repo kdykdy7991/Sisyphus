@@ -25,10 +25,11 @@ const docs = Object.entries(files)
   .sort((a, b) => b.date.localeCompare(a.date));
 const byId = (id) => docs.find((d) => d.id === archiveDocumentId(id));
 const names = {
-  home: "首页", knowledge: "知识库", question: "题库", record: "面经",
+  home: "首页", knowledge: "知识库", question: "题库", archive: archiveCategory, record: "面经",
   search: "搜索", recent: "最近更新", reference: "外部面经",
 };
-const navKeys = ["home", "knowledge", "question", "record"];
+const navKeys = ["home", "knowledge", "question", "archive", "record"];
+const contentSection = (d) => d.archiveProject ? "archive" : d.type;
 
 const esc = (s) =>
   String(s ?? "").replace(
@@ -90,12 +91,13 @@ const questions = docs.filter((d) => d.type === "question");
 const articles = docs.filter((d) => d.type === "knowledge");
 const rateableIds = new Set([...questions, ...articles].map((d) => d.id));
 const knowledgeCategories = groups(articles, "category");
-const categoryNames = [...knowledgeCategories.keys()].sort(new Intl.Collator("zh-CN").compare);
+const categoryNames = [...knowledgeCategories.keys()].filter((name) => name !== archiveCategory)
+  .sort(new Intl.Collator("zh-CN").compare);
 const firstCategory = knowledgeCategories.has("模型推理与部署") ? "模型推理与部署" : categoryNames[0];
 const knowledgeListViews = new Map();
 const questionListViews = new Map();
 const categoryHref = (category) => "#/knowledge/" + encodeURIComponent(category);
-const archiveHref = (project) => categoryHref(archiveCategory) + "/" + project;
+const archiveHref = (project) => "#/archive" + (project ? "/" + project : "");
 const archiveArticles = groups(knowledgeCategories.get(archiveCategory) || [], "archiveProject");
 const projectArticles = (id) => [...(archiveArticles.get(id) || [])].sort((a, b) =>
   Number(b.id === "archive-" + id) - Number(a.id === "archive-" + id));
@@ -174,20 +176,20 @@ function mountSidebar(aside, { item, items, context = "" }) {
 }
 function home() {
   const last = byId(localStorage.getItem("ink-last-read"));
-  const resumeIcon = { knowledge: "book", question: "question", record: "record", reference: "record" };
-  const resumeMeta = last ? [last.source || names[last.type], last.category].filter(Boolean).join(" · ") : "";
+  const resumeIcon = { knowledge: "book", question: "question", archive: "folder", record: "record", reference: "record" };
+  const resumeMeta = last ? [last.source || (last.archiveProject ? "" : names[last.type]), last.category].filter(Boolean).join(" · ") : "";
   return `<div class="home">
     <h1>知序</h1>
     <form class="home-search" role="search" aria-label="全局搜索">
       ${icon("search", 22)}
       <input id="home-query" type="search" name="q" aria-label="搜索内容"
-        placeholder="搜索知识、题目或面经" required>
+        placeholder="搜索全站内容" required>
       <button type="submit">搜索</button>
     </form>
     ${last ? `<section class="home-resume" aria-labelledby="recent-reading">
       <h2 id="recent-reading">继续阅读</h2>
       <a href="${href(last.id)}${last.type === "knowledge" ? "?resume" : ""}">
-        ${icon(resumeIcon[last.type], 20)}
+        ${icon(resumeIcon[contentSection(last)], 20)}
         <span class="home-resume-content">
           <span class="home-resume-meta">${esc(resumeMeta)}</span>
           <span class="home-resume-title">${esc(last.title)}</span>
@@ -224,12 +226,35 @@ function paginate(items, route, query) {
   </nav>` : "";
   return { entries: items.slice(offset, offset + listPageSize), offset, nav, url: pageHref(page) };
 }
-function knowledge(category, project, query) {
-  const archive = category === archiveCategory;
-  const items = archive ? (project ? projectArticles(project) : []) : knowledgeCategories.get(category) || [];
-  const { entries: pageItems, offset, nav } = paginate(items, project ? archiveHref(project).slice(2) : categoryHref(category).slice(2), query);
+function articleList(items, url, query, message) {
+  const { entries, offset, nav } = paginate(items, url.slice(2), query);
+  return entries.length ? `<ol class="knowledge-articles" role="list">${entries.map((d, index) => `
+    <li class="article-line">
+      <div class="bank-row"><h3>${numberedLink(href(d.id), d.title, offset + index)}</h3></div>
+    </li>`).join("")}</ol>${nav}` : empty(message);
+}
+function knowledge(category, query) {
   const sidebar = knowledgeSidebar(category);
-  const projectNav = archive && !project ? `<nav class="archive-projects" aria-label="项目档案">
+  return `<div class="catalog knowledge-catalog">
+    ${heading(names.knowledge)}
+    <div class="bank-content${sidebar ? " with-bank-sidebar" : ""}">
+      ${sidebar}
+      <div class="bank-list">
+        ${category ? `<div class="bank-list-header"><h2>${esc(category)}</h2></div>` : ""}
+        ${articleList(knowledgeCategories.get(category) || [], categoryHref(category), query, "暂无知识文章")}
+      </div>
+    </div>
+  </div>`;
+}
+function archiveIndex(project, query) {
+  if (project) return `<div class="catalog knowledge-catalog">
+    <a class="reader-back archive-back" href="${archiveHref()}">${icon("back")}<span>返回项目档案</span></a>
+    ${heading(archiveProjects[project])}
+    ${articleList(projectArticles(project), archiveHref(project), query, "暂无项目文档")}
+  </div>`;
+  return `<div class="catalog archive-catalog">
+    ${heading(archiveCategory)}
+<nav class="archive-projects" aria-label="项目档案">
     ${Object.entries(archiveProjects).map(([id, name]) => {
       const article = projectArticles(id)[0];
       if (!article) return "";
@@ -239,22 +264,7 @@ function knowledge(category, project, query) {
         <span class="archive-cover-action">阅读全文 ${icon("arrow", 15)}</span>
       </a>`;
     }).join("")}
-  </nav>` : "";
-  const entries = items?.length ? `<ol class="knowledge-articles" role="list">${pageItems.map((d, index) => `
-    <li class="article-line">
-      <div class="bank-row"><h3>${numberedLink(href(d.id), d.title, offset + index)}</h3></div>
-    </li>`).join("")}</ol>` : empty(archive ? (project ? "本期未整理该项目档案。" : "选择一个项目，查看实现与验收记录。") : "暂无知识文章");
-  return `<div class="catalog knowledge-catalog">
-    ${heading(names.knowledge)}
-    <div class="bank-content${sidebar ? " with-bank-sidebar" : ""}">
-      ${sidebar}
-      <div class="bank-list">
-        ${category ? `<div class="bank-list-header"><h2>${esc(category)}</h2></div>` : ""}
-        ${projectNav}
-        ${projectNav ? "" : entries}
-        ${nav}
-      </div>
-    </div>
+  </nav>
   </div>`;
 }
 function questionRun(items, sequence, offset) {
@@ -320,7 +330,7 @@ const normalize = (s) => s.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, ""
 function searchResults(query, type) {
   const tokens = query.trim().split(/\s+/).map(normalize).filter(Boolean);
   if (!tokens.length) return "";
-  const items = docs.filter((d) => (!type || d.type === type) && tokens.every((token) =>
+  const items = docs.filter((d) => (!type || contentSection(d) === type) && tokens.every((token) =>
     normalize([d.id, d.title, d.summary, d.category, archiveProjects[d.archiveProject], ...d.tags, d.company, d.role, d.round,
       d.result, d.date, d.body].join(" ")).includes(token)));
   const priority = (d) => d.id === query.trim().toLowerCase() ? 2 :
@@ -337,7 +347,7 @@ function searchResults(query, type) {
 function searchView() {
   return `<div class="catalog">${heading(names.search)}
     <div class="filters"><div class="search-field">${icon("search", 17)}<input id="query" type="search" aria-label="搜索内容" placeholder="搜索标题或正文"></div>
-    ${select("kind", "内容类型", [["", "全部内容"], ...["knowledge", "question", "record", "reference"].map((key) => [key, names[key]])])}
+    ${select("kind", "内容类型", [["", "全部内容"], ...["knowledge", "question", "archive", "record", "reference"].map((key) => [key, names[key]])])}
     </div><div id="search-results" aria-live="polite"></div></div>`;
 }
 function matchesQuestionFilters(item, ratings, score, favorite) {
@@ -361,6 +371,11 @@ function render() {
   }
   const categoryPath = location.hash.slice(2);
   const [path, query] = categoryPath.split("?");
+  const legacyArchive = k.match(/^knowledge\/项目档案(?:\/([a-z-]+))?$/);
+  if (legacyArchive) {
+    history.replaceState(null, "", archiveHref(legacyArchive[1]) + (query ? "?" + query : ""));
+    return render();
+  }
   const trackRoute = k.startsWith("doc/") ? action : k;
   const legacyTrackId = trackRoute?.match(/^track\/([a-z0-9-]+)$/)?.[1];
   const mergedTrackId = legacyTrackId && tracks[legacyTrackId]?.mergedInto;
@@ -382,7 +397,7 @@ function render() {
   let active = k;
   let title = d?.title || names[k];
   if (d) {
-    active = d.type === "reference" ? "record" : d.type;
+    active = d.type === "reference" ? "record" : contentSection(d);
     const [kind, id] = (action || "").split("/");
     const requested = kind === "track" && id === "other"
       ? otherQuestions
@@ -398,7 +413,7 @@ function render() {
       sidebarConfig = {
         item: d, items: project ? projectArticles(project) : knowledgeCategories.get(d.category),
         title: project ? archiveProjects[project] : d.category, label: "文章目录",
-        backHref: knowledgeListViews.get(d.category)?.hash || categoryHref(d.category),
+        backHref: knowledgeListViews.get(project || d.category)?.hash || (project ? archiveHref() : categoryHref(d.category)),
         backLabel: project ? "返回项目档案" : "返回知识库",
       };
     } else if (d.type === "question") {
@@ -420,15 +435,18 @@ function render() {
       ? `<div class="catalog bank-content with-bank-sidebar">${readerSidebar(sidebarConfig)}${reader}</div>`
       : `<div class="spread">${reader}</div>`;
     localStorage.setItem("ink-last-read", d.id);
+  } else if (groupKind === "archive" && (k === "archive" || (k === "archive/" + groupId && Object.hasOwn(archiveProjects, groupId)))) {
+    active = "archive";
+    title = groupId ? archiveProjects[groupId] : archiveCategory;
+    content = archiveIndex(groupId, query);
+    restoreListScroll(knowledgeListViews.get(groupId || archiveCategory));
   } else if (k === "knowledge" || k.startsWith("knowledge/")) {
     active = "knowledge";
-    const archiveRoute = k.match(/^knowledge\/项目档案\/([a-z-]+)$/);
-    const project = archiveRoute && Object.hasOwn(archiveProjects, archiveRoute[1]) ? archiveRoute[1] : undefined;
-    const category = project ? archiveCategory : k === "knowledge" ? firstCategory :
+    const category = k === "knowledge" ? firstCategory :
       categoryNames.find((name) => "knowledge/" + name === k);
     if (k === "knowledge" || knowledgeCategories.has(category)) {
-      title = project ? archiveProjects[project] : category || names.knowledge;
-      content = knowledge(category, project, query);
+      title = category || names.knowledge;
+      content = knowledge(category, query);
       restoreListScroll(knowledgeListViews.get(category));
     }
   } else if (inQuestionBank) {
@@ -448,7 +466,7 @@ function render() {
   document.querySelector("#app").innerHTML = `
     <header class="mast${isHome ? " home-mast" : ""}"><div class="mast-inner">
       ${isHome ? "" : `<span class="brand">${icon("book", 24)}知序</span>`}
-      <nav aria-label="全局导航">${navKeys.map((key) => link(key === "knowledge" && d?.type === "knowledge" ? categoryHref(d.category) : "#/" + key, names[key], "nav", active === key)).join("")}</nav>
+      <nav aria-label="全局导航">${navKeys.map((key) => link(key === "knowledge" && d && contentSection(d) === "knowledge" ? categoryHref(d.category) : "#/" + key, names[key], "nav", active === key)).join("")}</nav>
       ${isHome ? "" : `<a class="search-link" href="#/search" aria-label="搜索"${k === "search" ? ' aria-current="page"' : ""}>${icon("search")}<span>搜索</span></a>`}
     </div></header>
     <main${isHome ? ' class="home-page"' : ""}>${content || `<div class="catalog">${heading("找不到该内容")}</div>`}
@@ -457,11 +475,15 @@ function render() {
   const main = document.querySelector("main");
   if (sidebarConfig) mountSidebar(main.querySelector(".reader-sidebar"), sidebarConfig);
   const knowledgeList = main.querySelector(".knowledge-articles, .archive-projects");
-  if (main.querySelector(".knowledge-catalog") && knowledgeList) {
+  if (knowledgeList) {
     knowledgeList.addEventListener("click", (event) => {
       const articleLink = event.target.closest("a");
       const article = articleLink && byId(articleLink.hash.slice("#/doc/".length));
-      if (article) knowledgeListViews.set(article.category, { hash: location.hash, scrollY });
+      if (article) {
+        const view = { hash: location.hash, scrollY };
+        knowledgeListViews.set(article.archiveProject || article.category, view);
+        if (knowledgeList.matches(".archive-projects")) knowledgeListViews.set(archiveCategory, view);
+      }
     });
   }
   let copyFeedback;
