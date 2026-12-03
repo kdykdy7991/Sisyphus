@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 365" width="700" height="730" color="#263445" font-family="system-ui, sans-serif">
+<rect x="99" y="5" width="152" height="32" rx="5" fill="#d97706" fill-opacity=".13" stroke="#d97706" />
+<text x="175" y="25" font-size="12" fill="currentColor" text-anchor="middle" font-weight="600">终端通信异常告警</text>
+<path d="M175 37 V54" stroke="#94a3b8" fill="none" />
+<rect x="99" y="54" width="152" height="32" rx="5" fill="#64748b" fill-opacity=".1" stroke="#94a3b8" />
+<text x="175" y="74" font-size="11" fill="currentColor" text-anchor="middle" >查询近期通信状态</text>
+<path d="M175 86 V98" stroke="#94a3b8" fill="none" />
+<path d="M175 98 L244 130 L175 162 L106 130Z" stroke="#94a3b8" fill="#64748b" fill-opacity=".07"/>
+<text x="175" y="126" font-size="11" fill="currentColor" text-anchor="middle" >影响范围</text>
+<text x="175" y="140" font-size="10" fill="currentColor" text-anchor="middle" >是什么？</text>
+<path d="M106 130 H78 V183 M244 130 H272 V183" stroke="#94a3b8" fill="none" />
+<text x="67" y="119" font-size="10" fill="#0d9488" text-anchor="middle" >单个终端</text>
+<text x="288" y="119" font-size="10" fill="#2563eb" text-anchor="middle" >多个终端</text>
+<rect x="5" y="183" width="155" height="32" rx="5" fill="#0d9488" fill-opacity=".07" stroke="#0d9488" />
+<text x="82.5" y="203" font-size="11" fill="currentColor" text-anchor="middle" >查询终端历史状态</text>
+<path d="M82.5 215 v12" stroke="#0d9488" fill="none" />
+<rect x="5" y="227" width="155" height="32" rx="5" fill="#0d9488" fill-opacity=".07" stroke="#0d9488" />
+<text x="82.5" y="247" font-size="11" fill="currentColor" text-anchor="middle" >查询设备与通信日志</text>
+<path d="M82.5 259 v12" stroke="#0d9488" fill="none" />
+<rect x="5" y="271" width="155" height="32" rx="5" fill="#0d9488" fill-opacity=".07" stroke="#0d9488" />
+<text x="82.5" y="291" font-size="11" fill="currentColor" text-anchor="middle" >分析单设备异常</text>
+<rect x="190" y="183" width="155" height="32" rx="5" fill="#2563eb" fill-opacity=".07" stroke="#2563eb" />
+<text x="267.5" y="203" font-size="11" fill="currentColor" text-anchor="middle" >分析共同链路与依赖</text>
+<path d="M267.5 215 v12" stroke="#2563eb" fill="none" />
+<rect x="190" y="227" width="155" height="32" rx="5" fill="#2563eb" fill-opacity=".07" stroke="#2563eb" />
+<text x="267.5" y="247" font-size="11" fill="currentColor" text-anchor="middle" >查询相关平台服务</text>
+<path d="M267.5 259 v12" stroke="#2563eb" fill="none" />
+<rect x="190" y="271" width="155" height="32" rx="5" fill="#2563eb" fill-opacity=".07" stroke="#2563eb" />
+<text x="267.5" y="291" font-size="11" fill="currentColor" text-anchor="middle" >分析公共链路异常</text>
+<path d="M82.5 303 V316 H175 V329 M267.5 303 V316 H175" stroke="#94a3b8" fill="none" />
+<rect x="90" y="329" width="170" height="32" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" />
+<text x="175" y="349" font-size="11" fill="currentColor" text-anchor="middle" >汇总证据，形成研判结论</text>
+</svg>

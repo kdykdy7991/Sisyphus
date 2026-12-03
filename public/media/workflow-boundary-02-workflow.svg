@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 100" width="680" height="200" color="#263445" font-family="system-ui, sans-serif">
+<rect x="3" y="22" width="76" height="40" rx="5" fill="#2563eb" fill-opacity=".09" stroke="#6486ba" />
+<text x="41" y="39" font-size="11" fill="currentColor" text-anchor="middle" >告警分类</text>
+<text x="41" y="53" font-size="9" fill="#6486ba" text-anchor="middle" >LLM / Code</text>
+<path d="M79 42 h10 l-4 -3 m4 3 l-4 3" stroke="#6486ba" fill="none" />
+<rect x="89" y="22" width="76" height="40" rx="5" fill="#2563eb" fill-opacity=".09" stroke="#6486ba" />
+<text x="127" y="39" font-size="11" fill="currentColor" text-anchor="middle" >查询指标</text>
+<text x="127" y="53" font-size="9" fill="#6486ba" text-anchor="middle" >Tool</text>
+<path d="M165 42 h10 l-4 -3 m4 3 l-4 3" stroke="#6486ba" fill="none" />
+<rect x="175" y="22" width="76" height="40" rx="5" fill="#2563eb" fill-opacity=".09" stroke="#6486ba" />
+<text x="213" y="39" font-size="11" fill="currentColor" text-anchor="middle" >分析日志</text>
+<text x="213" y="53" font-size="9" fill="#6486ba" text-anchor="middle" >Tool</text>
+<path d="M251 42 h10 l-4 -3 m4 3 l-4 3" stroke="#6486ba" fill="none" />
+<rect x="261" y="22" width="76" height="40" rx="5" fill="#2563eb" fill-opacity=".09" stroke="#6486ba" />
+<text x="299" y="39" font-size="11" fill="currentColor" text-anchor="middle" >生成报告</text>
+<text x="299" y="53" font-size="9" fill="#6486ba" text-anchor="middle" >LLM / Code</text>
+<text x="170" y="85" font-size="10" fill="currentColor" text-anchor="middle" opacity=".65">预先编排的执行路径</text>
+</svg>

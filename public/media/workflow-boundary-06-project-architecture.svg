@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 352" width="700" height="704" color="#263445" font-family="system-ui, sans-serif">
+<rect x="100" y="4" width="150" height="31" rx="5" fill="#64748b" fill-opacity=".12" stroke="#64748b" />
+<text x="175" y="24" font-size="12" fill="currentColor" text-anchor="middle" font-weight="600">业务工单系统</text>
+<path d="M175 35 V51" stroke="#94a3b8" fill="none" />
+<rect x="3" y="51" width="344" height="91" rx="7" fill="#2563eb" fill-opacity=".045" stroke="#6486ba" />
+<text x="15" y="70" font-size="12" fill="currentColor" font-weight="600">确定性任务管理层 · Router</text>
+<rect x="12" y="83" width="77" height="38" rx="4" fill="#2563eb" fill-opacity=".1" stroke="#6486ba" stroke-opacity=".5"/>
+<text x="50.5" y="106" font-size="10" fill="currentColor" text-anchor="middle" >任务受理</text>
+<rect x="95" y="83" width="77" height="38" rx="4" fill="#2563eb" fill-opacity=".1" stroke="#6486ba" stroke-opacity=".5"/>
+<text x="133.5" y="106" font-size="10" fill="currentColor" text-anchor="middle" >异步调度</text>
+<rect x="178" y="83" width="77" height="38" rx="4" fill="#2563eb" fill-opacity=".1" stroke="#6486ba" stroke-opacity=".5"/>
+<text x="216.5" y="106" font-size="10" fill="currentColor" text-anchor="middle" >状态管理</text>
+<rect x="261" y="83" width="77" height="38" rx="4" fill="#2563eb" fill-opacity=".1" stroke="#6486ba" stroke-opacity=".5"/>
+<text x="299.5" y="106" font-size="10" fill="currentColor" text-anchor="middle" >取消与恢复</text>
+<path d="M175 142 V157" stroke="#94a3b8" fill="none" />
+<rect x="3" y="157" width="344" height="111" rx="7" fill="#0d9488" fill-opacity=".045" stroke="#0d9488" />
+<text x="15" y="176" font-size="12" fill="currentColor" font-weight="600">受控智能执行层 · Agent Runtime</text>
+<rect x="15" y="188" width="126" height="64" rx="5" fill="#0d9488" fill-opacity=".09" stroke="#0d9488" stroke-opacity=".7"/>
+<text x="78" y="207" font-size="12" fill="currentColor" text-anchor="middle" font-weight="600">LLM Agent</text>
+<text x="78" y="224" font-size="10" fill="currentColor" text-anchor="middle" >调查决策 · 证据分析</text>
+<text x="78" y="239" font-size="10" fill="currentColor" text-anchor="middle" >研判报告生成</text>
+<path d="M141 220 H159 l-5 -3 m5 3 l-5 3" stroke="#0d9488" fill="none" />
+<rect x="160" y="188" width="173" height="64" rx="5" fill="#d97706" fill-opacity=".06" stroke="#d97706" stroke-opacity=".7"/>
+<text x="246.5" y="207" font-size="12" fill="currentColor" text-anchor="middle" font-weight="600">执行控制</text>
+<text x="246.5" y="224" font-size="10" fill="currentColor" text-anchor="middle" >工具授权 · 参数校验</text>
+<text x="246.5" y="239" font-size="10" fill="currentColor" text-anchor="middle" >超时 · 轮次限制</text>
+<path d="M175 268 V283" stroke="#94a3b8" fill="none" />
+<rect x="3" y="283" width="344" height="65" rx="7" fill="#64748b" fill-opacity=".04" stroke="#94a3b8" />
+<text x="15" y="301" font-size="12" fill="currentColor" font-weight="600">数据与能力层</text>
+<rect x="12" y="310" width="104" height="27" rx="4" fill="#64748b" fill-opacity=".08" stroke="#94a3b8" stroke-opacity=".5"/>
+<text x="64" y="327" font-size="10" fill="currentColor" text-anchor="middle" >业务 MCP 工具</text>
+<rect x="123" y="310" width="104" height="27" rx="4" fill="#64748b" fill-opacity=".08" stroke="#94a3b8" stroke-opacity=".5"/>
+<text x="175" y="327" font-size="10" fill="currentColor" text-anchor="middle" >RAG 知识库</text>
+<rect x="234" y="310" width="104" height="27" rx="4" fill="#64748b" fill-opacity=".08" stroke="#94a3b8" stroke-opacity=".5"/>
+<text x="286" y="327" font-size="10" fill="currentColor" text-anchor="middle" >本地模型推理</text>
+</svg>

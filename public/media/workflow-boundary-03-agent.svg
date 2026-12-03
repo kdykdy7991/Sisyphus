@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 198" width="680" height="396" color="#263445" font-family="system-ui, sans-serif">
+<rect x="5" y="9" width="78" height="32" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" />
+<text x="44" y="29" font-size="11" fill="currentColor" text-anchor="middle" >任务目标</text>
+<path d="M83 25 H118" stroke="#64748b" fill="none" stroke-width="1.4"/>
+<path d="M118 25 l-6 -3 v6z" fill="#64748b"/>
+<rect x="119" y="5" width="110" height="41" rx="6" fill="#0d9488" fill-opacity=".15" stroke="#0d9488" />
+<text x="174" y="22" font-size="12" fill="currentColor" text-anchor="middle" font-weight="600">LLM 决策</text>
+<text x="174" y="35" font-size="9" fill="#0d9488" text-anchor="middle" >选择下一步行动</text>
+<path d="M174 46 V58 H54 V77" stroke="#0d9488" fill="none" stroke-width="1.2"/>
+<path d="M54 77 l-3 -6 h6z" fill="#0d9488"/>
+<rect x="7" y="78" width="94" height="32" rx="5" fill="#0d9488" fill-opacity=".07" stroke="#0d9488" />
+<text x="54" y="98" font-size="11" fill="currentColor" text-anchor="middle" >查询指标</text>
+<path d="M54 110 V124 H174 V139" stroke="#64748b" fill="none" stroke-width="1.2"/>
+<path d="M174 46 V58 H170 V77" stroke="#0d9488" fill="none" stroke-width="1.2"/>
+<path d="M170 77 l-3 -6 h6z" fill="#0d9488"/>
+<rect x="123" y="78" width="94" height="32" rx="5" fill="#0d9488" fill-opacity=".07" stroke="#0d9488" />
+<text x="170" y="98" font-size="11" fill="currentColor" text-anchor="middle" >查询日志</text>
+<path d="M170 110 V124 H174 V139" stroke="#64748b" fill="none" stroke-width="1.2"/>
+<path d="M174 46 V58 H286 V77" stroke="#0d9488" fill="none" stroke-width="1.2"/>
+<path d="M286 77 l-3 -6 h6z" fill="#0d9488"/>
+<rect x="239" y="78" width="94" height="32" rx="5" fill="#0d9488" fill-opacity=".07" stroke="#0d9488" />
+<text x="286" y="98" font-size="11" fill="currentColor" text-anchor="middle" >检索知识库</text>
+<path d="M286 110 V124 H174 V139" stroke="#64748b" fill="none" stroke-width="1.2"/>
+<rect x="119" y="139" width="110" height="32" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" />
+<text x="174" y="159" font-size="11" fill="currentColor" text-anchor="middle" >工具结果 / 证据</text>
+<path d="M229 155 H334 V25 H229" stroke="#0d9488" fill="none" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M229 25 l6 -3 v6z" fill="#0d9488"/>
+<path d="M119 25 H102 V173 H82" stroke="#64748b" fill="none" stroke-dasharray="3 3"/>
+<rect x="5" y="157" width="77" height="32" rx="5" fill="#64748b" fill-opacity=".07" stroke="#64748b" />
+<text x="43" y="177" font-size="11" fill="currentColor" text-anchor="middle" >最终报告</text>
+<text x="275" y="184" font-size="10" fill="#0d9488" text-anchor="middle" >反馈驱动的循环</text>
+</svg>

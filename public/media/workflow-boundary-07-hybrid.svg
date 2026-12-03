@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 225" width="680" height="450" color="#263445" font-family="system-ui, sans-serif">
+<rect x="110" y="5" width="120" height="32" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" />
+<text x="170" y="25" font-size="12" fill="currentColor" text-anchor="middle" >告警输入</text>
+<path d="M170 37 V51" stroke="#94a3b8" fill="none" />
+<path d="M170 51 L243 83 L170 115 L97 83Z" stroke="#94a3b8" fill="#64748b" fill-opacity=".08"/>
+<text x="170" y="80" font-size="11" fill="currentColor" text-anchor="middle" >能否通过</text>
+<text x="170" y="94" font-size="11" fill="currentColor" text-anchor="middle" >已知规则解决？</text>
+<path d="M97 83 H80 V137 M243 83 H260 V137" stroke="#94a3b8" fill="none" />
+<text x="78" y="74" font-size="10" fill="#64748b" text-anchor="middle" >是</text>
+<text x="254" y="74" font-size="10" fill="#0d9488" text-anchor="middle" >否</text>
+<rect x="5" y="137" width="150" height="40" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" />
+<text x="80" y="153" font-size="11" fill="currentColor" text-anchor="middle" >规则 / 固定 Workflow</text>
+<text x="80" y="167" font-size="10" fill="currentColor" text-anchor="middle" >标准化排查</text>
+<rect x="185" y="137" width="150" height="40" rx="5" fill="#0d9488" fill-opacity=".1" stroke="#0d9488" />
+<text x="260" y="153" font-size="11" fill="currentColor" text-anchor="middle" >Agent</text>
+<text x="260" y="167" font-size="10" fill="currentColor" text-anchor="middle" >复杂场景动态调查</text>
+<path d="M80 177 V189 H170 V198 M260 177 V189 H170" stroke="#94a3b8" fill="none" />
+<rect x="110" y="198" width="120" height="25" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" />
+<text x="170" y="215" font-size="11" fill="currentColor" text-anchor="middle" >研判结果</text>
+</svg>
