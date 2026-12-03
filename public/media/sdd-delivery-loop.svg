@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">SDD 长任务交付闭环</title>
+  <desc id="desc">规格、计划、切片实现、独立验收和交付证据组成主流程；证据写入恢复包，支持跨会话恢复；门禁失败回到切片，需求变更回到规格并升版。</desc>
+  <style>
+    svg{--paper:#fbf8f1;--ink:#24211d;--muted:#57514a;--rule:#b9ada0;--tint:#eee5d8;--active:#1e6584;--active-bg:#dfedf3;--ok:#315f41;--ok-bg:#e1ece2;--warn:#9a6b1f;--warn-bg:#f2e7cf;--stop:#96382c;--stop-bg:#f4e1dc}
+    @media (prefers-color-scheme:dark){svg{--paper:#202324;--ink:#f1eee8;--muted:#cac1b5;--rule:#82786f;--tint:#363332;--active:#99d4ef;--active-bg:#293e49;--ok:#a3d3aa;--ok-bg:#293d32;--warn:#e0bc74;--warn-bg:#433724;--stop:#f1a096;--stop-bg:#452e2c}}
+    text{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+    .title{font-size:30px;font-weight:700}
+    .sub{font-size:18px;fill:var(--muted)}
+    .card{fill:var(--paper);stroke:var(--rule);stroke-width:1.5}
+    .card-green{fill:var(--ok-bg);stroke:var(--ok);stroke-width:1.5}
+    .card-blue{fill:var(--active-bg);stroke:var(--active);stroke-width:1.5}
+    .card-title{font-size:20px;font-weight:700}
+    .card-body{font-size:15px;fill:var(--muted)}
+    .num{font-size:13px;font-weight:700;fill:var(--active)}
+    .flow{fill:none;stroke:var(--active);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-active)}
+    .flow-ok{fill:none;stroke:var(--ok);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-ok)}
+    .flow-warn{fill:none;stroke:var(--warn);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-warn)}
+    .flow-stop{fill:none;stroke:var(--stop);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-stop)}
+    .tag{font-size:13.5px;font-weight:650;fill:var(--muted)}
+    .tag-ok{font-size:13.5px;font-weight:700;fill:var(--ok)}
+    .tag-stop{font-size:13.5px;font-weight:700;fill:var(--stop)}
+    .tag-warn{font-size:13.5px;font-weight:700;fill:var(--warn)}
+    .note{font-size:15.5px;fill:var(--muted)}
+    .badge{font-size:12px;font-weight:700;fill:var(--ok)}
+  </style>
+  <defs>
+    <marker id="arrow-active" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0 0L8 3L0 6Z" fill="var(--active)"/></marker>
+    <marker id="arrow-ok" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0 0L8 3L0 6Z" fill="var(--ok)"/></marker>
+    <marker id="arrow-warn" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0 0L8 3L0 6Z" fill="var(--warn)"/></marker>
+    <marker id="arrow-stop" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><path d="M0 0L8 3L0 6Z" fill="var(--stop)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="618" rx="18" fill="var(--paper)" stroke="var(--rule)"/>
+  <text class="title" x="36" y="44">SDD 长任务交付闭环</text>
+  <text class="sub" x="36" y="74">让“我做完了”变成可复现、可回读、可阻断的证据</text>
+
+  <g class="card">
+    <rect x="36" y="104" width="280" height="150" rx="12"/>
+    <circle cx="66" cy="142" r="13" fill="var(--active-bg)"/><text class="num" x="66" y="147" text-anchor="middle">01</text>
+    <text class="card-title" x="88" y="149">规格</text>
+    <text class="card-body" x="56" y="184">目标 / 非目标</text>
+    <text class="card-body" x="56" y="210">R-xx ↔ AC-xx（must / should）</text>
+    <text class="card-body" x="56" y="236">契约、不变量、失败语义</text>
+  </g>
+  <g class="card">
+    <rect x="360" y="104" width="280" height="150" rx="12"/>
+    <circle cx="390" cy="142" r="13" fill="var(--active-bg)"/><text class="num" x="390" y="147" text-anchor="middle">02</text>
+    <text class="card-title" x="412" y="149">切片计划</text>
+    <text class="card-body" x="380" y="184">先读代码，再排依赖</text>
+    <text class="card-body" x="380" y="210">一次一片，单提交可回滚</text>
+    <text class="card-body" x="380" y="236">每片写验证命令与回退</text>
+  </g>
+  <g class="card">
+    <rect x="684" y="104" width="280" height="150" rx="12"/>
+    <circle cx="714" cy="142" r="13" fill="var(--active-bg)"/><text class="num" x="714" y="147" text-anchor="middle">03</text>
+    <text class="card-title" x="736" y="149">切片实现</text>
+    <text class="card-body" x="704" y="184">只改约定范围</text>
+    <text class="card-body" x="704" y="210">代码 + 测试 + commit</text>
+    <text class="card-body" x="704" y="236">自测记录，不作为验收</text>
+  </g>
+
+  <g class="card-blue">
+    <rect x="36" y="356" width="280" height="150" rx="12"/>
+    <text class="card-title" x="56" y="390" fill="var(--active)">恢复包 / 事实源</text>
+    <text class="card-body" x="56" y="426">spec 版本 + 决策记录</text>
+    <text class="card-body" x="56" y="452">状态 + commit + 证据索引</text>
+    <text class="card-body" x="56" y="478">handoff 可回读原文</text>
+  </g>
+  <g class="card-green">
+    <rect x="360" y="356" width="280" height="150" rx="12"/>
+    <circle cx="390" cy="394" r="13" fill="var(--ok-bg)"/><text class="num" x="390" y="399" text-anchor="middle" fill="var(--ok)">05</text>
+    <text class="card-title" x="412" y="401">交付证据</text>
+    <text class="card-body" x="380" y="436">证据包：命令、日志、退出码</text>
+    <text class="card-body" x="380" y="462">未完成项、风险、回滚</text>
+    <text class="card-body" x="380" y="488">下一片 / 下一版</text>
+  </g>
+  <g class="card">
+    <rect x="684" y="356" width="280" height="150" rx="12"/>
+    <circle cx="714" cy="394" r="13" fill="var(--active-bg)"/><text class="num" x="714" y="399" text-anchor="middle">04</text>
+    <text class="card-title" x="736" y="401">独立验收</text>
+    <text class="card-body" x="704" y="436">干净环境跑固定命令</text>
+    <text class="card-body" x="704" y="462">must AC 全绿 + 证据完整</text>
+    <text class="card-body" x="704" y="488">失败分流，不放宽阈值</text>
+  </g>
+
+  <path class="flow" d="M316 179H356"/>
+  <path class="flow" d="M640 179H680"/>
+  <path class="flow" d="M760 254V352"/>
+  <path class="flow-ok" d="M684 431H644"/>
+  <path class="flow-ok" d="M360 431H320"/>
+  <path class="flow" d="M176 356V258"/>
+
+  <text class="tag" x="772" y="300">提交变更</text>
+  <path class="flow-stop" d="M920 356V258"/>
+  <text class="tag-stop" x="906" y="290" text-anchor="end">失败</text>
+  <text class="tag-stop" x="906" y="314" text-anchor="end">回切片</text>
+
+  <path class="flow-warn" d="M380 356V320H300V258"/>
+  <text class="tag-warn" x="392" y="312">需求变更：spec v+1</text>
+
+  <text class="tag" x="196" y="300">跨会话恢复</text>
+  <text class="tag-ok" x="664" y="420" text-anchor="middle">通过</text>
+
+  <text class="note" x="36" y="556">失败先分流：实现缺陷回切片，环境问题重跑，规格不清才升级为变更。</text>
+  <text class="note" x="36" y="584">原则：任一 must 验收失败即阻断；测试与验收标准不由生成方单方面修改；证据只支持判断，不替代独立复核。</text>
+</svg>
