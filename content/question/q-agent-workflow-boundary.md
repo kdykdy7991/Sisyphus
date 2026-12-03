@@ -1,4 +1,4 @@
-{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用真实任务的分支和可观测收益证明自主决策的必要性。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:26:05.000Z"}
+{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用真实任务的分支和可观测收益证明自主决策的必要性。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:51:58.000Z"}
 
 ## 参考回答
 
@@ -43,3 +43,9 @@
 **追问：时间与空间冲突为何更适合确定性计算？** 先由模型或解析器把自然语言变成结构化事件，程序按时间区间检测重叠：`start_a < end_b and start_b < end_a`（半开区间）；相邻日程用 `gap = next.start - prev.end`。如果地点明确，则通过受授权的地图服务查询对应出行方式和时间的 ETA，加上明确的安全缓冲，与 gap 比较。缺失地点或 ETA 超出可预测范围时，标注不确定而不是让 LLM 编造路程。模型适合解析模糊地点、解释冲突及提出备选，不负责替代区间、距离或授权规则。无需为每个步骤都建 Agent。
 
 ## 补充追问
+
+若三个步骤都是固定接口调用、分类或抽取，即使每步调用 LLM，也可以只是确定性 Workflow；若模型能够根据运行反馈改变工具、决定补证及停止条件，才具备 Agent 式执行路径。只在存在动态调查或决策收益时引入 Loop，多模型/多组件数量不是 Agent 的判定标准。
+
+## 补充追问
+
+若行程解析只执行一次固定 LLM 抽取并返回 JSON，通常描述为 LLM 功能或工作流节点更准确。模型可以理解自然语言，但没有根据外部反馈自主选择后续工具或改变执行路径；只有业务需要自主调查与迭代时才引入 Agent Loop，不因产品名而改变技术分类。

@@ -1,4 +1,4 @@
-{"id":"q-interview-201-1","title":"如何从工程上提高推理缓存命中？哪些实现会意外导致缓存失效？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"检查前缀 Token 是否一致，并区分缓存命中和用户可感延迟。","tags":["KV Cache"],"related":["cache","llm-inference-budget"],"stage":"实现机制","status":"initial","parent":"q-interview-201","source":"本地原稿 Q201；K004、K158、K227、K228","factStatus":"通用原理；项目实践为验证方案"}
+{"id":"q-interview-201-1","title":"如何从工程上提高推理缓存命中？哪些实现会意外导致缓存失效？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"检查前缀 Token 是否一致，并区分缓存命中和用户可感延迟。","tags":["KV Cache"],"related":["cache","llm-inference-budget","q-ctx-assembly"],"stage":"实现机制","status":"initial","source":"本地原稿 Q201；K004、K158、K227、K228","factStatus":"通用原理；项目实践为验证方案"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `17_阿里夸克千问.md:217`，原条目 `201-1`。该出处的上级提问为 [在项目过程中，怎么去做提示词的压缩和裁剪？](#/doc/q-interview-201)。
+- `17_阿里夸克千问.md:217`，原条目 `201-1`。该出处的上级提问为 在项目过程中，怎么去做提示词的压缩和裁剪？。
 
   > 我提到了kv-cache可以避免输入token的重复计算，面试官问那你从工程的角度上来说如何能让kv-cache更好的发挥作用？有没有一些可能，你的工程使用不当导致kv-cache并没有生效？

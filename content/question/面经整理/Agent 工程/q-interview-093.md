@@ -88,3 +88,5 @@ async def execute(operation_id, principal):
 参考：[PostgreSQL Row Security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)。
 
 ## 补充追问
+
+按服务端身份授权的 task_id/thread_id 获取已提交历史，通过视图投影与当前输入构造独立 Session；活动任务状态、原始历史和长期记忆分别存储，使用版本控制、输入排序和取消条件避免并发覆盖。当前用户输入不可被旧摘要覆盖；跨 Operation 使用有效 Handoff 并重新检查状态。具体上下文预算和 Handoff 实现分别链接 [q-ctx-assembly](#/doc/q-ctx-assembly)、[q-ctx-handoff](#/doc/q-ctx-handoff)。

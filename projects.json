@@ -7,7 +7,8 @@
       "q-agent-task-recovery",
       "q-interview-002",
       "q-interview-006",
-      "q-interview-021-3"
+      "q-interview-021-3",
+      "q-interview-035"
     ]
   },
   "station-receiver": {
@@ -43,7 +44,10 @@
       "q-interview-233-1",
       "q-interview-309-3",
       "q-interview-334",
-      "q-interview-347"
+      "q-interview-347",
+      "q-interview-121-1",
+      "q-interview-141",
+      "q-prompt-task-contract"
     ]
   }
 }

@@ -1,4 +1,4 @@
-{"id":"q-interview-054","title":"如何设计实时交易欺诈检测系统？Agent 应该承担什么职责？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何设计实时交易欺诈检测系统？Agent 应该承担什么职责？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T05:20:33.000Z","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-054","title":"如何设计实时交易欺诈检测系统？Agent 应该承担什么职责？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何设计实时交易欺诈检测系统？Agent 应该承担什么职责？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T06:51:58.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 我会先确定该系统是交易授权前的实时风控，还是交易后的可疑事件调查。如果需要在严格时延内给出批准、二次验证或拒绝决策，我不会把开放式 LLM Agent 放在关键链路上。历史交易、商户信息和行为统计本质上是结构化分类问题，更适合规则和经过训练、校准的判别式模型。
@@ -62,3 +62,7 @@ def decide(event, features, policy):
 - [AWS — Payments Fraud Prevention](https://docs.aws.amazon.com/solutions/payments-fraud-prevention-on-aws/)
 - [Google ML Crash Course — Accuracy, recall, precision](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall)
 - [Google ML Crash Course — Thresholds](https://developers.google.com/machine-learning/crash-course/classification/thresholding)
+
+## 补充追问
+
+同步交易决策优先实时特征、规则、低延迟判别模型和校准后的风险阈值。RAG 可辅助检索反欺诈规则、历史案例和调查指南，适用于异步复核或受控低延迟检索，但不应让生成式回答替代实时决策。若把检索特征用于同步路径，需验证时点一致性、数据泄漏、召回覆盖、超时降级及风险指标。历史事件不得用未来才知道的信息作训练特征。

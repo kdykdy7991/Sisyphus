@@ -1,4 +1,4 @@
-{"id":"q-agent-sandbox-permission-layers","title":"Agent 的沙箱、工具授权和人工审批分别解决什么风险？为什么不能互相替代？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"分清进程隔离、服务授权和用户确认，并验证拒绝确实生效。","tags":[],"related":["agent-sandbox-review"],"stage":"核心原理","status":"initial","source":"本地技术与面试问答原稿 Q035–Q040、Q122、Q136、Q210–Q212；K081–K090；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:08:36.000Z"}
+{"id":"q-agent-sandbox-permission-layers","title":"Agent 的沙箱、工具授权和人工审批分别解决什么风险？为什么不能互相替代？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"分清进程隔离、服务授权和用户确认，并验证拒绝确实生效。","tags":[],"related":["agent-sandbox-review"],"stage":"核心原理","status":"initial","source":"本地技术与面试问答原稿 Q035–Q040、Q122、Q136、Q210–Q212；K081–K090；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:51:58.000Z"}
 
 ## 参考回答
 
@@ -64,3 +64,7 @@ MCP 是接入协议，不天然提供端到端业务授权。提示词也不是�
 默认禁止递归跟随符号链接，尽可能采用可恢复的隔离/移入回收区操作；如果无法可靠保证目标身份及执行边界，应拒绝执行，而不是依靠模型的自评置信度。审计记录操作对象、确认与真实执行结果，不包含无关秘密。验证包含相似路径、指向根目录外的链接、链接替换、重复请求、保护目录等用例。
 
 参考：[Linux openat2(2)](https://man7.org/linux/man-pages/man2/openat2.2.html)。
+
+## 补充追问
+
+用户偏好只能在平台许可范围内通过结构化变量改变行为；管理员制定权限上限和强制规则，工具执行器以当前身份、资源范围与业务状态重新校验。动态注入的文档/提示词不是授权凭据。禁止用户或模型通过修改模板取消执行审批。

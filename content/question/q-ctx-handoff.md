@@ -1,4 +1,4 @@
-{"id":"q-ctx-handoff","title":"跨 Operation 的 Handoff 如何实现，与普通对话摘要有什么区别？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：跨 Operation 的 Handoff 如何实现，与普通对话摘要有什么区别？","tags":["Handoff","长任务","跨会话"],"related":["ctx-memory","ctx-compaction","q-context"],"stage":"核心原理","status":"initial","source":"既有题 Q120、项目专项 P5；原始技术知识库 K190；用户提供的第七批面经审核稿","factStatus":"既有资料项目口径/待核实","followups":[],"updatedAt":"2026-12-03T06:26:05.000Z"}
+{"id":"q-ctx-handoff","title":"跨 Operation 的 Handoff 如何实现，与普通对话摘要有什么区别？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：跨 Operation 的 Handoff 如何实现，与普通对话摘要有什么区别？","tags":["Handoff","长任务","跨会话"],"related":["ctx-memory","ctx-compaction","q-context"],"stage":"核心原理","status":"initial","source":"既有题 Q120、项目专项 P5；原始技术知识库 K190；用户提供的第七批面经审核稿","factStatus":"既有资料项目口径/待核实","followups":[],"updatedAt":"2026-12-03T06:51:58.000Z"}
 
 ## 参考回答
 我们的 Router 将 Task 作为持久任务，Operation 作为一次输入的执行。每次 Operation 使用独立 Pi Session，由 PostgreSQL 中的已提交历史重建上下文。Handoff 用来把前一次有效执行的任务状态传递给下一次 Operation，而不是让新的 Worker 依赖旧 Session 的内存。
@@ -72,3 +72,7 @@ Handoff 可以作为 checkpoint 内容之一，但不能替代调度锁、事务
 ## 参考来源
 - [Pi Compaction Reference](https://docs.pi.dev/latest/compaction)
 - [LangGraph Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
+
+## 补充追问
+
+在安全边界提交已完成步骤、待办、证据引用、结果版本与原始目标；重新创建可执行上下文，不复用过期工具授权或未提交动作。若原操作已造成外部副作用，先检查权威业务状态而非盲目重试。原历史可回读，Handoff 不是全量备份的替代品。

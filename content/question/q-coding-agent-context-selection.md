@@ -1,4 +1,4 @@
-{"id":"q-coding-agent-context-selection","title":"Coding Agent 获取代码上下文时，如何在按需搜索、结构化索引和向量检索之间取舍？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"比较精确查找、语义索引和工作树时效性。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","source":"本地面试问答与技术知识原稿 Q074、Q076、Q101；K189、K275；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03"}
+{"id":"q-coding-agent-context-selection","title":"Coding Agent 获取代码上下文时，如何在按需搜索、结构化索引和向量检索之间取舍？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"比较精确查找、语义索引和工作树时效性。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","source":"本地面试问答与技术知识原稿 Q074、Q076、Q101；K189、K275；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03T06:51:58.000Z"}
 
 ## 参考回答
 
@@ -38,3 +38,7 @@
 - [Claude Code FAQ](https://support.claude.com/en/articles/12386420-claude-code-faq)
 
 > 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
+
+## 补充追问
+
+代码检索既可在本地 checkout 上执行 grep、glob、AST、语言服务器和按需读取，也可在可信服务端维护符号、依赖图、文本和向量索引。是否云端由仓库规模、权限、更新频率、出端政策和资源决定。与文档 RAG 都有候选召回/定位，但代码更加依赖符号精确匹配、调用关系、文件路径、分支/commit 与当前工作区未提交变更。服务端索引可能滞后；最终读取当前 checkout 和编译测试验证。私有代码未经授权不出端。

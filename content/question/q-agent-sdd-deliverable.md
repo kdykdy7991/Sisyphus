@@ -1,4 +1,4 @@
-{"id":"q-agent-sdd-deliverable","title":"如何通过 Spec-Driven Development（SDD）与验收机制，提高 Coding Agent 长任务的交付可靠性？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用明确变更范围、阶段状态和可执行验收控制返工。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q077、Q078、Q104、Q124；K137–K145、K202；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:08:36.000Z"}
+{"id":"q-agent-sdd-deliverable","title":"如何通过 Spec-Driven Development（SDD）与验收机制，提高 Coding Agent 长任务的交付可靠性？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用明确变更范围、阶段状态和可执行验收控制返工。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q077、Q078、Q104、Q124；K137–K145、K202；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:51:58.000Z"}
 
 ## 参考回答
 
@@ -50,3 +50,7 @@
 **追问：你写代码主要靠 AI 吗？如何保证理解和质量？**
 
 不把 AI 生成代码比例当作工程能力。开发者负责目标与规格、架构、变更边界、审阅和验收；AI 可辅助代码检索、实现、测试生成及解释。对关键模块自己能够讲清不变量和失败模式，通过单元测试、集成测试、静态检查和实际运行验证，不能让同一个生成模型的自我评价替代客观测试。用真实工作中的实例说明具体职责，不虚构编码比例。
+
+## 补充追问
+
+不共享完整私人会话；把可验证的团队知识提炼为版本化规格、验收测试、ADR（架构决策记录）、进度和证据链接。示例：`docs/features/F123/spec.md`、`acceptance.md`、`handoff.md`、`docs/adr/ADR-007.md`；这是建议目录，不是任何 Coding Agent 的统一标准。记录目标、已做/未做、关键决策及理由、代码 commit、测试命令与结果、风险、后续操作。合并到代码仓库前审查隐私和凭据，遵循分支权限。新同事按 feature ID 检索，先读规格、版本与最近进度，再按需读取原材料和当前代码，避免把旧摘要当当前事实。

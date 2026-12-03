@@ -42,3 +42,5 @@ Pi 会话恢复只负责对话层。若 Worker 崩溃，平台还需判断 Turn 
 - [SessionManager 源码](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/src/core/session-manager.ts)
 
 ## 补充追问
+
+Pi 原生历史分支与压缩服务会话历史投影；平台在任务权威历史、证据控制、渐进折叠与跨 Operation Handoff 上有自身业务需求。Rewind/切换分支不撤销外部操作，压缩不等于去重。避免将 ReFold Dedup 写为项目能力。进一步阅读 [q-context](#/doc/q-context) 和 [q-ctx-handoff](#/doc/q-ctx-handoff)。

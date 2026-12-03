@@ -1,4 +1,4 @@
-{"id":"q-interview-111","title":"LangGraph 的图执行引擎如何调度节点、更新状态和恢复执行？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第四批面经整理：LangGraph 的图执行引擎如何调度节点、更新状态和恢复执行？","tags":["Agent","LangGraph"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T05:45:23.000Z","source":"用户提供的第四批面经审核稿"}
+{"id":"q-interview-111","title":"LangGraph 的图执行引擎如何调度节点、更新状态和恢复执行？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第四批面经整理：LangGraph 的图执行引擎如何调度节点、更新状态和恢复执行？","tags":["Agent","LangGraph"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T06:51:58.000Z","source":"用户提供的第四批面经审核稿"}
 
 ## 参考回答
 
@@ -95,3 +95,7 @@ result = graph.invoke(
 - [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
 - [LangGraph Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
 - [LangGraph Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
+
+## 补充追问
+
+State 是图执行时共享的类型化数据；Reducer 决定并行节点更新如何合并；Checkpointer 持久化图执行进度（通常按 thread_id），而模型上下文只是某个节点从 State、外部知识与消息预算投影得到的输入。不是 State 的全部字段都应该注入模型；敏感字段仍留在确定性程序。Checkpoint 恢复不自动撤销已发生的外部副作用，工具需幂等或具备补偿机制。长期记忆与工作流 checkpoint 分开管理。

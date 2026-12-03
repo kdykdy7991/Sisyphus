@@ -1,4 +1,4 @@
-{"id":"q-interview-129","title":"你平时使用哪些 AI 编程工具？有哪些使用经验？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["求职与项目经历"],"related":[],"stage":"工程实践","status":"initial","followups":["q-interview-129-1","q-interview-129-2","q-interview-129-3","q-interview-378-1"]}
+{"id":"q-interview-129","title":"你平时使用哪些 AI 编程工具？有哪些使用经验？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["求职与项目经历"],"related":[],"stage":"工程实践","status":"initial","followups":["q-interview-129-1","q-interview-129-2","q-interview-129-3"]}
 
 ## 题目信息
 
@@ -26,7 +26,7 @@
 - [你是否比较过 GitHub Copilot 和其他 AI 编程工具？有哪些差异？](#/doc/q-interview-129-1)（`10_网龙科技.md:96`，原条目 `129-1`）
 - [GitHub Copilot 中的 instructions 文件起什么作用？](#/doc/q-interview-129-2)（`10_网龙科技.md:100`，原条目 `129-2`）
 - [GitHub Copilot 的 Chat、Agent、Edit 和 Plan 模式适合哪些任务？](#/doc/q-interview-129-3)（`10_网龙科技.md:102`，原条目 `129-3`）
-- [Codex 的会话积累了大量文件、图片和文档后，你怎样处理过长的上下文？](#/doc/q-interview-378-1)（`26_英伟达Agent测试开发.md:377`，原条目 `378-1`）
+- [告警研判 Agent 如何实现渐进式局部折叠并保留关键证据？](#/doc/q-context)（`26_英伟达Agent测试开发.md:377`，原条目 `378-1`）
 
 ## 来源
 

@@ -1,4 +1,4 @@
-{"id":"q-ctx-assembly","title":"每次 LLM 推理前，Harness 如何组装上下文并分配 Token 预算？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：每次 LLM 推理前，Harness 如何组装上下文并分配 Token 预算？","tags":["上下文装配","System Prompt","工具定义"],"related":["context","ctx-memory","q-interview-359"],"stage":"核心原理","status":"initial","source":"原始技术知识库 K003、K190 推演\nraw_result3 面经出现频次：1 份面经，1 处原问\n25_字节跳动火山引擎.md:47，原条目 359-3。该出处的上级提问为 长时间运行的研发 Agent 如何组织和维护会话？。\n　每一轮对话的上下文具体由哪些部分构成？除了压缩后的消息和记忆，还包括什么？；用户提供的第七批面经审核稿","factStatus":"通用原理","followups":[],"updatedAt":"2026-12-03T06:26:05.000Z"}
+{"id":"q-ctx-assembly","title":"每次 LLM 推理前，Harness 如何组装上下文并分配 Token 预算？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：每次 LLM 推理前，Harness 如何组装上下文并分配 Token 预算？","tags":["上下文装配","System Prompt","工具定义"],"related":["context","ctx-memory","q-context"],"stage":"核心原理","status":"initial","source":"原始技术知识库 K003、K190 推演\nraw_result3 面经出现频次：1 份面经，1 处原问\n25_字节跳动火山引擎.md:47，原条目 359-3。该出处的上级提问为 长时间运行的研发 Agent 如何组织和维护会话？。\n　每一轮对话的上下文具体由哪些部分构成？除了压缩后的消息和记忆，还包括什么？；用户提供的第七批面经审核稿","factStatus":"通用原理","followups":[],"updatedAt":"2026-12-03T06:51:58.000Z"}
 
 ## 参考回答
 上下文不是数据库里的全部历史，而是本次请求实际送入模型的 token 序列。每次 ReAct 循环之前，我会根据冻结的运行配置，准备系统指令、已授权工具定义、任务目标、适用 Skill、当前状态或 Handoff、必要的历史和最新工具结果。外部检索和工具输出是数据，不应被提升为系统指令。不同模型的 chat template、role 和工具协议可能不同，因此最终由模型适配器进行序列化和 Token 计数。
@@ -56,3 +56,7 @@ $$\sum_{i=1}^{n}P_i=nS+d\frac{n(n-1)}2$$
 - [Pi Compaction Reference](https://docs.pi.dev/latest/compaction)
 - [vLLM Automatic Prefix Caching](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)
 - [Claude Cookbook — Context engineering](https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools)
+
+## 补充追问
+
+固定模板先删除重复规则和无关示例，保留工具 schema、权限/证据约束、任务目标和输出协议；动态输入按 token 预算与业务优先级筛选，优先结构化投影、分页、局部折叠。用模型实际 tokenizer 和 chat template 计算总输入，不按字符数估计；缩短固定模板可能改变 Prefix Cache 命中，要实测。恢复时从权威 Task、已提交历史、Handoff 和当前用户输入构建上下文，不能将摘要视为唯一真实记录。重新校验当前权限和证据时效。

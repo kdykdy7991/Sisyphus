@@ -1,4 +1,4 @@
-{"id":"q-context","title":"告警研判 Agent 如何实现渐进式局部折叠并保留关键证据？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：告警研判 Agent 如何实现渐进式局部折叠并保留关键证据？","tags":["上下文压缩","项目推演","证据回读"],"related":["context","ctx-compaction","q-ctx-eval","agent-state-memory","cache"],"stage":"个人项目","status":"initial","source":"既有题 q-context；原始题设补充；本地原问答 Q002、技术知识 K003、K004；用户提供的第七批面经审核稿","factStatus":"设计假设","followups":[],"updatedAt":"2026-12-03T06:26:05.000Z"}
+{"id":"q-context","title":"告警研判 Agent 如何实现渐进式局部折叠并保留关键证据？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：告警研判 Agent 如何实现渐进式局部折叠并保留关键证据？","tags":["上下文压缩","项目推演","证据回读"],"related":["context","ctx-compaction","q-ctx-eval","agent-state-memory","cache"],"stage":"个人项目","status":"initial","source":"既有题 q-context；原始题设补充；本地原问答 Q002、技术知识 K003、K004；用户提供的第七批面经审核稿","factStatus":"设计假设","followups":[],"updatedAt":"2026-12-03T06:51:58.000Z"}
 
 ## 参考回答
 我们的告警研判会产生很多日志、设备指标和历史工单查询结果。如果每次推理都把完整历史重新送给模型，即使没超过窗口，也会累积大量输入 Token。直接丢弃旧消息又可能丢失证据，整体摘要还会频繁重写历史前缀。
@@ -101,3 +101,7 @@ Pi 已提供压缩与会话树能力，Claude Code 也提供压缩；原生能�
 - [ReFold: Training-Free Reversible Inter-Turn Context Folding for Long-Horizon Agents](https://arxiv.org/abs/2610.07863)
 - [Pi Compaction Reference](https://docs.pi.dev/latest/compaction)
 - [Claude Cookbook — Context engineering](https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools)
+
+## 补充追问
+
+保存完整消息/工具调用组和原文件引用，使用历史投影控制模型可见内容。文件与图片保留内容 hash、位置、授权及源版本；必要时将 OCR/解析结果与原文对应（不能认为文本摘要完全替代图像）。压缩时锁定目标、限制、已完成步骤、证据引用、冲突状态、待办和未提交操作；恢复后对照任务契约检查遗漏，缺信息回读原文或重新查询，不凭空补写。超过单次容量时分阶段执行、持久化进度，跨 Operation 的状态交接见 [q-ctx-handoff](#/doc/q-ctx-handoff)。
