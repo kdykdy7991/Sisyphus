@@ -1,4 +1,4 @@
-{"id":"q-interview-128-1","title":"你如何做模型路由，以便在本地和远程模型之间无缝切换？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["模型推理与部署"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-128"}
+{"id":"q-interview-128-1","title":"你如何做模型路由，以便在本地和远程模型之间无缝切换？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["模型推理与部署"],"related":["q-agent-router-model-compat"],"stage":"实现机制","status":"initial"}
 
 ## 题目信息
 
@@ -23,7 +23,7 @@
 
 ## 来源
 
-- `10_网龙科技.md:88`，原条目 `128-1`。该出处的上级提问为 [请说明简历上另一个项目的实现，重点介绍模型切换相关的设计。](#/doc/q-interview-128)。
+- `10_网龙科技.md:88`，原条目 `128-1`。该出处的上级提问为 请说明简历上另一个项目的实现，重点介绍模型切换相关的设计。。
 
   > 项目里提到的使用Litellm对模型无缝切换，这个是怎么做的？
 

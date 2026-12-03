@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" role="img" aria-label="硬分层路由的误差累积">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="370" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="368" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">硬分层路由的误差累积</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">示例：三层条件准确率均为 95%，必须全部正确且没有回退。</text>
+<rect x="30" y="106" width="220" height="78" rx="9" fill="#fff3e4" stroke="#d7b27c"/>
+<text x="140.0" y="146.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">一级：行业</text>
+<text x="140.0" y="164.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">95%</text>
+<rect x="300" y="106" width="220" height="78" rx="9" fill="#fff3e4" stroke="#d7b27c"/>
+<text x="410.0" y="146.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">二级：部门</text>
+<text x="410.0" y="164.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">95%</text>
+<rect x="570" y="106" width="220" height="78" rx="9" fill="#fff3e4" stroke="#d7b27c"/>
+<text x="680.0" y="146.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">三级：专家</text>
+<text x="680.0" y="164.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">95%</text>
+<path d="M250 145 L300 145" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M520 145 L570 145" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<text x="30" y="223" font-size="24" fill="#a76324" text-anchor="start" font-weight="700">最终正确率 = 0.95 × 0.95 × 0.95 ≈ 85.7%</text>
+<rect x="30" y="253" width="900" height="78" rx="9" fill="#eaf5f1" stroke="#a0c6b5"/>
+<text x="50" y="282" font-size="17" fill="#256e59" text-anchor="start" font-weight="700">可回退设计</text>
+<text x="50" y="309" font-size="16" fill="#256e59" text-anchor="start" font-weight="400">全局候选 / Top-2 分支保留 → OUT_OF_SCOPE → 有界重路由或澄清</text>
+</g></svg>

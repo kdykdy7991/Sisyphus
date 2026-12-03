@@ -1,4 +1,4 @@
-{"id":"q-agent-router-model-compat","title":"设计多模型 Agent Runtime 时，如何统一模型协议，同时保留供应商特有能力？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"统一业务契约，同时保留不同模型的能力和流式事件差异。","tags":[],"related":["agent-framework-evaluation"],"stage":"实现机制","source":"本地面试问答与技术知识原稿 Q198；K065、K078、K260；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03"}
+{"id":"q-agent-router-model-compat","title":"设计多模型 Agent Runtime 时，如何统一模型协议，同时保留供应商特有能力？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"统一业务契约，同时保留不同模型的能力和流式事件差异。","tags":[],"related":["agent-framework-evaluation"],"stage":"实现机制","source":"本地面试问答与技术知识原稿 Q198；K065、K078、K260；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03T05:45:23.000Z"}
 
 ## 参考回答
 
@@ -42,3 +42,9 @@ OpenAI-compatible 常指接口格式兼容，不代表全部工具、reasoning�
 - [Pi 官方仓库（原 badlogic/pi-mono 跳转至 earendil-works/pi）](https://github.com/earendil-works/pi)
 
 > 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
+
+## 补充追问
+
+**追问：一个正在运行的任务能直接切换模型吗？**
+
+可以设计路由和 fallback，但必须区分新的 Operation 选择另一模型与原 Operation 中途切换。原任务冻结的模型、工具许可和推理策略应可审计；模型间消息格式、工具调用 ID、上下文窗口、结构化输出能力与隐藏推理状态可能不兼容。安全做法是以已提交的规范化历史或检查点建立新的执行尝试，明确记录实际使用的模型与配置版本，再校验工具、上下文预算和未完成副作用。不要无条件复制某供应商特有的内部状态，不把 fallback 描述为严格复现。

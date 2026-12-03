@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 405" role="img" aria-label="长期记忆：受控写入与按需读取">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="405" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="403" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">长期记忆：受控写入与按需读取</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">同一事实的来源、版本、作用域和时效，决定能否写入及被召回。</text>
+<text x="30" y="96" font-size="17" fill="#7d5c27" text-anchor="start" font-weight="700">写入路径</text>
+<rect x="30" y="117" width="216" height="67" rx="9" fill="#fff3e3" stroke="#d8bb88"/>
+<text x="138.0" y="151.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">交互事件</text>
+<text x="138.0" y="169.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">确认/纠正</text>
+<rect x="258" y="117" width="216" height="67" rx="9" fill="#fff3e3" stroke="#d8bb88"/>
+<text x="366.0" y="151.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">候选提取</text>
+<text x="366.0" y="169.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">事实与偏好</text>
+<rect x="486" y="117" width="216" height="67" rx="9" fill="#fff3e3" stroke="#d8bb88"/>
+<text x="594.0" y="151.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">策略校验</text>
+<text x="594.0" y="169.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">冲突、权限</text>
+<rect x="714" y="117" width="216" height="67" rx="9" fill="#fff3e3" stroke="#d8bb88"/>
+<text x="822.0" y="151.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">版本化提交</text>
+<text x="822.0" y="169.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">scope + key</text>
+<path d="M246 150 L258 150" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M474 150 L486 150" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M702 150 L714 150" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<text x="30" y="224" font-size="17" fill="#216a63" text-anchor="start" font-weight="700">读取路径</text>
+<rect x="30" y="245" width="216" height="67" rx="9" fill="#eaf6f2" stroke="#a2c9bc"/>
+<text x="138.0" y="279.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">当前任务</text>
+<text x="138.0" y="297.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">意图与对象</text>
+<rect x="258" y="245" width="216" height="67" rx="9" fill="#eaf6f2" stroke="#a2c9bc"/>
+<text x="366.0" y="279.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">作用域过滤</text>
+<text x="366.0" y="297.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">tenant/user</text>
+<rect x="486" y="245" width="216" height="67" rx="9" fill="#eaf6f2" stroke="#a2c9bc"/>
+<text x="594.0" y="279.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">相关度排序</text>
+<text x="594.0" y="297.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">来源与时效</text>
+<rect x="714" y="245" width="216" height="67" rx="9" fill="#eaf6f2" stroke="#a2c9bc"/>
+<text x="822.0" y="279.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">注入 Context</text>
+<text x="822.0" y="297.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">少量有效记忆</text>
+<path d="M246 278 L258 278" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M474 278 L486 278" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M702 278 L714 278" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M822 184 V205 H594 V245" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="30" y="356" font-size="14" fill="#203b50" text-anchor="start" font-weight="400">当前明确指令优先；临时要求不自动覆盖长期偏好；删除同步索引与缓存。</text>
+</g></svg>

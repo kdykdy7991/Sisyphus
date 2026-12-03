@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 405" role="img" aria-label="耗时瀑布：并行调用看关键路径">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="405" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="403" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">耗时瀑布：并行调用看关键路径</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">示意时间 12 秒，不是实际项目性能数据。</text>
+<path d="M250 100 L250 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="250" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">0s</text>
+<path d="M303 100 L303 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="303" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">1s</text>
+<path d="M356 100 L356 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="356" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">2s</text>
+<path d="M409 100 L409 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="409" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">3s</text>
+<path d="M462 100 L462 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="462" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">4s</text>
+<path d="M515 100 L515 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="515" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">5s</text>
+<path d="M568 100 L568 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="568" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">6s</text>
+<path d="M621 100 L621 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="621" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">7s</text>
+<path d="M674 100 L674 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="674" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">8s</text>
+<path d="M727 100 L727 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="727" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">9s</text>
+<path d="M780 100 L780 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="780" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">10s</text>
+<path d="M833 100 L833 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="833" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">11s</text>
+<path d="M886 100 L886 340" fill="none" stroke="#e1e8eb" stroke-width="2"  />
+<text x="886" y="94" font-size="12" fill="#607988" text-anchor="middle" font-weight="400">12s</text>
+<text x="30" y="130" font-size="15" fill="#203b50" text-anchor="start" font-weight="400">队列等待</text>
+<rect x="250" y="108" width="106" height="25" rx="4" fill="#a6b9c8" stroke="#a6b9c8"/>
+<text x="303.0" y="126" font-size="12" fill="#153546" text-anchor="middle" font-weight="700">2s</text>
+<text x="30" y="168" font-size="15" fill="#203b50" text-anchor="start" font-weight="400">模型推理 1</text>
+<rect x="356" y="146" width="159" height="25" rx="4" fill="#6c9ec7" stroke="#6c9ec7"/>
+<text x="435.5" y="164" font-size="12" fill="#153546" text-anchor="middle" font-weight="700">3s</text>
+<text x="30" y="206" font-size="15" fill="#203b50" text-anchor="start" font-weight="400">工具 A（并行）</text>
+<rect x="515" y="184" width="212" height="25" rx="4" fill="#52a88c" stroke="#52a88c"/>
+<text x="621.0" y="202" font-size="12" fill="#153546" text-anchor="middle" font-weight="700">4s</text>
+<text x="30" y="244" font-size="15" fill="#203b50" text-anchor="start" font-weight="400">工具 B（并行）</text>
+<rect x="515" y="222" width="53" height="25" rx="4" fill="#9ac9b8" stroke="#9ac9b8"/>
+<text x="541.5" y="240" font-size="12" fill="#153546" text-anchor="middle" font-weight="700">1s</text>
+<text x="30" y="282" font-size="15" fill="#203b50" text-anchor="start" font-weight="400">模型推理 2</text>
+<rect x="727" y="260" width="106" height="25" rx="4" fill="#6c9ec7" stroke="#6c9ec7"/>
+<text x="780.0" y="278" font-size="12" fill="#153546" text-anchor="middle" font-weight="700">2s</text>
+<text x="30" y="320" font-size="15" fill="#203b50" text-anchor="start" font-weight="400">报告验收</text>
+<rect x="833" y="298" width="53" height="25" rx="4" fill="#c8a36a" stroke="#c8a36a"/>
+<text x="859.5" y="316" font-size="12" fill="#153546" text-anchor="middle" font-weight="700">1s</text>
+<text x="30" y="380" font-size="14" fill="#203b50" text-anchor="start" font-weight="400">关键路径：2 + 3 + max(4, 1) + 2 + 1 = 12 秒；工具资源总耗时为 5 秒。</text>
+</g></svg>

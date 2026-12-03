@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-label="记忆不是一个向量库">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="410" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="408" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">记忆不是一个向量库</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">分开存储原始记录、任务状态、长期事实和业务知识。</text>
+<rect x="30" y="95" width="285" height="96" rx="9" fill="#e7f0fb" stroke="#8aa9c8"/>
+<text x="172.5" y="144.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">当前 Task / Thread</text>
+<text x="172.5" y="162.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">Checkpointer：恢复任务</text>
+<rect x="30" y="222" width="285" height="96" rx="9" fill="#f2f5f7" stroke="#b5c2cb"/>
+<text x="172.5" y="271.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">原始交互历史</text>
+<text x="172.5" y="289.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">完整 Turn、工具证据</text>
+<rect x="645" y="95" width="285" height="96" rx="9" fill="#edf6ec" stroke="#8db98b"/>
+<text x="787.5" y="144.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">长期 Memory Store</text>
+<text x="787.5" y="162.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">偏好、事实、验证经验</text>
+<rect x="645" y="222" width="285" height="96" rx="9" fill="#fff3e2" stroke="#d4ad73"/>
+<text x="787.5" y="271.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">业务知识库</text>
+<text x="787.5" y="289.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">SOP、手册、文档版本</text>
+<rect x="375" y="167" width="210" height="88" rx="9" fill="#f4ebfa" stroke="#b9a1cf"/>
+<text x="480.0" y="212.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">本次 Context</text>
+<text x="480.0" y="230.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">按任务选择少量信息</text>
+<path d="M315 143 H345 V188 H375" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M315 270 H345 V235 H375" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M645 143 H615 V188 H585" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M645 270 H615 V235 H585" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<text x="480" y="353" font-size="15" fill="#203b50" text-anchor="middle" font-weight="400">LLM 接收当前上下文；原始记录仍保留在外部存储。</text>
+<text x="480" y="380" font-size="14" fill="#6b587f" text-anchor="middle" font-weight="400">KV Cache 只加速推理，不是业务记忆。</text>
+</g></svg>

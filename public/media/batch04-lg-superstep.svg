@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 365" role="img" aria-label="Superstep：先并行执行，再合并状态">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="365" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="363" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">Superstep：先并行执行，再合并状态</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">并行节点观察同一可见状态；新写入在步间对后续节点可见。</text>
+<text x="30" y="94" font-size="17" fill="#2d6272" text-anchor="start" font-weight="700">Step 0</text>
+<text x="276" y="94" font-size="17" fill="#2d6272" text-anchor="start" font-weight="700">Step 1</text>
+<text x="600" y="94" font-size="17" fill="#2d6272" text-anchor="start" font-weight="700">Barrier / Step 2</text>
+<rect x="30" y="145" width="190" height="95" rx="9" fill="#eaf1f7" stroke="#a7bdd1"/>
+<text x="125.0" y="193.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">旧状态</text>
+<text x="125.0" y="211.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">evidence = [E0]</text>
+<rect x="276" y="113" width="242" height="68" rx="9" fill="#eaf5f2" stroke="#80b8a8"/>
+<text x="397.0" y="148.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">设备节点</text>
+<text x="397.0" y="166.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">返回 [E1]</text>
+<rect x="276" y="221" width="242" height="68" rx="9" fill="#eaf5f2" stroke="#80b8a8"/>
+<text x="397.0" y="256.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">网络节点</text>
+<text x="397.0" y="274.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">返回 [E2]</text>
+<path d="M220 192 H244 V147 H276" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M244 192 V255 H276" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M518 147 H551 V200 H600" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M518 255 H551 V200" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="600" y="159" width="330" height="85" rx="9" fill="#f6eefc" stroke="#b5a1c8"/>
+<text x="765.0" y="202.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">Reducer 合并</text>
+<text x="765.0" y="220.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">[E0] + [E1] + [E2]</text>
+<text x="765" y="274" font-size="14" fill="#203b50" text-anchor="middle" font-weight="400">下一步节点读取合并后的证据</text>
+<text x="30" y="330" font-size="14" fill="#203b50" text-anchor="start" font-weight="400">若同字段存在并发写入，必须定义合适的 Reducer；不要依赖并行结果顺序。</text>
+</g></svg>

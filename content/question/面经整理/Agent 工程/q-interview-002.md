@@ -1,4 +1,4 @@
-{"id":"q-interview-002","title":"介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03","source":"用户提供的第二批面经审核稿"}
+{"id":"q-interview-002","title":"介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03T05:45:23.000Z","source":"用户提供的第二批面经审核稿"}
 
 ## 参考回答
 我负责建设的是面向卫星物联网告警研判的企业 Agent 平台。以前工单到达后，运维人员需要在测运控、卫星参数、PaaS 节点及终端通信等系统间查询信息，根据经验定位原因，调查链路随故障而变化，固定流程很难覆盖所有证据组合。平台希望把多源信息调查和初步研判自动化，向工单系统返回原因、证据和处置建议，由人员审核与分派，而不是由模型直接执行高风险操作。
@@ -45,3 +45,9 @@
 ## 补充追问
 
 **追问：Agent 系统与传统后端架构有哪些不同？** 常规后端的身份认证、事务、数据一致性、限流、监控仍适用；新增的难点是模型非确定性、动态工具路径、长上下文、提示注入、Token 预算、结果证据与语义验收。架构上把 LLM 决策置于确定性 Runtime 内；业务状态以数据库/工具服务为准，模型输出不能直接改变权限或宣告验收成功。项目实际采用 Pi 执行底座、多 Worker 调度，不把它等同于多 Agent 协作。关联 [q-interview-006](#/doc/q-interview-006)、[q-interview-061](#/doc/q-interview-061)、[q-interview-072](#/doc/q-interview-072)。
+
+## 补充追问
+
+**追问：你的项目采用什么 Agent 架构，是单 Agent 还是 Multi-Agent？**
+
+核心场景是卫星物联网告警工单的自动研判。Router 接收业务系统提交的任务并实施 API Key 授权，Worker 领取任务，使用 Pi Agent 执行模型推理和 MCP 工具调用，最终生成结构化研判报告并持久化。每次 Operation 使用独立 Session，不应把多 Worker 并发误称为多 Agent 协作。除非实际实现了任务内的子 Agent 委派、独立上下文及结果汇总，否则按单 Agent 执行模型描述。平台负责复用模型、工具、Skill、调度与审计能力；业务目标和验收标准由领域定义。

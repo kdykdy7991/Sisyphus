@@ -1,4 +1,4 @@
-{"id":"q-interview-072","title":"多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","tags":["Agent","多 Agent"],"related":["agent-architecture-selection"],"stage":"实现机制","status":"initial","source":"本地原稿 Q024、Q170；K048、K049、K054–K058；用户提供的第三批面经审核稿","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T05:20:33.000Z"}
+{"id":"q-interview-072","title":"多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？","tags":["Agent","多 Agent"],"related":["agent-architecture-selection"],"stage":"实现机制","status":"initial","source":"本地原稿 Q024、Q170；K048、K049、K054–K058；用户提供的第三批面经审核稿","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T05:45:23.000Z"}
 
 ## 参考回答
 我会先用单 Agent 加工具建立基线。如果任务能够拆成相对独立的子任务，需要并行检索、不同工具权限、独立上下文或专业验证，再引入多 Agent。对于强依赖、频繁共享状态的小任务，多 Agent 可能增加通信成本、重复推理和协调风险。
@@ -61,3 +61,9 @@ Runtime 根据父任务允许范围和服务端策略求交集得到子任务权
 ## 参考来源
 - [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 - [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
+
+## 补充追问
+
+**补充：什么情况下单 Agent 或确定性程序足够？**
+
+日程重叠、时区转换、硬性规则检查应由确定性逻辑完成。只有在需求包含多个独立信息来源、需要不同权限、上下文彼此干扰或可并行探索时，才考虑子 Agent。若需要日程冲突解释，可由一个 Agent 调用规则工具并给出建议；不必为时间、位置、偏好分别创建三个 Agent。跨 Agent 通信采用受控任务接口或事件总线，结果包含子任务 ID、证据和未确认事项；先明确状态写入所有权，再讨论是否允许同级消息通信。敏感字段控制见第四批 [q-interview-133-1](#/doc/q-interview-133-1)；大规模能力发现及路由见 [q-interview-189](#/doc/q-interview-189)。

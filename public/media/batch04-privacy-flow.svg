@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="凭据注入与结果裁剪：敏感信息不经过模型">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="420" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="418" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">凭据注入与结果裁剪：敏感信息不经过模型</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">工具执行器是受信任边界；每次调用与发布结果均重新检查授权。</text>
+<rect x="20" y="88" width="170" height="40" rx="9" fill="#edf4f8" stroke="#afc3d0"/>
+<text x="105.0" y="113.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">子 Agent</text>
+<path d="M105 128 L105 382" fill="none" stroke="#bbc9d0" stroke-width="2"  stroke-dasharray="6 5"/>
+<rect x="265" y="88" width="170" height="40" rx="9" fill="#edf4f8" stroke="#afc3d0"/>
+<text x="350.0" y="113.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">Tool Executor</text>
+<path d="M350 128 L350 382" fill="none" stroke="#bbc9d0" stroke-width="2"  stroke-dasharray="6 5"/>
+<rect x="510" y="88" width="170" height="40" rx="9" fill="#edf4f8" stroke="#afc3d0"/>
+<text x="595.0" y="113.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">凭据服务</text>
+<path d="M595 128 L595 382" fill="none" stroke="#bbc9d0" stroke-width="2"  stroke-dasharray="6 5"/>
+<rect x="745" y="88" width="170" height="40" rx="9" fill="#edf4f8" stroke="#afc3d0"/>
+<text x="830.0" y="113.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">业务服务</text>
+<path d="M830 128 L830 382" fill="none" stroke="#bbc9d0" stroke-width="2"  stroke-dasharray="6 5"/>
+<path d="M105 154 L350 154" fill="none" stroke="#315a74" stroke-width="2" marker-end="url(#arrow)" />
+<text x="227.5" y="146" font-size="13" fill="#315a74" text-anchor="middle" font-weight="400">业务参数 / tool ID</text>
+<path d="M350 197 L595 197" fill="none" stroke="#956b31" stroke-width="2" marker-end="url(#arrow)" />
+<text x="472.5" y="189" font-size="13" fill="#956b31" text-anchor="middle" font-weight="400">授权后获取秘密</text>
+<path d="M595 231 L350 231" fill="none" stroke="#956b31" stroke-width="2" marker-end="url(#arrow)" />
+<text x="472.5" y="223" font-size="13" fill="#956b31" text-anchor="middle" font-weight="400">短时凭据或请求参数</text>
+<path d="M350 271 L830 271" fill="none" stroke="#956b31" stroke-width="2" marker-end="url(#arrow)" />
+<text x="590.0" y="263" font-size="13" fill="#956b31" text-anchor="middle" font-weight="400">授权调用（含注入凭据）</text>
+<path d="M830 314 L350 314" fill="none" stroke="#315a74" stroke-width="2" marker-end="url(#arrow)" />
+<text x="590.0" y="306" font-size="13" fill="#315a74" text-anchor="middle" font-weight="400">服务结果</text>
+<path d="M350 355 L105 355" fill="none" stroke="#287c65" stroke-width="2" marker-end="url(#arrow)" />
+<text x="227.5" y="347" font-size="13" fill="#287c65" text-anchor="middle" font-weight="400">裁剪后结果 / 证据引用</text>
+<text x="30" y="402" font-size="13" fill="#203b50" text-anchor="start" font-weight="400">日志与 Trace 同样脱敏；拒绝越权读取或外发，不能依赖 Prompt。</text>
+</g></svg>

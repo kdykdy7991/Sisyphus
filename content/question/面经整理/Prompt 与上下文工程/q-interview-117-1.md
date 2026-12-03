@@ -1,4 +1,4 @@
-{"id":"q-interview-117-1","title":"LangGraph 如何管理工作流状态和上下文？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Workflow","LangGraph","上下文管理","提示词"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-117"}
+{"id":"q-interview-117-1","title":"LangGraph 如何管理工作流状态和上下文？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Workflow","LangGraph","上下文管理","提示词"],"related":["q-interview-111"],"stage":"实现机制","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `09_京东零售平台算法开发.md:158`，原条目 `117-1`。该出处的上级提问为 [LangGraph 的核心组件有哪些？](#/doc/q-interview-117)。
+- `09_京东零售平台算法开发.md:158`，原条目 `117-1`。该出处的上级提问为 LangGraph 的核心组件有哪些？。
 
   > 那它里面的上下文是如何管理的？

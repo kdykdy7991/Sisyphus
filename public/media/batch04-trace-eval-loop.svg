@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="从生产轨迹到离线回归">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="400" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="398" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">从生产轨迹到离线回归</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">把真实失败变成可复现的评测样本，再通过新版本验证改进。</text>
+<rect x="30" y="105" width="240" height="85" rx="9" fill="#e7f0fc" stroke="#9cb3d1"/>
+<text x="150.0" y="148.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">生产 Trace</text>
+<text x="150.0" y="166.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">异常、人工反馈</text>
+<rect x="360" y="105" width="240" height="85" rx="9" fill="#edf5ee" stroke="#a3c4a6"/>
+<text x="480.0" y="148.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">样本筛选与脱敏</text>
+<text x="480.0" y="166.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">构建 Dataset</text>
+<rect x="690" y="105" width="240" height="85" rx="9" fill="#f1ebf8" stroke="#bcabd1"/>
+<text x="810.0" y="148.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">离线评测</text>
+<text x="810.0" y="166.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">规则 / 专家 / Judge</text>
+<rect x="690" y="260" width="240" height="85" rx="9" fill="#fff2df" stroke="#d7b37b"/>
+<text x="810.0" y="303.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">定位并修复</text>
+<text x="810.0" y="321.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">Prompt / Tool / RAG</text>
+<rect x="360" y="260" width="240" height="85" rx="9" fill="#edf5ee" stroke="#a3c4a6"/>
+<text x="480.0" y="303.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">回归与灰度</text>
+<text x="480.0" y="321.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">比较质量及成本</text>
+<path d="M270 147 L360 147" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M600 147 L690 147" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M810 190 L810 260" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M690 302 L600 302" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M360 302 H150 V190" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<text x="30" y="379" font-size="14" fill="#203b50" text-anchor="start" font-weight="400">注意：质量评分、执行成功与真实业务验收分别统计；敏感数据不进入评测集。</text>
+</g></svg>

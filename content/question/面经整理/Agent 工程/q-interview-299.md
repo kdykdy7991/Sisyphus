@@ -1,4 +1,4 @@
-{"id":"q-interview-299","title":"日历冲突检测怎样学习用户画像，并在运行时访问相关历史选择和偏好？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","智能日历"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-199","q-interview-299-2"]}
+{"id":"q-interview-299","title":"日历冲突检测怎样学习用户画像，并在运行时访问相关历史选择和偏好？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","智能日历"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-299-2"]}
 
 ## 题目信息
 
@@ -23,7 +23,7 @@
 
 ## 可能追问
 
-- [AI 日历如何识别用户历史行为和偏好，并将其用于冲突处理？](#/doc/q-interview-199)（`22_深圳边端智能研究院.md:222`，原条目 `299-1`）
+- [Agent 的短期记忆和长期记忆如何设计与实现？](#/doc/q-interview-134)（`22_深圳边端智能研究院.md:222`，原条目 `299-1`）
 - [智能日历的用户画像具体通过模型还是传统方法建立？](#/doc/q-interview-299-2)（`22_深圳边端智能研究院.md:224`，原条目 `299-2`）
 
 ## 来源

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 425" role="img" aria-label="能力路由：先缩小候选，再做决策">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="425" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="423" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">能力路由：先缩小候选，再做决策</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">明确业务类型直接路由；开放式请求通过检索和受约束选择。</text>
+<rect x="30" y="167" width="145" height="65" rx="9" fill="#edf4f8" stroke="#afc3d0"/>
+<text x="102.5" y="200.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">业务输入</text>
+<text x="102.5" y="218.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">身份与意图</text>
+<rect x="218" y="167" width="172" height="65" rx="9" fill="#e9f2fa" stroke="#9abbd0"/>
+<text x="304.0" y="200.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">授权 / 规则</text>
+<text x="304.0" y="218.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">已知类型直达</text>
+<rect x="435" y="96" width="195" height="65" rx="9" fill="#f3ecfa" stroke="#b9a7ce"/>
+<text x="532.5" y="129.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">检索召回</text>
+<text x="532.5" y="147.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">50 → Top-k</text>
+<rect x="435" y="249" width="195" height="65" rx="9" fill="#e9f5ed" stroke="#90bfa2"/>
+<text x="532.5" y="282.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">明确业务路由</text>
+<text x="532.5" y="300.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">跳过模型分类</text>
+<rect x="675" y="96" width="235" height="65" rx="9" fill="#f3ecfa" stroke="#b9a7ce"/>
+<text x="792.5" y="129.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">候选精排 / 拒判</text>
+<text x="792.5" y="147.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">只选合法 Agent</text>
+<rect x="675" y="249" width="235" height="65" rx="9" fill="#e9f5ed" stroke="#90bfa2"/>
+<text x="792.5" y="282.5" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">Runtime 执行</text>
+<text x="792.5" y="300.5" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">再次鉴权 / 校验</text>
+<path d="M175 199 L218 199" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M390 199 H412 V128 H435" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M412 199 V281 H435" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M630 128 L675 128" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M630 281 L675 281" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M792 161 L792 249" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<text x="805" y="210" font-size="13" fill="#203b50" text-anchor="start" font-weight="400">通过</text>
+<path d="M910 128 H936 V350 H420 V128 H435" fill="none" stroke="#a17232" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="680" y="371" font-size="14" fill="#8a622c" text-anchor="middle" font-weight="400">拒判：扩候选 / 澄清 / 转人工（有预算）</text>
+</g></svg>

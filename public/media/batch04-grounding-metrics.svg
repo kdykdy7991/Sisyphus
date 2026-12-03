@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" role="img" aria-label="三个指标对应三种失败">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="350" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="348" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">三个指标对应三种失败</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">示例：当前任务的真实正确证据与错误／过时证据需要分别评价。</text>
+<rect x="30" y="91" width="290" height="50" rx="5" fill="#4275a2" stroke="#4275a2"/>
+<text x="175" y="122" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">证据召回</text>
+<rect x="335" y="91" width="290" height="50" rx="5" fill="#8466a2" stroke="#8466a2"/>
+<text x="480" y="122" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">忠实度</text>
+<rect x="640" y="91" width="290" height="50" rx="5" fill="#267d68" stroke="#267d68"/>
+<text x="785" y="122" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">真实正确性</text>
+<rect x="30" y="151" width="290" height="150" rx="9" fill="#f7fafb" stroke="#d4dfe5"/>
+<text x="175" y="183" font-size="15" fill="#203b50" text-anchor="middle" font-weight="400">是否找到了所需证据？</text>
+<text x="175" y="222" font-size="15" fill="#203b50" text-anchor="middle" font-weight="400">例：5 条关键证据召回 4 条</text>
+<text x="175" y="261" font-size="15" fill="#203b50" text-anchor="middle" font-weight="700">Recall = 4/5</text>
+<rect x="335" y="151" width="290" height="150" rx="9" fill="#f7fafb" stroke="#d4dfe5"/>
+<text x="480" y="183" font-size="15" fill="#203b50" text-anchor="middle" font-weight="400">结论是否受证据支持？</text>
+<text x="480" y="222" font-size="15" fill="#203b50" text-anchor="middle" font-weight="400">例：5 个主张中 4 个可推出</text>
+<text x="480" y="261" font-size="15" fill="#203b50" text-anchor="middle" font-weight="700">Faithfulness = 4/5</text>
+<rect x="640" y="151" width="290" height="150" rx="9" fill="#f7fafb" stroke="#d4dfe5"/>
+<text x="785" y="183" font-size="15" fill="#203b50" text-anchor="middle" font-weight="400">最终判断符合现实吗？</text>
+<text x="785" y="222" font-size="15" fill="#203b50" text-anchor="middle" font-weight="400">例：日志过时，根因仍可能错误</text>
+<text x="785" y="261" font-size="15" fill="#203b50" text-anchor="middle" font-weight="700">由权威状态或专家核验</text>
+<text x="30" y="330" font-size="14" fill="#203b50" text-anchor="start" font-weight="400">三个值分别记录；不能把忠实度直接解释成业务准确率。</text>
+</g></svg>

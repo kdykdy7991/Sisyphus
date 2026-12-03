@@ -1,4 +1,4 @@
-{"id":"agent-framework-evaluation","title":"Agent 框架的源码阅读与选型方法","type":"knowledge","category":"Agent 工程","date":"2026-12-02","summary":"用会话、配置、扩展、取消和持久化的行为对比运行时。","tags":["框架选型","源码阅读","Harness"],"related":["agent-runtime-loop","agent-architecture-selection","agent-state-memory"]}
+{"id":"agent-framework-evaluation","title":"Agent 框架的源码阅读与选型方法","type":"knowledge","category":"Agent 工程","date":"2026-12-02","summary":"用会话、配置、扩展、取消和持久化的行为对比运行时。","tags":["框架选型","源码阅读","Harness"],"related":["agent-runtime-loop","agent-architecture-selection","agent-state-memory"],"updatedAt":"2026-12-03T05:45:23.000Z"}
 
 ## 用同一组维度读不同实现
 
@@ -21,3 +21,21 @@
 ## 来源与边界
 
 本地技术知识库 K061–K070、K253–K291、K298；原问答 Q025–Q030、Q110、Q186–Q195、Q204–Q209。本文吸收比较维度和验证方法，未逐框架核验内部实现与版本。
+
+## 微软 Agent 框架生态
+
+
+| 框架 | 关注重点 | 不应误解为 |
+|---|---|---|
+| Semantic Kernel | 模型服务集成、插件/函数、企业应用集成、Agent 抽象 | 只是一个 Prompt 模板库 |
+| AutoGen | 多 Agent 对话、消息通信、团队协作及事件驱动能力 | 使用多个模型就一定提高正确性 |
+| Microsoft Agent Framework | 延续前两者的设计思路，提供 Agent 与显式工作流编排，支持类型化接口、状态及中间件等 | 原有框架的全部能力无需迁移就完全兼容 |
+
+微软官方 Agent Framework 概览及迁移指南明确说明该框架由 AutoGen 和 Semantic Kernel 团队共同推动。面对面试提问，更重要的是解释框架的架构取向，而不是背诵某个版本的 API。若未实际使用，不要声称项目已接入。
+
+**选型表达示例：** 我会先确定需求是开放式执行、确定性图编排还是多 Agent 消息协作，然后比较模型兼容性、状态持久化、工具权限、观测与部署要求。对企业应用而言，还应检查数据边界、维护成本和故障恢复。我的项目采用 Pi 作为执行底座，企业层 Router、任务持久化和工具治理在其上扩展；不会仅因某框架功能更多就更换底座。
+
+### 参考来源
+- [Microsoft Agent Framework overview](https://learn.microsoft.com/agent-framework/overview)
+- [Semantic Kernel migration guide](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-semantic-kernel/)
+- [AutoGen migration guide](https://learn.microsoft.com/agent-framework/migration-guide/from-autogen)

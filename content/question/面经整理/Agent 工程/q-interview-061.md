@@ -1,4 +1,4 @@
-{"id":"q-interview-061","title":"如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T05:20:33.000Z","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-061","title":"如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T05:45:23.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 我会区分三个层面：输出格式是否符合协议、语义结果是否正确、同一输入多次运行是否稳定。JSON 格式正确不代表字段合法，更不代表结论正确。
@@ -71,3 +71,9 @@ Agent 平台输出结构化研判并保留证据来源，已有 Run 配置冻结
 ## 参考来源
 - [OpenAI — Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 - [OpenAI — Introducing Structured Outputs](https://openai.com/index/introducing-structured-outputs-in-the-api/)
+
+## 补充追问
+
+**追问：你的结构化输出包含哪些字段，怎么确定 Schema？**
+
+字段从下游工单系统的消费需求反推，现有项目的报告核心是原因、证据和建议。可进一步设计 `findings`（结论与证据引用）、`unknowns`（未确认事项）、`recommended_actions`（处置建议）等字段；实际字段名以接口为准。每个字段明确类型、必填项、枚举与缺失语义，用 JSON Schema 校验结构，再校验证据是否属于当前设备和时间窗口。模型输出不能作为执行高风险动作的授权。证据不足允许未知，不应该为了填满字段强行生成结论。

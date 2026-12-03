@@ -1,4 +1,4 @@
-{"id":"agent-architecture-selection","title":"Agent 架构选型：规则、工作流、执行循环与多 Agent","type":"knowledge","category":"Agent 工程","date":"2026-12-02","summary":"按任务可预测性、协作成本和状态 ownership 选择最小可验证架构。","tags":["架构选型","Multi-Agent","Workflow"],"related":["agent-runtime-loop","q-interview-165","q-interview-187","q-interview-072"]}
+{"id":"agent-architecture-selection","title":"Agent 架构选型：规则、工作流、执行循环与多 Agent","type":"knowledge","category":"Agent 工程","date":"2026-12-02","summary":"按任务可预测性、协作成本和状态 ownership 选择最小可验证架构。","tags":["架构选型","Multi-Agent","Workflow"],"related":["agent-runtime-loop","q-interview-072"]}
 
 ## 按不确定性选择控制结构
 

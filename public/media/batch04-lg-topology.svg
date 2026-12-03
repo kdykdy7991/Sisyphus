@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 415" role="img" aria-label="图执行：并行分支与条件回环">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#617484"/></marker></defs>
+<rect width="960" height="415" rx="14" fill="#ffffff"/><rect x="1" y="1" width="958" height="413" rx="14" fill="none" stroke="#dbe4ec"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="34" font-size="23" fill="#142a3c" text-anchor="start" font-weight="700">图执行：并行分支与条件回环</text>
+<text x="30" y="61" font-size="14" fill="#526574" text-anchor="start" font-weight="400">节点返回状态增量，边决定下一步；汇总节点等待两条分支。</text>
+<rect x="28" y="180" width="125" height="62" rx="9" fill="#edf4f8" stroke="#afc3d0"/>
+<text x="90.5" y="212.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">START</text>
+<text x="90.5" y="230.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">输入工单</text>
+<rect x="202" y="109" width="168" height="68" rx="9" fill="#eaf5f2" stroke="#7ab4a7"/>
+<text x="286.0" y="144.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">设备检查</text>
+<text x="286.0" y="162.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">读取遥测</text>
+<rect x="202" y="249" width="168" height="68" rx="9" fill="#eaf5f2" stroke="#7ab4a7"/>
+<text x="286.0" y="284.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">网络检查</text>
+<text x="286.0" y="302.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">读取链路</text>
+<rect x="426" y="180" width="180" height="62" rx="9" fill="#edf4f8" stroke="#afc3d0"/>
+<text x="516.0" y="212.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">证据汇总</text>
+<text x="516.0" y="230.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">合并后判断</text>
+<rect x="675" y="110" width="180" height="62" rx="9" fill="#fff3e2" stroke="#d4a45a"/>
+<text x="765.0" y="142.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">补查</text>
+<text x="765.0" y="160.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">更新调查目标</text>
+<rect x="675" y="249" width="180" height="62" rx="9" fill="#e7efff" stroke="#9cb4dc"/>
+<text x="765.0" y="281.0" font-size="16" fill="#203b50" text-anchor="middle" font-weight="700">END</text>
+<text x="765.0" y="299.0" font-size="13" fill="#203b50" text-anchor="middle" font-weight="400">生成研判报告</text>
+<path d="M153 211 H175 V143 H202" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M175 211 V283 H202" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M370 143 H397 V211 H426" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M370 283 H397 V211" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M606 211 H641 V141 H675" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M641 211 V280 H675" fill="none" stroke="#617484" stroke-width="2" marker-end="url(#arrow)" />
+<text x="646" y="181" font-size="12" fill="#203b50" text-anchor="start" font-weight="400">证据不足</text>
+<text x="646" y="244" font-size="12" fill="#203b50" text-anchor="start" font-weight="400">满足条件</text>
+<path d="M765 110 V86 H175 V143" fill="none" stroke="#b37d36" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="28" y="374" font-size="14" fill="#203b50" text-anchor="start" font-weight="400">注意：图可以有环；回环仍受步数、耗时和工具调用预算约束。</text>
+</g></svg>
