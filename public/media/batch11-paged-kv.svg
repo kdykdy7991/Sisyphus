@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 335" width="920" height="335"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">KV 分块：逻辑序列不需要连续物理内存</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">示例每块 4 token，10 token 申请 3 块，映射 [2,7,1]</text>
+<rect x="185" y="83" width="180" height="58" rx="7" fill="#e4eefc" stroke="#245493"/>
+<text x="275.0" y="112.0" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#245493" text-anchor="middle" font-weight="600">逻辑 0</text>
+<text x="275.0" y="132.0" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#475569" text-anchor="middle" font-weight="400">物理块 2</text>
+<rect x="425" y="83" width="180" height="58" rx="7" fill="#e4eefc" stroke="#245493"/>
+<text x="515.0" y="112.0" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#245493" text-anchor="middle" font-weight="600">逻辑 1</text>
+<text x="515.0" y="132.0" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#475569" text-anchor="middle" font-weight="400">物理块 7</text>
+<rect x="665" y="83" width="180" height="58" rx="7" fill="#e4eefc" stroke="#245493"/>
+<text x="755.0" y="112.0" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#245493" text-anchor="middle" font-weight="600">逻辑 2</text>
+<text x="755.0" y="132.0" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#475569" text-anchor="middle" font-weight="400">物理块 1</text>
+<rect x="35" y="213" width="94" height="53" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="82" y="234" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#2b455d" text-anchor="middle" font-weight="400">块 0</text>
+<text x="82" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#64748b" text-anchor="middle" font-weight="400">空闲/其他</text>
+<rect x="141" y="213" width="94" height="53" rx="4" fill="#dcefe8" stroke="#cbd5e1"/>
+<text x="188" y="234" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#2b455d" text-anchor="middle" font-weight="400">块 1</text>
+<text x="188" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#64748b" text-anchor="middle" font-weight="400">2/4 token</text>
+<rect x="247" y="213" width="94" height="53" rx="4" fill="#dcefe8" stroke="#cbd5e1"/>
+<text x="294" y="234" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#2b455d" text-anchor="middle" font-weight="400">块 2</text>
+<text x="294" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#64748b" text-anchor="middle" font-weight="400">4/4 token</text>
+<rect x="353" y="213" width="94" height="53" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="400" y="234" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#2b455d" text-anchor="middle" font-weight="400">块 3</text>
+<text x="400" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#64748b" text-anchor="middle" font-weight="400">空闲/其他</text>
+<rect x="459" y="213" width="94" height="53" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="506" y="234" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#2b455d" text-anchor="middle" font-weight="400">块 4</text>
+<text x="506" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#64748b" text-anchor="middle" font-weight="400">空闲/其他</text>
+<rect x="565" y="213" width="94" height="53" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="612" y="234" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#2b455d" text-anchor="middle" font-weight="400">块 5</text>
+<text x="612" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#64748b" text-anchor="middle" font-weight="400">空闲/其他</text>
+<rect x="671" y="213" width="94" height="53" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="718" y="234" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#2b455d" text-anchor="middle" font-weight="400">块 6</text>
+<text x="718" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#64748b" text-anchor="middle" font-weight="400">空闲/其他</text>
+<rect x="777" y="213" width="94" height="53" rx="4" fill="#dcefe8" stroke="#cbd5e1"/>
+<text x="824" y="234" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#2b455d" text-anchor="middle" font-weight="400">块 7</text>
+<text x="824" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#64748b" text-anchor="middle" font-weight="400">4/4 token</text>
+<path d="M275 141 V158 H294 V209" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M515 141 V172 H824 V209" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M755 141 V186 H188 V209" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="35" y="308" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#17253a" text-anchor="start" font-weight="400">引用释放后可回收；最后一个块可能有空余，仍有块尾浪费。</text>
+</svg>

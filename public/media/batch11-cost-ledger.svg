@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">一次成功 Task 的实际费用</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">示例：三次推理合并统计；另一次失败尝试也计入任务成本</text>
+<rect x="50" y="98" width="246.0" height="48" rx="0" fill="#2563eb" stroke="none"/>
+<text x="173.0" y="127" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">0.060</text>
+<rect x="296.0" y="98" width="49.199999999999996" height="48" rx="0" fill="#78a5e9" stroke="none"/>
+<text x="320.6" y="127" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">0.012</text>
+<rect x="345.2" y="98" width="196.79999999999998" height="48" rx="0" fill="#0e927b" stroke="none"/>
+<text x="443.59999999999997" y="127" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">0.048</text>
+<rect x="542.0" y="98" width="123.0" height="48" rx="0" fill="#a77a31" stroke="none"/>
+<text x="603.5" y="127" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">0.030</text>
+<rect x="665.0" y="98" width="205.0" height="48" rx="0" fill="#b64c62" stroke="none"/>
+<text x="767.5" y="127" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">0.050</text>
+<rect x="45" y="178" width="13" height="13" rx="5" fill="#2563eb" stroke="none"/>
+<text x="66" y="190" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#17253a" text-anchor="start" font-weight="400">未缓存输入</text>
+<text x="66" y="215" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#2563eb" text-anchor="start" font-weight="600">¥0.060</text>
+<rect x="215" y="178" width="13" height="13" rx="5" fill="#78a5e9" stroke="none"/>
+<text x="236" y="190" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#17253a" text-anchor="start" font-weight="400">缓存读取</text>
+<text x="236" y="215" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#78a5e9" text-anchor="start" font-weight="600">¥0.012</text>
+<rect x="385" y="178" width="13" height="13" rx="5" fill="#0e927b" stroke="none"/>
+<text x="406" y="190" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#17253a" text-anchor="start" font-weight="400">输出</text>
+<text x="406" y="215" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#0e927b" text-anchor="start" font-weight="600">¥0.048</text>
+<rect x="555" y="178" width="13" height="13" rx="5" fill="#a77a31" stroke="none"/>
+<text x="576" y="190" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#17253a" text-anchor="start" font-weight="400">工具</text>
+<text x="576" y="215" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#a77a31" text-anchor="start" font-weight="600">¥0.030</text>
+<rect x="725" y="178" width="13" height="13" rx="5" fill="#b64c62" stroke="none"/>
+<text x="746" y="190" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#17253a" text-anchor="start" font-weight="400">失败尝试</text>
+<text x="746" y="215" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#b64c62" text-anchor="start" font-weight="600">¥0.050</text>
+<text x="50" y="267" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#17253a" text-anchor="start" font-weight="600">最终总费用 ¥0.20 / 成功任务（示意价格，并非厂商报价）</text>
+</svg>

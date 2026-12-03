@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">12 GiB GPU 的内存预算示例</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">假设利用上限 90%、量化权重 4 GiB、运行开销 2 GiB；不是实际设备测量</text>
+<rect x="38" y="101" width="281.3333333333333" height="57" rx="0" fill="#345d9d" stroke="none"/>
+<text x="178.66666666666666" y="124" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">权重</text>
+<text x="178.66666666666666" y="146" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">4 GiB</text>
+<rect x="319.3333333333333" y="101" width="140.66666666666666" height="57" rx="0" fill="#b27d35" stroke="none"/>
+<text x="389.66666666666663" y="124" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">运行开销</text>
+<text x="389.66666666666663" y="146" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">2 GiB</text>
+<rect x="460.0" y="101" width="337.59999999999997" height="57" rx="0" fill="#0c897b" stroke="none"/>
+<text x="628.8" y="124" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">KV 预算</text>
+<text x="628.8" y="146" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">4.8 GiB</text>
+<rect x="797.5999999999999" y="101" width="84.39999999999999" height="57" rx="0" fill="#9ca9bb" stroke="none"/>
+<text x="839.8" y="124" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">保留</text>
+<text x="839.8" y="146" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="400">1.2 GiB</text>
+<text x="38" y="199" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#17253a" text-anchor="start" font-weight="600">KV 4.8 GiB ÷ 128 KiB/token ≈ 39,321 个总缓存 token（理想上限）</text>
+<text x="38" y="238" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#17253a" text-anchor="start" font-weight="400">4 条独立序列均分 ≈ 9,830 token/条；FP8 载荷理论减半。</text>
+<text x="38" y="267" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">实际容量需按块对齐，并检查模型结构、内存峰值、并发和引擎日志。</text>
+</svg>

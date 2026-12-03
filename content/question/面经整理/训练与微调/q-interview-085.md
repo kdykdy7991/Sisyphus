@@ -1,4 +1,4 @@
-{"id":"q-interview-085","title":"你做过哪些大模型微调或训练工作？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 3 份面经。","tags":["微调"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-310-1","q-interview-310-2","q-interview-310-4"]}
+{"id":"q-interview-085","title":"你做过哪些大模型微调或训练工作？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 3 份面经。","tags":["微调"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-310-1","q-interview-310-2"]}
 
 ## 题目信息
 
@@ -26,7 +26,7 @@
 - [这后训练是你做的吗？](#/doc/q-interview-310-1)（`22_深圳边端智能研究院.md:316`，原条目 `310-1`）
 - [这个 RLHF 的强化算法你用的是什么算法？](#/doc/q-interview-310-2)（`22_深圳边端智能研究院.md:318`，原条目 `310-2`）
 - [DPO 的偏好数据如何构造？](#/doc/q-interview-310-3)（`22_深圳边端智能研究院.md:320`，原条目 `310-3`）
-- [简历上写的 INT8 和面试中提到的 INT4 量化，分别对应哪一个模型？](#/doc/q-interview-310-4)（`22_深圳边端智能研究院.md:322`，原条目 `310-4`）
+- [模型量化的原理是什么？如何选择量化方法并验证效果？](#/doc/q-interview-171)（`22_深圳边端智能研究院.md:322`，原条目 `310-4`）
 
 ## 来源
 

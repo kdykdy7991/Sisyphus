@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">为什么只保存历史 K 和 V？</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">因果注意力：当前 Q 与所有可见 K 计算权重，再加权求和 V</text>
+<rect x="32" y="126" width="105" height="50" rx="7" fill="#fce7ef" stroke="#a33b60"/>
+<text x="84.5" y="151.0" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#a33b60" text-anchor="middle" font-weight="600">Q4</text>
+<text x="84.5" y="171.0" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#475569" text-anchor="middle" font-weight="400">当前查询</text>
+<path d="M137 151 H157 V97 H790" fill="none" stroke="#a33b60" stroke-width="1.8"/>
+<text x="250" y="86" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#475569" text-anchor="middle" font-weight="400">t1</text>
+<line x1="250" y1="97" x2="250" y2="119" stroke="#a33b60" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="200" y="123" width="100" height="43" rx="7" fill="#e2edff" stroke="#245493"/>
+<text x="250.0" y="149.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#245493" text-anchor="middle" font-weight="600">K1</text>
+<line x1="250" y1="166" x2="250" y2="189" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="250" y="208" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#a33b60" text-anchor="middle" font-weight="600">α1</text>
+<rect x="200" y="221" width="100" height="43" rx="7" fill="#def4ed" stroke="#08795e"/>
+<text x="250.0" y="247.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#08795e" text-anchor="middle" font-weight="600">V1</text>
+<line x1="250" y1="264" x2="250" y2="284" stroke="#08795e" stroke-width="1.6"/>
+<line x1="250" y1="212" x2="250" y2="218" stroke="#a33b60" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="422" y="86" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#475569" text-anchor="middle" font-weight="400">t2</text>
+<line x1="422" y1="97" x2="422" y2="119" stroke="#a33b60" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="372" y="123" width="100" height="43" rx="7" fill="#e2edff" stroke="#245493"/>
+<text x="422.0" y="149.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#245493" text-anchor="middle" font-weight="600">K2</text>
+<line x1="422" y1="166" x2="422" y2="189" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="422" y="208" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#a33b60" text-anchor="middle" font-weight="600">α2</text>
+<rect x="372" y="221" width="100" height="43" rx="7" fill="#def4ed" stroke="#08795e"/>
+<text x="422.0" y="247.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#08795e" text-anchor="middle" font-weight="600">V2</text>
+<line x1="422" y1="264" x2="422" y2="284" stroke="#08795e" stroke-width="1.6"/>
+<line x1="422" y1="212" x2="422" y2="218" stroke="#a33b60" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="594" y="86" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#475569" text-anchor="middle" font-weight="400">t3</text>
+<line x1="594" y1="97" x2="594" y2="119" stroke="#a33b60" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="544" y="123" width="100" height="43" rx="7" fill="#e2edff" stroke="#245493"/>
+<text x="594.0" y="149.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#245493" text-anchor="middle" font-weight="600">K3</text>
+<line x1="594" y1="166" x2="594" y2="189" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="594" y="208" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#a33b60" text-anchor="middle" font-weight="600">α3</text>
+<rect x="544" y="221" width="100" height="43" rx="7" fill="#def4ed" stroke="#08795e"/>
+<text x="594.0" y="247.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#08795e" text-anchor="middle" font-weight="600">V3</text>
+<line x1="594" y1="264" x2="594" y2="284" stroke="#08795e" stroke-width="1.6"/>
+<line x1="594" y1="212" x2="594" y2="218" stroke="#a33b60" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="766" y="86" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#475569" text-anchor="middle" font-weight="400">t4（当前）</text>
+<line x1="766" y1="97" x2="766" y2="119" stroke="#a33b60" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="716" y="123" width="100" height="43" rx="7" fill="#e2edff" stroke="#245493"/>
+<text x="766.0" y="149.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#245493" text-anchor="middle" font-weight="600">K4</text>
+<line x1="766" y1="166" x2="766" y2="189" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="766" y="208" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#a33b60" text-anchor="middle" font-weight="600">α4</text>
+<rect x="716" y="221" width="100" height="43" rx="7" fill="#def4ed" stroke="#08795e"/>
+<text x="766.0" y="247.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#08795e" text-anchor="middle" font-weight="600">V4</text>
+<line x1="766" y1="264" x2="766" y2="284" stroke="#08795e" stroke-width="1.6"/>
+<line x1="766" y1="212" x2="766" y2="218" stroke="#a33b60" stroke-width="1.4" marker-end="url(#arr)"/>
+<line x1="250" y1="284" x2="766" y2="284" stroke="#08795e" stroke-width="2"/>
+<line x1="508" y1="284" x2="508" y2="302" stroke="#08795e" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="403" y="306" width="210" height="38" rx="7" fill="#def4ed" stroke="#08795e"/>
+<text x="508.0" y="330.0" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#08795e" text-anchor="middle" font-weight="600">Σ αᵢ Vᵢ</text>
+<text x="32" y="364" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#17253a" text-anchor="start" font-weight="400">α = softmax(Q4 Kᵀ / √d)；每层追加新 K/V，不需要历史 Q。</text>
+</svg>

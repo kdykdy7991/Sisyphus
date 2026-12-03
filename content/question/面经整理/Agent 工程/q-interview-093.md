@@ -1,4 +1,4 @@
-{"id":"q-interview-093","title":"如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T06:26:05.000Z","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-093","title":"如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何基于 Agent 构建支持多轮交互、工具调用和状态恢复的对话系统？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 我会把对话系统分为交互层、会话管理层、Agent 执行层和业务工具层。前端发送用户消息，服务端按用户身份和 conversation_id 读取历史，构造模型输入并由 Runtime 运行工具循环。模型输出文字或结构化工具请求，工具执行器检查授权和参数后调用业务服务，将结果追加到当前执行上下文，再由模型生成回复。
@@ -90,3 +90,8 @@ async def execute(operation_id, principal):
 ## 补充追问
 
 按服务端身份授权的 task_id/thread_id 获取已提交历史，通过视图投影与当前输入构造独立 Session；活动任务状态、原始历史和长期记忆分别存储，使用版本控制、输入排序和取消条件避免并发覆盖。当前用户输入不可被旧摘要覆盖；跨 Operation 使用有效 Handoff 并重新检查状态。具体上下文预算和 Handoff 实现分别链接 [q-ctx-assembly](#/doc/q-ctx-assembly)、[q-ctx-handoff](#/doc/q-ctx-handoff)。
+
+## 补充追问
+
+### 前端完成通知与恢复
+业务结果与通知分开：Task/Operation 的持久状态是权威，SSE 或回调是传输机制。重连使用游标/Last-Event-ID（若服务实现）补发，必要时重新 GET 最新状态；重复事件按事件 ID 去重。前端看到通知不等于业务系统事务已提交。

@@ -1,4 +1,4 @@
-{"id":"q-interview-316","title":"你在 Agent 方面，从事过哪些相关的开发？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"工程实践","status":"initial","followups":["q-interview-182","q-interview-316-2"]}
+{"id":"q-interview-316","title":"你在 Agent 方面，从事过哪些相关的开发？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"工程实践","status":"initial"}
 
 ## 题目信息
 
@@ -23,8 +23,8 @@
 
 ## 可能追问
 
-- [请说明项目实际使用的本地模型和参数规模。](#/doc/q-interview-182)（`22_深圳边端智能研究院.md:378`，原条目 `316-1`）
-- [7B 端侧模型做 INT4 量化后，如何评估任务理解和任务拆分的准确度？](#/doc/q-interview-316-2)（`22_深圳边端智能研究院.md:380`，原条目 `316-2`）
+- [如何进行 LLM 选型、量化部署与推理成本评估？](#/doc/q-interview-233-1)（`22_深圳边端智能研究院.md:378`，原条目 `316-1`）
+- [模型量化的原理是什么？如何选择量化方法并验证效果？](#/doc/q-interview-171)（`22_深圳边端智能研究院.md:380`，原条目 `316-2`）
 
 ## 来源
 

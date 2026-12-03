@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 355" width="920" height="355"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">KV Cache 容量随长度和并发线性增长</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">示例：32 层全注意力、8 KV heads、head dim=128；不含 scale、共享及块尾</text>
+<text x="30" y="112" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#17253a" text-anchor="start" font-weight="600">8k × 1</text>
+<rect x="158" y="88" width="39" height="17" rx="2" fill="#437bc0" stroke="none"/>
+<text x="205" y="101" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#437bc0" text-anchor="start" font-weight="400">1 GiB</text>
+<rect x="158" y="109" width="19.5" height="17" rx="2" fill="#0f967c" stroke="none"/>
+<text x="185.5" y="122" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#0f967c" text-anchor="start" font-weight="400">0.5 GiB</text>
+<text x="30" y="168" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#17253a" text-anchor="start" font-weight="600">8k × 4</text>
+<rect x="158" y="144" width="156" height="17" rx="2" fill="#437bc0" stroke="none"/>
+<text x="322" y="157" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#437bc0" text-anchor="start" font-weight="400">4 GiB</text>
+<rect x="158" y="165" width="78" height="17" rx="2" fill="#0f967c" stroke="none"/>
+<text x="244" y="178" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#0f967c" text-anchor="start" font-weight="400">2 GiB</text>
+<text x="30" y="224" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#17253a" text-anchor="start" font-weight="600">32k × 1</text>
+<rect x="158" y="200" width="156" height="17" rx="2" fill="#437bc0" stroke="none"/>
+<text x="322" y="213" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#437bc0" text-anchor="start" font-weight="400">4 GiB</text>
+<rect x="158" y="221" width="78" height="17" rx="2" fill="#0f967c" stroke="none"/>
+<text x="244" y="234" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#0f967c" text-anchor="start" font-weight="400">2 GiB</text>
+<text x="30" y="280" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#17253a" text-anchor="start" font-weight="600">32k × 4</text>
+<rect x="158" y="256" width="624" height="17" rx="2" fill="#437bc0" stroke="none"/>
+<text x="790" y="269" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#437bc0" text-anchor="start" font-weight="400">16 GiB</text>
+<rect x="158" y="277" width="312" height="17" rx="2" fill="#0f967c" stroke="none"/>
+<text x="478" y="290" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#0f967c" text-anchor="start" font-weight="400">8 GiB</text>
+<rect x="35" y="321" width="14" height="14" rx="5" fill="#437bc0" stroke="none"/>
+<text x="56" y="333" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#17253a" text-anchor="start" font-weight="400">FP16</text>
+<rect x="168" y="321" width="14" height="14" rx="5" fill="#0f967c" stroke="none"/>
+<text x="189" y="333" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#17253a" text-anchor="start" font-weight="400">FP8 数据载荷</text>
+</svg>

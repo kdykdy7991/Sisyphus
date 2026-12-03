@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 310" width="920" height="310"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">Prefill 批量处理已知输入，Decode 逐步生成</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">示意：P=5，G=4；首个 token 通常由 Prefill 末位置 logits 得到</text>
+<text x="32" y="101" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#0b8173" text-anchor="start" font-weight="600">Prefill</text>
+<rect x="152" y="78" width="70" height="45" rx="7" fill="#dcf2e9" stroke="#087f69"/>
+<text x="187.0" y="105.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#087f69" text-anchor="middle" font-weight="600">x1</text>
+<rect x="234" y="78" width="70" height="45" rx="7" fill="#dcf2e9" stroke="#087f69"/>
+<text x="269.0" y="105.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#087f69" text-anchor="middle" font-weight="600">x2</text>
+<rect x="316" y="78" width="70" height="45" rx="7" fill="#dcf2e9" stroke="#087f69"/>
+<text x="351.0" y="105.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#087f69" text-anchor="middle" font-weight="600">x3</text>
+<rect x="398" y="78" width="70" height="45" rx="7" fill="#dcf2e9" stroke="#087f69"/>
+<text x="433.0" y="105.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#087f69" text-anchor="middle" font-weight="600">x4</text>
+<rect x="480" y="78" width="70" height="45" rx="7" fill="#dcf2e9" stroke="#087f69"/>
+<text x="515.0" y="105.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#087f69" text-anchor="middle" font-weight="600">x5</text>
+<line x1="550" y1="100" x2="623" y2="100" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="629" y="78" width="83" height="45" rx="7" fill="#f5e5fc" stroke="#8051a5"/>
+<text x="670.5" y="105.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#8051a5" text-anchor="middle" font-weight="600">y1</text>
+<text x="32" y="186" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#8051a5" text-anchor="start" font-weight="600">Decode</text>
+<rect x="151" y="163" width="97" height="44" rx="7" fill="#f5e5fc" stroke="#8051a5"/>
+<text x="199.5" y="190.0" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#8051a5" text-anchor="middle" font-weight="600">y1</text>
+<line x1="248" y1="185" x2="326" y2="185" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="329" y="163" width="97" height="44" rx="7" fill="#f5e5fc" stroke="#8051a5"/>
+<text x="377.5" y="190.0" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#8051a5" text-anchor="middle" font-weight="600">y2</text>
+<line x1="426" y1="185" x2="504" y2="185" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="507" y="163" width="97" height="44" rx="7" fill="#f5e5fc" stroke="#8051a5"/>
+<text x="555.5" y="190.0" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#8051a5" text-anchor="middle" font-weight="600">y3</text>
+<line x1="604" y1="185" x2="682" y2="185" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="685" y="163" width="97" height="44" rx="7" fill="#f5e5fc" stroke="#8051a5"/>
+<text x="733.5" y="190.0" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#8051a5" text-anchor="middle" font-weight="600">y4</text>
+<text x="152" y="242" font-family="Noto Sans CJK SC, sans-serif" font-size="16" fill="#17253a" text-anchor="start" font-weight="400">输入全部已知，可并行计算多个位置；生成必须等待前一步结果。</text>
+<text x="152" y="271" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#64748b" text-anchor="start" font-weight="400">KV 保存历史状态，但不消除下一 token 的因果依赖。</text>
+</svg>

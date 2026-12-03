@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 335" width="920" height="335"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">算术强度决定性能上界</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">示意 Roofline，不代表某款 GPU 的测量数据</text>
+<line x1="120" y1="265" x2="820" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="120" y1="265" x2="120" y2="75" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<text x="80" y="88" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#475569" text-anchor="end" font-weight="400">FLOP/s</text>
+<text x="820" y="288" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#475569" text-anchor="end" font-weight="400">算术强度 FLOP/byte</text>
+<path d="M120 263 L465 100 H790" fill="none" stroke="#225da3" stroke-width="3"/>
+<line x1="465" y1="100" x2="465" y2="265" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="253" y="157" font-family="Noto Sans CJK SC, sans-serif" font-size="18" fill="#225da3" text-anchor="start" font-weight="600">带宽受限</text>
+<text x="590" y="87" font-family="Noto Sans CJK SC, sans-serif" font-size="18" fill="#225da3" text-anchor="start" font-weight="600">计算受限</text>
+<circle cx="195" cy="228" r="6" fill="#bb4b67"/>
+<text x="208" y="237" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#bb4b67" text-anchor="start" font-weight="400">小 batch decode</text>
+<circle cx="609" cy="100" r="6" fill="#0a927e"/>
+<text x="610" y="130" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#0a927e" text-anchor="middle" font-weight="400">较大批矩阵乘法</text>
+<text x="32" y="316" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#17253a" text-anchor="start" font-weight="600">实际性能 ≤ min(峰值算力, 有效带宽 × 算术强度)</text>
+</svg>

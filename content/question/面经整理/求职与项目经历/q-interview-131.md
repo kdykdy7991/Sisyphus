@@ -1,4 +1,4 @@
-{"id":"q-interview-131","title":"请介绍一个项目中最难的问题，以及你如何解决它。","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 7 份面经。","tags":["求职与项目经历"],"related":["q-interview-161","q-interview-264"],"stage":"个人项目","status":"initial","followups":["q-interview-131-1","q-interview-317-1","q-interview-331-2"]}
+{"id":"q-interview-131","title":"请介绍一个项目中最难的问题，以及你如何解决它。","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 7 份面经。","tags":["求职与项目经历"],"related":["q-interview-161","q-interview-264"],"stage":"个人项目","status":"initial","followups":["q-interview-131-1","q-interview-317-1"]}
 
 ## 题目信息
 
@@ -26,7 +26,7 @@
 - [你分享的技术难题从发现到定位用了多久？](#/doc/q-interview-131-1)（`10_网龙科技.md:112`，原条目 `131-1`）
 - [你碰到的最大难点属于 Agent 架构，还是系统的其他部分？](#/doc/q-interview-317-1)（`22_深圳边端智能研究院.md:386`，原条目 `317-1`）
 - [Agent 平台最难的技术环节是什么？你如何解决和验证？](#/doc/q-interview-030-1)（`23_米连科技.md:96`，原条目 `331-1`）
-- [智能日历最后用了什么模型？为何选它？](#/doc/q-interview-331-2)（`23_米连科技.md:98`，原条目 `331-2`）
+- [如何进行 LLM 选型、量化部署与推理成本评估？](#/doc/q-interview-233-1)（`23_米连科技.md:98`，原条目 `331-2`）
 
 ## 来源
 

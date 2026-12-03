@@ -1,4 +1,4 @@
-{"id":"q-interview-061","title":"如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T06:51:58.000Z","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-061","title":"如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何保证 LLM 输出的格式稳定性、结果一致性和业务可靠性？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第三批面经审核稿"}
 
 ## 参考回答
 我会区分三个层面：输出格式是否符合协议、语义结果是否正确、同一输入多次运行是否稳定。JSON 格式正确不代表字段合法，更不代表结论正确。
@@ -85,3 +85,8 @@ Agent 平台输出结构化研判并保留证据来源，已有 Run 配置冻结
 ## 补充追问
 
 从日历业务抽象为告警报告或字段抽取：定义版本化 Schema，明确枚举、null、来源引用、拒判及截断处理。约束解码保证支持范围内的形式约束；程序验证业务语义、时间、设备标识、引用权限。详细 Prompt 实操见 [q-prompt-task-contract](#/doc/q-prompt-task-contract)。
+
+## 补充追问
+
+### 本地小模型如何约定 JSON？
+结构化字段先定义 JSON Schema，使用模型支持的约束解码或 tool schema，再由程序校验业务字段、枚举、证据和互斥规则。工单类别为空或证据不足可返回 unknown，不能为格式完整而编造字段。模型切换后再次验证 parser 和 schema 兼容。测试同时记录格式有效率及字段级准确率、任务成功率。

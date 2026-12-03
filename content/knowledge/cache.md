@@ -1,4 +1,4 @@
-{"id": "cache", "title": "KV Cache 与 Prefix Cache 的复用边界", "type": "knowledge", "category": "模型推理与部署", "date": "2026-12-01", "summary": "拆开单请求解码与跨请求前缀复用，定位首 token 等待时间的来源。", "tags": ["推理优化", "KV Cache", "Prefix Cache"], "related": ["context", "q-cache", "q-ctx-prefix-fold", "q-cache-ttft"]}
+{"id":"cache","title":"KV Cache 与 Prefix Cache 的复用边界","type":"knowledge","category":"模型推理与部署","date":"2026-12-01","summary":"拆开单请求解码与跨请求前缀复用，定位首 token 等待时间的来源。","tags":["推理优化","KV Cache","Prefix Cache"],"related":["context","q-cache","q-ctx-prefix-fold","q-agent-scaling-bottleneck"]}
 
 ## 缓存的是 K/V，不是 Q
 

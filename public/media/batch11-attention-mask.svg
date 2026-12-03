@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">注意力掩码决定可见范围</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">4 token 示例：行 = Query 位置，列 = Key 位置，彩色格 = 可见</text>
+<text x="258" y="78" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#0f9288" text-anchor="middle" font-weight="600">BERT 双向</text>
+<text x="178" y="128" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="end" font-weight="400">1</text>
+<text x="209" y="96" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-weight="400">1</text>
+<rect x="190" y="103" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="230" y="103" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="270" y="103" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="310" y="103" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<text x="178" y="168" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="end" font-weight="400">2</text>
+<text x="249" y="96" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-weight="400">2</text>
+<rect x="190" y="143" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="230" y="143" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="270" y="143" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="310" y="143" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<text x="178" y="208" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="end" font-weight="400">3</text>
+<text x="289" y="96" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-weight="400">3</text>
+<rect x="190" y="183" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="230" y="183" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="270" y="183" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="310" y="183" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<text x="178" y="248" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="end" font-weight="400">4</text>
+<text x="329" y="96" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-weight="400">4</text>
+<rect x="190" y="223" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="230" y="223" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="270" y="223" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<rect x="310" y="223" width="36" height="36" rx="2" fill="#0f9288" stroke="none"/>
+<text x="258" y="292" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#475569" text-anchor="middle" font-weight="400">左右两侧上下文</text>
+<text x="668" y="78" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#3e71b9" text-anchor="middle" font-weight="600">GPT 因果</text>
+<text x="588" y="128" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="end" font-weight="400">1</text>
+<text x="619" y="96" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-weight="400">1</text>
+<rect x="600" y="103" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<rect x="640" y="103" width="36" height="36" rx="2" fill="#edf1f5" stroke="none"/>
+<rect x="680" y="103" width="36" height="36" rx="2" fill="#edf1f5" stroke="none"/>
+<rect x="720" y="103" width="36" height="36" rx="2" fill="#edf1f5" stroke="none"/>
+<text x="588" y="168" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="end" font-weight="400">2</text>
+<text x="659" y="96" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-weight="400">2</text>
+<rect x="600" y="143" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<rect x="640" y="143" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<rect x="680" y="143" width="36" height="36" rx="2" fill="#edf1f5" stroke="none"/>
+<rect x="720" y="143" width="36" height="36" rx="2" fill="#edf1f5" stroke="none"/>
+<text x="588" y="208" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="end" font-weight="400">3</text>
+<text x="699" y="96" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-weight="400">3</text>
+<rect x="600" y="183" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<rect x="640" y="183" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<rect x="680" y="183" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<rect x="720" y="183" width="36" height="36" rx="2" fill="#edf1f5" stroke="none"/>
+<text x="588" y="248" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="end" font-weight="400">4</text>
+<text x="739" y="96" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-weight="400">4</text>
+<rect x="600" y="223" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<rect x="640" y="223" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<rect x="680" y="223" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<rect x="720" y="223" width="36" height="36" rx="2" fill="#3e71b9" stroke="none"/>
+<text x="668" y="292" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#475569" text-anchor="middle" font-weight="400">只能读取自身与历史</text>
+<text x="34" y="330" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#17253a" text-anchor="start" font-weight="400">训练时输入序列已知；生成时未来 token 未知，因果模型依赖逐步采样。</text>
+</svg>

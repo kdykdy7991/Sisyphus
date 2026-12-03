@@ -1,4 +1,4 @@
-{"id":"q-rag-document-layout-ingest","title":"如何设计复杂 PDF、扫描件和多栏文档的离线解析链路？","type":"question","category":"RAG 与知识检索","date":"2026-12-02","summary":"第九批面经整理：如何设计复杂 PDF、扫描件和多栏文档的离线解析链路？","tags":[],"related":["rag-end-to-end","rag-chunking"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q175–Q179、Q183；K124、K125、K250；用户提供的第九批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:12:33.000Z"}
+{"id":"q-rag-document-layout-ingest","title":"如何设计复杂 PDF、扫描件和多栏文档的离线解析链路？","type":"question","category":"RAG 与知识检索","date":"2026-12-02","summary":"第九批面经整理：如何设计复杂 PDF、扫描件和多栏文档的离线解析链路？","tags":[],"related":["rag-end-to-end","rag-chunking"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q175–Q179、Q183；K124、K125、K250；用户提供的第九批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:45:01.000Z"}
 
 ## 参考回答
 我会先按页识别文档类型：有可靠文字层的 PDF 优先直接提取文本与坐标，扫描页或文字层损坏时才做 OCR；混合 PDF 不能简单按文件整体分类。之后通过版面分析识别标题、正文、表格、图片、页眉页脚，恢复阅读顺序与标题层级，再做结构化清洗、分块和索引。关键不是将 PDF 变成一串 Markdown，而是保留页码、坐标、原文和文档版本，让每段检索证据可以回到原始资料。
@@ -56,3 +56,8 @@ for page in document.pages:
 ## 参考来源
 - [Docling 官方项目](https://github.com/docling-project/docling)
 - [Docling OCR 说明](https://github.com/docling-project/docling/blob/main/docs/concepts/OCR.md)
+
+## 补充追问
+
+### PDF 转 Markdown 后 LLM 过滤的边界
+可以识别重复页眉页脚、内容类别、文档段落与术语，输出删除/保留建议或结构化标签；原文及 page/span 引用不可被模型改写覆盖。先做版面与确定性清洗，模型清洗需抽样评估漏删、误删与数字/表格事实损失。无法确认的文字保留原始 OCR 及低置信标志，不能补写不存在的证据。

@@ -1,4 +1,4 @@
-{"id":"q-interview-334","title":"Agent 所需的业务数据，应该在执行前预加载，还是由模型按需调用工具获取？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第六批面经整理：Agent 所需的业务数据，应该在执行前预加载，还是由模型按需调用工具获取？","tags":["Agent","智能日历"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03T06:08:36.000Z","source":"用户提供的第六批面经审核稿"}
+{"id":"q-interview-334","title":"Agent 所需的业务数据，应该在执行前预加载，还是由模型按需调用工具获取？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第六批面经整理：Agent 所需的业务数据，应该在执行前预加载，还是由模型按需调用工具获取？","tags":["Agent","智能日历"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第六批面经审核稿"}
 
 ## 参考回答
 
@@ -121,3 +121,8 @@ async def execute_query(call, run, principal):
 - [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 - [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [Anthropic — Writing effective tools for AI agents](https://www.anthropic.com/research/writing-tools-for-agents)
+
+## 补充追问
+
+### 预加载 vs 按需调用的具体选择
+对冲突检测先由程序确定时间重叠或相邻候选，按需查询位置/路径等变化快、成本高的信息；明确事实、时间戳、单位和来源。模型只选择需要的证据或提出方案，最终约束由程序验证。与告警研判的数据预加载策略一致，不需要为面经当事人的日历任务重新建题。

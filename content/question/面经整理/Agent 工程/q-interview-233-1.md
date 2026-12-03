@@ -1,4 +1,4 @@
-{"id":"q-interview-233-1","title":"如何进行 LLM 选型、量化部署与推理成本评估？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：如何进行 LLM 选型、量化部署与推理成本评估？","tags":["Agent","量化","评测"],"related":[],"stage":"实验评测","status":"initial","parent":"q-interview-233","updatedAt":"2026-12-03T05:58:09.000Z","source":"用户提供的第五批面经审核稿"}
+{"id":"q-interview-233-1","title":"如何进行 LLM 选型、量化部署与推理成本评估？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：如何进行 LLM 选型、量化部署与推理成本评估？","tags":["Agent","量化","评测"],"related":[],"stage":"实验评测","status":"initial","parent":"q-interview-233","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第五批面经审核稿"}
 
 ## 参考回答
 
@@ -75,3 +75,11 @@ L 是 attention 层数，T 是已缓存 token 数，H_KV 是 KV heads 数量，d
 - [vLLM Quantized KV Cache](https://docs.vllm.ai/en/v0.15.0/features/quantization/quantized_kvcache/)
 - [vLLM Engine Arguments](https://docs.vllm.ai/en/latest/configuration/engine_args/)
 - [vLLM benchmark throughput](https://docs.vllm.ai/en/latest/cli/bench/throughput/)
+
+## 补充追问
+
+### 追问：本地小模型与云端大模型如何比较？
+对工单分类、字段抽取、候选排序等固定任务，小模型可通过任务专用训练达到可用精度，降低单位请求成本与数据出端风险；开放式长程调查需检验工具调用、证据整合和停止条件，不能只比分类准确率。统一真实样本、输入字段、候选范围和质量 Rubric，比较任务完成率、误路由、拒判后升级成本、端到端延迟和资源。若小模型接受比例 a，平均成本约 C_small+(1−a)C_large（不含额外重试与错误代价），只有接受样本的风险达到业务门槛且总体收益为正才部署。若大模型质量更高，可在低风险窄任务使用小模型，高风险和低证据时升级或人工处理；全内网不允许自动外发。
+
+### 项目答辩的口径
+Agent 平台使用组织内网单机 vLLM 服务；单机部署与通过 HTTP 提供模型后端服务不冲突。实际配置 Qwen3.8-27B NVFP4、Blackwell 48GB、FP8 KV Cache，不能据此认领端侧工单分类、GPT-4、DeepSeek 或其他型号的专项实验。Jev-like 的领域模型面向接收机候选策略判别，不是自动 Bug 修复分类器。比较新旧 Qwen 或其他供应商应指定 checkpoint、量化、模板、工具接口与测试集，报告真实指标，而不是背版本宣传或给未做的模型排名。训练与本地算力投入按 [q-agent-run-cost](#/doc/q-agent-run-cost) 做盈亏平衡；容量与量化详见本批专题。

@@ -1,4 +1,4 @@
-{"id":"q-agent-router-model-compat","title":"设计多模型 Agent Runtime 时，如何统一模型协议，同时保留供应商特有能力？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"统一业务契约，同时保留不同模型的能力和流式事件差异。","tags":[],"related":["agent-framework-evaluation"],"stage":"实现机制","source":"本地面试问答与技术知识原稿 Q198；K065、K078、K260；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-agent-router-model-compat","title":"设计多模型 Agent Runtime 时，如何统一模型协议，同时保留供应商特有能力？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"统一业务契约，同时保留不同模型的能力和流式事件差异。","tags":[],"related":["agent-framework-evaluation"],"stage":"实现机制","source":"本地面试问答与技术知识原稿 Q198；K065、K078、K260；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03T07:45:01.000Z"}
 
 ## 参考回答
 
@@ -60,3 +60,8 @@ OpenAI-compatible 常指接口格式兼容，不代表全部工具、reasoning�
 ## 补充追问
 
 Responses API 与 Chat Completions 的调用形状、流式 delta、结果关联字段不同，适配层统一内部 ToolCall、ToolResult、Usage 与 StopReason，同时保留协议特有字段和模型所需的历史项。不能直接把 Responses API 的 call_id 当成 MCP id；模型切换前要验证 chat template、parser、schema 子集与多工具调用。回填规则见 [q-react-loop-execution](#/doc/q-react-loop-execution)。
+
+## 补充追问
+
+### 本地/远程切换为什么不是换个 base URL？
+适配层需统一消息角色、工具调用 ID/参数、流式事件、Usage、错误类别及能力声明；不同 tokenizer、chat template、上下文限制和工具协议仍需单独处理。用逻辑模型名解析明确 Revision，在 Run 内固定模型；故障时优先同版本副本，跨模型迁移创建明确执行代次，重组已提交历史，禁止复用旧 KV。远程 fallback 必须通过数据出端授权，不能无缝绕过治理。版本升级见 [q-interview-062](#/doc/q-interview-062)。

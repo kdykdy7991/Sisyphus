@@ -1,4 +1,4 @@
-{"id":"q-agent-task-recovery","title":"Worker 在报告生成后、回传业务系统前崩溃，如何恢复任务？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：Worker 在报告生成后、回传业务系统前崩溃，如何恢复任务？","tags":["Agent","工具调用"],"related":["tool-retry-safety","q-tool-write-timeout","q-context"],"stage":"个人项目","status":"initial","source":"原问答 Q150、技术知识库 K237/K239，基于告警研判项目阶段稿推演；用户提供的第十批面经审核稿","factStatus":"设计推演","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-agent-task-recovery","title":"Worker 在报告生成后、回传业务系统前崩溃，如何恢复任务？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：Worker 在报告生成后、回传业务系统前崩溃，如何恢复任务？","tags":["Agent","工具调用"],"related":["tool-retry-safety","q-tool-write-timeout","q-context"],"stage":"个人项目","status":"initial","source":"原问答 Q150、技术知识库 K237/K239，基于告警研判项目阶段稿推演；用户提供的第十批面经审核稿","factStatus":"设计推演","updatedAt":"2026-12-03T07:45:01.000Z"}
 
 ## 参考回答
 我不会把 Worker 内存中“已经生成报告”当作任务完成，而以数据库中已提交的 Turn 或结果为准。若崩溃前结果已提交，恢复时直接读取报告并继续交付，避免重复推理；如果结果尚未提交，则按重试策略重新执行。任务领取、状态变更和结果提交要通过持久化状态机和条件更新，避免多个 Worker 同时写入最终状态。
@@ -52,3 +52,8 @@ COMMIT;
 - [PostgreSQL SELECT / SKIP LOCKED](https://www.postgresql.org/docs/current/sql-select.html)
 - [AWS：Transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 - [AWS：幂等 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+
+## 补充追问
+
+### 异步任务完成如何通知业务系统？
+结果先持久化并提交，再投递通知；可设计事务 Outbox 与报告同一数据库事务提交，投递者按 event_id 重试，工单系统按业务幂等键去重。客户端也可 GET task/operation 查询最终状态或通过 SSE 接收进度；断线后按事件游标补读，不依赖某次 WebSocket 送达作为唯一事实。若外部回调超时，查结果或重发同一事件，而非重新运行整个 Agent。Outbox 属于扩展设计，现有任务查询接口和回传逻辑按真实实现回答。

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">ONNX Runtime：子图分配与跨设备同步</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">示意：部分算子无 GPU/NPU 支持时回退 CPU；跨设备开销可能抵消收益</text>
+<rect x="30" y="108" width="192" height="69" rx="7" fill="#e8eef4" stroke="#476581"/>
+<text x="126.0" y="147.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#476581" text-anchor="middle" font-weight="600">CPU 前处理</text>
+<line x1="222" y1="142" x2="248" y2="142" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="235" y="101" font-family="Noto Sans CJK SC, sans-serif" font-size="10" fill="#64748b" text-anchor="middle" font-weight="400">同步</text>
+<rect x="252" y="108" width="192" height="69" rx="7" fill="#dcf4ec" stroke="#0a836e"/>
+<text x="348.0" y="147.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#0a836e" text-anchor="middle" font-weight="600">GPU 子图</text>
+<line x1="444" y1="142" x2="470" y2="142" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="457" y="101" font-family="Noto Sans CJK SC, sans-serif" font-size="10" fill="#64748b" text-anchor="middle" font-weight="400">同步</text>
+<rect x="474" y="108" width="192" height="69" rx="7" fill="#f9e8dc" stroke="#b05d32"/>
+<text x="570.0" y="147.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#b05d32" text-anchor="middle" font-weight="600">CPU fallback</text>
+<line x1="666" y1="142" x2="692" y2="142" stroke="#64748b" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="679" y="101" font-family="Noto Sans CJK SC, sans-serif" font-size="10" fill="#64748b" text-anchor="middle" font-weight="400">同步</text>
+<rect x="696" y="108" width="192" height="69" rx="7" fill="#dcf4ec" stroke="#0a836e"/>
+<text x="792.0" y="147.5" font-family="Noto Sans CJK SC, sans-serif" font-size="15" fill="#0a836e" text-anchor="middle" font-weight="600">GPU 子图</text>
+<text x="30" y="224" font-family="Noto Sans CJK SC, sans-serif" font-size="18" fill="#476581" text-anchor="start" font-weight="600">CPU 全图 35ms</text>
+<text x="30" y="257" font-family="Noto Sans CJK SC, sans-serif" font-size="18" fill="#b05d32" text-anchor="start" font-weight="600">混合：GPU 15ms + CPU 12ms + 传输/同步 12ms = 39ms</text>
+<text x="30" y="294" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#64748b" text-anchor="start" font-weight="400">示例数据；用 EP profiling 核实节点归属、耗时和设备数据流。</text>
+</svg>

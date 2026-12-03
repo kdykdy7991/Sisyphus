@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 325" width="920" height="325"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="32" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#17253a" text-anchor="start" font-weight="600">INT4 对称量化：从实数映射到离散网格</text>
+<text x="28" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">示例 scale=0.2，q∈[-7,7]，x̂=0.2×q</text>
+<line x1="80" y1="152" x2="840" y2="152" stroke="#64748b" stroke-width="2"/>
+<line x1="79.99999999999994" y1="143" x2="79.99999999999994" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="79.99999999999994" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">-1.4</text>
+<line x1="134.28571428571422" y1="143" x2="134.28571428571422" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="134.28571428571422" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">-1.2</text>
+<line x1="188.57142857142856" y1="143" x2="188.57142857142856" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="188.57142857142856" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">-1.0</text>
+<line x1="242.85714285714283" y1="143" x2="242.85714285714283" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="242.85714285714283" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">-0.8</text>
+<line x1="297.1428571428571" y1="143" x2="297.1428571428571" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="297.1428571428571" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">-0.6</text>
+<line x1="351.42857142857144" y1="143" x2="351.42857142857144" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="351.42857142857144" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">-0.4</text>
+<line x1="405.7142857142857" y1="143" x2="405.7142857142857" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="405.7142857142857" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">-0.2</text>
+<line x1="460.0" y1="143" x2="460.0" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="460.0" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">0.0</text>
+<line x1="514.2857142857142" y1="143" x2="514.2857142857142" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="514.2857142857142" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">0.2</text>
+<line x1="568.5714285714284" y1="143" x2="568.5714285714284" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="568.5714285714284" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">0.4</text>
+<line x1="622.8571428571429" y1="143" x2="622.8571428571429" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="622.8571428571429" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">0.6</text>
+<line x1="677.1428571428572" y1="143" x2="677.1428571428572" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="677.1428571428572" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">0.8</text>
+<line x1="731.4285714285714" y1="143" x2="731.4285714285714" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="731.4285714285714" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">1.0</text>
+<line x1="785.7142857142858" y1="143" x2="785.7142857142858" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="785.7142857142858" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">1.2</text>
+<line x1="840.0" y1="143" x2="840.0" y2="162" stroke="#64748b" stroke-width="1"/>
+<text x="840.0" y="182" font-family="Noto Sans CJK SC, sans-serif" font-size="11" fill="#475569" text-anchor="middle" font-weight="400">1.4</text>
+<circle cx="80.0" cy="91" r="5" fill="#c24162"/>
+<text x="80.0" y="78" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#c24162" text-anchor="middle" font-weight="400">-1.4</text>
+<path d="M80.0 97 L80.0 143" fill="none" stroke="#c24162" stroke-width="1.4" marker-end="url(#arr)"/>
+<circle cx="80.0" cy="152" r="5" fill="#0d8f78"/>
+<circle cx="400.2857142857143" cy="115" r="5" fill="#c24162"/>
+<text x="400.2857142857143" y="102" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#c24162" text-anchor="middle" font-weight="400">-0.22</text>
+<path d="M400.2857142857143 121 L405.7142857142857 143" fill="none" stroke="#c24162" stroke-width="1.4" marker-end="url(#arr)"/>
+<circle cx="405.7142857142857" cy="152" r="5" fill="#0d8f78"/>
+<circle cx="508.85714285714283" cy="91" r="5" fill="#c24162"/>
+<text x="508.85714285714283" y="78" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#c24162" text-anchor="middle" font-weight="400">0.18</text>
+<path d="M508.85714285714283 97 L514.2857142857142 143" fill="none" stroke="#c24162" stroke-width="1.4" marker-end="url(#arr)"/>
+<circle cx="514.2857142857142" cy="152" r="5" fill="#0d8f78"/>
+<circle cx="731.4285714285714" cy="115" r="5" fill="#c24162"/>
+<text x="731.4285714285714" y="102" font-family="Noto Sans CJK SC, sans-serif" font-size="13" fill="#c24162" text-anchor="middle" font-weight="400">1</text>
+<path d="M731.4285714285714 121 L731.4285714285714 143" fill="none" stroke="#c24162" stroke-width="1.4" marker-end="url(#arr)"/>
+<circle cx="731.4285714285714" cy="152" r="5" fill="#0d8f78"/>
+<text x="35" y="223" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#c24162" text-anchor="start" font-weight="600">原始值</text>
+<text x="170" y="223" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#17253a" text-anchor="start" font-weight="400">−1.40     −0.22      0.18      1.00</text>
+<text x="35" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#0d8f78" text-anchor="start" font-weight="600">反量化值</text>
+<text x="170" y="251" font-family="Noto Sans CJK SC, sans-serif" font-size="17" fill="#17253a" text-anchor="start" font-weight="400">−1.40     −0.20      0.20      1.00</text>
+<text x="35" y="295" font-family="Noto Sans CJK SC, sans-serif" font-size="14" fill="#17253a" text-anchor="start" font-weight="400">误差来自舍入与截断；离群值可能扩大 scale、降低普通权重的分辨率。</text>
+</svg>
