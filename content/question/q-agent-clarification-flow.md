@@ -1,4 +1,4 @@
-{"id":"q-agent-clarification-flow","title":"Agent 遇到不完整或有歧义的输入时，如何决定继续、澄清还是终止？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按歧义是否改变目标和执行后果来选择澄清。","tags":[],"related":["agent-runtime-loop"],"stage":"异常与边界","status":"initial","source":"本地技术与面试问答原稿 Q009；K013；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-clarification-flow","title":"Agent 遇到不完整或有歧义的输入时，如何决定继续、澄清还是终止？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按歧义是否改变目标和执行后果来选择澄清。","tags":[],"related":["agent-runtime-loop"],"stage":"异常与边界","status":"initial","source":"本地技术与面试问答原稿 Q009；K013；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

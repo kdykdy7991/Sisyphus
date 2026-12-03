@@ -1,4 +1,4 @@
-{"id":"q-agent-model-service-failure","title":"LLM 接口超时、429 限流或流式响应中断时，Agent Runtime 如何可靠恢复任务？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"依故障类别和预算处理重试、切换与状态保全。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"异常与边界","status":"initial","source":"本地技术与面试问答原稿 Q032；K076–K080；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-model-service-failure","title":"LLM 接口超时、429 限流或流式响应中断时，Agent Runtime 如何可靠恢复任务？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"依故障类别和预算处理重试、切换与状态保全。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"异常与边界","status":"initial","source":"本地技术与面试问答原稿 Q032；K076–K080；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

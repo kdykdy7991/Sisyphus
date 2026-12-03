@@ -1,4 +1,4 @@
-{"id":"q-agent-skill-boundaries","title":"什么样的能力适合封装为 Agent Skill？如何区分 Skill、Prompt、Tool 和确定性工作流？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"将可复用工作方法写成按需加载、可验收的规则。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q101、Q102；K140、K143、K145、K255；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理"}
+{"id":"q-agent-skill-boundaries","title":"什么样的能力适合封装为 Agent Skill？如何区分 Skill、Prompt、Tool 和确定性工作流？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"将可复用工作方法写成按需加载、可验收的规则。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q101、Q102；K140、K143、K145、K255；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

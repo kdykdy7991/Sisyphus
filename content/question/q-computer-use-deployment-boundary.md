@@ -1,4 +1,4 @@
-{"id":"q-computer-use-deployment-boundary","title":"企业自动化中，何时选择 API、浏览器脚本或 Computer Use？Computer Use 如何选择本地或隔离云端部署？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"比较部署身份和环境边界，选择可验证且成本可控的操作方式。","tags":[],"related":["agent-ui-operation","agent-sandbox-review"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q125、Q133–Q136；K204、K205、K208、K213、K215、K217；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-computer-use-deployment-boundary","title":"企业自动化中，何时选择 API、浏览器脚本或 Computer Use？Computer Use 如何选择本地或隔离云端部署？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"比较部署身份和环境边界，选择可验证且成本可控的操作方式。","tags":[],"related":["agent-ui-operation","agent-sandbox-review"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q125、Q133–Q136；K204、K205、K208、K213、K215、K217；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

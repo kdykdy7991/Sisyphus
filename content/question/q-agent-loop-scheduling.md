@@ -1,4 +1,4 @@
-{"id":"q-agent-loop-scheduling","title":"定时任务和 Agent Loop 的边界在哪？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区分调度触发、动态决策和运行时控制，并说明重试与幂等边界。","tags":[],"related":["agent-runtime-loop","tool-retry-safety","archive-satellite-agent"],"stage":"技术对比","source":"用户提供的《定时任务和AgentLoop的边界在哪》及配图；本地面试问答与技术知识原稿 Q111、Q112、Q113、Q115；K193、K199–K203","status":"initial","factStatus":"通用原理；项目证据边界见正文"}
+{"id":"q-agent-loop-scheduling","title":"定时任务和 Agent Loop 的边界在哪？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区分调度触发、动态决策和运行时控制，并说明重试与幂等边界。","tags":[],"related":["agent-runtime-loop","tool-retry-safety","archive-satellite-agent"],"stage":"技术对比","source":"用户提供的《定时任务和AgentLoop的边界在哪》及配图；本地面试问答与技术知识原稿 Q111、Q112、Q113、Q115；K193、K199–K203","status":"initial","factStatus":"通用原理；项目证据边界见正文","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

@@ -1,4 +1,4 @@
-{"id":"q-claude-code-runtime-user-boundaries","title":"Claude Code 如何管理上下文、子代理与权限？这些机制在 Agent 系统中各解决什么问题？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"把公开可观察行为与未经核对的内部实现分开。","tags":[],"related":["ctx-memory","agent-sandbox-review","agent-framework-evaluation"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q189–Q193；K271–K281；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-claude-code-runtime-user-boundaries","title":"Claude Code 如何管理上下文、子代理与权限？这些机制在 Agent 系统中各解决什么问题？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"把公开可观察行为与未经核对的内部实现分开。","tags":[],"related":["ctx-memory","agent-sandbox-review","agent-framework-evaluation"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q189–Q193；K271–K281；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

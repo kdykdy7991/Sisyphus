@@ -1,4 +1,4 @@
-{"id":"q-agent-sdd-deliverable","title":"如何通过 Spec-Driven Development（SDD）与验收机制，提高 Coding Agent 长任务的交付可靠性？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用明确变更范围、阶段状态和可执行验收控制返工。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q077、Q078、Q104、Q124；K137–K145、K202；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-sdd-deliverable","title":"如何通过 Spec-Driven Development（SDD）与验收机制，提高 Coding Agent 长任务的交付可靠性？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用明确变更范围、阶段状态和可执行验收控制返工。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q077、Q078、Q104、Q124；K137–K145、K202；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

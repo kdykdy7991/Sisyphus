@@ -3,10 +3,11 @@ import { icon } from "./icons.js";
 import { renderReader, mountReader, mountProse } from "./reader.js";
 import tracks from "./tracks.json";
 import projects from "./projects.json";
-import { paintRatings, parseRatings, contentHash, ratingControl, ratingFile, ratingKey, ratingLabels, readRatings, saveRatings } from "./ratings.js";
+import { paintRatings, contentHash, ratingControl, ratingKey, ratingLabels, readRatings, saveRatings } from "./ratings.js";
 import { docHref as href } from "./content-links.js";
 import { archiveCategory, archiveProjects, archiveAliases, archiveDocumentId } from "./project-archives.js";
 import { writeClipboard } from "./content-id.js";
+import { newestQuestions } from "./question-order.js";
 const files = import.meta.glob([
   "./content/{knowledge,question,record,reference}/**/*.md",
   "!**/{private,inbox,sources,raw,maintenance}/**",
@@ -291,6 +292,7 @@ function questionIndex(title, route) {
       </nav>
       <div class="filters">
         ${select("quality-filter", "问答评分", [["", "问答评分"], ...ratingLabels.map((label, n) => [n, n ? n + " 星 · " + label : "未评分"])])}
+        ${select("sort-filter", "排序方式", [["", "默认顺序"], ["updated", "最近更新"]])}
       </div>
     </div>
     <div class="bank-content${sidebar ? " with-bank-sidebar" : ""}">
@@ -300,17 +302,8 @@ function questionIndex(title, route) {
           <h2>${esc(mode === "question" ? "全部问答" : title)}</h2>
           <div class="bank-actions">
             ${select("favorite-filter", "收藏状态", [["", "收藏状态"], ["saved", "已收藏"], ["unsaved", "未收藏"]])}
-            <details class="bank-rating-tools">
-              <summary>评分管理</summary>
-              <div>
-                <button type="button" id="ratings-export" class="mode-button">导出评分</button>
-                <button type="button" id="ratings-import" class="mode-button">导入评分</button>
-                <input id="ratings-file" type="file" accept=".json,application/json" hidden>
-              </div>
-            </details>
           </div>
         </div>
-        <p id="rating-message" role="status" hidden></p>
         <div class="question-list" id="question-results"></div>
       </div>
     </div>
@@ -526,7 +519,7 @@ function render() {
     });
     restoreListScroll(questionListViews.get(k));
     const params = new URLSearchParams(categoryPath.split("?")[1]);
-    const filters = { score: filter, favorite };
+    const filters = { score: filter, favorite, sort: document.querySelector("#sort-filter") };
     for (const [name, control] of Object.entries(filters)) {
       control.value = params.get(name) || "";
       if (control.selectedIndex < 0) control.selectedIndex = 0;
@@ -543,8 +536,9 @@ function render() {
     const matchScore = (ratings, id) => !filter.value || (ratings.get(id) || 0) === Number(filter.value);
     const emptyQuestions = empty("没有符合条件的问题");
     const refresh = (ratings = readRatings(contentHashes)) => {
-      const found = candidates.filter((item) =>
+      let found = candidates.filter((item) =>
         matchesQuestionFilters(item, ratings, filter.value, favorite.value));
+      if (filters.sort.value === "updated") found = newestQuestions(found);
       const saved = k === "question" && favorite.value === "saved" && !filter.value
         ? docs.filter((item) => item.type !== "question" && api.fav(item.id)) : [];
       const pageParams = new URLSearchParams(filterQuery());
@@ -576,47 +570,6 @@ function render() {
         return;
       }
       paintRatings(results, ratings);
-    };
-    const file = document.querySelector("#ratings-file");
-    const message = document.querySelector("#rating-message");
-    document.querySelector("#ratings-export").onclick = () => {
-      const data = ratingFile(readRatings(contentHashes), contentHashes);
-      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }));
-      const download = document.createElement("a");
-      download.href = url;
-      download.download = "zhixu-question-ratings.json";
-      download.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
-    document.querySelector("#ratings-import").onclick = () => file.click();
-    file.onchange = async () => {
-      const selected = file.files[0];
-      if (!selected) return;
-      try {
-        const imported = parseRatings(JSON.parse(await selected.text()));
-        const ratings = readRatings(contentHashes);
-        let accepted = 0;
-        let unknown = 0;
-        let stale = 0;
-        for (const [id, { score, hash }] of imported) {
-          if (!contentHashes.has(id)) {
-            unknown++;
-          } else if (contentHashes.get(id) !== hash) {
-            stale++;
-          } else {
-            ratings.set(id, score);
-            accepted++;
-          }
-        }
-        if (accepted) saveRatings(ratings, contentHashes);
-        message.textContent = `已导入 ${accepted} 条${stale ? `，跳过 ${stale} 条内容已变更或缺少哈希的评分` : ""}${unknown ? `，跳过 ${unknown} 条未知内容` : ""}。`;
-        ratingsChanged(ratings);
-      } catch (error) {
-        message.textContent = "导入失败。请确认文件是有效的知序评分 JSON，且浏览器允许本地存储。";
-      } finally {
-        message.hidden = false;
-        file.value = "";
-      }
     };
     refresh();
   } else if (isHome) {

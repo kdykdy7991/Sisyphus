@@ -58,6 +58,8 @@ async function loadDoc(path, type) {
       Object.hasOwn(archiveProjects, d.archiveProject), path + " 项目档案分类无效");
   assert(typeof d.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date) &&
     !Number.isNaN(Date.parse(d.date)) && new Date(d.date).toISOString().startsWith(d.date), path + " 日期无效");
+  if (Object.hasOwn(d, "updatedAt")) assert(typeof d.updatedAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.updatedAt) &&
+    !Number.isNaN(Date.parse(d.updatedAt)) && new Date(d.updatedAt).toISOString().startsWith(d.updatedAt), path + " 更新日期无效");
   assert(Array.isArray(d.tags) && d.tags.every(nonempty), path + " 标签字段无效");
   assert(!["track", "trackOrder", "project"].some((field) => Object.hasOwn(d, field)), path + " 请在专题或项目 JSON 中编排题目");
   idList(d.related, path + " related");

@@ -1,4 +1,4 @@
-{"id":"q-agent-controlled-learning-loop","title":"如何区分持续运行的 Agent、定时任务和基于反馈的自改进机制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区别周期触发、有状态任务和可验证的策略更新。","tags":[],"related":["spec-driven-agent-work","agent-runtime-loop"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q159、Q160、Q162–Q165；K243–K249；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-controlled-learning-loop","title":"如何区分持续运行的 Agent、定时任务和基于反馈的自改进机制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区别周期触发、有状态任务和可验证的策略更新。","tags":[],"related":["spec-driven-agent-work","agent-runtime-loop"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q159、Q160、Q162–Q165；K243–K249；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

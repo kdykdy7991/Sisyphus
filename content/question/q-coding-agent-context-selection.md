@@ -1,4 +1,4 @@
-{"id":"q-coding-agent-context-selection","title":"Coding Agent 获取代码上下文时，如何在按需搜索、结构化索引和向量检索之间取舍？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"比较精确查找、语义索引和工作树时效性。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","source":"本地面试问答与技术知识原稿 Q074、Q076、Q101；K189、K275；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理"}
+{"id":"q-coding-agent-context-selection","title":"Coding Agent 获取代码上下文时，如何在按需搜索、结构化索引和向量检索之间取舍？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"比较精确查找、语义索引和工作树时效性。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","source":"本地面试问答与技术知识原稿 Q074、Q076、Q101；K189、K275；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

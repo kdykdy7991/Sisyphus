@@ -60,21 +60,16 @@ button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 :where(button, select, summary) { -webkit-tap-highlight-color: transparent; }
 :where(button, select):disabled { opacity: .5; cursor: not-allowed; }
-:where(.mode-button, .home-search button, .lightbox-tools button, .bank-rating-tools summary, select):not([hidden]) {
+:where(.mode-button, .home-search button, .lightbox-tools button, select):not([hidden]) {
   min-height: var(--control-height); padding: var(--control-padding, 8px 12px); border: 1px solid var(--line);
   border-radius: var(--radius); background: var(--surface); color: var(--ink);
   font: var(--control-font); font-weight: 550;
 }
-:where(.mode-button, .lightbox-tools button, .bank-rating-tools summary, select):hover {
+:where(.mode-button, .lightbox-tools button, select):hover {
   background-color: var(--hover);
 }
-:where(.mode-button, .lightbox-tools button, .bank-rating-tools summary):active { background: var(--pressed); }
-:where(.mode-button, .lightbox-tools button)[aria-pressed="true"],
-.bank-rating-tools[open] > summary { color: var(--accent); background: var(--selected); }
-:where(.bank-rating-tools > div) {
-  border: 1px solid var(--line); border-radius: var(--radius-panel);
-  background: var(--surface); box-shadow: var(--menu-shadow);
-}
+:where(.mode-button, .lightbox-tools button):active { background: var(--pressed); }
+:where(.mode-button, .lightbox-tools button)[aria-pressed="true"] { color: var(--accent); background: var(--selected); }
 * { scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
 h1, h2, h3 { color: var(--ink); }
 h1, h2, h3, p { overflow-wrap: anywhere; }
@@ -195,19 +190,6 @@ main { min-height: calc(100dvh - var(--mast-height)); padding: 58px var(--gutter
 .bank-list-header { justify-content: space-between; margin-bottom: 8px; }
 .bank-list-header h2 { margin: 0; font: 700 21px/1.4 var(--serif); }
 .bank-actions { gap: 6px; }
-.bank-rating-tools { position: relative; }
-.bank-rating-tools summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
-}
-.bank-rating-tools summary::-webkit-details-marker { display: none; }
-.bank-rating-tools summary::after {
-  content: ""; flex: 0 0 16px; height: 16px; background: var(--chevron-icon) center / contain no-repeat;
-}
-.bank-rating-tools[open] > summary::after { transform: rotate(180deg); }
-.bank-rating-tools > div {
-  position: absolute; inset-inline-end: 0; z-index: 2; display: flex; gap: 6px;
-  margin-top: 5px; padding: 8px; white-space: nowrap;
-}
 :is(.question-line, .article-line) { border-bottom: 1px solid var(--divider); }
 .bank-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 55px; padding-block: 5px; }
 .bank-row h3 { margin: 0; flex: 1 1 240px; font: 600 17px/1.5 var(--sans); scroll-margin-top: var(--mast-height); }
@@ -229,8 +211,7 @@ a.numbered-link { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap:
   .bank-tabs { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bank-tabs a { display: grid; place-items: center; min-height: var(--control-height); padding-inline: 4px; font-size: 14px; white-space: nowrap; }
   .bank-list-header { align-items: stretch; flex-direction: column; }
-  .bank-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .bank-rating-tools > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--menu-shadow); }
+  .bank-actions { display: grid; align-items: start; }
   .bank-row h3 { flex-basis: 100%; min-width: 0; overflow-wrap: anywhere; }
 }
 .inline-link { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
@@ -286,7 +267,6 @@ input[type="search"]::-webkit-search-cancel-button:hover { background-color: var
   .filters .search-field, .bank-toolbar .filters { grid-column: 1 / -1; width: 100%; }
   .bank-toolbar .filters { grid-template-columns: minmax(0, 1fr); }
   :is(.filters, .bank-actions) select { width: 100%; min-width: 0; height: calc(var(--control-height) + 2px); white-space: nowrap; }
-  .bank-rating-tools summary { height: calc(var(--control-height) + 2px); white-space: nowrap; }
   main { padding-top: 28px; padding-bottom: 50px; }
   .page-title { margin-bottom: 24px; }
   .index-section > h2 { font-size: 20px; }
@@ -301,7 +281,6 @@ input[type="search"]::-webkit-search-cancel-button:hover { background-color: var
   .home-search button { flex: none; padding-inline: 13px; min-height: 43px; white-space: nowrap; }
 }
 :is(.knowledge-articles, .reader-sidebar-items) { list-style: none; padding: 0; margin: 0; }
-#rating-message { margin: 0 0 18px; }
 .quality-rating { display: flex; flex-wrap: wrap; align-items: center; margin-top: 12px; }
 .quality-rating button {
   width: 34px; min-height: var(--control-height); padding: 0; border: 0; border-radius: var(--radius-small);

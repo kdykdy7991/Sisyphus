@@ -1,4 +1,4 @@
-{"id":"q-computer-use-eval-budget","title":"如何设计 Computer Use 的评测体系，并在不牺牲任务成功率的前提下降低截图和动作成本？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用结构化观测与任务级验收控制延迟、误操作和权限风险。","tags":[],"related":["agent-ui-operation","agent-eval-lifecycle"],"stage":"实验评测","status":"initial","source":"本地技术与面试问答原稿 Q130–Q132、Q137、Q138；K206、K207、K213–K215、K218；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-computer-use-eval-budget","title":"如何设计 Computer Use 的评测体系，并在不牺牲任务成功率的前提下降低截图和动作成本？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用结构化观测与任务级验收控制延迟、误操作和权限风险。","tags":[],"related":["agent-ui-operation","agent-eval-lifecycle"],"stage":"实验评测","status":"initial","source":"本地技术与面试问答原稿 Q130–Q132、Q137、Q138；K206、K207、K213–K215、K218；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

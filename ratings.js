@@ -32,7 +32,7 @@ export function readRatings(hashes, prune = false) {
   return scores;
 }
 
-export function parseRatings(data) {
+function parseRatings(data) {
   if (![1, 2].includes(data?.version) || !data.ratings || typeof data.ratings !== "object" || Array.isArray(data.ratings))
     throw new Error("评分文件格式或版本无效");
   const entries = Object.entries(data.ratings).map(([id, value]) =>
@@ -43,7 +43,7 @@ export function parseRatings(data) {
   return new Map(entries);
 }
 
-export function ratingFile(ratings, hashes) {
+function ratingFile(ratings, hashes) {
   return {
     version: 2,
     ratings: Object.fromEntries([...ratings.entries()].filter(([id]) => hashes.has(id))

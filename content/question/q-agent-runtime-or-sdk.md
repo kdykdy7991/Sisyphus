@@ -1,4 +1,4 @@
-{"id":"q-agent-runtime-or-sdk","title":"一个 LLM 应用什么时候用模型 SDK 就够了，什么时候需要 Agent Runtime 或框架？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按模型调用、检索组件和可恢复状态编排的实际需求选型。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q027、Q028、Q029；K061–K066；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-runtime-or-sdk","title":"一个 LLM 应用什么时候用模型 SDK 就够了，什么时候需要 Agent Runtime 或框架？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按模型调用、检索组件和可恢复状态编排的实际需求选型。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q027、Q028、Q029；K061–K066；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

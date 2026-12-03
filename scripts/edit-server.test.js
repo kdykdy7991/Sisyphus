@@ -68,6 +68,7 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
     assert.equal((await call("/__question-editor", save)).status, 409);
     assert.match((await call("/__question-documents")).body, /新回答/);
     assert.match(await readFile(file, "utf8"), /新题/);
+    assert.match(JSON.parse((await readFile(file, "utf8")).split("\n")[0]).updatedAt, /^\d{4}-\d{2}-\d{2}$/);
   } finally {
     if (server) server.kill();
     await rm(root, { recursive: true, force: true });

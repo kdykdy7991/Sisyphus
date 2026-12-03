@@ -1,4 +1,4 @@
-{"id":"q-agent-router-model-compat","title":"设计多模型 Agent Runtime 时，如何统一模型协议，同时保留供应商特有能力？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"统一业务契约，同时保留不同模型的能力和流式事件差异。","tags":[],"related":["agent-framework-evaluation"],"stage":"实现机制","source":"本地面试问答与技术知识原稿 Q198；K065、K078、K260；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理"}
+{"id":"q-agent-router-model-compat","title":"设计多模型 Agent Runtime 时，如何统一模型协议，同时保留供应商特有能力？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"统一业务契约，同时保留不同模型的能力和流式事件差异。","tags":[],"related":["agent-framework-evaluation"],"stage":"实现机制","source":"本地面试问答与技术知识原稿 Q198；K065、K078、K260；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

@@ -1,4 +1,4 @@
-{"id":"q-agent-sandbox-permission-layers","title":"Agent 的沙箱、工具授权和人工审批分别解决什么风险？为什么不能互相替代？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"分清进程隔离、服务授权和用户确认，并验证拒绝确实生效。","tags":[],"related":["agent-sandbox-review"],"stage":"核心原理","status":"initial","source":"本地技术与面试问答原稿 Q035–Q040、Q122、Q136、Q210–Q212；K081–K090；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-sandbox-permission-layers","title":"Agent 的沙箱、工具授权和人工审批分别解决什么风险？为什么不能互相替代？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"分清进程隔离、服务授权和用户确认，并验证拒绝确实生效。","tags":[],"related":["agent-sandbox-review"],"stage":"核心原理","status":"initial","source":"本地技术与面试问答原稿 Q035–Q040、Q122、Q136、Q210–Q212；K081–K090；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

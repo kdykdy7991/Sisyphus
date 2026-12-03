@@ -1,4 +1,4 @@
-{"id":"q-agent-event-replay-run-config","title":"为什么 Agent 平台要冻结 Run 配置？事件重放可以复现哪些内容，不能保证什么？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区分状态事件重建、重新推理与再次执行真实写入。","tags":[],"related":["agent-framework-evaluation","agent-runtime-loop"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q204、Q206、Q207；K257、K261、K285、K288、K297；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-event-replay-run-config","title":"为什么 Agent 平台要冻结 Run 配置？事件重放可以复现哪些内容，不能保证什么？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"区分状态事件重建、重新推理与再次执行真实写入。","tags":[],"related":["agent-framework-evaluation","agent-runtime-loop"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q204、Q206、Q207；K257、K261、K285、K288、K297；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

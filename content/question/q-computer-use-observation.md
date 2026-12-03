@@ -1,4 +1,4 @@
-{"id":"q-computer-use-observation","title":"GUI Agent 为什么需要多种观测方式？何时使用 DOM/无障碍树，何时使用截图？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"比较语义表示和视觉观测的盲区，并避免在过期画面上操作。","tags":["Computer Use","无障碍树"],"related":["agent-ui-operation"],"stage":"技术选型","status":"initial","source":"本地面试问答 Q126–Q129；技术知识 K206–K213；用户提供的第一批面经审核稿","factStatus":"通用原理"}
+{"id":"q-computer-use-observation","title":"GUI Agent 为什么需要多种观测方式？何时使用 DOM/无障碍树，何时使用截图？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"比较语义表示和视觉观测的盲区，并避免在过期画面上操作。","tags":["Computer Use","无障碍树"],"related":["agent-ui-operation"],"stage":"技术选型","status":"initial","source":"本地面试问答 Q126–Q129；技术知识 K206–K213；用户提供的第一批面经审核稿","factStatus":"通用原理","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

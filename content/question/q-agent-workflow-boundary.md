@@ -1,4 +1,4 @@
-{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用真实任务的分支和可观测收益证明自主决策的必要性。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用真实任务的分支和可观测收益证明自主决策的必要性。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
 

@@ -1,4 +1,4 @@
-{"id":"q-agent-loop-stop","title":"Agent 连续调用同一工具时，如何区分正常迭代与无进展循环，并安全终止？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"依据业务进展和硬预算识别无效循环。","tags":["Agent Loop","终止条件"],"related":["agent-runtime-loop"],"stage":"异常与边界","status":"initial","source":"本地面试问答 Q008、Q114；技术知识 K012、K193、K196；用户提供的第一批面经审核稿","factStatus":"通用原理"}
+{"id":"q-agent-loop-stop","title":"Agent 连续调用同一工具时，如何区分正常迭代与无进展循环，并安全终止？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"依据业务进展和硬预算识别无效循环。","tags":["Agent Loop","终止条件"],"related":["agent-runtime-loop"],"stage":"异常与边界","status":"initial","source":"本地面试问答 Q008、Q114；技术知识 K012、K193、K196；用户提供的第一批面经审核稿","factStatus":"通用原理","updatedAt":"2026-12-03"}
 
 ## 参考回答
 
