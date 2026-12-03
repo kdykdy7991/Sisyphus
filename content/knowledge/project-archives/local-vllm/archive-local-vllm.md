@@ -1,4 +1,4 @@
-{"id":"archive-local-vllm","title":"本地模型与 vLLM：部署参数、显存账与缓存实测","type":"knowledge","category":"项目档案","archiveProject":"local-vllm","date":"2026-12-02","summary":"把三份启动记录拆成参数语义、显存与 KV 容量、投机解码和缓存命中口径，并说明哪些收益尚未验证。","tags":["vLLM","NVFP4","FP8 KV","Prefix Cache","MTP"],"related":["archive-satellite-agent","archive-satellite-context","archive-receiver-evaluation","archive-rag-system","llm-inference-budget","cache"],"source":"本地 qwen3.8/Vllm 启动脚本与日志，Router 与接收机实验归档，2026-12-02 运行观察","factStatus":"实现与验收边界见正文"}
+{"id":"archive-local-vllm","title":"本地模型与 vLLM：部署参数、显存账与缓存实测","type":"knowledge","category":"项目档案","archiveProject":"local-vllm","date":"2026-12-02","summary":"把三份启动记录拆成参数语义、显存与 KV 容量、投机解码和缓存命中口径，并说明哪些收益尚未验证。","tags":["vLLM","NVFP4","FP8 KV","Prefix Cache","MTP"],"related":["archive-satellite-agent","archive-receiver-evaluation","archive-rag-system","llm-inference-budget","cache"],"source":"本地 qwen3.8/Vllm 启动脚本与日志，Router 与接收机实验归档，2026-12-02 运行观察","factStatus":"实现与验收边界见正文","updatedAt":"2026-12-03T09:55:31.838Z"}
 
 ## 三类负载，两个服务，一张卡
 
@@ -84,7 +84,7 @@ Router 的 11-24 隔离实验通过出站代理保存真实请求：固定轨迹
 
 自主轨迹启用 ReFold 后，第一次实际折叠时缓存读取从 8,000 掉到 0，随后回到 6,400。原因很直接：卡片替换了历史消息，前缀变了，之前的 KV 前缀作废。
 
-这与“折叠省 Token”不矛盾，但必须一起报：省下的是输入 Token，付出的是缓存重建。两者相抵后是否划算，取决于计价与任务结构，详见[上下文实验](#/doc/archive-satellite-context)。
+这与“折叠省 Token”不矛盾，但必须一起报：省下的是输入 Token，付出的是缓存重建。两者相抵后是否划算，取决于计价与任务结构，详见 [Harness 项目详解](#/doc/archive-satellite-agent)第 6 节。
 
 ### 聚合法与单请求法的差别
 
