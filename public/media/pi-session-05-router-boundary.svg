@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="475" viewBox="0 0 1040 475" role="img" aria-label="Router 与 Pi：业务连续性和执行连续性分层">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#718699"/></marker></defs>
+<rect width="1040" height="475" fill="#FFFFFF"/>
+<text x="28" y="34" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#172D40" text-anchor="start">Router 与 Pi：业务连续性和执行连续性分层</text>
+<text x="28" y="60" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#607688" text-anchor="start">Operation 独立执行；跨 Operation 的业务历史由平台重建。</text>
+<line x1="28" y1="78" x2="1012" y2="78" stroke="#D9E4EB" stroke-width="1"  />
+<rect x="28" y="102" width="984" height="113" rx="9" fill="#E9F0F6" stroke="#B3C7D8" stroke-width="1"/>
+<text x="46" y="129" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#286B91" text-anchor="start">业务层 · PostgreSQL / Router</text>
+<rect x="46" y="145" width="278" height="50" rx="7" fill="#FFFFFF" stroke="#A2B9CB" stroke-width="1.4"/>
+<text x="185.0" y="167.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">Task</text>
+<text x="185.0" y="189.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#607688" text-anchor="middle">持久业务任务</text>
+<rect x="378" y="145" width="278" height="50" rx="7" fill="#FFFFFF" stroke="#A2B9CB" stroke-width="1.4"/>
+<text x="517.0" y="167.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">有效历史</text>
+<text x="517.0" y="189.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#607688" text-anchor="middle">成功提交的结果</text>
+<rect x="710" y="145" width="280" height="50" rx="7" fill="#FFFFFF" stroke="#A2B9CB" stroke-width="1.4"/>
+<text x="850.0" y="167.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">状态与提交规则</text>
+<text x="850.0" y="189.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#607688" text-anchor="middle">调度 / 取消 / 恢复</text>
+<line x1="324" y1="170" x2="378" y2="170" stroke="#286B91" stroke-width="2" marker-end="url(#arrow)" />
+<line x1="656" y1="170" x2="710" y2="170" stroke="#286B91" stroke-width="2" marker-end="url(#arrow)" />
+<line x1="192" y1="215" x2="192" y2="274" stroke="#286B91" stroke-width="2" marker-end="url(#arrow)" />
+<line x1="852" y1="215" x2="852" y2="274" stroke="#286B91" stroke-width="2" marker-end="url(#arrow)" />
+<text x="207" y="244" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#607688" text-anchor="start">构造输入</text>
+<text x="865" y="244" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#607688" text-anchor="start">构造输入</text>
+<rect x="28" y="280" width="390" height="153" rx="9" fill="#E9F4F0" stroke="#A9CFC4" stroke-width="1"/>
+<rect x="622" y="280" width="390" height="153" rx="9" fill="#E9F4F0" stroke="#A9CFC4" stroke-width="1"/>
+<text x="48" y="309" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#147C71" text-anchor="start">Operation 1 · 独立 Pi Session</text>
+<text x="642" y="309" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#147C71" text-anchor="start">Operation 2 · 独立 Pi Session</text>
+<text x="48" y="345" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#172D40" text-anchor="start">Agent Loop · 工具调用与证据</text>
+<text x="48" y="372" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#172D40" text-anchor="start">Run 内局部上下文管理</text>
+<text x="48" y="400" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#607688" text-anchor="start">完成后提交有效结果</text>
+<text x="642" y="345" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#172D40" text-anchor="start">Agent Loop · 工具调用与证据</text>
+<text x="642" y="372" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#172D40" text-anchor="start">Run 内局部上下文管理</text>
+<text x="642" y="400" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#607688" text-anchor="start">完成后提交有效结果</text>
+<path d="M418 357 H622" fill="none" stroke="#A66A25" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="520" y="343" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="650" fill="#A66A25" text-anchor="middle">业务历史 / Handoff</text>
+<text x="28" y="460" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#607688" text-anchor="start">原生 /tree 与 /resume 不是 Router 对外任务恢复接口；两层不能互相替代。</text>
+</svg>

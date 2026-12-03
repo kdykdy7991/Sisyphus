@@ -1,4 +1,4 @@
-{"id":"q-pi-session-recovery-compaction-failure","title":"压缩超时、摘要过长或切断工具调用时，本轮怎样恢复？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"分离候选摘要和提交边界，给出可重试、可降级的压缩策略。","tags":["Pi Agent","上下文工程"],"related":["q-pi-session-recovery-compaction","archive-satellite-agent"],"parent":"q-pi-session-recovery-compaction","stage":"异常与边界","status":"initial","source":"原题追问及 Harness 项目档案","factStatus":"项目事实与示例设计在正文中分别标明","updatedAt":"2026-12-03T14:40:56.603Z"}
+{"id":"q-pi-session-recovery-compaction-failure","title":"压缩超时、摘要过长或切断工具调用时，本轮怎样恢复？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"分离候选摘要和提交边界，给出可重试、可降级的压缩策略。","tags":["Pi Agent","上下文工程"],"related":["q-pi-session-recovery-compaction","archive-satellite-agent"],"parent":"q-pi-session-tree-recovery-compaction","stage":"异常与边界","status":"initial","source":"原题追问及 Harness 项目档案","factStatus":"项目事实与示例设计在正文中分别标明","updatedAt":"2026-12-03T14:40:56.603Z"}
 
 ## 参考回答
 

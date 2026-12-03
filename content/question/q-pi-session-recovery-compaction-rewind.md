@@ -1,4 +1,4 @@
-{"id":"q-pi-session-recovery-compaction-rewind","title":"回到旧分支或重启 Worker 后，已经执行的外部动作怎么处理？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"区分会话回退、外部副作用和业务恢复，处理请求结果不明的窗口。","tags":["Pi Agent","上下文工程"],"related":["q-pi-session-recovery-compaction","archive-satellite-agent"],"parent":"q-pi-session-recovery-compaction","stage":"异常与边界","status":"initial","source":"原题追问及 Harness 项目档案","factStatus":"项目事实与示例设计在正文中分别标明","updatedAt":"2026-12-03T14:40:56.603Z"}
+{"id":"q-pi-session-recovery-compaction-rewind","title":"回到旧分支或重启 Worker 后，已经执行的外部动作怎么处理？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"区分会话回退、外部副作用和业务恢复，处理请求结果不明的窗口。","tags":["Pi Agent","上下文工程"],"related":["q-pi-session-recovery-compaction","archive-satellite-agent"],"parent":"q-pi-session-tree-recovery-compaction","stage":"异常与边界","status":"initial","source":"原题追问及 Harness 项目档案","factStatus":"项目事实与示例设计在正文中分别标明","updatedAt":"2026-12-03T14:40:56.603Z"}
 
 ## 参考回答
 

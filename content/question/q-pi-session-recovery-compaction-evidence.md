@@ -1,4 +1,4 @@
-{"id":"q-pi-session-recovery-compaction-evidence","title":"旧消息为什么不能直接丢掉？摘要遗漏关键证据时怎样找回？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"用带来源的摘要和受预算约束的原文回读保持任务可追溯。","tags":["Pi Agent","上下文工程"],"related":["q-pi-session-recovery-compaction","archive-satellite-agent"],"parent":"q-pi-session-recovery-compaction","stage":"实现机制","status":"initial","source":"原题追问及 Harness 项目档案","factStatus":"项目事实与示例设计在正文中分别标明","updatedAt":"2026-12-03T14:40:56.603Z"}
+{"id":"q-pi-session-recovery-compaction-evidence","title":"旧消息为什么不能直接丢掉？摘要遗漏关键证据时怎样找回？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"用带来源的摘要和受预算约束的原文回读保持任务可追溯。","tags":["Pi Agent","上下文工程"],"related":["q-pi-session-recovery-compaction","archive-satellite-agent"],"parent":"q-pi-session-tree-recovery-compaction","stage":"实现机制","status":"initial","source":"原题追问及 Harness 项目档案","factStatus":"项目事实与示例设计在正文中分别标明","updatedAt":"2026-12-03T14:40:56.603Z"}
 
 ## 参考回答
 

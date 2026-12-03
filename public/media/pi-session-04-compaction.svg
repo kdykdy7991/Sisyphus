@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="450" viewBox="0 0 1040 450" role="img" aria-label="Compaction：历史不删，改变模型输入的投影">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#718699"/></marker></defs>
+<rect width="1040" height="450" fill="#FFFFFF"/>
+<text x="28" y="34" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#172D40" text-anchor="start">Compaction：历史不删，改变模型输入的投影</text>
+<text x="28" y="60" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#607688" text-anchor="start">示例中保留边界 firstKeptEntryId = e4。</text>
+<line x1="28" y1="78" x2="1012" y2="78" stroke="#D9E4EB" stroke-width="1"  />
+<text x="30" y="116" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#172D40" text-anchor="start">压缩之前的历史</text>
+<rect x="30" y="130" width="96" height="50" rx="7" fill="#FCEFD9" stroke="#D5AA64" stroke-width="1.4"/>
+<text x="78.0" y="161.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e1</text>
+<rect x="140" y="130" width="96" height="50" rx="7" fill="#FCEFD9" stroke="#D5AA64" stroke-width="1.4"/>
+<text x="188.0" y="161.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e2</text>
+<rect x="250" y="130" width="96" height="50" rx="7" fill="#FCEFD9" stroke="#D5AA64" stroke-width="1.4"/>
+<text x="298.0" y="161.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e3</text>
+<rect x="360" y="130" width="96" height="50" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="408.0" y="161.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e4</text>
+<rect x="470" y="130" width="96" height="50" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="518.0" y="161.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e5</text>
+<rect x="580" y="130" width="96" height="50" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="628.0" y="161.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e6</text>
+<text x="30" y="205" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="650" fill="#A66A25" text-anchor="start">待总结区间 e1–e3</text>
+<text x="360" y="205" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="650" fill="#286B91" text-anchor="start">保留区间 e4–e6</text>
+<path d="M354 127 V181" fill="none" stroke="#A66A25" stroke-width="2"  stroke-dasharray="6 5"/>
+<text x="30" y="250" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#172D40" text-anchor="start">磁盘记录（追加 c1 与新消息）</text>
+<rect x="30" y="264" width="96" height="45" rx="7" fill="#F3F5F6" stroke="#C1CCD3" stroke-width="1.4"/>
+<text x="78.0" y="292.5" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e1</text>
+<rect x="140" y="264" width="96" height="45" rx="7" fill="#F3F5F6" stroke="#C1CCD3" stroke-width="1.4"/>
+<text x="188.0" y="292.5" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e2</text>
+<rect x="250" y="264" width="96" height="45" rx="7" fill="#F3F5F6" stroke="#C1CCD3" stroke-width="1.4"/>
+<text x="298.0" y="292.5" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e3</text>
+<rect x="360" y="264" width="96" height="45" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="408.0" y="292.5" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e4</text>
+<rect x="470" y="264" width="96" height="45" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="518.0" y="292.5" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e5</text>
+<rect x="580" y="264" width="96" height="45" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="628.0" y="292.5" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e6</text>
+<rect x="690" y="264" width="96" height="45" rx="7" fill="#FFF1D9" stroke="#D5AA64" stroke-width="1.4"/>
+<text x="738.0" y="292.5" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">c1</text>
+<rect x="800" y="264" width="96" height="45" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="848.0" y="292.5" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e7</text>
+<rect x="910" y="264" width="96" height="45" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="958.0" y="292.5" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e8</text>
+<text x="30" y="350" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#172D40" text-anchor="start">本次有效对话历史</text>
+<rect x="30" y="364" width="96" height="48" rx="7" fill="#FFF1D9" stroke="#D5AA64" stroke-width="1.4"/>
+<text x="78.0" y="394.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">摘要 c1</text>
+<rect x="140" y="364" width="96" height="48" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="188.0" y="394.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e4</text>
+<rect x="250" y="364" width="96" height="48" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="298.0" y="394.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e5</text>
+<rect x="360" y="364" width="96" height="48" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="408.0" y="394.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e6</text>
+<rect x="470" y="364" width="96" height="48" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="518.0" y="394.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e7</text>
+<rect x="580" y="364" width="96" height="48" rx="7" fill="#E5F2F6" stroke="#75A3BC" stroke-width="1.4"/>
+<text x="628.0" y="394.0" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="650" fill="#172D40" text-anchor="middle">e8</text>
+<text x="721" y="382" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#147C71" text-anchor="start">旧原文仍在磁盘</text>
+<text x="721" y="405" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#607688" text-anchor="start">摘要被移到保留历史之前</text>
+</svg>

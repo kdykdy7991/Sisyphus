@@ -1,4 +1,4 @@
-{"id":"q-pi-session-recovery-compaction-evaluation","title":"压缩后 Token 更少，为什么不一定更快？怎么判断值得上线？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"分开检验任务连续性、缓存、延迟和成本，解读项目已有对照。","tags":["Pi Agent","上下文工程"],"related":["q-pi-session-recovery-compaction","archive-satellite-agent"],"parent":"q-pi-session-recovery-compaction","stage":"实验评测","status":"initial","source":"原题追问及 Harness 项目档案","factStatus":"项目事实与示例设计在正文中分别标明","updatedAt":"2026-12-03T14:40:56.603Z"}
+{"id":"q-pi-session-recovery-compaction-evaluation","title":"压缩后 Token 更少，为什么不一定更快？怎么判断值得上线？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"分开检验任务连续性、缓存、延迟和成本，解读项目已有对照。","tags":["Pi Agent","上下文工程"],"related":["q-pi-session-recovery-compaction","archive-satellite-agent"],"parent":"q-pi-session-tree-recovery-compaction","stage":"实验评测","status":"initial","source":"原题追问及 Harness 项目档案","factStatus":"项目事实与示例设计在正文中分别标明","updatedAt":"2026-12-03T14:40:56.603Z"}
 
 ## 参考回答
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="370" viewBox="0 0 1040 370" role="img" aria-label="完整历史 ≠ 模型上下文">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#718699"/></marker></defs>
+<rect width="1040" height="370" fill="#FFFFFF"/>
+<text x="28" y="34" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#172D40" text-anchor="start">完整历史 ≠ 模型上下文</text>
+<text x="28" y="60" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="400" fill="#607688" text-anchor="start">Session 保存事实，Harness 决定本轮推理能够使用哪些事实。</text>
+<line x1="28" y1="78" x2="1012" y2="78" stroke="#D9E4EB" stroke-width="1"  />
+<rect x="28" y="105" width="278" height="215" rx="10" fill="#F3F6F8" stroke="#D5E0E8" stroke-width="1"/>
+<text x="48" y="135" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" fill="#172D40" text-anchor="start">持久化层 · JSONL</text>
+<text x="49" y="173" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="650" fill="#607688" text-anchor="start">01</text>
+<text x="92" y="173" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#172D40" text-anchor="start">用户消息</text>
+<text x="49" y="203" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="650" fill="#607688" text-anchor="start">02</text>
+<text x="92" y="203" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#172D40" text-anchor="start">模型响应</text>
+<text x="49" y="233" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="650" fill="#607688" text-anchor="start">03</text>
+<text x="92" y="233" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#172D40" text-anchor="start">工具结果</text>
+<text x="49" y="263" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="650" fill="#607688" text-anchor="start">04</text>
+<text x="92" y="263" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#172D40" text-anchor="start">压缩 / 分支摘要</text>
+<text x="49" y="293" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="650" fill="#607688" text-anchor="start">05</text>
+<text x="92" y="293" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#172D40" text-anchor="start">设置与扩展元数据</text>
+<line x1="306" y1="213" x2="361" y2="213" stroke="#286B91" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="367" y="105" width="304" height="215" rx="10" fill="#EAF4F6" stroke="#9BBFC5" stroke-width="1"/>
+<text x="387" y="135" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" fill="#147C71" text-anchor="start">SessionManager</text>
+<text x="387" y="180" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#172D40" text-anchor="start">① 选取当前 leaf 的路径</text>
+<text x="387" y="223" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#172D40" text-anchor="start">② 应用压缩与上下文规则</text>
+<text x="387" y="266" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#172D40" text-anchor="start">③ 将 Entry 投影为消息</text>
+<line x1="671" y1="213" x2="722" y2="213" stroke="#286B91" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="729" y="105" width="283" height="215" rx="10" fill="#203D54" stroke="none" stroke-width="1"/>
+<text x="749" y="135" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">模型输入</text>
+<text x="749" y="180" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#E4F0F5" text-anchor="start">系统提示与工具定义</text>
+<text x="749" y="223" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#E4F0F5" text-anchor="start">有效历史 / 摘要</text>
+<text x="749" y="266" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#E4F0F5" text-anchor="start">当前用户请求</text>
+<text x="28" y="350" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="400" fill="#607688" text-anchor="start">保存范围可以大于上下文窗口；每次推理只使用有效投影。</text>
+</svg>
