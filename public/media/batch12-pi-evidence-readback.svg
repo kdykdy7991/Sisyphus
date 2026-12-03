@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="520" viewBox="0 0 1060 520" role="img" aria-label="证据回读流程：摘要只保留引用，回读时校验租户、任务、事件范围与预算，再返回原文或明确状态"><defs><marker id="er-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#5b6a85"/></marker><marker id="er-deny" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#b4533c"/></marker><linearGradient id="er-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset="1" stop-color="#edf2f8"/></linearGradient></defs><rect width="1060" height="520" rx="20" fill="url(#er-bg)"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><text x="36" y="52" font-size="28" font-weight="700" fill="#27334a">证据回读：压缩摘要保留“去哪里找”，不是复制全部原文</text><text x="36" y="82" font-size="16" fill="#5a687d">回读读的是已存档结果，不是重新执行业务工具；权限、时间和预算都要重新检查</text>
+
+<rect x="36" y="120" width="210" height="74" rx="12" fill="#f1effb" stroke="#9a8cd5" stroke-width="1.6"/><text x="141" y="148" font-size="16" font-weight="700" fill="#463a86" text-anchor="middle">折叠卡片 / Handoff</text><text x="141" y="172" font-size="12" fill="#72679b" text-anchor="middle">结论 + 证据引用</text>
+<path d="M246 157 H292" fill="none" stroke="#5b6a85" stroke-width="2.2" marker-end="url(#er-arrow)"/>
+<rect x="298" y="120" width="210" height="74" rx="12" fill="#eef3fb" stroke="#9fb2d2" stroke-width="1.6"/><text x="403" y="148" font-size="16" font-weight="700" fill="#27334a" text-anchor="middle">解析引用</text><text x="403" y="172" font-size="12" fill="#6b7890" text-anchor="middle">Step 引用或 h_ 引用</text>
+<path d="M508 157 H554" fill="none" stroke="#5b6a85" stroke-width="2.2" marker-end="url(#er-arrow)"/>
+<rect x="560" y="120" width="230" height="74" rx="12" fill="#fff8ec" stroke="#d9b26f" stroke-width="1.8"/><text x="675" y="148" font-size="16" font-weight="700" fill="#80581a" text-anchor="middle">范围校验</text><text x="675" y="172" font-size="12" fill="#967038" text-anchor="middle">租户 / Task / 事件序号 / 提交范围</text>
+<path d="M790 157 H836" fill="none" stroke="#5b6a85" stroke-width="2.2" marker-end="url(#er-arrow)"/>
+<rect x="842" y="120" width="180" height="74" rx="12" fill="#e7f4ee" stroke="#71ae92" stroke-width="1.8"/><text x="932" y="148" font-size="16" font-weight="700" fill="#1f5f49" text-anchor="middle">读取存档</text><text x="932" y="172" font-size="12" fill="#4a7c6a" text-anchor="middle">原始工具结果</text>
+
+<path d="M675 194 V248" fill="none" stroke="#b4533c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#er-deny)"/><rect x="548" y="254" width="254" height="54" rx="10" fill="#fdefea" stroke="#d99a85" stroke-width="1.5"/><text x="675" y="278" font-size="14" font-weight="700" fill="#8c3f2c" text-anchor="middle">越界引用 → 拒绝</text><text x="675" y="298" font-size="12" fill="#9c5a48" text-anchor="middle">不把别的 Task 证据带进本轮</text>
+
+<path d="M932 194 V248" fill="none" stroke="#5b6a85" stroke-width="2.2" marker-end="url(#er-arrow)"/>
+<rect x="790" y="254" width="232" height="54" rx="10" fill="#f4f5fa" stroke="#cdd5e6" stroke-width="1.5"/><text x="906" y="278" font-size="14" font-weight="700" fill="#27334a" text-anchor="middle">预算闸门</text><text x="906" y="298" font-size="12" fill="#6b7890" text-anchor="middle">1～10 项 · 字节上限</text>
+
+<rect x="36" y="352" width="988" height="112" rx="14" fill="#ffffff" stroke="#dbe2ee" stroke-width="1.4"/><text x="60" y="384" font-size="17" font-weight="700" fill="#27334a">逐项返回状态，而不是整体“成功 / 失败”</text>
+<rect x="60" y="404" width="180" height="38" rx="9" fill="#e7f4ee" stroke="#78b296"/><text x="150" y="429" font-size="14" fill="#216545" text-anchor="middle">restored 已恢复</text>
+<rect x="260" y="404" width="180" height="38" rx="9" fill="#eef3fb" stroke="#9fb2d2"/><text x="350" y="429" font-size="14" fill="#263249" text-anchor="middle">shown 已展示</text>
+<rect x="460" y="404" width="180" height="38" rx="9" fill="#fff8ec" stroke="#d9b26f"/><text x="550" y="429" font-size="14" fill="#80581a" text-anchor="middle">oversized 超预算</text>
+<rect x="660" y="404" width="180" height="38" rx="9" fill="#fdefea" stroke="#d99a85"/><text x="750" y="429" font-size="14" fill="#8c3f2c" text-anchor="middle">denied 拒绝</text>
+<rect x="860" y="404" width="142" height="38" rx="9" fill="#f5f6fa" stroke="#cdd5e6"/><text x="931" y="429" font-size="14" fill="#5a687d" text-anchor="middle">missing 缺失</text>
+
+<rect x="36" y="482" width="988" height="22" rx="7" fill="#fffaf0" stroke="#f0dcb4"/><text x="56" y="498" font-size="12" fill="#8a5a12">模型可以缩小查询范围或说明“证据尚未复核”；摘要里的措辞不能替代原始观测。</text>
+</g></svg>
