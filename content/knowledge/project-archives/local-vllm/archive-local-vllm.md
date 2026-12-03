@@ -1,4 +1,4 @@
-{"id":"archive-local-vllm","title":"vLLM 本地推理服务项目详解","type":"knowledge","category":"项目档案","archiveProject":"local-vllm","date":"2026-12-02","summary":"说明单卡离线推理的服务架构、低精度显存预算、长上下文调度、Prefix Cache 与 MTP，并记录可观测性和性能验证口径。","tags":["vLLM","NVFP4","FP8 KV","Prefix Cache","MTP"],"related":["archive-satellite-agent","archive-receiver-evaluation","archive-rag-system","llm-inference-budget","cache"],"source":"用户提供的《vLLM 本地推理服务项目详解》及随附原图","factStatus":"实现与验收边界见正文","updatedAt":"2026-12-03T13:25:11.436Z"}
+{"id":"archive-local-vllm","title":"vLLM 本地推理服务项目详解","type":"knowledge","category":"项目档案","archiveProject":"local-vllm","date":"2026-12-02","summary":"说明单卡离线推理的服务架构、低精度显存预算、长上下文调度、Prefix Cache 与 MTP，并记录可观测性和性能验证口径。","tags":["vLLM","NVFP4","FP8 KV","Prefix Cache","MTP"],"related":["archive-satellite-agent","archive-receiver-decision","archive-rag-system","llm-inference-budget","cache"],"source":"用户提供的《vLLM 本地推理服务项目详解》及随附原图","factStatus":"实现与验收边界见正文","updatedAt":"2026-12-03T13:25:11.436Z"}
 
 ## 项目概览
 
