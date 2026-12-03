@@ -1,4 +1,4 @@
-{"id":"q-interview-020","title":"如何构建支持大规模数据持续更新的 RAG 知识库？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第八批面经整理：如何构建支持大规模数据持续更新的 RAG 知识库？","tags":["RAG"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T06:51:58.000Z","source":"用户提供的第八批面经审核稿"}
+{"id":"q-interview-020","title":"如何构建支持大规模数据持续更新的 RAG 知识库？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第八批面经整理：如何构建支持大规模数据持续更新的 RAG 知识库？","tags":["RAG"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:12:33.000Z","source":"用户提供的第八批面经审核稿"}
 
 ## 参考回答
 我会将文档源作为权威数据，把解析、切分、embedding 和检索索引视为可重建的派生数据。增量更新不意味着每次重新索引所有文档，而是根据文档稳定 ID、内容哈希、版本、ACL 以及解析和 embedding 版本判断哪些内容发生变化，只更新必要的派生记录。
@@ -64,3 +64,8 @@ RAG 知识库已知采用 BM25+向量召回+RRF，并保留来源引用。上述
 ## 参考来源
 - [LangChain RecordManager](https://reference.langchain.com/python/langchain-core/indexing/base/RecordManager)
 - [Elastic Hybrid Search](https://www.elastic.co/docs/solutions/search/hybrid-search)
+
+## 补充追问
+
+### 结构化主数据与持续更新
+门店、人员、库存、发布时间等实时结构化数据应以业务库/API 为事实源；描述性字段可异步索引。对新增、修改、删除使用稳定 source_key 与版本、幂等入库 job。发布前验证双路索引覆盖，查询过滤当前版本。复杂 PDF 解析另见 [q-rag-document-layout-ingest](#/doc/q-rag-document-layout-ingest)；缓存和撤权失效详见 [q-rag-cache-incremental-identity](#/doc/q-rag-cache-incremental-identity)。

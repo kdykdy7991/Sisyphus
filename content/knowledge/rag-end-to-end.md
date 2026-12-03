@@ -1,4 +1,4 @@
-{"id":"rag-end-to-end","title":"RAG 从文档到回答：索引、诊断与选型","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"按解析、检索、组装和生成逐段找证据丢失的原因。","tags":["RAG","解析","检索评估"],"related":["rag-chunking","rag-hybrid-rrf","rag-reranking","q-interview-127"]}
+{"id":"rag-end-to-end","title":"RAG 从文档到回答：索引、诊断与选型","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"按解析、检索、组装和生成逐段找证据丢失的原因。","tags":["RAG","解析","检索评估"],"related":["rag-chunking","rag-hybrid-rrf","rag-reranking","q-interview-082"]}
 
 ## 先明确要找什么证据
 

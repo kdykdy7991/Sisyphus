@@ -1,4 +1,4 @@
-{"id": "rag-hybrid-rrf", "title": "RAG 混合检索与 RRF：候选窗口、去重和融合", "type": "knowledge", "category": "RAG 与知识检索", "date": "2026-12-01", "summary": "解释词法与语义召回的互补、RRF 可复算示例及排名截断风险。", "tags": ["BM25", "稠密检索", "RRF"], "related": ["rag-reranking", "q-rag-hybrid-rrf", "q-rag-rrf-cutoff"]}
+{"id":"rag-hybrid-rrf","title":"RAG 混合检索与 RRF：候选窗口、去重和融合","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-01","summary":"解释词法与语义召回的互补、RRF 可复算示例及排名截断风险。","tags":["BM25","稠密检索","RRF"],"related":["rag-reranking","q-interview-035"]}
 
 ## 两路召回解决不同遗漏
 

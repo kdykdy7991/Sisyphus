@@ -1,4 +1,4 @@
-{"id":"rag-evaluation-diagnostics","title":"RAG 评测实战：从证据标注到全链路归因","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"用可复算的检索指标、逐断言验证和单变量对照定位 RAG 失败。","tags":["RAG","证据评测","召回指标"],"related":["rag-end-to-end","rag-chunking","rag-hybrid-rrf","rag-reranking","q-interview-127","agent-eval-dataset-judge"]}
+{"id":"rag-evaluation-diagnostics","title":"RAG 评测实战：从证据标注到全链路归因","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"用可复算的检索指标、逐断言验证和单变量对照定位 RAG 失败。","tags":["RAG","证据评测","召回指标"],"related":["rag-end-to-end","rag-chunking","rag-hybrid-rrf","rag-reranking","q-interview-082","agent-eval-dataset-judge"]}
 
 ## 先定义“找到证据”到底是什么意思
 

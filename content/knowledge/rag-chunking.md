@@ -1,4 +1,4 @@
-{"id": "rag-chunking", "title": "RAG 文档分块：结构、粒度与证据边界", "type": "knowledge", "category": "RAG 与知识检索", "date": "2026-12-01", "summary": "从文档结构和最小完整证据出发，比较不同切法和上下文补偿机制。", "tags": ["RAG", "分块", "父子块"], "related": ["rag-reranking", "q-rag-chunk-strategy", "q-rag-cross-chunk"]}
+{"id":"rag-chunking","title":"RAG 文档分块：结构、粒度与证据边界","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-01","summary":"从文档结构和最小完整证据出发，比较不同切法和上下文补偿机制。","tags":["RAG","分块","父子块"],"related":["rag-reranking","q-rag-chunk-strategy"]}
 
 ## 按证据形态选择主策略
 

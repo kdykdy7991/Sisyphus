@@ -1,4 +1,4 @@
-{"id":"q-interview-035","title":"如何通过混合检索、排序融合和评测提升 RAG 的检索质量？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第八批面经整理：如何通过混合检索、排序融合和评测提升 RAG 的检索质量？","tags":["RAG"],"related":[],"stage":"方案改进","status":"initial","updatedAt":"2026-12-03T06:51:58.000Z","source":"用户提供的第八批面经审核稿"}
+{"id":"q-interview-035","title":"如何通过混合检索、排序融合和评测提升 RAG 的检索质量？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第八批面经整理：如何通过混合检索、排序融合和评测提升 RAG 的检索质量？","tags":["RAG"],"related":[],"stage":"方案改进","status":"initial","updatedAt":"2026-12-03T07:12:33.000Z","source":"用户提供的第八批面经审核稿"}
 
 ## 参考回答
 我们的知识检索采用 BM25 和稠密向量两路召回，再用 RRF 做排序融合，并保留来源与证据引用。BM25 对设备型号、错误码等精确术语较敏感，而向量检索适合语义表达不同但含义相关的问题，两者互补。RRF 根据候选在各路结果中的排名计算融合分数，不要求直接比较不同检索器的原始分数。
@@ -83,3 +83,15 @@ Reranker 将 query 与候选一起编码评分（与独立 embedding 的 bi-enco
 - [Elastic RRF 公式与示例](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 - [Elastic Hybrid Search](https://www.elastic.co/docs/solutions/search/hybrid-search)
 - [OpenSearch RRF](https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/rrf/)
+
+## 补充追问
+
+### BM25 的稀疏表示与倒排索引
+如果词表是 {接收机, 电压, E17, E71}，文档“接收机 电压 E17”可用词频向量 (1,1,1,0) 示意。实际 BM25 用倒排表 term→(doc_id, tf) 和文档长度、DF 等统计量计算相关性，并不必物理存储 |V| 维向量。BM25 的长度归一化与 IDF 使它不是简单稀疏余弦；稠密 Embedding 的维度是模型规定的 d，与词表大小无关。检索时按领域分词保留错误码和版本号。
+
+### BM25 第一的错误码为什么会掉出 RRF Top-K？
+假设 k=60，精确结果 A 仅出现在 BM25 第 1 名：1/61≈0.01639。B 在 BM25 第 2 名及 Dense 第 1 名：1/62+1/61≈0.03252。C 在两路第 3 名：2/63≈0.03175。若最终只保留 Top-2，则 A 被截断。这不是 BM25 没召回，而是融合目标偏向跨路一致性。
+可通过 (1) 保护经过元数据/词项校验的精确命中进入候选；(2) 扩大各路候选和融合后的 K；(3) 对明确错误码查询提高 lexical 权重；(4) Cross-Encoder 精排并保留必需证据槽位。不要将所有 BM25 第一名无条件提升为最终答案，精确词项也可能出现在不适用版本。
+
+### 查询与评测
+查询改写见 [q-interview-113-2](#/doc/q-interview-113-2)；文档分块见 [q-rag-chunk-strategy](#/doc/q-rag-chunk-strategy)；精排见 [q-rag-rerank](#/doc/q-rag-rerank)；证据组装见 [q-rag-evidence-assembly](#/doc/q-rag-evidence-assembly)。优化先判定错误发生于入库、召回、融合截断、精排、证据组装还是生成，再做固定其余配置的消融。RRF 公式和现有项目实现保留原题正文。

@@ -1,4 +1,4 @@
-{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用真实任务的分支和可观测收益证明自主决策的必要性。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:51:58.000Z"}
+{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用真实任务的分支和可观测收益证明自主决策的必要性。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:12:33.000Z"}
 
 ## 参考回答
 
@@ -49,3 +49,8 @@
 ## 补充追问
 
 若行程解析只执行一次固定 LLM 抽取并返回 JSON，通常描述为 LLM 功能或工作流节点更准确。模型可以理解自然语言，但没有根据外部反馈自主选择后续工具或改变执行路径；只有业务需要自主调查与迭代时才引入 Agent Loop，不因产品名而改变技术分类。
+
+## 补充追问
+
+### 知识助手是 Agent 还是普通 RAG 服务？
+固定的检索→拼接→生成链路通常是 RAG 工作流。若模型可以根据检索结果自主改写查询、选择知识库、补查证据并决定终止，且 Runtime 控制执行预算和权限，才具有 Agent 式动态决策。功能名称和是否使用 LLM 不是判断依据。

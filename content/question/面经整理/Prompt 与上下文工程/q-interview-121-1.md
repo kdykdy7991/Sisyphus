@@ -1,4 +1,4 @@
-{"id":"q-interview-121-1","title":"Prompt、RAG 和模型微调分别解决什么问题？如何进行技术选型？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第八批面经整理：Prompt、RAG 和模型微调分别解决什么问题？如何进行技术选型？","tags":["上下文管理","提示词"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-121","updatedAt":"2026-12-03T06:51:58.000Z","source":"用户提供的第八批面经审核稿"}
+{"id":"q-interview-121-1","title":"Prompt、RAG 和模型微调分别解决什么问题？如何进行技术选型？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第八批面经整理：Prompt、RAG 和模型微调分别解决什么问题？如何进行技术选型？","tags":["上下文管理","提示词"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-121","updatedAt":"2026-12-03T07:12:33.000Z","source":"用户提供的第八批面经审核稿"}
 
 ## 参考回答
 我首先对失败样本做错误归因。Prompt 改变的是当前推理时给模型的指令、示例和上下文；RAG 在运行时检索并注入外部知识；微调则通过训练改变模型参数或适配器，使某种稳定任务行为更容易被模型学会。三者并不是逐级升级关系。
@@ -51,3 +51,8 @@ Agent 平台通过指令、Skill 与工具接入表达工作方式；RAG 知识�
 - [Claude Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 - [RAG 原论文](https://arxiv.org/abs/2005.11401)
 - [LoRA 原论文](https://arxiv.org/abs/2106.09685)
+
+## 补充追问
+
+### RAG 不擅长解决什么问题？
+知识不在索引、资料过期、权限不足、数值计算或需要实时状态/外部副作用时，RAG 不能替代数据接入、数据库/API、计算引擎及执行治理。即使正确证据入模，模型也可能理解错误；应通过 Oracle Context 实验区分检索与生成失败，再决定提示词、RAG 或微调。

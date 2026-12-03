@@ -1,4 +1,4 @@
-{"id":"q-interview-309-3","title":"企业使用云端 LLM 时，如何进行数据出端治理与隐私保护？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：企业使用云端 LLM 时，如何进行数据出端治理与隐私保护？","tags":["Agent"],"related":[],"stage":"异常与边界","status":"initial","parent":"q-interview-309","updatedAt":"2026-12-03T05:58:09.000Z","source":"用户提供的第五批面经审核稿"}
+{"id":"q-interview-309-3","title":"企业使用云端 LLM 时，如何进行数据出端治理与隐私保护？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第五批面经整理：企业使用云端 LLM 时，如何进行数据出端治理与隐私保护？","tags":["Agent"],"related":[],"stage":"异常与边界","status":"initial","updatedAt":"2026-12-03T05:58:09.000Z","source":"用户提供的第五批面经审核稿"}
 
 ## 参考回答
 
