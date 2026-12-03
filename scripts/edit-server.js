@@ -1,6 +1,8 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { readFile, realpath, stat } from "node:fs/promises";
 import { createServer } from "node:http";
+import { promisify } from "node:util";
+import { gzip } from "node:zlib";
 import { extname, join, resolve, sep } from "node:path";
 import { questionDocuments, questionEditorMiddleware } from "./question-editor.js";
 
@@ -54,6 +56,25 @@ ${message ? `<p role="alert">${message}</p>` : ""}<button class="mode-button" ty
 const edit = questionEditorMiddleware(root, console, false);
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json" };
 
+const compress = promisify(gzip);
+function acceptsGzip(header = "") {
+  const encodings = new Map(header.toLowerCase().split(",").map((entry) => {
+    const [coding, ...params] = entry.trim().split(";");
+    const quality = params.map((param) => param.trim()).find((param) => param.startsWith("q="));
+    return [coding.trim(), quality === undefined ? 1 : Number(quality.slice(2))];
+  }));
+  const quality = encodings.get("gzip") ?? encodings.get("*") ?? 0;
+  return quality > 0 && quality <= 1;
+}
+async function sendCompressible(req, res, headers, body) {
+  headers.Vary = "Accept-Encoding";
+  if (acceptsGzip(req.headers["accept-encoding"])) {
+    headers["Content-Encoding"] = "gzip";
+    if (body !== undefined) body = await compress(body);
+  }
+  res.writeHead(200, headers).end(body);
+}
+
 createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   try {
@@ -89,8 +110,9 @@ createServer(async (req, res) => {
       return;
     }
     if (url.pathname === "/__question-documents" && req.method === "GET") {
-      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
-      res.end(JSON.stringify(await questionDocuments(root)));
+      await sendCompressible(req, res, {
+        "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store",
+      }, JSON.stringify(await questionDocuments(root)));
       return;
     }
     if (req.method !== "GET" && req.method !== "HEAD") {
@@ -102,8 +124,11 @@ createServer(async (req, res) => {
       res.writeHead(404).end();
       return;
     }
-    res.writeHead(200, { "Content-Type": types[extname(path)] || "application/octet-stream", "Cache-Control": "no-cache" });
-    res.end(req.method === "HEAD" ? undefined : await readFile(path));
+    const extension = extname(path);
+    const headers = { "Content-Type": types[extension] || "application/octet-stream", "Cache-Control": "no-cache" };
+    const body = req.method === "HEAD" ? undefined : await readFile(path);
+    if (extension === ".js") await sendCompressible(req, res, headers, body);
+    else res.writeHead(200, headers).end(body);
   } catch (error) {
     if (error.code !== "ENOENT") console.error(error);
     if (!res.headersSent) res.writeHead(error.code === "ENOENT" ? 404 : 500);

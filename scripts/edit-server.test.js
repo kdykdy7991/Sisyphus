@@ -5,6 +5,7 @@ import { request } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
+import { gunzipSync } from "node:zlib";
 
 test("远程编辑需要认证，保存后更新内容并拒绝过期修改", async () => {
   const root = await mkdtemp(join(tmpdir(), "zhixu-edit-test-"));
@@ -15,6 +16,7 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
     await mkdir(join(root, "dist"));
     await mkdir(join(root, "content/question"), { recursive: true });
     await writeFile(join(root, "dist/index.html"), "hello");
+    await writeFile(join(root, "dist/app.js"), "console.log(123);");
     const file = join(root, "content/question/test.md");
     await writeFile(file, '{"id":"test","type":"question","title":"原题"}\n\n## 参考回答\n\n原回答\n');
     server = spawn(process.execPath, [resolve("scripts/edit-server.js")], { cwd: root, stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, EDIT_PASSWORD: password, EDIT_PORT: String(port) } });
@@ -24,11 +26,16 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
       server.once("error", fail);
     });
     let cookie;
-    const call = (path, data, authenticated = true, origin = `http://127.0.0.1:${port}`) => new Promise((ok, fail) => {
+    const call = (path, data, authenticated = true, origin = `http://127.0.0.1:${port}`, encoding) => new Promise((ok, fail) => {
       const req = request({ hostname: "127.0.0.1", port, path, method: data ? "POST" : "GET", headers: {
+        ...(encoding ? { "Accept-Encoding": encoding } : {}),
         ...(authenticated && cookie ? { Cookie: cookie } : {}),
         ...(data ? { "Content-Type": typeof data === "string" ? "application/x-www-form-urlencoded" : "application/json", Origin: origin } : {}),
-      } }, (res) => { let body = ""; res.on("data", (chunk) => body += chunk); res.on("end", () => ok({ status: res.statusCode, body, headers: res.headers })); });
+      } }, (res) => { const chunks = []; res.on("data", (chunk) => chunks.push(chunk)); res.on("end", () => {
+        const bytes = Buffer.concat(chunks);
+        const body = (res.headers["content-encoding"] === "gzip" ? gunzipSync(bytes) : bytes).toString();
+        ok({ status: res.statusCode, body, headers: res.headers });
+      }); });
       req.on("error", fail);
       req.end(typeof data === "string" ? data : data && JSON.stringify(data));
     });
@@ -41,6 +48,18 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
     assert.equal(loggedIn.status, 303);
     cookie = loggedIn.headers["set-cookie"][0].split(";")[0];
     assert.equal((await call("/")).body, "hello");
+    for (const path of ["/app.js", "/__question-documents"]) {
+      const plain = await call(path);
+      const compressed = await call(path, undefined, true, undefined, "br, gzip");
+      const optedOut = await call(path, undefined, true, undefined, "*;q=0.5, gzip;q=0");
+      const denied = await call(path, undefined, false, undefined, "gzip");
+      assert.equal(compressed.headers["content-encoding"], "gzip");
+      assert.equal(compressed.headers.vary, "Accept-Encoding");
+      assert.equal(compressed.body, plain.body);
+      assert.equal(optedOut.headers["content-encoding"], undefined);
+      assert.equal(optedOut.body, plain.body);
+      assert.equal(denied.status, 401);
+    }
     const read = { id: "test", action: "read" };
     assert.equal((await call("/__question-editor", read, true, "https://example.com")).status, 403);
     const current = JSON.parse((await call("/__question-editor", read)).body);
