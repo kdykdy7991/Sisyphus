@@ -1,4 +1,4 @@
-{"id":"q-agent-sdd-deliverable","title":"如何通过 Spec-Driven Development（SDD）与验收机制，提高 Coding Agent 长任务的交付可靠性？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用明确变更范围、阶段状态和可执行验收控制返工。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q077、Q078、Q104、Q124；K137–K145、K202；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
+{"id":"q-agent-sdd-deliverable","title":"如何通过 Spec-Driven Development（SDD）与验收机制，提高 Coding Agent 长任务的交付可靠性？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用明确变更范围、阶段状态和可执行验收控制返工。","tags":[],"related":["spec-driven-agent-work"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q077、Q078、Q104、Q124；K137–K145、K202；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:58:09.000Z"}
 
 ## 参考回答
 
@@ -40,3 +40,7 @@
 **追问：大型项目中 AI 编程能解决什么，不能解决什么？**
 
 适合明确需求下的局部实现、代码检索、补测试、重复变更和受控修复；对跨团队架构决策、业务歧义、上线风险及数据迁移，AI 可辅助分析但不能替代责任人。要用版本化规格、独立验收、明确修改范围和 CI 控制长任务，不把模型完成声明当交付事实。
+
+## 补充追问
+
+**追问：给既有系统增加一种消息渠道，怎样从陌生需求走到交付？** 先查官方接口与授权边界、消息接收/发送协议、回调签名、重试及幂等约定，明确产品允许的消息能力。梳理旧系统入口、账号与会话映射、消息生命周期及失败场景，输出规格和验收用例；先做最小端到端验证再接入平台适配层。凭据放服务端，回调去重，失败事件可重试并可观测。进程管理器属于部署选择：若需要常驻服务则根据现有部署选 systemd、容器或其他 supervisor；不是需求出现就必然需要。不要假定某个微信开放接口支持个人聊天或未授权能力。

@@ -1,4 +1,4 @@
-{"id":"q-interview-318","title":"你的智能日历 Agent 引擎有哪些主要组件？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","智能日历"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-318-1","q-interview-318-2","q-interview-318-3"]}
+{"id":"q-interview-318","title":"你的智能日历 Agent 引擎有哪些主要组件？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","智能日历"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-318-3"]}
 
 ## 题目信息
 
@@ -23,8 +23,8 @@
 
 ## 可能追问
 
-- [日历引擎通过什么函数获取日程信息？](#/doc/q-interview-318-1)（`22_深圳边端智能研究院.md:390`，原条目 `318-1`）
-- [除日历信息获取外，Agent 引擎还有哪些组件？](#/doc/q-interview-318-2)（`22_深圳边端智能研究院.md:392`，原条目 `318-2`）
+- 日历引擎通过什么函数获取日程信息？（`22_深圳边端智能研究院.md:390`，原条目 `318-1`）
+- [在异步 Agent 服务中，Router、Worker、Agent Runtime 和 Agent Loop 的职责如何划分？](#/doc/q-agent-router-runtime-roles)（`22_深圳边端智能研究院.md:392`，原条目 `318-2`）
 - [这个日历引擎主要读取操作系统内的哪些日程信息？](#/doc/q-interview-318-3)（`22_深圳边端智能研究院.md:394`，原条目 `318-3`）
 
 ## 来源

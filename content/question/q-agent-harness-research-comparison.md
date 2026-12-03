@@ -1,4 +1,4 @@
-{"id":"q-agent-harness-research-comparison","title":"你调研过哪些 Agent Harness？如何从架构和工程边界比较它们，并解释为什么选择 Pi？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用可复现的产品能力与实际任务来比较运行框架和持久化。","tags":[],"related":["agent-framework-evaluation","spec-driven-agent-work"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q110、Q157、Q158、Q161、Q208、Q209；K241–K246、K253–K291、K298；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:29:43.000Z"}
+{"id":"q-agent-harness-research-comparison","title":"你调研过哪些 Agent Harness？如何从架构和工程边界比较它们，并解释为什么选择 Pi？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用可复现的产品能力与实际任务来比较运行框架和持久化。","tags":[],"related":["agent-framework-evaluation","spec-driven-agent-work"],"stage":"技术对比","status":"initial","source":"本地技术与面试问答原稿 Q110、Q157、Q158、Q161、Q208、Q209；K241–K246、K253–K291、K298；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:58:09.000Z"}
 
 ## 参考回答
 
@@ -56,3 +56,7 @@
 ## 补充追问
 
 框架名称本身不单独设题。面试回答应围绕执行协议、上下文、工具扩展、权限、持久化和适配成本比较；项目中以实际采用的 Pi 作为熟悉底座。
+
+## 补充追问
+
+**追问：为何在多 Agent 场景选 LangChain 生态而不是 Semantic Kernel？** 先按现有语言栈、可持久化的任务状态、图/动态委派、工具协议、可观测性、版本与维护成本建立比较矩阵，再实现同一组最小用例，测故障恢复、权限检查、延迟及开发成本。LangChain/LangGraph 生态适用于 Python/JS 的链与图编排；微软生态可结合 .NET/Python、企业集成和既有技术栈选型。不要把 LangChain、LangGraph、Semantic Kernel 当成完全同层的产品。我们的项目复用 Pi 的执行循环与工具会话能力，业务平台层自建，不声称实际使用过其他框架。重复的框架名称题只保留这个考察点；已有框架知识补充继续使用。

@@ -1,4 +1,4 @@
-{"id":"q-agent-router-model-compat","title":"设计多模型 Agent Runtime 时，如何统一模型协议，同时保留供应商特有能力？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"统一业务契约，同时保留不同模型的能力和流式事件差异。","tags":[],"related":["agent-framework-evaluation"],"stage":"实现机制","source":"本地面试问答与技术知识原稿 Q198；K065、K078、K260；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03T05:45:23.000Z"}
+{"id":"q-agent-router-model-compat","title":"设计多模型 Agent Runtime 时，如何统一模型协议，同时保留供应商特有能力？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"统一业务契约，同时保留不同模型的能力和流式事件差异。","tags":[],"related":["agent-framework-evaluation"],"stage":"实现机制","source":"本地面试问答与技术知识原稿 Q198；K065、K078、K260；用户提供的第一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03T05:58:09.000Z"}
 
 ## 参考回答
 
@@ -48,3 +48,7 @@ OpenAI-compatible 常指接口格式兼容，不代表全部工具、reasoning�
 **追问：一个正在运行的任务能直接切换模型吗？**
 
 可以设计路由和 fallback，但必须区分新的 Operation 选择另一模型与原 Operation 中途切换。原任务冻结的模型、工具许可和推理策略应可审计；模型间消息格式、工具调用 ID、上下文窗口、结构化输出能力与隐藏推理状态可能不兼容。安全做法是以已提交的规范化历史或检查点建立新的执行尝试，明确记录实际使用的模型与配置版本，再校验工具、上下文预算和未完成副作用。不要无条件复制某供应商特有的内部状态，不把 fallback 描述为严格复现。
+
+## 补充追问
+
+**追问：本地模型和远程模型如何切换？** 统一消息、工具定义、调用 ID、流式事件、错误和 Usage 的语义，建立 capabilities 描述工具调用、上下文长度、结构化输出等支持情况。保持逻辑 Task 历史不绑定供应商，但各厂商私有 reasoning 或缓存状态不能保证可迁移。切换前校验目标模型能力与上下文预算，按其协议重新构建上下文；记录新模型版本和尝试 ID，禁止用一次无记录的热切换冒充同一冻结 Run。出端政策不允许时不得走云端 fallback。

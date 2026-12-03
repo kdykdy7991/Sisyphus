@@ -1,4 +1,4 @@
-{"id":"q-interview-233","title":"请介绍你近期项目中自己负责的工作。","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-233-1","q-interview-233-2","q-interview-233-3"]}
+{"id":"q-interview-233","title":"请介绍你近期项目中自己负责的工作。","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-233-1","q-interview-233-2"]}
 
 ## 题目信息
 
@@ -25,7 +25,7 @@
 
 - [你的产品采用了哪种模型，是否做过量化？调用费用如何评估与承担？](#/doc/q-interview-233-1)（`19_联想.md:25`，原条目 `233-1`）
 - [你的项目在 MCP 接入中承担客户端还是服务端角色？是否使用了向量数据库？](#/doc/q-interview-233-2)（`19_联想.md:29`，原条目 `233-2`）
-- [给现有系统增加微信支持时，你会怎样分析需求、检索资料、识别风险，是否要用进程管理器？](#/doc/q-interview-233-3)（`19_联想.md:31`，原条目 `233-3`）
+- [如何通过 Spec-Driven Development（SDD）与验收机制，提高 Coding Agent 长任务的交付可靠性？](#/doc/q-agent-sdd-deliverable)（`19_联想.md:31`，原条目 `233-3`）
 
 ## 来源
 

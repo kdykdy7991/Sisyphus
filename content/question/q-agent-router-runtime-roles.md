@@ -1,4 +1,4 @@
-{"id":"q-agent-router-runtime-roles","title":"在异步 Agent 服务中，Router、Worker、Agent Runtime 和 Agent Loop 的职责如何划分？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用请求生命周期区分入口分发、任务调度和执行决策。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q118、Q145、Q147；K193、K219、K223、K237；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
+{"id":"q-agent-router-runtime-roles","title":"在异步 Agent 服务中，Router、Worker、Agent Runtime 和 Agent Loop 的职责如何划分？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用请求生命周期区分入口分发、任务调度和执行决策。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q118、Q145、Q147；K193、K219、K223、K237；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:58:09.000Z"}
 
 ## 参考回答
 
@@ -56,3 +56,7 @@ Router 不是单纯的 LLM 模型路由，也不是同义于 HTTP 反向代理�
 ## 补充追问
 
 **追问：模块分层与执行时序有何区别？** 分层描述静态职责与依赖，时序描述一次任务的动态调用顺序。Router 受理 → Worker 领取 → Runtime 初始化 → 模型/工具循环 → Turn 提交 → 结果查询。Runtime 与工具层的校验在每次调用中反复发生，不是按模块只执行一次。新输入的详细机制见本批 [q-interview-043-1](#/doc/q-interview-043-1)。
+
+## 补充追问
+
+核心执行架构已包含 Router、调度 Worker、Agent Runtime/Loop、工具执行器、持久化和观测组件。可补充一次告警从工单入口、任务排队、冻结快照、Worker 领取、工具调查到结构化报告的顺序，说明架构图描述静态职责，时序图描述动态执行。删除当事人日历函数级组件追问，不新增架构主问题。

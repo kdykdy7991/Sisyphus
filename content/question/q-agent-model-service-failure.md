@@ -1,4 +1,4 @@
-{"id":"q-agent-model-service-failure","title":"LLM 接口超时、429 限流或流式响应中断时，Agent Runtime 如何可靠恢复任务？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"依故障类别和预算处理重试、切换与状态保全。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"异常与边界","status":"initial","source":"本地技术与面试问答原稿 Q032；K076–K080；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
+{"id":"q-agent-model-service-failure","title":"LLM 接口超时、429 限流或流式响应中断时，Agent Runtime 如何可靠恢复任务？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"依故障类别和预算处理重试、切换与状态保全。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"异常与边界","status":"initial","source":"本地技术与面试问答原稿 Q032；K076–K080；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:58:09.000Z"}
 
 ## 参考回答
 
@@ -45,3 +45,7 @@
 - [Microsoft Azure — Event Sourcing Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)
 
 > 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
+
+## 补充追问
+
+**追问：接口失败时怎样避免切换模型导致重复执行？** 区分未发出工具调用、已提交工具结果、外部操作结果不明三个阶段。前者可按策略重试推理；已提交结果必须从已持久化状态恢复；副作用不明先按幂等键或状态查询对账。模型切换与重试使用新 attempt，旧流的迟到响应不得提交。若冻结配置不允许 fallback，应终止或新建受审计 Run，且受出端治理限制。

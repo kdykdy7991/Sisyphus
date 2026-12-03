@@ -1,4 +1,4 @@
-{"id":"q-agent-runtime-or-sdk","title":"一个 LLM 应用什么时候用模型 SDK 就够了，什么时候需要 Agent Runtime 或框架？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按模型调用、检索组件和可恢复状态编排的实际需求选型。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q027、Q028、Q029；K061–K066；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
+{"id":"q-agent-runtime-or-sdk","title":"一个 LLM 应用什么时候用模型 SDK 就够了，什么时候需要 Agent Runtime 或框架？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按模型调用、检索组件和可恢复状态编排的实际需求选型。","tags":[],"related":["agent-framework-evaluation"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q027、Q028、Q029；K061–K066；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T05:58:09.000Z"}
 
 ## 参考回答
 
@@ -39,3 +39,7 @@
 - [Pi 官方仓库（原 badlogic/pi-mono 跳转至 earendil-works/pi）](https://github.com/earendil-works/pi)
 
 > 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
+
+## 补充追问
+
+**追问：仅做行程解析时为什么不用 Agent？** 任务只需将固定文本映射到日期、地点、标题等字段时，一次结构化模型调用加 Schema 校验和确定性时间解析通常足够；目标存在歧义时可用澄清流程。只有需要模型按反馈动态查询、反复修正、调用多个依赖工具时，才有引入 Loop 的收益。

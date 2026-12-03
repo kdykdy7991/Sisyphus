@@ -1,4 +1,4 @@
-{"id":"q-interview-298-5","title":"除了创建日程工具，日程解析 Agent 还接入了什么工具？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","智能日历"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-298"}
+{"id":"q-interview-298-5","title":"除了创建日程工具，日程解析 Agent 还接入了什么工具？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","工具调用","智能日历"],"related":["q-interview-072"],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `22_深圳边端智能研究院.md:210`，原条目 `298-5`。该出处的上级提问为 [为什么把行程解析、冲突检测和个性化建议设计成 Agent？三个功能对应一个还是多个 Agent？](#/doc/q-interview-298)。
+- `22_深圳边端智能研究院.md:210`，原条目 `298-5`。该出处的上级提问为 为什么把行程解析、冲突检测和个性化建议设计成 Agent？三个功能对应一个还是多个 Agent？。
 
   > 你说它有两个工具，一个是创建日程，另一个到底是什么工具？

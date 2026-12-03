@@ -1,4 +1,4 @@
-{"id":"q-interview-298-4","title":"若行程解析仅通过提示词调用模型完成，没有自主决策，凭什么称为 Agent？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","上下文管理","提示词"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-298"}
+{"id":"q-interview-298-4","title":"若行程解析仅通过提示词调用模型完成，没有自主决策，凭什么称为 Agent？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","上下文管理","提示词"],"related":["q-interview-072"],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `22_深圳边端智能研究院.md:180`，原条目 `298-4`。该出处的上级提问为 [为什么把行程解析、冲突检测和个性化建议设计成 Agent？三个功能对应一个还是多个 Agent？](#/doc/q-interview-298)。
+- `22_深圳边端智能研究院.md:180`，原条目 `298-4`。该出处的上级提问为 为什么把行程解析、冲突检测和个性化建议设计成 Agent？三个功能对应一个还是多个 Agent？。
 
   > （压力质疑）如果没有特别大的自主性，我就写个 prompt 调一下大模型，那凭什么叫 Agent？这不就是一个功能调用吗？你即使不用大模型、两年前用 Bert 也能做，那你当时为什么不叫它 Agent？

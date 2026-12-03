@@ -1,4 +1,4 @@
-{"id":"q-interview-186","title":"如何识别、评估和减少 Agent 的幻觉？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第四批面经整理：如何识别、评估和减少 Agent 的幻觉？","tags":["Agent"],"related":["prompt-sampling-reliability"],"stage":"异常与边界","status":"initial","source":"本地原稿 Q004、Q005；K006、K008；用户提供的第四批面经审核稿","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T05:45:23.000Z"}
+{"id":"q-interview-186","title":"如何识别、评估和减少 Agent 的幻觉？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第四批面经整理：如何识别、评估和减少 Agent 的幻觉？","tags":["Agent"],"related":["prompt-sampling-reliability"],"stage":"异常与边界","status":"initial","source":"本地原稿 Q004、Q005；K006、K008；用户提供的第四批面经审核稿","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T05:58:09.000Z"}
 
 ## 参考回答
 
@@ -89,3 +89,7 @@ def validate_report(report, registry, task):
 ## 参考来源
 - [Ragas Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
 - [RAG 原始论文](https://arxiv.org/abs/2005.11401)
+
+## 补充追问
+
+**追问：能否将天气等未被当前 ETA 模型纳入的外部因素直接转换为出行延迟？** 不能无依据估计确定的分钟数。天气可作为风险证据或触发查询；只有存在校准模型、可验证历史关系或服务返回可信区间时才纳入定量估计。否则输出风险提示、明确未知或要求用户确认，并与确定性时间冲突分开。
