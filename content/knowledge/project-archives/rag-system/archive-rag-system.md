@@ -1,250 +1,602 @@
-{"id":"archive-rag-system","title":"RAG 检索增强系统：解析、父子分块、混合检索与版本发布","type":"knowledge","category":"项目档案","archiveProject":"rag-system","date":"2026-12-02","summary":"从 DocReader 解析到父子片段、RRF 融合、MCP 预算与多存储发布补偿，串起可追溯证据的完整链路。","tags":["RAG","DocReader","父子分块","混合检索","MCP","版本发布"],"related":["rag-document-ingest-lifecycle","rag-evaluation-diagnostics","rag-hybrid-rrf","mcp-transport-versioning","archive-local-vllm"],"source":"SKDY-RAG-SERVER @ 4056dd3；回归与发布记录见正文","factStatus":"实现与验收边界见正文"}
+{"id":"archive-rag-system","title":"RAG 知识库系统项目详解","type":"knowledge","category":"项目档案","archiveProject":"rag-system","date":"2026-12-02","summary":"从 DocReader 文档解析、结构感知分块到 BM25 与向量混合检索、MCP 证据回读及知识库版本发布，说明实现、验证和适用边界。","tags":["RAG","DocReader","父子分块","混合检索","MCP","版本发布"],"related":["rag-document-ingest-lifecycle","rag-evaluation-diagnostics","rag-hybrid-rrf","mcp-transport-versioning","archive-local-vllm"],"source":"用户提供的《RAG 知识库系统项目详解》及随附原图","factStatus":"实现与验收边界见正文","updatedAt":"2026-12-03T13:18:38.731Z"}
 
-## 一次查询为什么依赖整条入库链
+## 项目概览
 
-系统面向多个知识库，把文档转换成“可按权限检索、可回到来源”的证据。用户确认全面负责该项目；源仓库记录了前端、RAG 与 API 的协作分工。导入、版本发布、人工冲突处理属于管理面，Agent 通过 MCP 读端取证。
+**文档解析｜结构感知分块｜混合检索｜证据回读｜知识库版本管理**
 
-以一个双栏 PDF 里的跨页操作表为例，三类错误会依次破坏可信度：
+> 面向企业内部知识管理与 Agent 取证需求，建设从文档接入、结构化解析、索引构建到混合检索、证据返回的完整 RAG 知识库系统。系统不仅要找到相关内容，还要保证内容可解释、来源可追溯、访问受授权、更新后能够正确反映当前知识版本。
 
-1. 解析错：阅读顺序按先左栏到底、再右栏，表头和列值错配。
-2. 分块错：表格被切开，命中一行却没有表头，读者无法解释数字含义。
-3. 版本或权限错：检索排序再准，返回的仍是已删除文档或越权片段。
+企业的操作规程、设备说明、故障案例与历史资料往往散落在 PDF、Word、Markdown、表格等不同文档中。对于故障诊断 Agent 来说，模型需要的不是一段笼统的知识概述，而是与当前告警相关、能够支撑判断的证据。例如，查询某型号设备的故障处理方法，既要识别型号和专业术语，又要保留操作表格的列含义、适用条件和出处。
 
-所以项目在解析、索引版本、检索与对外契约四处分别留了验收，而不是只测“召回率”。
+项目负责解决整条知识链路的问题：先将不同格式的文件解析为结构化文本，再通过递归分块、表格保护和父子段组织构建检索索引；查询时使用 BM25 与向量检索双路召回，通过 RRF 融合排序，并按需回读上下文。知识库管理面负责文档更新及发布，Agent 则通过受集合授权、响应预算约束的 MCP 只读工具使用知识。
 
-## 全景：写路径与读路径
+**本项目的核心不是让模型记住所有企业知识，而是将知识组织为可持续维护、可按需检索、可回到原始来源的证据。**
 
-![文档经解析、分块、变换与向量化后暂存，持锁发布依次切换五处存储；查询先做集合授权，再混合召回并按 RRF 融合，最后受预算裁剪](/media/archive-rag-architecture.svg)
+### 核心能力速查
 
-| 层 | 组件 | 职责 |
-| --- | --- | --- |
-| 接入 | Web 控制台、Web API、CLI、Connector | 上传、替换、任务与元数据、增量同步 |
-| 解析 | `document_parser` 工厂 + DocReader gRPC | 按格式路由，返回结构化文本与来源 |
-| 加工 | 递归分块、表格保护、变换和父子分组 | 生成可检索子段与不可直接召回的父段 |
-| 索引 | Chroma、BM25、SQLite、父段 sidecar、原文件 | 五处存储，各有独立职责 |
-| 查询 | 检索服务、融合、可选重排、预算裁剪 | 候选 → 有限证据 |
-| 对外 | MCP 只读工具、Web API | 版本化契约、集合授权 |
+| 维度 | 实现与成果 |
+| :--- | :--- |
+| 项目职责 | 全面负责 RAG 系统建设，涵盖摄取、检索、管理和对外服务 |
+| 文档解析 | DocReader gRPC；默认解析服务启动探测覆盖 **11 种格式**；保留 legacy 后端 |
+| 分块策略 | 递归字符分块 **1,024 / 200**；表格保护；基于文档结构的父子段组织 |
+| 混合检索 | BM25 + 向量召回（Chroma），RRF 融合（**k=60**）；支持可选重排，默认关闭 |
+| 证据交付 | MCP 只读工具，保留片段内容与来源；支持命中子段后的父段或邻块回读 |
+| 安全与资源治理 | API Key 集合授权、检索工作量约束、响应预算、并发与限流 |
+| 文档更新 | staging 准备、集合级写者串行化、五处存储顺序发布、异常补偿与缓存失效 |
+| 工程验证 | 解析形态对照、固定检索快照、接口契约与发布故障注入测试 |
 
-写路径的关键词是“先准备、后发布”：解析、分块、向量化都在 staging 完成，不碰在线索引；发布在一个写锁内切换五处存储。读路径的关键词是“先授权、后检索”：集合白名单在构造 embedding、向量库、BM25、reranker 之前就校验。
+技术栈：Python、DocReader、gRPC、PyMuPDF、Chroma、BM25、SQLite、MCP、Web API。
 
-## 解析：格式路由与 DocReader 契约
+### 阅读索引
 
-下列实现口径以 A 机归档为主。B 机 Mimir 提交 `1cb5122` 可核对解析迁移、检索骨架与 MCP v1 契约。它不含 A 机 `4056dd3`，父子分块、文档替换及 Connector 的后续实现以历史证据为限。
+| 想了解什么 | 对应章节 |
+| :--- | :--- |
+| RAG 解决了什么问题、与 Harness 有何关系 | 1. 业务背景与设计思路 |
+| 一份文档和一次查询如何在系统中流转 | 2. 总体架构 |
+| PDF、Word 等文档怎样被解析 | 3. 文档解析 |
+| 为什么分块需要表格保护和父子段 | 4. 分块与知识组织 |
+| BM25、向量、RRF、过滤及重排如何工作 | 5. 混合检索与排名融合 |
+| MCP 怎样将检索结果交给 Agent | 6. 证据服务与访问治理 |
+| 文件替换为什么需要多存储发布与补偿 | 7. 文档更新与版本管理 |
+| 从上传到查询的完整例子 | 8. 一次完整的知识检索 |
+| 系统怎样验证质量和可靠性 | 9. 评测与工程验证 |
+| 配置、接口、实现边界和代码位置 | 附录：项目事实速查 |
 
-`build_document_parser` 支持三种后端：`docreader`（默认）、`legacy`、`disabled`。默认路径启动时会 `probe()` 一次真实往返：等 channel ready、列引擎、确认 builtin 引擎可用且 11 种格式齐全（pdf、md、markdown、txt、csv、docx、xlsx、pptx、epub、xmind、html）。探测失败就抛 `EngineUnavailableError`，而不是等到第一个用户上传才报错。
+---
 
-请求经 gRPC 流式返回，第一帧必须是 meta，之后才是文本与图片帧。`DocReaderClient._collect` 强制这个顺序：没有 meta 或中途断流都算 `ParseFailedError`。这条约束看起来琐碎，实际是为了让“部分解析”不被当成成功——半个表格比没有更危险。
+## 1. 业务背景与设计思路
 
-`legacy` 路径按扩展名路由（`.pdf` → `PdfLoader`，`.md/.markdown` → `MarkdownLoader`），没有扩展名直接 `UnsupportedFormatError`。`PdfLoader` 处理页面时按 `(y_top, x_left)` 稳定排序，再合并文本与图片，多栏靠 x 坐标修正阅读顺序；扫描页、复杂表格主要由 DocReader 侧处理。
+### 1.1 为什么需要 RAG
 
-历史迁移材料里 `a80499a` 之后 legacy DOC 可用 LibreOffice 与 antiword 回退，但这个结论不能外推到旧 XLS/PPT：那是不同的加载器和不同的失败模式。
+LLM 的参数知识无法保证包含企业内部最新的设备操作规程和历史故障案例。即使模型具有很强的语言理解能力，在缺少这些资料时也可能生成看似合理、却与实际设备和业务约束不符的建议。
 
-迁移以 WeKnora 固定版本的 DocReader 为参考。来源矩阵区分原样迁移、裁剪和重写。上游的多栏布局与阅读顺序算法保留，PDF 页字符提取、页型分类和扫描渲染接入 PyMuPDF，解析接口仍由本项目适配现有摄取链。上游支持的格式范围不能直接列为本项目的交付清单。
+RAG（Retrieval-Augmented Generation，检索增强生成）将外部知识检索加入模型应用：根据当前问题查找相关资料，将证据提供给模型，再由模型结合问题和证据进行回答或决策。
 
-### 解析质量怎么验
+在本项目中，RAG 服务主要负责知识管理、检索和证据返回。负责生成答案或进一步调查的是上层业务应用（例如 Harness 中的故障诊断 Agent），而不是把整个 Agent 执行循环重新实现在知识库内部。
 
-2026-09-09 与 09-10 用 7 个合成 PDF/Markdown 小样本对比迁移前后：扫描页字符数增 21，跨页表字符数不变、行数减 36。两组都用普通递归对照，每个样本少于 1,024 字符且只有一个块。
-
-迁移整改补齐了容器入口、启动探活、真实镜像内 PDF gRPC 冒烟、指标生成和格式白名单。留存样本覆盖单双栏、带框或无框表、跨页表与扫描件。这里引用仓库中的归档对照，未重测。
-
-这个实验只能衡量“解析形态变化”，不能衡量真实表格准确率、长文分块或最终召回。验收文档解析应该按页码、单元格、阅读顺序逐项回对，通用方法见[PDF 入库与证据](#/doc/rag-document-ingest-lifecycle)。
-
-## 分块：1024 是字符，不是 Token
-
-默认配置 `type=recursive`、`chunk_size=1024`、`chunk_overlap=200`，分隔符依次是 `\n\n`、`\n`、空格、空串。实现用 `RecursiveCharacterTextSplitter(length_function=len)`，所以单位是**字符（code point）**。把它写成“1024 Token”会让所有长度估算偏大一截，尤其对中文。
-
-### 表格保护
-
-`find_table_spans` 识别两种结构：GFM 表格（表头 + 分隔行 + 连续 `|` 数据行）和完整的 `<table>…</table>`。重叠或相接的 span 会合并，默认最大保护长度 7,500 字符。
-
-- 不超过上限：整表作为一个原子片段，不切。
-- 超过上限：GFM 按整行切、每段**重复表头与分隔行**；HTML 按 `<tr>` 切、每段重复首行。
-
-重复表头这一点很关键：它牺牲一点体积，换来每个片段都能被独立解释。正文切分被钳制在表格前后区域内，不会从表格中间穿过去。
-
-### 父子段
-
-子段进检索，父段用于补足上下文。父段分组规则不是“距离阈值”，而是**结构键变化或累计字符超限**：
-
-| 文档类型 | 结构键 |
-| --- | --- |
-| 表格 | `(table, table_index)` |
-| Markdown / DOCX（有 heading） | `(heading, *heading_path)` |
-| PPT | `(slide, slide_num)` |
-| PDF（有 heading） | heading 路径 |
-| PDF（无 heading） | 每 2 页一组 `(pdf-page-group, (page-1)//2)` |
-| 其他 | `(window,)` |
-
-累计字符超过 8,000 就强制换父段。父段 ID 是 `{document_id}:parent:{ordinal:04d}:{sha256(doc|ver|ord)[:16]}`，绑定文档、版本和序号；父段 metadata 明确写 `retrievable = false`，只进 sidecar，不进 Chroma/BM25。
-
-这里有一个不对称，读代码时值得注意：父段有显式 `retrievable=false`，子段**没有**这个字段。检索侧靠“父段根本不进索引”来保证不可召回，而不是靠标志位过滤。如果将来引入第三种层级，这个隐含约定就会失效。
-
-命中子段后，`get_chunk_context` 按预算读取父段或邻块：命中块优先占预算，父段与邻块补足，仍受同一集合授权限制。这样既不把整篇文档塞进上下文，也不至于只看到一行而丢表头。
-
-## 混合检索：候选怎么来、分数怎么合
-
-### 两路召回
-
-```python
-# 简化后的实际流程
-fetch_k = max(1, top_k * retrieval_multiplier)   # multiplier 默认 2
-dense = dense_retriever.retrieve(query, fetch_k, filters, dense_min_similarity)
-sparse = sparse_retriever.retrieve(query, fetch_k)   # 不接收 filters
+```text
+业务问题 → 检索相关知识 → 返回带来源的证据 → 上层 Agent 理解并综合证据
 ```
 
-这里有一处**配置与实现的偏差**，容易被面试追问：`config/settings.yaml` 写着 `top_k_dense=20`、`top_k_sparse=20`、`top_k_final=10`，但这三个值只被 dashboard 读取，不参与真实检索。真实候选数是 `top_k × 2`，融合后再截 `top_k`。默认 `top_k=10`（MCP `SearchRequest`）或 5（部分内部调用）时，实际取的是 20 或 10 条候选。
+### 1.2 为什么不能只做一个向量库
 
-B 机 `1cb5122` 的 `HybridSearch` 同样按运行时 `top_k × retrieval_multiplier` 取候选。普通路径先调用 Dense，再用规则处理得到的关键词调用 Sparse，两路串行且各自记录耗时。两路非空时做 RRF，单路有结果时直通，之后复核显式元数据过滤并截断。更改 dashboard 展示的 20/20/10 不会改变该调用链。下文的稠密阈值与重排细节来自 A 机后续归档。
+假设运维手册中有一张跨页的设备故障处置表。用户要查询某型号设备的恢复方式，系统至少要解决四个问题：
 
-### RRF 融合
+| 问题 | 直接后果 | 项目中的解决方式 |
+| :--- | :--- | :--- |
+| 文档解析错误 | 双栏顺序错乱、表格列值错配 | DocReader 解析与格式路由 |
+| 分块破坏语义 | 检索到数值或处置动作，却不知道表头、条件 | 表格保护与父子段回读 |
+| 召回不准确 | 专有名词、型号或自然语言描述匹配不到正确知识 | BM25 + 向量混合召回、RRF |
+| 知识状态或权限错误 | 返回旧版本内容，或访问不属于当前调用方的资料 | 集合授权、版本发布与异常补偿 |
 
-倒数排名融合的公式是：
+因此，RAG 质量是摄取、索引、检索与交付的共同结果。后续排序再准确，也无法修复已经解析错位的表格；检索命中旧文档，同样不能称为正确的知识服务。
 
-$$
-\text{score}(d) = \sum_{r \in \{\text{dense},\text{sparse}\}} \frac{1}{k + \text{rank}_r(d)},\quad k=60
-$$
+### 1.3 与 Harness、vLLM 的关系
 
-`rank` 从 1 开始；文档在某一路没出现就不计该项。实现细节：
+三个项目有不同的职责边界：Harness 负责 Agent 的运行时和业务调查，RAG 系统负责企业知识的组织与检索，本地 vLLM 服务提供模型推理能力。Agent 在调查过程中可以主动调用 RAG MCP 工具搜索故障案例、回读片段，并将检索到的知识与实时监控、工单信息共同用于研判。
 
-- `k < 1` 直接抛 `ValueError`，避免除零。
-- 排序键是 `(-score, chunk_id)`，同分时按片段 ID 稳定排序，保证回归可复现。
-- 同一片段在两路都出现时，取**首次出现**的那份内容，保留 `dense_score`、`dense_distance`、`sparse_score` 三个原始分数。
-- 只有一路有结果时直接透传，不重算分数；两路都空返回 `[]`。
+这使得 RAG 可以独立建设、管理和迭代，不需要为每一个 Agent 重新开发一套知识摄取和搜索逻辑。
 
-RRF 只使用排名，不使用原始相似度，好处是两路分数量纲不同也能融合；代价是丢弃了“差多远”的信息。若某一路只有 3 条候选，第 3 名也会得到与另一路第 3 名相同的贡献，这是 RRF 的固有偏置。
+## 2. 总体架构
 
-### 阈值、过滤与降级
+![RAG 的写入与读取链路](/media/archive-rag-architecture.svg)
 
-`dense_min_similarity` 不是“融合后再筛”，而是**准入闸门**：
+*图 1　同一套知识存储连接文档管理与证据检索。写路径负责构建和发布知识，读路径负责受控使用知识。*
+
+### 2.1 各层如何分工
+
+| 层次 | 组件 | 核心职责 |
+| :--- | :--- | :--- |
+| 文档接入 | Web 控制台、Web API、CLI、Connector | 导入文件、替换文件、管理任务与元数据、对接增量数据源 |
+| 文档解析 | Parser Factory、DocReader gRPC、legacy loader | 格式路由、提取结构化文本及来源 |
+| 摄取加工 | 递归分块、表格保护、变换、父子段、向量化 | 生成可召回子段和用于语境恢复的父段 |
+| 知识存储 | Chroma、BM25、SQLite、父段 sidecar、原文件 | 分别存储向量、词项索引、文档元数据、父段内容、文件来源 |
+| 检索服务 | HybridSearch、RRF、可选 reranker | 查询、候选召回、融合排序、过滤及证据整理 |
+| 对外服务 | Web API、MCP Server | 授权、读写能力划分、契约与响应预算 |
+
+### 2.2 为什么需要五处存储
+
+RAG 的检索索引并不等于完整的文档数据库。每个存储解决的是不同问题：
+
+| 存储 | 存什么 | 为什么需要它 |
+| :--- | :--- | :--- |
+| Chroma | 子段、embedding 及相应元数据 | 向量语义检索 |
+| BM25 | 可检索子段的关键词索引 | 专业术语、编号等精确匹配 |
+| SQLite | 文档身份、来源路径、哈希等管理记录 | 文档管理、版本和完整性检查 |
+| 父段 sidecar | 父段内容及版本 | 命中后按需补充上下文，不干扰子段排名 |
+| 原文件 | 上传或同步的文件 | 原始来源、后续替换和管理 |
+
+采用专门的存储可以发挥各自优势，但也带来一致性问题。例如更新一份手册时，只更新 Chroma 而未更新 BM25，就会出现语义检索返回新版、关键词检索仍返回旧版的问题。这正是第 7 节的版本发布机制要解决的事情。
+
+## 3. 文档解析
+
+### 3.1 解析不是简单读取文件
+
+纯文本可以直接提取，但 PDF 是版面描述，阅读顺序、栏布局和表格语义并不必然等于底层字符出现顺序。扫描件还可能不存在可直接提取的文本层。复杂文档如果只做逐页文本拼接，容易丢失内容之间的关系。
+
+项目将文档解析抽象为统一接口，由 `build_document_parser` 按配置构造后端。
+
+| 后端 | 用途 |
+| :--- | :--- |
+| `docreader` | 默认路径，通过 gRPC 调用独立解析服务 |
+| `legacy` | 兼容既有本地 loader 及按扩展名路由的实现 |
+| `disabled` | 关闭解析后端 |
+
+默认 DocReader 路径在启动时执行 `probe()`：等待连接就绪、列举引擎，确认 builtin 引擎和约定的 11 种格式均可用。解析服务不可用时直接抛出 `EngineUnavailableError`，而不是等第一个文档上传后才发现依赖故障。
+
+探测覆盖：`pdf`、`md`、`markdown`、`txt`、`csv`、`docx`、`xlsx`、`pptx`、`epub`、`xmind`、`html`。格式可用与复杂版面解析质量是两个不同层面的能力。
+
+### 3.2 DocReader 如何接入摄取系统
+
+![DocReader 解析与流式返回](/media/archive-rag-02-parsing.svg)
+
+*图 2　解析服务通过流式协议返回元信息与内容，客户端检查完整性后才将结果交给后续摄取流程。*
+
+DocReader 迁移以 WeKnora 的固定版本为参考：保留多栏布局与阅读顺序相关算法，PDF 页面字符提取、页面类型识别与扫描渲染接入 PyMuPDF，接口则适配本项目的摄取流程。扫描页与复杂表格主要由 DocReader 处理。
+
+这里使用 gRPC 流式返回，不意味着允许部分解析成功。`DocReaderClient._collect` 要求第一帧必须是 meta，之后才能接收 text、image 等内容帧；缺少首帧 meta 或中途断流均按 `ParseFailedError` 处理。这样，后续流程不会将未完整返回的内容误认为一份已经解析完成的文档。
+
+legacy 路径则根据扩展名选择 loader，例如 `.pdf` 使用 `PdfLoader`、`.md/.markdown` 使用 `MarkdownLoader`。旧 PDF loader 按 `(y_top, x_left)` 稳定排序并合并文本和图片，多栏通过 x 坐标修正。没有扩展名时抛出 `UnsupportedFormatError`。历史迁移中旧 DOC 存在 LibreOffice/antiword 回退记录，但不能据此认为旧 XLS、PPT 已具备同样的回退能力。
+
+## 4. 分块与知识组织
+
+### 4.1 为什么不能把整篇文档直接做 embedding
+
+如果整个手册被编码成一个向量，不同章节的信息会被混合在同一个表示中。即使文档与查询整体相关，也很难定位具体处置步骤。分块（Chunking）将文档拆成较小的检索单元，提高召回的定位精度，并控制返回给模型的内容规模。
+
+但分块不能只追求越小越好。片段过小，可能失去前提条件；片段过大，又会混入大量无关内容。项目采用普通正文递归切分、表格保护、父子段组织三种相互配合的机制。
+
+### 4.2 正文递归分块
+
+默认实现采用 `RecursiveCharacterTextSplitter(length_function=len)`，配置如下：
+
+| 参数 | 值 | 含义 |
+| :--- | :--- | :--- |
+| `type` | `recursive` | 递归字符切分 |
+| `chunk_size` | 1,024 | 目标片段长度，单位为字符 |
+| `chunk_overlap` | 200 | 相邻正文片段重叠的目标字符数 |
+| `separators` | `\n\n`、`\n`、空格、空串 | 优先保留段落，再逐步细化切分 |
+
+这里的 1,024 和 200 都是 Python `len` 对应的字符数，不是 tokenizer 的 Token 数。重叠的作用是减少相邻片段切分时丢失连接语义的概率。表格保护等结构化处理可使片段长度不同于普通递归分块目标值。
+
+### 4.3 表格保护
+
+例如下面这份简化的 UPS 操作说明：
+
+| 当前现象 | 建议操作 |
+| :--- | :--- |
+| 输出电压为零 | 核对 UPS 与独立供电状态 |
+| 监控读数缺失 | 通过独立渠道补充证据 |
+| 供电恢复 | 复核数据流是否恢复 |
+
+如果把表格按普通字符长度切开，某个片段可能只有“监控读数缺失 | 通过独立渠道补充证据”，却没有列含义或相关表头。对于复杂的设备参数表，问题更加明显。
+
+`find_table_spans` 识别 GFM Markdown 表格（表头、分隔行及连续数据行）和完整 HTML `<table>…</table>`，合并相接或重叠的范围。正文分块避开这些表格范围。
+
+- 表格不超过默认 **7,500 字符**的保护上限时，整体作为原子片段。
+- 超过上限时，Markdown 表格沿完整数据行切分，并在每个片段重复表头与分隔行；HTML 表格沿 `<tr>` 切分，并重复首行。
+
+重复表头会增加少量存储和输入字符，但让单个片段的列值仍可被解释，这是比单纯减小片段长度更重要的目标。
+
+### 4.4 父子段：检索精度与语境完整性分离
+
+![父子分块与表格保护](/media/archive-rag-03-parent-child.svg)
+
+*图 3　子段进入检索索引；父段保存按结构组织的上下文。图中 UPS 文档为解释机制所用的示意，并非原始业务文档。*
+
+如果只是将片段做大来保留上下文，可能会降低检索定位精度。父子段设计将两种需求拆开：小的子段用于搜索，较大的父段用于命中后的上下文扩展。
+
+父段不是简单地固定每 N 个子段拼接，而是依据文档的结构键和累计字符长度组织。结构键改变，或者累计字符超过 8,000，便开启新的父段。
+
+| 文档或片段类型 | 父段结构键 |
+| :--- | :--- |
+| 表格 | `(table, table_index)`，按表格身份组织 |
+| 有标题的 Markdown / DOCX | `(heading, *heading_path)`，按标题层级组织 |
+| PPT | `(slide, slide_num)`，按幻灯片组织 |
+| 有标题结构的 PDF | 标题路径 |
+| 无标题结构的 PDF | `(pdf-page-group, (page-1)//2)`，每两页一组 |
+| 其他 | `(window,)`，以窗口累计长度分组 |
+
+父段 ID 包含文档、版本和序号：
+
+```text
+{document_id}:parent:{ordinal:04d}:{sha256(doc|ver|ord)[:16]}
+```
+
+父段 metadata 写入 `retrievable=false`，只保存在 sidecar，不进入 Chroma 和 BM25。子段无需依赖这个标志位进行过滤，因为只有子段被写入检索索引。查询命中子段后，调用 `get_chunk_context` 按预算补充父段或相邻片段，命中块优先保留。
+
+这样既避免父段与子段重复参与排名，又允许上层 Agent 从局部证据扩展到足够的语境。父段回读仍遵守原知识库的集合授权。
+
+## 5. 混合检索与排名融合
+
+### 5.1 为什么采用 BM25 与向量双路召回
+
+两种检索方式擅长不同任务。
+
+| 对比 | BM25（Sparse） | 向量检索（Dense） |
+| :--- | :--- | :--- |
+| 匹配依据 | 查询词项、词频、逆文档频率、长度归一化 | 查询和文本的 embedding 相似程度 |
+| 优势 | 故障码、产品型号、专业术语的准确匹配 | 同义描述、自然语言问题与概念匹配 |
+| 典型局限 | 用词不同可能漏召回 | 语义近似却可能忽略关键编号或细节 |
+| 项目实现 | BM25 索引 | Chroma 向量索引 |
+
+例如，“UPS 输出继电器打开”和“配电设备无法给接收机供电”可能描述相关问题。向量检索擅长识别这种语义联系；如果查询中包含 `OUTPUT_RELAY_OPEN`，BM25 则有机会精确定位包含该故障码的原文。
+
+混合检索不是简单认为两路越多越好，而是利用两路的互补性，在候选规模和计算成本可控的情况下改善证据覆盖。
+
+### 5.2 两路候选如何产生
+
+实际候选数由请求的 `top_k` 与检索倍率共同决定，而不是由三个 dashboard 展示参数分别控制。
 
 ```python
+# 简化后的项目调用路径
+fetch_k = max(1, top_k * retrieval_multiplier)
+dense = dense_retriever.retrieve(query, fetch_k, filters, dense_min_similarity)
+sparse = sparse_retriever.retrieve(query, fetch_k)
+```
+
+默认倍率 `retrieval_multiplier=2`。如果 MCP 请求 `top_k=10`，两路各自最多尝试召回 20 条，再融合并截取最终 `top_k`。部分内部调用默认 `top_k=5`，对应每路 10 条候选。普通调用路径先 Dense 后 Sparse，两路串行，各自记录耗时；稀疏路使用规则处理后的关键词。
+
+| 请求 `top_k` | 每路候选上限（倍率 2） | 融合后目标条数 |
+| :--- | ---: | ---: |
+| 5 | 10 | 5 |
+| 10 | 20 | 10 |
+| 50 | 100 | 50 |
+
+表中的候选上限是按倍率计算的请求数量，不保证索引中存在足够匹配项。`top_k_dense=20`、`top_k_sparse=20` 和 `top_k_final=10` 在现行配置中仅用于 dashboard 展示，不是该检索调用链的生效参数。
+
+### 5.3 RRF 如何融合不同检索结果
+
+BM25 分数与向量相似度具有不同量纲，直接相加需要先确定如何归一化。项目使用 RRF（Reciprocal Rank Fusion，倒数排名融合），只依赖候选在各路中的排名：
+
+$$
+\operatorname{score}(d)=\sum_{r\in\{\mathrm{dense},\mathrm{sparse}\}}\frac{1}{k+\operatorname{rank}_r(d)},\qquad k=60
+$$
+
+排名从 1 开始。如果一个片段在某一路没有出现，该路对它的贡献为 0。两路都命中同一片段时，两个贡献相加。
+
+![RRF 排名融合的数值计算](/media/archive-rag-04-rrf.svg)
+
+*图 4　四个虚构片段的 RRF 数值计算，展示两路排名如何融合。不是业务评测结果。*
+
+以图中的两路排名为例：
+
+| 片段 | Dense 排名 | BM25 排名 | RRF 计算 | 融合分数 |
+| :--- | ---: | ---: | :--- | ---: |
+| B | 2 | 1 | 1/62 + 1/61 | 0.03252 |
+| A | 1 | 3 | 1/61 + 1/63 | 0.03227 |
+| D | 未命中 | 2 | 1/62 | 0.01613 |
+| C | 3 | 未命中 | 1/63 | 0.01587 |
+
+最终排序为 **B → A → D → C**。B 并非在两路都排名第一，却因为两路均排名靠前而获得最高分。这正体现了 RRF 的作用：不用比较两个不同检索模型的原始分数，就能融合它们对证据的排名判断。
+
+实现中的几个细节保证排序可重复：`k<1` 直接报错；同分时用 `chunk_id` 稳定排序；同一片段取首次出现的内容并保留 `dense_score`、`dense_distance`、`sparse_score`。两路都非空才做 RRF，只有一路有结果时直接透传该路结果，两路都空时返回空列表。
+
+RRF 的代价也很明确：它看重排名而非原始分数之间的距离，因此不能识别某一路第一名是否远远优于第二名。融合分数本身不是置信概率。
+
+### 5.4 相似度阈值、元数据过滤与降级
+
+检索系统不能假定每次查询都有正确答案。项目可以为 collection 设置 `dense_min_similarity`，默认未设置。开启时，它不是融合后的一次普通过滤，而是稠密路的准入约束。
+
+```python
+# 简化逻辑
 if dense_min_similarity is not None:
     dense = [d for d in dense if d.score >= threshold]
     if not dense:
-        return []                       # dense 为空直接结束
+        return []
     allowed = {d.chunk_id for d in dense}
     sparse = [s for s in sparse if s.chunk_id in allowed]
 ```
 
-也就是说，开启阈值后，稀疏路无法“绕过”稠密路的判断。这符合“语义不相关就不要”的产品意图，但对专有名词、编号类查询不友好——BM25 明明能精确命中，却因为 dense 分低被整体拦掉。阈值按 collection 存在数据库里，默认未设置（None）。
+因此，开启该阈值后，BM25 即使精确命中了故障码，也不能绕过 Dense 的相关性判断。这有利于控制语义不相关内容，但也可能牺牲纯关键词查询的覆盖。默认不启用该阈值时，不存在这一额外约束。
 
-元数据过滤是融合后的后置过滤：只有调用方传了 `filters`，才对 `metadata[k] == v` 做精确匹配。稀疏路本身不支持过滤，所以这一步是必要的补充；但它是“先召回后过滤”，候选被过滤光时不会自动扩大召回。
+对于调用方指定的元数据过滤条件，Dense 支持传入 `filters`，Sparse 本身不接受该过滤；融合后系统再次按 `metadata[k] == v` 进行精确匹配。由于候选已经生成，被过滤掉的候选不会自动触发扩大召回。这与在召回前完成全部过滤并不等价。
 
-两路各自 catch 全部异常并返回空列表，同时记录 `dense_failed` / `sparse_failed`。上层由 trace 事件集合推导 `degraded` 与原因。**降级不等于正常**：返回结果可能明显变少，调用方需要看 `degraded` 标记，而不是只看条数。
+当某一路检索异常时，该路返回空列表并记录 `dense_failed` 或 `sparse_failed` 事件；上层根据 trace 推导 `degraded` 及原因。单路返回仍可能有价值，但调用方必须知道结果是降级产物。若启用了上述 Dense 准入阈值，Dense 为空时会直接返回空，不再由 Sparse 单独兜底。
 
-### 重排：默认关闭
+### 5.5 可选重排与最终排序
 
-配置里 `rerank.backend=none`，此时根本不构造重排阶段。调用方若在请求里写 `rerank=true`，会得到 `RERANK_DEGRADED` 警告，而不是静默成功。
+召回的目标是找到尽可能相关的候选；重排（Rerank）则是在有限候选上进一步判断与查询的相关性。Cross-Encoder 可以联合编码查询与候选，通常比各自编码的召回阶段更细致，但计算开销也更大；项目也支持配置 LLM 重排后端。
 
-启用时（Cross-Encoder 或 LLM），`top_m` 默认 30：只对头部 30 条重排，尾部按原序追加。重排器异常时返回原列表并标 `fallback=true`。这条设计避免了“重排挂了就返回空”的可用性问题，但也意味着降级结果与正常结果混在一起时，必须有标记才能区分。
+当前默认 `rerank.backend=none`，不构造重排阶段。如果调用方要求重排而系统未配置重排器，返回 `RERANK_DEGRADED` 警告。启用时，默认 `top_m=30`，只对头部候选重排，剩余候选保持原顺序追加；发生重排异常则保留原列表并标记 `fallback=true`。
 
-应用层最后还有一次 `rank_evidence`：按 `(collection_id, document_id, chunk_id)` 去重，`final_score` 取最后一个已执行阶段的分数（rerank > fusion > dense > sparse），按 `-score` 加身份元组排序，再做阈值过滤与 `limit`。
+应用层还有最后的 `rank_evidence`：按 `(collection_id, document_id, chunk_id)` 去重，`final_score` 使用最后一个实际执行阶段的分数（rerank > fusion > dense > sparse），排序后再进行相应阈值与 `limit` 处理。这一 final score 与之前的 Dense similarity 准入阈值不是同一个概念。
 
-## 从候选到证据：MCP 读端的约束
+## 6. 证据服务与访问治理
 
-### 工具清单与一处文档偏差
+### 6.1 为什么通过 MCP 提供检索能力
 
-契约文档 `docs/contracts/mcp-readonly-v1.md` 写的是“9 只工具”：`list_collections`、`query_knowledge_hub`、`get_document`、`get_document_summary`（兼容别名）、`get_document_chunks`、`list_documents`、`get_chunk`、`search_chunks`、`get_chunk_context`。
+RAG 服务并不要求所有调用方都采用某个特定的 Agent 框架。通过 MCP Server 暴露只读知识工具，Agent 能在调查过程中自主决定何时搜索、是否查看原片段、是否补充前后文，而不必直接读取底层数据库。
 
-实际注册表是 10 个注册函数，其中 `data_sources` 一个函数注册 3 个工具（`list_data_sources`、`get_sync_status`、`list_sync_failures`），合计 12 个；发布报告里也写“MCP inventory（12 tools）”。**文档没有同步**。
+典型使用流程是：先确定知识库，再搜索相关片段；若证据不够完整，回读目标片段所在父段或邻块；最后将返回的内容和来源作为研判依据。
 
-9 与 12 是 A 机后续版本文档与实际注册之间的差异。B 机 `1cb5122` 处在 Task 02 的冻结契约，`readonly_v1_inventory.json` 与默认注册代码均列出 5 个工具，无数据源三项。客户端应以同一版本的 `tools/list` 和能力声明为准。
+| 能力 | 主要工具 |
+| :--- | :--- |
+| 选择知识库 | `list_collections` |
+| 按问题检索知识 | `query_knowledge_hub`、`search_chunks` |
+| 查询文档及片段 | `list_documents`、`get_document`、`get_document_chunks`、`get_chunk` |
+| 文档摘要兼容接口 | `get_document_summary` |
+| 扩展证据上下文 | `get_chunk_context` |
+| 查询数据源与同步状态（后续归档版本） | `list_data_sources`、`get_sync_status`、`list_sync_failures` |
 
-### 鉴权与集合授权
+工具数量因归档版本而异。客户端应通过当前 MCP Server 的 `tools/list` 获取实际能力，不应把旧版文档中的数量视为所有部署版本的固定清单。
 
-- stdio 传输使用 `TrustedLocalPrincipal`（本机全库权限）。
-- streamable-http 必须带 `Authorization: Bearer skdy_mcp_<key_id>.<secret>`，中间件在每个 POST/GET/DELETE 上校验，失败统一 401；`/health` 匿名。
-- 集合授权在构造 embedding、向量库、BM25、reranker **之前**执行。显式 `collection` 必须在白名单内；单库授权可省略；多库授权省略时报 `'collection' is required when this credential can access multiple knowledge bases`。
-- `search_chunks` 的 `collection` 与 `collection_ids` 互斥，多库逐个校验，任一越权整单拒绝。
+### 6.2 鉴权与集合授权
 
-先授权再构造检索器，是为了避免“越权请求也消耗一次 embedding 调用”。这也是一个成本与安全的双赢设计。
+企业知识库可能按业务或数据范围隔离，不能因为检索入口支持多个 collection 就允许任意搜索。
 
-### 预算：一份配置管住所有出口
+- `stdio` 传输使用 `TrustedLocalPrincipal`，代表受信任的本机全库权限。
+- `streamable-http` 必须携带 `Authorization: Bearer skdy_mcp_<key_id>.<secret>`；中间件校验每次 POST/GET/DELETE 请求，失败返回 401；`/health` 可匿名访问。
+- API Key 能访问的知识库集合由白名单约束。单库权限可省略 collection，多库权限必须显式指定；多库搜索逐个校验，任一集合越权则拒绝整单。
 
-预算来自 `ResponseBudget`，不是各工具自己拍脑袋：
+集合授权发生在创建 embedding、向量库、BM25 或 reranker 实例之前，避免越权请求触发昂贵的检索计算。集合权限和业务元数据过滤各自解决不同问题：前者决定能否访问某个知识库，后者仅筛选已授权集合中的内容。
 
-| 项 | 默认/上限 |
-| --- | --- |
-| 单次 query 字符 | 2,000 |
+### 6.3 为什么响应必须有预算
+
+![MCP 证据链路与预算](/media/archive-rag-06-mcp-evidence.svg)
+
+*图 5　从查询授权到证据返回，每个阶段都存在约束，避免一次工具调用无控制地扩大上下文。*
+
+如果一次 MCP 调用返回几十篇完整手册，不仅浪费模型上下文，也容易掩盖最相关证据。项目使用统一 `ResponseBudget` 管理响应和检索工作量，而不是每个工具单独设定随意的限制。
+
+| 预算项 | 默认或上限 |
+| :--- | :--- |
+| 单次 query 长度 | 2,000 字符 |
 | `top_k` | 默认 10，上限 50 |
 | `page_size` | 默认 20，上限 50 |
 | 证据条数 | 50 |
-| 单条内容字符 | 8,000 |
-| 预览字符 | 200 |
-| 结构化响应总字符 | 200,000 |
-| 检索工作量 `(1+alternate)×collections×top_k` | ≤ 1,000 |
+| 单条 content | 8,000 字符 |
+| preview | 200 字符 |
+| 结构化响应总量 | 200,000 字符 |
+| 工作量 | `(1+alternate)×collections×top_k ≤ 1,000` |
 | 每 Key 并发 / RPM | 4 / 600 |
 
-超预算不是报错，而是**显式截断**：先按 50 行截，再逐条截 content/preview，最后按结构化 JSON 字符预算均衡收缩，尾行丢弃是最后手段。返回里会标出截断状态，客户端不能把“被截断”当成“只有这么多”。
+响应内容超出容量预算时，先限制证据条数，再裁剪 content/preview，最后按序列化后的结构化 JSON 字符预算均衡收缩，必要时丢弃尾部记录，并返回明确的截断标记。工作量、参数合法性、权限等请求约束不应与响应内容的截断混为一谈。
 
-`get_chunk_context` 另有自己的预算：`before/after` 取 0–10（默认 1），`max_chars` 取 1–100,000（默认 12,000）。
+`get_chunk_context` 有独立的上下文回读预算：`before/after` 取 0–10，默认 1；`max_chars` 取 1–100,000，默认 12,000。这样，Agent 可以先查看精简证据，发现缺少语境时再按需扩展，而不是每次查询都返回整段父文档。
 
-### 健康状态要分层看
+健康检查也需要分层：端口可达、MCP 工具可发现、检索端到端可用不是同一件事。Embedding 服务不可用时管理面仍可能可用，查询则根据依赖状态失败或降级。
 
-“端口可达”“只读工具可发现”“端到端搜索可用”是三件事。Embedding 不可用时管理面仍能运行，搜索按依赖退化为不可用或降级；探活成功不代表检索链路正常。这一点在值班排障时经常被混淆。
+## 7. 文档更新与版本管理
 
-## 文档更新：准备与发布分开
+### 7.1 为什么不能直接覆盖原有索引
 
-同一来源更新保留 canonical source path 与文档身份。HTTP 更新不覆写任意 CLI 导入位置；请求受理后先取原文档视图与任务标识。
+假设知识库中存在旧版运维手册，用户上传了同一来源的新版。如果先删掉旧索引、再解析和向量化新版，一旦解析失败，知识库就会同时失去旧版和新版。反过来，如果逐步插入新版、一直不清理旧版，检索可能同时返回两份互相冲突的处置规程。
 
-**准备阶段**（不写在线索引）：解析 → 分块 → 变换 → 向量化 → 父段写 staging。空片段或未完成向量化的新版不得发布；准备失败就 `delete_staging`。
+因此，文档替换采用**先准备、后发布**。同一来源更新保留 canonical source path 和文档身份；准备阶段不修改在线索引，发布阶段再协调多处存储的切换。
 
-**发布阶段**在 A 机归档中使用 collection 级进程内 `RLock`，保护同一集合的写入。B 机 `bm25_write_lock` 明确用于串行化写者的 load → mutate → atomic save → cache invalidate，查询入口按集合选取检索器，没有看到查询共用该写锁。A 机后续替换实现未在 B 机找到，不能据此宣称写入期间阻塞全部读：
+![多存储版本发布与补偿](/media/archive-rag-05-publication.svg)
 
-1. 校验旧记录存在且 `file_hash` 等于预期哈希，否则视为“已变更或已删除”。
-2. 检查新哈希没有被别的 path 占用，新片段 ID 不与别的文档冲突。
-3. 取旧向量全量镜像（`include_embeddings=True`），算 `old_ids` 与 `new_ids` 差异。
-4. 载入 BM25、深拷贝、移除旧文档、加入新记录。
-5. 备份旧向量与父段 active 版本，`shutil.copy2` 备份原文件为 `.previous`。
-6. `upsert` 新向量并核对数量 → 删除旧向量 → 保存 BM25 → 激活父段新版本 → `os.replace` 替换原文件。
-7. 最后在单事务里更新 SQLite 完整性记录：`BEGIN IMMEDIATE`，再校验一次旧哈希与新哈希归属，删旧行插新行（保留 `created_at`）。
-8. `finally` 里递增 generation，使稀疏检索的热缓存失效；删除备份。
+*图 6　新版先构建到 staging；准备成功后按确定顺序发布；中途异常以旧快照进行补偿。*
 
-任一步抛错，按固定顺序补偿：删新向量 → 回写旧向量 → 恢复 BM25 → 还原文件 → 恢复父段版本。补偿本身失败会抛 `RuntimeError("…restoration needs attention")`，让故障可见，而不是假装成功。
+### 7.2 准备阶段：旧版继续可查
 
-这套机制的边界很明确：它依赖**单进程部署**。这些异常补偿路径不构成跨存储 ACID。要覆盖强杀或重启期间的半发布，还需要发布日志或启动对账，归档没有证实这些能力已经交付。进程被强杀、两个进程同时写同一 collection、或存储持续损坏，内存里的补偿逻辑都救不了。跨文档冲突靠哈希与 path 校验，不靠数据库唯一约束。
+新版首先经过解析、分块、变换、向量化，父段写入 staging。只有准备阶段完整成功，且片段不为空，才能进入发布。准备失败时清理 staging（`delete_staging`），无需破坏原有在线索引。
 
-针对性测试覆盖了准备期旧版可查、删除后不可复活、跨文档不覆盖、BM25 热缓存失效、真实 Chroma 快照恢复、各发布步骤注入异常，以及前端失败重试。
+这将耗时且容易失败的工作移到正式写入之前，避免长时间让在线索引处于更新状态。
 
-### Connector 同步与替换如何配合
+### 7.3 发布阶段：控制写入顺序与冲突
 
-A 机归档把增量同步分为两条受控进度：Worker 在遍历和抓取时核对租约，写入交给摄取路径，新增、更新、删除和人工冲突分别记账。批次完成后以已知 checkpoint revision 更新游标。异常记为失败，已产生的部分写入不能据此算成整批成功，也不能据此推断已整批回滚。旧版在准备期间仍可查询。
+发布使用 collection 级进程内 `RLock` 串行化同一集合的写者。这个锁是写者协调机制，不代表所有查询都会共用同一把锁或被全程阻塞。
 
-B 机保留 Task 08 计划，明确提出持久租约、心跳、重启回收过期租约及 Connector 的 list/fetch/revision/checkpoint 契约。当前提交未包含 A 机归档指向的 Connector 实现。租约粒度、TTL、续租及接管条件，部分写入重演或回退语义，以及失败台账字段待回 A 机按实际代码核实。
+发布前会执行身份和冲突检查：旧文档是否仍存在，`file_hash` 是否仍为预期值，新哈希是否已被其他 path 使用，新片段 ID 是否与其他文档冲突。如果准备期间旧文件已经被其他操作修改或删除，则不能继续无条件发布新版。
 
-运维手册要求备份 SQLite 与原始文件、演练重启与暂停。A 机历史 Gate 只能证明记录中的验证范围。外部数据源已生产自动运行仍无记录。
+随后取得旧向量镜像（包括 embedding）、BM25 副本、父段 active 版本和原文件备份（`.previous`）。发布顺序如下：
 
-## 两种回归：排名快照与运行契约
+| 顺序 | 存储 | 写入操作 |
+| ---: | :--- | :--- |
+| 1 | Chroma | upsert 新向量并核对数量，删除不再使用的旧向量 |
+| 2 | BM25 | 保存移除旧记录、加入新记录后的索引 |
+| 3 | 父段 sidecar | 激活新版父段 |
+| 4 | 原文件 | 使用 `os.replace` 替换文件 |
+| 5 | SQLite | `BEGIN IMMEDIATE` 事务内再次校验哈希归属，删旧插新并保留 `created_at` |
 
-### 固定检索快照
+SQLite 的事务只覆盖其自身记录，不会自动把 Chroma、BM25、文件系统纳入同一个数据库事务。将完整性记录放在后面更新，可以让成功发布的管理记录与新版内容对应。
 
-`deterministic-hash-v1` 用 8 个合成用例覆盖术语、中文语义、页列、表格、扫描标识、来源和无答案，冻结排名与聚合分数，不记录延迟。独立重建 4 次后，Dense 第一相关位最多从 3 漂到 4，MRR 变化 −0.012，因此基线允许 1 位与 0.02 的指标差。
+发布过程的 `finally` 中递增 generation，使 Sparse 检索的热缓存失效。这样，不会因旧 BM25 索引对象仍在内存中而继续返回已替换内容。备份在发布流程结束时清理。
 
-容差分两级：CI 档 `metric_tolerance=0`、`rank_slack=0`、结果集严格相等；release 档放宽到 0.05 / 2。基线级另有 Dense 1 位 / 0.02、Sparse 与 Hybrid 严格、no-answer 允许 1 条误召回。
+### 7.4 异常补偿与一致性边界
 
-已知问题被如实记录：Dense 与 Hybrid 在该例有无答案误召回，Sparse 为空；默认无重排模型，所以 “Hybrid + Rerank” 快照实际是 `skipped/degraded`。这套确定性假向量基线验证排名与降级契约，无法作为业务检索精度。若后续做真实验收，应固定同一查询集、真实模型版本、门槛和排序口径，另录 P95。
+假设 Chroma 已更新、BM25 保存时失败，仅回滚 SQLite 不会恢复向量索引。项目使用发布前保存的镜像进行补偿：
 
-### 运行契约
+```text
+删除新向量
+  → 回写旧向量
+  → 恢复 BM25
+  → 还原原文件
+  → 恢复父段 active 版本
+```
 
-历史 Task 03–08 报告记录：单测与契约 1,787 通过、1 跳过；集成 324 通过、15 跳过；E2E 49 通过；Web 108 项测试通过；OpenAPI 74 条路径。跳过的 live 环境、真实模型、真实 Connector 与备份恢复仍需补查，这份报告不能代替当前 HEAD 的全量复跑。
+如果补偿自身失败，抛出带有 `restoration needs attention` 的运行时错误，使故障显式暴露，而不是将其视为正常发布。
 
-## 这套系统还没证明什么
+这套机制针对当前单进程部署中的可捕获异常，属于**多存储顺序写入与补偿式恢复**，不是跨存储 ACID 事务。进程强杀、重启期间的半发布，或多进程同时写入同一集合，无法仅依靠进程内锁和内存补偿可靠解决。现有归档未确认发布日志、启动对账或分布式锁已经实现。
 
-| 待证事项 | 现状 |
-| --- | --- |
-| 真实知识库上的检索质量 | 只有 8 个合成用例与形态对比，没有脱敏真实语料与标注 |
-| 重排带来的收益 | 默认关闭，基线里是 degraded，没有同条件 A/B |
-| 配置项的运维效果 | `top_k_dense/sparse/final` 未接入检索，改配置不会改变召回 |
-| 外部数据源自动同步 | 能力有代码与 Gate，生产运行无记录 |
-| 多进程/多实例部署 | 发布锁是进程内 RLock，没有分布式协调 |
-| RAG 实际使用的 Embedding | 本地有 0.6B 向量服务记录，生产指向未核对 |
+### 7.5 Connector 增量同步
 
-## 资料定位
+除上传和替换外，后续归档版本还包含外部数据源 Connector 同步能力。它通过 list/fetch/revision/checkpoint 契约获取变化，Worker 在遍历和抓取时检查租约，文档写入复用摄取流程，并分别记录新增、更新、删除及人工冲突。
 
-- 历史基线：`SKDY-RAG-SERVER @ 4056dd3`。B 机交叉核对：`Mimir @ 1cb5122` 的 `config/settings.yaml`、`TEAM_RESPONSIBILITIES.md`、`src/application/services/query_service.py`、`tests/fixtures/mcp_contract/readonly_v1_inventory.json` 和 Task 08 计划。
-- 解析：`src/document_parser/factory.py`、`grpc_transport.py`、`client.py`、`loader_factory.py`；`services/docreader/docreader/parser/`；`docs/implementation-status/document-parser-migration.md`、`docs/baselines/document-parsing/`。
-- 分块：`src/ingestion/chunking/parent_child.py`、`table_protection.py`、`document_chunker.py`、`recursive_splitter.py`。
-- 检索：`src/core/query_engine/hybrid_search.py`、`fusion.py`、`reranker.py`、`src/application/services/search_service.py`、`contracts/search.py`。
-- 对外：`docs/contracts/mcp-readonly-v1.md`、`src/mcp_server/server.py`、`auth/middleware.py`、`auth/authorization.py`、`contracts/budget.py`、ADR 0001。
-- 发布与同步：`src/ingestion/replacement.py`、`pipeline.py`、`storage/bm25_locks.py`、`file_integrity.py`、`parent_chunk_store.py`；`src/connectors/service.py`、`ingestion_writer.py`；`docs/implementation-status/document-file-update.md`、`docs/release-readiness-task-03-08.md`。
-- 回归：`tests/fixtures/retrieval_golden/`、`scripts/eval_gate.py`。通用检索原理见[混合检索与 RRF](#/doc/rag-hybrid-rrf)，评测归因见[检索与生成分层归因](#/doc/rag-evaluation-diagnostics)。
+批次完成后按已知 checkpoint revision 更新游标。中途异常需要记录失败；已产生的部分写入不代表整批成功，也不能自动推定整批已回滚。旧版文档在新版准备阶段仍可查询。
+
+Connector 的作用是把变化中的外部资料纳入统一知识管理，而不是绕开文档版本与完整性机制。现有材料支持后续归档中的实现与工程 Gate，不将其描述为已完成生产自动同步。
+
+## 8. 一次完整的知识检索
+
+下面沿用第 4 节的 UPS 手册示意，把前面的机制串起来。本例用于解释项目实际的组件及执行逻辑，不代表某次已留存的真实业务调用记录。
+
+### 8.1 从文件到知识索引
+
+管理员上传一份包含多栏文字和跨页操作表的设备手册。解析器识别文档格式，将内容转换为可进入摄取流程的结构化文本和来源；正文按 1,024 字符的目标长度递归切分，长表按行切分并重复表头；子段被写入 Chroma 与 BM25，父段根据标题或表格等结构键组织，并保存在 sidecar 中。SQLite 和原文件分别用于文档管理及来源维护。
+
+此时，知识已经具有三个层面的表示：原始文档、适合检索的局部片段、用于解释片段的上下文。
+
+### 8.2 从 Agent 问题到证据
+
+故障诊断 Agent 在调查中发现 UPS 输出异常，提出查询“输出电压为零时，应如何处理接收机供电”。它选择已授权的知识库，调用 MCP 检索工具，请求返回最多 10 条证据。
+
+| 顺序 | 系统行为 | 作用 |
+| ---: | :--- | :--- |
+| 1 | 校验 API Key、集合授权、请求参数 | 确定合法查询范围 |
+| 2 | 对问题执行向量检索 | 查找语义相关的处置条目 |
+| 3 | 对关键词执行 BM25 检索 | 查找 UPS、供电、故障码等精确匹配 |
+| 4 | RRF 融合、过滤、最终排序 | 得到统一候选证据 |
+| 5 | 按预算返回片段与来源 | 上层获取可解释的知识 |
+| 6 | Agent 发现前提不足时调用 `get_chunk_context` | 补充同表或相关上下文 |
+
+若某个命中片段建议“核对 UPS 与独立供电状态”，Agent 可以结合实时监控查询，判断当前设备的独立配电支路、网络和供电状态，再输出带证据的建议。RAG 负责返回手册知识，不代替 Agent 查询实时设备状态，也不直接操作设备。
+
+下面是一个**说明性证据对象**，用于帮助理解数据关系，不是项目 API 的逐字段 Schema：
+
+```json
+{
+  "collection_id": "ops-manuals",
+  "document_id": "manual-example",
+  "chunk_id": "chunk-example-02",
+  "content": "输出电压为零：核对 UPS 与独立供电状态。",
+  "source": "设备操作手册（示意）",
+  "ranking": {"dense_rank": 2, "sparse_rank": 1, "rrf_score": 0.03252}
+}
+```
+
+如果没有查到相关资料，或者返回内容被截断、某一路检索降级，调用方应根据相应标记继续调查，而不是把不完整的证据当成充分依据。以上闭环说明 RAG 不只是搜索接口，更是 Agent 的知识证据服务。
+
+## 9. 评测与工程验证
+
+项目的验证覆盖三个层次：**文档进入系统时是否保留结构、检索和输出逻辑是否稳定、知识更新与服务契约是否可靠。** 这三个层次的测试不能相互替代。
+
+### 9.1 文档解析形态对照
+
+2026 年 9 月 9–10 日的迁移对照使用 7 个合成 PDF/Markdown 小样本，覆盖单双栏、带框或无框表、跨页表和扫描件等类型。迁移前后均采用普通递归分块，每个样本少于 1,024 字符、只有一个块。
+
+| 观测项 | 对照记录 |
+| :--- | :--- |
+| 样本数 | 7 |
+| 扫描页 | 字符数增加 21 |
+| 跨页表 | 字符数不变、行数减少 36 |
+| 工程验证 | 容器入口、启动探活、真实镜像内 PDF gRPC 冒烟、指标生成、格式白名单 |
+
+这些数字反映了解析形态的变化，例如扫描页获得额外字符、表格输出行结构发生调整。它们不是识别准确率，也不能单独证明表格语义完全正确。结构是否保留需要回到页码、单元格、阅读顺序查看，而不是只看文本长度。
+
+### 9.2 固定检索快照
+
+为避免每次修改检索算法或接口都产生不可预测的排名变化，项目使用 `deterministic-hash-v1` 建立固定检索回归：8 个合成用例覆盖术语、中文语义、页列、表格、扫描标识、来源与无答案等情形，冻结排名及聚合分数。
+
+指标 MRR（Mean Reciprocal Rank，平均倒数排名）衡量每个查询第一个相关结果出现的位置。如果第一个相关片段排名 1、2、4，其对应的倒数排名分别为 1、0.5、0.25；在所有查询上取平均得到 MRR。
+
+独立重建索引 4 次后，Dense 的第一相关位最多由 3 漂移到 4，MRR 变化 −0.012，因此归档为 Dense 基线保留 1 位和 0.02 的容差。CI 档则使用严格匹配，release 档的通用容差为 0.05 / 2。
+
+| 验证项 | 已有记录 |
+| :--- | :--- |
+| CI 档 | `metric_tolerance=0`、`rank_slack=0`，结果集严格一致 |
+| release 档 | `metric_tolerance=0.05`、`rank_slack=2` |
+| 基线级 Dense 容差 | 0.02 / 1 |
+| 基线级 Sparse / Hybrid | 严格匹配 |
+| no-answer | 允许 1 条误召回；记录中 Dense 和 Hybrid 误召回，Sparse 返回空 |
+| Hybrid + Rerank | 默认无重排模型，记录为 `skipped/degraded` |
+
+该快照采用确定性假向量，主要验证检索行为、排序与降级契约是否符合预期。它不是使用真实 embedding 模型和真实业务问题得到的 Recall@K、MRR 或 RAG 问答准确率。简历中关于领域检索的技术描述以 BM25、向量检索、RRF 和来源追溯为准，不额外引入未实际测量的检索质量提升数字。
+
+### 9.3 运行契约与异常验证
+
+历史 Task 03–08 发布报告记录了以下工程测试结果：
+
+| 测试层次 | 通过数量 | 跳过数量 |
+| :--- | ---: | ---: |
+| 单元测试与契约 | 1,787 | 1 |
+| 集成测试 | 324 | 15 |
+| E2E | 49 | — |
+| Web 测试 | 108 | — |
+
+同批报告记录 OpenAPI 74 条路径。这里的测试数量表示历史报告的工程验证范围，不是业务检索质量，也不等于当前代码提交已经重新执行相同的全量测试。
+
+文档替换的针对性测试重点验证了准备期间旧版可查询、删除后的文档不被旧任务复活、跨文档冲突不覆盖、BM25 热缓存失效、真实 Chroma 快照恢复、多个发布步骤的故障注入和前端失败重试。
+
+这组测试对应第 7 节的实际可靠性目标：不仅检查正常上传和检索能否成功，还检查替换失败时是否能恢复旧版、是否会出现错误覆盖与失效缓存。
+
+### 9.4 项目价值总结
+
+项目将 RAG 从单纯的向量检索扩展为企业内部可维护的知识服务：
+
+- 通过解析与结构感知分块提高知识片段的可解释性，通过父子段兼顾检索定位与语境。
+- 通过 BM25、向量检索和 RRF 组织两路互补证据，并在返回时保留内容与来源。
+- 通过集合授权、响应预算和只读 MCP 工具，使 Agent 能受控使用知识。
+- 通过 staging、版本冲突校验、多存储顺序发布、异常补偿与缓存失效，管理持续变化的文档。
+
+项目与 Harness 的结合点是**主动检索及证据支撑**。Harness 中的 Agent 根据调查进度查询知识库，用知识证据辅助多源故障研判；RAG 服务自身仍保持独立的职责和接口。
+
+---
+
+## 附录：项目事实速查
+
+### A. 关键配置
+
+| 模块 | 参数 | 当前归档口径 |
+| :--- | :--- | :--- |
+| 解析 | backend | `docreader`，兼容 `legacy` / `disabled` |
+| 解析 | probe | channel ready、builtin 引擎、11 种格式 |
+| 正文分块 | `chunk_size` / `chunk_overlap` | 1,024 / 200 字符（非 Token） |
+| 表格保护 | 最大保护长度 | 7,500 字符；超限按行切分、重复表头 |
+| 父段分组 | 累计长度阈值 | 8,000 字符；另受结构键约束 |
+| 检索 | `retrieval_multiplier` | 2 |
+| 检索 | MCP `top_k` | 默认 10，上限 50；部分内部调用默认 5 |
+| RRF | `k` | 60 |
+| Dense 阈值 | `dense_min_similarity` | collection 级，默认 None；启用后约束 Sparse 准入 |
+| 重排 | `rerank.backend` | `none`（默认关闭） |
+| 重排 | `top_m` | 30 |
+| 上下文回读 | `before` / `after` | 默认 1，范围 0–10 |
+| 上下文回读 | `max_chars` | 默认 12,000，范围 1–100,000 |
+| 响应预算 | 每条 / 总量 | 8,000 / 200,000 字符 |
+| 权限与限流 | Key 并发 / RPM | 4 / 600 |
+| 版本发布 | collection 写锁 | 单进程 `RLock`；写者串行化 |
+
+### B. 关键对象与机制
+
+| 名称 | 在项目中的含义 |
+| :--- | :--- |
+| Collection | 知识库的组织和授权单位 |
+| Document | 文档身份及来源管理对象 |
+| Chunk | 参与检索的子片段 |
+| Parent chunk | 只用于补充上下文的父段，`retrievable=false` |
+| Dense | 使用 embedding 的语义召回 |
+| Sparse | 使用 BM25 的词项召回 |
+| RRF | 根据两路候选排名进行融合，不依赖原始分数量纲 |
+| Staging | 新版发布前的准备区域 |
+| `file_hash` | 检查同一来源更新及跨文档冲突的依据之一 |
+| Generation | 索引变更后使稀疏检索热缓存失效的版本标记 |
+| `degraded` / `fallback` | 显式表示检索或重排降级，调用方不应当作正常完整结果 |
+| ResponseBudget | 统一约束检索工作量与返回规模的配置对象 |
+
+### C. 版本口径与实现边界
+
+本篇依据服务器现行版项目档案，主要使用 A 机 `SKDY-RAG-SERVER @ 4056dd3` 后续归档的实现描述，同时保留 B 机 `Mimir @ 1cb5122` 已记录的版本差异。两者不是同一个代码提交。
+
+| 项目 | 应采用的口径 |
+| :--- | :--- |
+| MCP 工具数 | A 机后续实现清单 12 个（文档写 9 个）；B 机 Task 02 冻结清单 5 个。运行时以 `tools/list` 为准。 |
+| 父子段、替换及 Connector | A 机后续归档提供相关实现信息；B 机提交不包含这些后续实现，Connector 仍有计划条目。 |
+| Dashboard 的 20/20/10 | 展示配置；实际候选规模由请求 `top_k × retrieval_multiplier` 决定。 |
+| Re-rank | 可配置能力，默认关闭，不能当作默认启用的检索阶段。 |
+| Embedding 模型 | 本地 vLLM 另有 Qwen3-Embedding-0.6B 服务部署记录；原档案未确认 RAG 生产配置具体指向，不将二者直接等同。 |
+| 真实检索精度 | 现有确定性快照与解析形态对照不代表真实业务检索准确率。 |
+| 发布一致性 | 单进程写者锁和可捕获异常补偿；没有确认全量读隔离、跨存储 ACID、强杀恢复或分布式写协调。 |
+| 数据源运行 | Connector 后续实现与 Gate 有归档，未确认外部数据源已生产自动运行。 |
+
+### D. 源码及资料定位
+
+以下保留现行档案中的仓库相对路径，供查阅实际实现。它们是项目内部源码定位，并非本文附带的代码文件。
+
+| 主题 | 文件或目录 |
+| :--- | :--- |
+| Parser 工厂与传输 | `src/document_parser/factory.py`、`grpc_transport.py`、`client.py`、`loader_factory.py` |
+| DocReader | `services/docreader/docreader/parser/` |
+| 解析迁移与基线 | `docs/implementation-status/document-parser-migration.md`、`docs/baselines/document-parsing/` |
+| 分块 | `src/ingestion/chunking/parent_child.py`、`table_protection.py`、`document_chunker.py`、`recursive_splitter.py` |
+| 混合检索与重排 | `src/core/query_engine/hybrid_search.py`、`fusion.py`、`reranker.py` |
+| 证据整理与契约 | `src/application/services/search_service.py`、`contracts/search.py` |
+| MCP | `docs/contracts/mcp-readonly-v1.md`、`src/mcp_server/server.py`、`auth/middleware.py`、`auth/authorization.py`、`contracts/budget.py`、ADR 0001 |
+| 更新与存储 | `src/ingestion/replacement.py`、`pipeline.py`、`storage/bm25_locks.py`、`file_integrity.py`、`parent_chunk_store.py` |
+| Connector | `src/connectors/service.py`、`ingestion_writer.py` |
+| 发布报告 | `docs/implementation-status/document-file-update.md`、`docs/release-readiness-task-03-08.md` |
+| 固定检索回归 | `tests/fixtures/retrieval_golden/`、`scripts/eval_gate.py` |
+| B 机版本核对 | `config/settings.yaml`、`TEAM_RESPONSIBILITIES.md`、`src/application/services/query_service.py`、`tests/fixtures/mcp_contract/readonly_v1_inventory.json`、Task 08 计划 |
+
+**项目资料来源：**《三个项目档案-服务器现行版-20261203.zip》中的 `content/knowledge/project-archives/rag-system/archive-rag-system.md`；简历中的「领域知识检索」技术贡献（BM25 + 向量、RRF、MCP、来源追溯）。本文中的 UPS 手册、RRF 四片段和示意证据对象用于解释机制，未将其作为额外的业务实验或真实日志。
