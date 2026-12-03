@@ -1,4 +1,4 @@
-{"id":"q-interview-021-1","title":"同事通过网页、独立客户端还是 IDE 插件使用研发 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-021"}
+{"id":"q-interview-021-1","title":"同事通过网页、独立客户端还是 IDE 插件使用研发 Agent？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial"}
 
 ## 题目信息
 

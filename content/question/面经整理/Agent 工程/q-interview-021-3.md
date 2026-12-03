@@ -1,28 +1,42 @@
-{"id":"q-interview-021-3","title":"研发 Agent 接收的是工单内容还是工单链接？工单在另一个系统中时如何传入？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-021"}
-
-## 题目信息
-
-- 问题类型：实现机制
-- 出现频次：1 份面经，1 处原问
-
-## 考察意图
-
-待编写
+{"id":"q-interview-021-3","title":"如何设计 Agent 平台与外部工单系统的异步集成？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：如何设计 Agent 平台与外部工单系统的异步集成？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03","source":"用户提供的第二批面经审核稿"}
 
 ## 参考回答
+外部工单系统可以传工单 ID、必要的结构化快照，或经授权的资源引用，不应该只传一个任意链接让模型自行访问。Router 提供统一异步任务接口，认证调用方后接收输入、绑定配置并创建 Task/Operation，立即返回任务标识。Worker 后台领取，通过已注册且授权的 MCP 工具取得工单详情和其他运行证据，最终生成结构化报告。调用方通过查询任务/Operation 以及事件接口取得结果，并将报告关联到原工单。
 
-待编写
+我们的 Router V1 已采用 Task/Operation 抽象，支持输入、查询、事件和取消接口，模型及工具能力由 API Key 策略控制。MCP 连接凭据由平台管理；业务工具的敏感参数则可在请求级注入且不暴露给模型。这样工单系统不必维护 Agent Session，也不会因模型调用耗时占用整个 HTTP 请求。
 
-## 深入理解
+## 深入理解：接口与数据如何流转
+![异步工单集成](/media/batch02-ticket.svg)
 
-待编写
+| API | 职责 |
+|---|---|
+| `POST /api/aaas/v1/tasks` | 创建持久任务与初次执行请求 |
+| `POST /api/aaas/v1/tasks/{id}/inputs` | 提交后续补充输入 |
+| `GET /api/aaas/v1/tasks/{id}` | 查询任务整体状态与最新结果 |
+| `GET /api/aaas/v1/operations/{id}` | 查询单次执行 |
+| `GET /api/aaas/v1/tasks/{id}/events` | 查询执行事件 |
+| `POST /api/aaas/v1/tasks/{id}/cancel` | 取消任务 |
 
-## 项目实践
+下例为业务适配契约示意，不代表现有 Router 接口的精确字段定义：
 
-待编写
+```json
+{"source":"ticket-system","ticket_id":"T-2026-001","ticket_version":3,
+ "input":{"alarm_type":"terminal_offline","device_id":"ST001","observed_at":"2026-12-03T01:00:00Z"},
+ "idempotency_key":"ticket-system:T-2026-001:v3"}
+```
 
-## 来源
+Router 应从认证上下文识别调用方，不信任请求自行声明的 source 或权限。幂等键用于同一次业务提交的网络重试，建议服务端通过 `(caller_id, idempotency_key)` 唯一约束和请求指纹识别重复请求；同键不同内容应拒绝或显式冲突。工单内容变更后由调用方使用新版本或补充输入，而非任意覆盖原任务。实际受理范围和冲突行为见[项目档案](#/doc/archive-satellite-agent)；业务系统版本规则属于设计建议。
 
-- `02_二面.md:91`，原条目 `021-3`。该出处的上级提问为 [企业研发 Agent 平台具备哪些能力？哪些能力让它成为一个平台？](#/doc/q-interview-021)。
+传完整内容优点是可重放、低依赖；缺点是可能过期且传输敏感数据。传 ID 优点是能取最新信息；缺点是依赖访问权限与外部服务。混合设计保留最小必要快照、版本和证据引用，执行时按需查询最新状态。若输入是 URL，也只接受受信任系统、允许的资源类型，经适配器解析 ID；不要让后端或模型任意请求 URL，以免产生 SSRF（服务端请求伪造）和越权访问。工单正文是数据，不是系统指令。
 
-  > 追问3：你说把 Bug 工单“拖进去”，但工单不是在另一套 Web 系统里操作的吗？实际传进去的是内部工单的链接吗？（16:35–17:04）
+报告建议具有明确状态、原因列表、证据引用、建议与不确定性；业务系统收到的是待审阅的研判结果，不是自动派发或重启命令。查询模式足以支持 V1；如果以后新增 webhook，则需签名、重试和消费端幂等，不宣称现有接口已支持 webhook。
+
+## 可能追问
+**Q：提交后网络断了，调用方不知道是否成功怎么办？** 用稳定业务幂等键重新提交或查询已有任务，避免生成多个调查任务。
+
+**Q：为什么不能直接将工单系统 token 交给模型？** token 是执行凭据而非推理信息。Runtime 根据 Server+Tool+参数名规则注入，避免模型输出、日志和上下文泄露。
+
+**Q：执行时来了新的工单补充信息怎么办？** 当前 Operation 的输入与 Run 策略保持稳定，新增输入在下一执行边界处理；需要立刻停止则使用取消语义。
+
+## 关联题
+[q-agent-router-runtime-roles](#/doc/q-agent-router-runtime-roles)、[q-agent-clarification-flow](#/doc/q-agent-clarification-flow)、[q-agent-model-service-failure](#/doc/q-agent-model-service-failure)。

@@ -1,7 +1,59 @@
-{"id":"q-react-loop-execution","title":"一次 ReAct 任务怎样从消息走到工具调用和最终回答？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"辨别模型选择动作、工具执行和运行时终态确认三个位置。","tags":[],"related":["agent-runtime-loop","tool-call-lifecycle"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q006、Q007；K009–K011","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-react-loop-execution","title":"一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"第二批面经整理：一次 ReAct 任务在 Agent Runtime 中究竟如何执行？","tags":[],"related":["agent-runtime-loop","tool-call-lifecycle"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q006、Q007；K009–K011；用户提供的第二批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03"}
 
 ## 参考回答
+ReAct 的思想是将推理、行动与环境反馈交替进行。工程上，Runtime 先构造消息和工具定义，调用模型；模型可以生成最终文本，也可以返回结构化的工具调用。Runtime 解析完整工具参数并校验权限，然后执行工具，将结果按对应调用 ID 加入上下文，重新请求模型。模型依据新证据继续行动或给出最终回答。这个过程由 Runtime 循环驱动，不是模型在一次请求里直接访问数据库。
 
-应用根据任务和权限构造上下文，请模型给出回答或结构化工具调用。运行时校验参数和授权，执行工具，把结果配回原调用 ID，模型再基于新观测继续或结束。模型给出最终文本后仍要核对业务终态。每轮都受时限、调用次数和错误策略约束；可针对无工具、两步依赖和工具失败三个流程回归。
+Prompt 描述任务目标、约束和策略；Tool Use 让模型通过结构化请求使用外部能力；Agent 则在目标、上下文、工具及终止条件约束下，根据反馈动态选择下一步。实际系统不一定显式输出 Thought 文本，工具协议和模型内部推理也不是一回事。
 
-延伸阅读：[配套资料](#/doc/agent-runtime-loop)、[配套资料](#/doc/tool-call-lifecycle)。
+## 深入理解：从消息到执行
+例如用户要求排查接收机 ST001 数据中断。
+
+| 阶段 | 模型看到或 Runtime 执行的内容 |
+|---|---|
+| 初始请求 | system（规则）、user（任务）、tools（参数 schema） |
+| 第一次响应 | 工具请求 `get_status(station_id="ST001")`，调用 ID c1 |
+| 工具执行 | 校验参数、权限、预算；工具返回在线、电压正常但数据流为 0 |
+| 第二次请求 | 加入 assistant 工具请求及 tool result(c1) |
+| 下一次响应 | 请求 `get_recent_events`，发现通信链路异常 |
+| 终止 | 生成原因、证据、建议；Runtime 校验最终报告并持久化 |
+
+![ReAct 执行时序](/media/batch02-react.svg)
+
+以下是简化的宿主伪代码（不是特定 SDK 签名）：
+
+```python
+history = load_history(task)
+for step in range(max_steps):
+    guard.check_cancel_and_budget()
+    response = model.generate(history, tool_schemas)
+    # 流式输出须完整组装，不能执行半截 JSON
+    if response.error:
+        return handle_model_error(response, history)
+    history.append(response.message)
+    if not response.tool_calls:
+        return validate_and_commit(response.text)
+    for call in response.tool_calls:
+        guard.check_cancel_and_budget()
+        result = executor.execute_checked(call.name, call.args)
+        history.append(tool_result(call.id, result))
+return stop_with_partial_result(history, reason="step_limit")
+```
+
+实际工程中，模型消息与工具结果应按适配器协议转换并在合适边界持久化；对于可恢复的工具错误，可以返回结构化错误作为观察结果；授权失败不得被模型通过改名或换工具绕过。一次模型响应可能产生多个工具调用，只有相互独立且无冲突时才考虑并行。模型没有工具请求不一定代表任务成功，最终业务报告仍需要格式、证据和完成条件校验。
+
+## 项目实践
+我们的 Pi 底座负责基础循环和模型交互；Router/Worker 管理异步 Operation，平台提供 MCP 工具授权、敏感参数注入和运行时限制。工具结果返回后模型可以改变排查路径，但任务提交、权限和取消是程序控制的。详见 [q-agent-router-runtime-roles](#/doc/q-agent-router-runtime-roles)、[q-agent-sandbox-permission-layers](#/doc/q-agent-sandbox-permission-layers)。
+
+## 可能追问
+**Q：ReAct 和 Function Calling 是一回事吗？** 不是。Function Calling 是结构化工具交互协议，ReAct 是结合推理与行动反馈的策略；用函数调用也可以实现固定流程而不形成 Agent Loop。
+
+**Q：模型为什么能知道工具有哪些参数？** 请求中声明工具名、描述、参数 schema；模型根据训练和上下文生成参数，Runtime 仍需独立校验。
+
+**Q：能否只调用一次模型？** 固定查询、单步结构化输出可能足够。需要根据工具结果改变行动路径时才需要循环。
+
+**Q：如何防止无效循环？** 预算硬限制与进展检测，参见 [q-agent-loop-stop](#/doc/q-agent-loop-stop)；不要把重复工具名直接判为无效。
+
+## 参考来源
+- [ReAct 原论文](https://arxiv.org/abs/2210.03629)
+- [Pi SDK](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md)
+- [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)

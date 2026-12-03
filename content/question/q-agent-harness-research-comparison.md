@@ -46,3 +46,9 @@
 - [DeepSeek Harness — Cordis tutorial](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/index.md)
 
 > 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
+
+## 补充追问
+
+**追问：你最熟悉哪一个 Agent 的内部实现？**
+
+重点回答 Pi，因为它是项目底座。可以从 AgentSession、SessionManager、模型工具循环、扩展事件和压缩边界说明，并进一步解释 Router 为什么每次 Operation 独立创建 Session。其他产品可谈公开文档或公开源码所支持的能力，不把产品行为当作闭源内部实现，也不声称四者同条件性能实测。关联第二批 [q-pi-session-recovery-compaction](#/doc/q-pi-session-recovery-compaction)。

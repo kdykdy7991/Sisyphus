@@ -1,32 +1,5 @@
-{"id":"q-interview-011","title":"结合你做大项目和 AI 编程的经历，你觉得 AI 在大项目上能解决什么，又有哪些事情解决不了？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-011-1"]}
-
-## 题目信息
-
-- 问题类型：个人项目
-- 出现频次：1 份面经，1 处原问
-
-## 考察意图
-
-待编写
+{"id":"q-interview-011","title":"结合你做大项目和 AI 编程的经历，你觉得 AI 在大项目上能解决什么，又有哪些事情解决不了？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"内容已合并，保留原题入口。","tags":["Agent"],"related":["q-interview-011-1","q-agent-sdd-deliverable"],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03"}
 
 ## 参考回答
 
-待编写
-
-## 深入理解
-
-待编写
-
-## 项目实践
-
-待编写
-
-## 可能追问
-
-- [大型团队共同维护代码时，如何防止 AI 编程工具跨越分工边界修改其他人的代码？](#/doc/q-interview-011-1)（`01_一面.md:155`，原条目 `011-1`）
-
-## 来源
-
-- `01_一面.md:151`，原条目 `011`。
-
-  > 结合你做大项目和 AI 编程的经历，你觉得 AI 在大项目上能解决什么，又有哪些事情解决不了？（28:11）
+本题的相关内容已整理至[如何限制 Coding Agent 的代码修改范围并保障多人协作？](#/doc/q-interview-011-1)、[如何通过 Spec-Driven Development（SDD）与验收机制，提高 Coding Agent 长任务的交付可靠性？](#/doc/q-agent-sdd-deliverable)。原题来自外部面经，项目背景与本人经历需区分。

@@ -38,3 +38,9 @@
 - [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
 > 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
+
+## 补充追问
+
+**追问：与 Claude Code、Codex 相比，你们的智能体有什么核心不同？哪些是自己做的？**
+
+不能以“能够调用工具或持续执行”作为区别，因为通用 Coding Agent 也具备这些能力。我们的定位是内网业务服务：复用 Pi 基础执行循环，在外层建设统一业务 Router、持久化 Task/Operation、多 Worker 调度、工具许可和敏感凭据注入、Run 配置冻结、取消与恢复，以及上下文优化。不同产品并不意味着所有通用能力都要重写，也不声称其他产品不具备治理能力。可用项目架构图和接口测试说明贡献。

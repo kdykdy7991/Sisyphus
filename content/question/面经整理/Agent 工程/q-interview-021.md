@@ -1,34 +1,5 @@
-{"id":"q-interview-021","title":"企业研发 Agent 平台具备哪些能力？哪些能力让它成为一个平台？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-021-1","q-interview-021-2","q-interview-021-3"]}
-
-## 题目信息
-
-- 问题类型：个人项目
-- 出现频次：1 份面经，1 处原问
-
-## 考察意图
-
-待编写
+{"id":"q-interview-021","title":"企业研发 Agent 平台具备哪些能力？哪些能力让它成为一个平台？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"内容已合并，保留原题入口。","tags":["Agent"],"related":["q-interview-002"],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03"}
 
 ## 参考回答
 
-待编写
-
-## 深入理解
-
-待编写
-
-## 项目实践
-
-待编写
-
-## 可能追问
-
-- [同事通过网页、独立客户端还是 IDE 插件使用研发 Agent？](#/doc/q-interview-021-1)（`02_二面.md:83`，原条目 `021-1`）
-- [研发 Agent 是通过本地服务提供 Web 交互吗？](#/doc/q-interview-021-2)（`02_二面.md:87`，原条目 `021-2`）
-- [研发 Agent 接收的是工单内容还是工单链接？工单在另一个系统中时如何传入？](#/doc/q-interview-021-3)（`02_二面.md:91`，原条目 `021-3`）
-
-## 来源
-
-- `02_二面.md:79`，原条目 `021`。
-
-  > 为什么把这个项目叫作“企业级研发 Agent 平台”？这里的“平台”具体是什么？（14:30）
+本题的相关内容已整理至[介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值](#/doc/q-interview-002)。原题来自外部面经，项目背景与本人经历需区分。

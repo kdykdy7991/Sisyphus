@@ -5,7 +5,10 @@
       "q-ctx-tool-bloat",
       "q-context",
       "q-ctx-conflict",
-      "q-agent-task-recovery"
+      "q-agent-task-recovery",
+      "q-interview-002",
+      "q-interview-006",
+      "q-interview-021-3"
     ]
   },
   "station-receiver": {
@@ -26,7 +29,11 @@
       "q-ctx-prefix-fold",
       "q-ctx-eval",
       "q-ctx-rewrite",
-      "q-ctx-negative"
+      "q-ctx-negative",
+      "q-pi-session-recovery-compaction",
+      "q-react-loop-execution",
+      "q-interview-030-1",
+      "q-agent-router-runtime-roles"
     ]
   }
 }

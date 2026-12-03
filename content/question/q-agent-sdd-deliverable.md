@@ -34,3 +34,9 @@
 - [Anthropic — Steering Claude Code](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more)
 
 > 公开资料核查日期：2026-12-03。项目事实依据既有项目记录，未在本批重新核验仓库代码。
+
+## 补充追问
+
+**追问：大型项目中 AI 编程能解决什么，不能解决什么？**
+
+适合明确需求下的局部实现、代码检索、补测试、重复变更和受控修复；对跨团队架构决策、业务歧义、上线风险及数据迁移，AI 可辅助分析但不能替代责任人。要用版本化规格、独立验收、明确修改范围和 CI 控制长任务，不把模型完成声明当交付事实。
