@@ -3,7 +3,7 @@ import { icon } from "./icons.js";
 import { renderReader, mountReader, mountProse } from "./reader.js";
 import tracks from "./tracks.json";
 import projects from "./projects.json";
-import { paintRatings, contentHash, ratingControl, ratingKey, ratingLabels, readRatings, saveRatings } from "./ratings.js";
+import { paintRatings, ratingControl, ratingKey, ratingLabels, readRatings, saveRatings } from "./ratings.js";
 import { docHref as href } from "./content-links.js";
 import { archiveCategory, archiveProjects, archiveAliases, archiveDocumentId } from "./project-archives.js";
 import { writeClipboard } from "./content-id.js";
@@ -88,8 +88,7 @@ const list = (items) => items.map((d) => contentRow(d)).join("");
 const empty = (message) => `<p class="empty">${message}</p>`;
 const questions = docs.filter((d) => d.type === "question");
 const articles = docs.filter((d) => d.type === "knowledge");
-const contentHashes = new Map([...questions, ...articles].map((d) => [d.id, contentHash(d)]));
-readRatings(contentHashes, true);
+const rateableIds = new Set([...questions, ...articles].map((d) => d.id));
 const knowledgeCategories = groups(articles, "category");
 const categoryNames = [...knowledgeCategories.keys()].sort(new Intl.Collator("zh-CN").compare);
 const firstCategory = knowledgeCategories.has("模型推理与部署") ? "模型推理与部署" : categoryNames[0];
@@ -230,8 +229,16 @@ function knowledge(category, project, query) {
   const items = archive ? (project ? projectArticles(project) : []) : knowledgeCategories.get(category) || [];
   const { entries: pageItems, offset, nav } = paginate(items, project ? archiveHref(project).slice(2) : categoryHref(category).slice(2), query);
   const sidebar = knowledgeSidebar(category);
-  const projectNav = archive ? `<nav class="archive-projects" aria-label="档案项目">
-    ${Object.entries(archiveProjects).map(([id, name]) => link(archiveHref(id), name, "", id === project)).join("")}
+  const projectNav = archive && !project ? `<nav class="archive-projects" aria-label="项目档案">
+    ${Object.entries(archiveProjects).map(([id, name]) => {
+      const article = projectArticles(id)[0];
+      if (!article) return "";
+      return `<a class="archive-cover" href="${href(article.id)}">
+        <span class="archive-cover-heading">${icon("record", 21)}<strong>${esc(name)}</strong></span>
+        <span class="archive-cover-summary">${esc(article.summary)}</span>
+        <span class="archive-cover-action">阅读全文 ${icon("arrow", 15)}</span>
+      </a>`;
+    }).join("")}
   </nav>` : "";
   const entries = items?.length ? `<ol class="knowledge-articles" role="list">${pageItems.map((d, index) => `
     <li class="article-line">
@@ -244,7 +251,7 @@ function knowledge(category, project, query) {
       <div class="bank-list">
         ${category ? `<div class="bank-list-header"><h2>${esc(category)}</h2></div>` : ""}
         ${projectNav}
-        ${entries}
+        ${projectNav ? "" : entries}
         ${nav}
       </div>
     </div>
@@ -391,7 +398,7 @@ function render() {
       sidebarConfig = {
         item: d, items: project ? projectArticles(project) : knowledgeCategories.get(d.category),
         title: project ? archiveProjects[project] : d.category, label: "文章目录",
-        backHref: knowledgeListViews.get(project || d.category)?.hash || (project ? archiveHref(project) : categoryHref(d.category)),
+        backHref: knowledgeListViews.get(d.category)?.hash || categoryHref(d.category),
         backLabel: project ? "返回项目档案" : "返回知识库",
       };
     } else if (d.type === "question") {
@@ -400,7 +407,7 @@ function render() {
       const backHref = questionListViews.get(scope)?.hash || "#/" + scope;
       const items = inSequence ? requested : withFollowups(mainQuestions);
       const params = new URLSearchParams(backHref.split("?")[1]);
-      const ratings = readRatings(contentHashes);
+      const ratings = readRatings();
       const filtered = items.filter((entry) =>
         matchesQuestionFilters(entry, ratings, params.get("score"), params.get("favorite")));
       sidebarConfig = {
@@ -422,7 +429,7 @@ function render() {
     if (k === "knowledge" || knowledgeCategories.has(category)) {
       title = project ? archiveProjects[project] : category || names.knowledge;
       content = knowledge(category, project, query);
-      restoreListScroll(knowledgeListViews.get(project || category));
+      restoreListScroll(knowledgeListViews.get(category));
     }
   } else if (inQuestionBank) {
     active = "question";
@@ -449,12 +456,12 @@ function render() {
     </main>`;
   const main = document.querySelector("main");
   if (sidebarConfig) mountSidebar(main.querySelector(".reader-sidebar"), sidebarConfig);
-  const knowledgeList = main.querySelector(".knowledge-articles");
+  const knowledgeList = main.querySelector(".knowledge-articles, .archive-projects");
   if (main.querySelector(".knowledge-catalog") && knowledgeList) {
     knowledgeList.addEventListener("click", (event) => {
       const articleLink = event.target.closest("a");
       const article = articleLink && byId(articleLink.hash.slice("#/doc/".length));
-      if (article) knowledgeListViews.set(article.archiveProject || article.category, { hash: location.hash, scrollY });
+      if (article) knowledgeListViews.set(article.category, { hash: location.hash, scrollY });
     });
   }
   let copyFeedback;
@@ -480,13 +487,13 @@ function render() {
     if (!button) return;
     const control = button.closest("[data-rating]");
     const id = control.dataset.rating;
-    if (!contentHashes.has(id)) return;
-    const ratings = readRatings(contentHashes);
+    if (!rateableIds.has(id)) return;
+    const ratings = readRatings();
     const score = Number(button.dataset.score);
     if (score) ratings.set(id, score);
     else ratings.delete(id);
     try {
-      saveRatings(ratings, contentHashes);
+      saveRatings(ratings);
       if (!score && document.activeElement === button) control.querySelector("button").focus({ preventScroll: true });
       ratingsChanged(ratings, id);
     } catch {
@@ -494,7 +501,7 @@ function render() {
     }
   });
   const syncRatings = (event) => {
-    if (event.key === ratingKey || event.key === null) ratingsChanged(readRatings(contentHashes));
+    if (event.key === ratingKey || event.key === null) ratingsChanged(readRatings());
   };
   window.addEventListener("storage", syncRatings);
   window.addEventListener("hashchange", () => window.removeEventListener("storage", syncRatings), { once: true });
@@ -535,7 +542,7 @@ function render() {
     };
     const matchScore = (ratings, id) => !filter.value || (ratings.get(id) || 0) === Number(filter.value);
     const emptyQuestions = empty("没有符合条件的问题");
-    const refresh = (ratings = readRatings(contentHashes)) => {
+    const refresh = (ratings = readRatings()) => {
       const found = sortQuestions(candidates.filter((item) =>
         matchesQuestionFilters(item, ratings, filter.value, favorite.value)), filters.sort.value, ratings);
       const saved = k === "question" && favorite.value === "saved" && !filter.value
@@ -601,7 +608,7 @@ function render() {
   }
   if (!inQuestionBank) {
     mountProse(main);
-    paintRatings(main, readRatings(contentHashes));
+    paintRatings(main, readRatings());
   }
 }
 function search() {
