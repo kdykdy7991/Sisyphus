@@ -1,4 +1,4 @@
-{"id":"q-interview-exam26-14","title":"给定查询词，如何分页获取电影标题，检查 HTTP 状态并按要求排序？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"initial"}
+{"id":"q-interview-exam26-14","title":"如何实现一个分页 HTTP API 客户端，完整获取记录、处理错误并按指定规则排序？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

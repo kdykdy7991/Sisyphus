@@ -1,4 +1,4 @@
-{"id": "q-receiver-point-in-time", "title": "告警发生在决策前，却在决策后才入库，训练时能用吗？", "type": "question", "category": "领域决策模型", "date": "2026-12-01", "summary": "区分事件时间、可用时间和后来修订的工单版本。", "tags": ["接收机", "领域决策"], "related": ["receiver-decision-dataset"], "stage": "异常与边界", "status": "initial", "source": "原问答 Q094 延伸，技术知识库 K174/K294", "factStatus": "设计推演", "parent": "q-receiver-dataset"}
+{"id":"q-receiver-point-in-time","title":"如何构建满足 Point-in-Time Correctness 的领域决策训练样本？如何区分事件发生时间、可用时间和决策时间，避免迟到数据造成未来信息泄漏？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"区分事件时间、可用时间和后来修订的工单版本。","tags":["接收机","领域决策"],"related":["receiver-decision-dataset"],"stage":"异常与边界","status":"needs-research","source":"原问答 Q094 延伸，技术知识库 K174/K294","factStatus":"设计推演","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 参考回答
 

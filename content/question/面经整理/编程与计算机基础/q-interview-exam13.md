@@ -1,4 +1,4 @@
-{"id":"q-interview-exam13","title":"给定 Agent Workflow 的有向图，如何判断是否有环？要求无环输出 yes，有环输出 no。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","Workflow"],"related":[],"stage":"工程实践","status":"initial"}
+{"id":"q-interview-exam13","title":"如何判断有向图是否存在环？结合 Agent Workflow 说明拓扑排序、环检测与任务依赖的关系。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","Workflow"],"related":[],"stage":"工程实践","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

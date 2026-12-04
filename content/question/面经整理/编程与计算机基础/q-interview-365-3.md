@@ -1,4 +1,4 @@
-{"id":"q-interview-365-3","title":"最长回文子串调试中，中心扩展循环打印出非回文“BA”，如何排查原因？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-365"}
+{"id":"q-interview-365-3","title":"中心扩展返回非回文结果时，如何检查循环条件、下标与结果截取？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"实现机制","status":"needs-research","parent":"q-interview-365","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

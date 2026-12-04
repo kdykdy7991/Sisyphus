@@ -1,4 +1,4 @@
-{"id":"q-interview-365-5","title":"Python 字符串切片是否包含右端下标？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Python"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-365"}
+{"id":"q-interview-365-5","title":"Python 字符串切片的左右边界如何影响回文结果截取？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Python"],"related":[],"stage":"个人项目","status":"needs-research","parent":"q-interview-365","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-022-4","title":"你是否参与构建 Bug 修复用例库？人员投入与耗时是多少？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","自动修复"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-022"}
+{"id":"q-interview-022-4","title":"你在业务评测集构建中承担什么职责？标注和专家审核的投入如何统计？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","自动修复"],"related":[],"stage":"个人项目","status":"needs-research","parent":"q-agent-eval-sampling","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

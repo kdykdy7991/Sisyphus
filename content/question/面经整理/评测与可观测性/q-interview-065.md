@@ -1,4 +1,4 @@
-{"id":"q-interview-065","title":"你的 Agent 系统如何做端到端全链路评估？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"把业务成功、组件诊断、轨迹约束和发布门禁分开验收。","tags":["Agent","评测","可观测性"],"related":["agent-eval-lifecycle","agent-eval-dataset-judge","q-tool-call-eval"],"stage":"实验评测","status":"initial","source":"本地原稿 Q041、Q214；K091–K100、K300、K304、K305","factStatus":"通用原理；项目实践为验证方案"}
+{"id":"q-interview-065","title":"如何设计 Agent 端到端评测体系，从任务成功、过程正确性、业务可用性、效率和安全性验证真实价值？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"把业务成功、组件诊断、轨迹约束和发布门禁分开验收。","tags":["Agent","评测","可观测性"],"related":["agent-eval-lifecycle","agent-eval-dataset-judge","q-tool-call-eval"],"stage":"实验评测","status":"needs-research","source":"本地原稿 Q041、Q214；K091–K100、K300、K304、K305","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T08:32:55.000Z","followups":["q-interview-022","q-interview-034","q-interview-051-1","q-interview-051-2","q-interview-051-3","q-interview-164"]}
 
 ## 题目信息
 

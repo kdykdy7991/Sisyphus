@@ -1,4 +1,4 @@
-{"id":"q-interview-164","title":"你里面提到的对性能做测评，里面有一些bool类型指标，也有一些过程指标，这分别是怎么评判的？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-164","title":"如何区分二值验收、连续评分、过程指标和最终结果指标？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-065"}
 
 ## 题目信息
 

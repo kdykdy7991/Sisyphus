@@ -1,4 +1,4 @@
-{"id":"q-interview-159-2","title":"用户给 Agent 功能点踩时，如何区分系统质量问题与用户对功能本身的偏好？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","评测","可观测性"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-159"}
+{"id":"q-interview-159-2","title":"如何区分用户偏好、任务失败、交互问题及业务规则限制造成的负反馈？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","评测","可观测性"],"related":[],"stage":"实现机制","status":"needs-research","parent":"q-interview-159","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

@@ -6,6 +6,7 @@ dist/
 !.env.example
 private/
 inbox/
+handoff/
 *.local
 .DS_Store
 

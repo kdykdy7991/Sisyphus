@@ -1,4 +1,4 @@
-{"id":"q-interview-392","title":"你觉得什么时候需要做回归测试？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-392","title":"何时应进行回归测试？如何依据变更影响和风险选择回归范围？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:38:03.000Z","parent":"q-interview-391"}
 
 ## 题目信息
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-059","title":"对于交易反欺诈 Agent，你会怎样迭代模型与提示词？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","提示词","微调"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-059","title":"如何根据反欺诈系统的错误类型决定优化规则、特征、模型还是调查 Agent？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","提示词","微调"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-054"}
 
 ## 题目信息
 

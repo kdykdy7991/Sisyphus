@@ -10,6 +10,7 @@ export const archiveAliases = Object.freeze({
   "archive-satellite-router": "archive-satellite-agent",
   "archive-satellite-operations": "archive-satellite-agent",
   "archive-satellite-context": "archive-satellite-agent",
+  "archive-receiver-evaluation": "archive-receiver-decision",
   "archive-rag-retrieval": "archive-rag-system",
   "archive-rag-parsing": "archive-rag-system",
   "archive-rag-publication": "archive-rag-system",

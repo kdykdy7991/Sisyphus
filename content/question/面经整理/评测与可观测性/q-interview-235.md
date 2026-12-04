@@ -1,4 +1,4 @@
-{"id":"q-interview-235","title":"怎样让 Trace ID 贯穿 Agent 调用链，同时控制全链路追踪的性能开销？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","评测","可观测性"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-235","title":"如何跨进程、模型调用及工具调用传播 Trace Context，并通过采样和异步导出控制开销？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","评测","可观测性"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-202"}
 
 ## 题目信息
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-382","title":"请现场实现 Python 列表去重，并返回每个元素首次出现的下标。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Python"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-382","title":"如何实现稳定去重，保留每个元素或业务 ID 首次出现的记录及原始下标？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Python"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

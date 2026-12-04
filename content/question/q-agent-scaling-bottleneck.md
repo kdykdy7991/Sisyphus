@@ -1,4 +1,4 @@
-{"id":"q-agent-scaling-bottleneck","title":"增加 Agent 实例后吞吐为什么没有提升？如何定位 P99 延迟？","type":"question","category":"模型推理与部署","date":"2026-12-02","summary":"第十一批面经整理：增加 Agent 实例后吞吐为什么没有提升？如何定位 P99 延迟？","tags":[],"related":["agent-service-operations"],"stage":"性能影响","status":"initial","source":"本地技术与面试问答原稿 Q146、Q154、Q156；K219、K222、K225–K232；用户提供的第十一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:45:01.000Z"}
+{"id":"q-agent-scaling-bottleneck","title":"增加 Agent 实例后吞吐为什么没有提升？如何定位 P99 延迟？","type":"question","category":"模型推理与部署","date":"2026-12-02","summary":"第十一批面经整理：增加 Agent 实例后吞吐为什么没有提升？如何定位 P99 延迟？","tags":[],"related":["agent-service-operations"],"stage":"性能影响","status":"initial","source":"本地技术与面试问答原稿 Q146、Q154、Q156；K219、K222、K225–K232；用户提供的第十一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:45:01.000Z","followups":["q-interview-215"]}
 
 ## 参考回答
 我先测完整任务链路，而不是直接扩 Worker。Agent 的耗时包含任务排队、每一轮模型排队、prefill/decode、工具执行、数据库提交和网络。Worker 数量增加只会提高提交能力，如果共享的模型服务、工具或数据库已经饱和，会把排队转移到下游，甚至因抢占、缓存竞争和限流导致 P99 上升。

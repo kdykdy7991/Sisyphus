@@ -1,4 +1,4 @@
-{"id":"q-interview-215","title":"你的多 Agent 项目端到端时延是多少？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"明确端到端延迟边界、统计分位和并行关键路径。","tags":["Agent","多 Agent","测试"],"related":["agent-service-operations","agent-architecture-selection"],"stage":"个人项目","status":"initial","source":"本地原稿 Q171；K223、K226–K232","factStatus":"通用原理；项目实践为验证方案"}
+{"id":"q-interview-215","title":"如何测量多 Agent 端到端延迟并区分串行依赖和并行关键路径？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"明确端到端延迟边界、统计分位和并行关键路径。","tags":["Agent","多 Agent","测试"],"related":["agent-service-operations","agent-architecture-selection","q-interview-072"],"stage":"个人项目","status":"needs-research","source":"本地原稿 Q171；K223、K226–K232","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T08:38:03.000Z","parent":"q-agent-scaling-bottleneck"}
 
 ## 题目信息
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-103","title":"复杂任务的计划生成和工具选择能力可以训练吗？你怎样理解提升这类 Agent 能力的方法？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","微调"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-103","title":"如何通过监督学习、轨迹数据和强化学习提升 Agent 的规划、工具选择与长程任务能力？如何验证泛化？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","微调"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

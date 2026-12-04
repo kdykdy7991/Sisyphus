@@ -1,4 +1,4 @@
-{"id":"q-interview-034","title":"如何区分系统累计发现的 Bug 数量与修复成功率？当前误报率是多少？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","自动修复"],"related":[],"stage":"实验评测","status":"initial","followups":["q-interview-034-1"]}
+{"id":"q-interview-034","title":"如何定义任务量、成功率、误报率及其统计分母？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","自动修复"],"related":[],"stage":"实验评测","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-065"}
 
 ## 题目信息
 

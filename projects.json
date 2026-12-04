@@ -14,8 +14,8 @@
   "station-receiver": {
     "title": "地面站接收机智能运维决策模型",
     "questions": [
-      "q-receiver-dataset",
-      "q-lora",
+      "q-interview-139",
+      "q-interview-143",
       "q-receiver-baselines",
       "q-threshold",
       "q-receiver-action-boundary"

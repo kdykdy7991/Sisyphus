@@ -1,4 +1,4 @@
-{"id":"q-agent-eval-gate","title":"如何给 Agent 的新版本设计发布门禁？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"把质量、安全、延迟和成本分别验收。","tags":["Agent 评测"],"related":["agent-eval-lifecycle"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q046、Q221；K305","status":"initial","factStatus":"通用原理"}
+{"id":"q-agent-eval-gate","title":"如何为 Agent 的模型、Prompt、工具和运行时新版本设计可执行的发布门禁、回归评测与回滚条件？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"把质量、安全、延迟和成本分别验收。","tags":["Agent 评测"],"related":["agent-eval-lifecycle"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q046、Q221；K305","status":"needs-research","factStatus":"通用原理","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 参考回答
 

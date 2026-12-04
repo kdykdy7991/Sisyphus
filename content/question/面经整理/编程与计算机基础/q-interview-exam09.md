@@ -1,4 +1,4 @@
-{"id":"q-interview-exam09","title":"给定整数数组 nums 和目标值 target，子集求和等于 target 的选法有多少种？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"initial"}
+{"id":"q-interview-exam09","title":"给定整数数组和目标值，如何统计和为目标值的子集数量？每个下标最多使用一次，重复值按下标区分，明确空集和负数的处理。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

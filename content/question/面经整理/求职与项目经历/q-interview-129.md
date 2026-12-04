@@ -1,4 +1,4 @@
-{"id":"q-interview-129","title":"你如何使用 AI 编程工具，并保证最终交付质量？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"第十二批面经整理：你如何使用 AI 编程工具，并保证最终交付质量？","tags":["求职与项目经历"],"related":[],"stage":"工程实践","status":"initial","updatedAt":"2026-12-03T08:04:14.000Z","source":"用户提供的第十二批面经审核稿"}
+{"id":"q-interview-129","title":"你如何使用 AI 编程工具，并保证最终交付质量？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"第十二批面经整理：你如何使用 AI 编程工具，并保证最终交付质量？","tags":["求职与项目经历"],"related":[],"stage":"工程实践","status":"initial","updatedAt":"2026-12-03T08:04:14.000Z","source":"用户提供的第十二批面经审核稿","followups":["q-interview-395-4"]}
 
 ## 考察意图
 判断 AI 编程工具是否真正提升候选人的工程能力，候选人是否能控制变更、定位错误、独立判断并承担交付责任。

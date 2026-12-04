@@ -1,4 +1,4 @@
-{"id":"q-interview-217","title":"算法题：复制带随机指针的链表","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-217","title":"如何深拷贝带随机指针的链表，保证新旧节点不共享引用？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

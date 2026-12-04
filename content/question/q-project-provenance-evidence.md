@@ -1,4 +1,4 @@
-{"id": "q-project-provenance-evidence", "title": "基于开源项目开发时，怎样说明自己的实现和贡献？", "type": "question", "category": "编程与计算机基础", "date": "2026-12-02", "summary": "用依赖版本、调用链和验证记录区分原框架、二次开发和计划。", "tags": [], "related": ["spec-driven-agent-work", "agent-framework-evaluation"], "stage": "个人项目", "status": "needs-research", "source": "本地技术与面试问答原稿 Q174、Q188；K238–K240、K249、K262；Q167、Q173；K239、K249、K297–K299", "factStatus": "项目阶段及职责待核实；下文为答辩准备"}
+{"id":"q-project-provenance-evidence","title":"基于 Pi 等开源内核开发时，如何用代码差异、架构边界、测试记录和提交历史说明个人贡献？","type":"question","category":"编程与计算机基础","date":"2026-12-02","summary":"用依赖版本、调用链和验证记录区分原框架、二次开发和计划。","tags":[],"related":["spec-driven-agent-work","agent-framework-evaluation"],"stage":"个人项目","status":"needs-research","source":"本地技术与面试问答原稿 Q174、Q188；K238–K240、K249、K262；Q167、Q173；K239、K249、K297–K299","factStatus":"项目阶段及职责待核实；下文为答辩准备","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-agent-platform-build-or-extend"}
 
 ## 参考回答
 

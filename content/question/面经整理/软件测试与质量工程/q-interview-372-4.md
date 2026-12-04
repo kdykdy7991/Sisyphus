@@ -1,4 +1,4 @@
-{"id":"q-interview-372-4","title":"自动修复的产品是什么类型？验证修复前是否必须部署产品？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":["q-interview-002"],"stage":"基础定义","status":"initial"}
+{"id":"q-interview-372-4","title":"哪些修复验证需要构建、部署或启动完整产品？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":["q-interview-002","q-interview-391"],"stage":"基础定义","status":"needs-research","updatedAt":"2026-12-03T08:38:03.000Z","parent":"q-interview-033"}
 
 ## 题目信息
 

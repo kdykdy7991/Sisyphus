@@ -1,4 +1,4 @@
-{"id":"q-interview-033","title":"如何设计跨代码仓库的自动修复、集成测试与验收流程？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：如何设计跨代码仓库的自动修复、集成测试与验收流程？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-033-1","q-interview-033-2"],"updatedAt":"2026-12-03T06:26:05.000Z","source":"用户提供的第二批面经审核稿"}
+{"id":"q-interview-033","title":"如何设计跨代码仓库的自动修复、集成测试与验收流程？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：如何设计跨代码仓库的自动修复、集成测试与验收流程？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-033-2","q-interview-036-2","q-interview-372-4"],"updatedAt":"2026-12-03T06:26:05.000Z","source":"用户提供的第二批面经审核稿"}
 
 ## 参考回答
 我会把跨仓库修复作为一个整体变更任务，而不是让多个 Agent 分别修完各自仓库就宣布成功。先复现问题、定位涉及的服务与接口，记录各仓库基线 commit 和依赖关系，明确需要修改的范围及验收条件。为每个仓库建立隔离工作区，在可控权限内完成变更；如果存在接口依赖，先确定兼容契约，再进行各模块实现。

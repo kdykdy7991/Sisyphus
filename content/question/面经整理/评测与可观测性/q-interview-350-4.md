@@ -1,4 +1,4 @@
-{"id":"q-interview-350-4","title":"评测结构化抽取结果时，应该用 Exact Match 还是其他比较方式？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":[],"stage":"实验评测","status":"initial","parent":"q-interview-350"}
+{"id":"q-interview-350-4","title":"如何评测结构化抽取与分类模型？如何选择 Exact Match、字段级 Precision/Recall/F1、语义等价与业务约束指标？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":[],"stage":"实验评测","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","followups":["q-interview-034-1","q-interview-350-3"]}
 
 ## 题目信息
 

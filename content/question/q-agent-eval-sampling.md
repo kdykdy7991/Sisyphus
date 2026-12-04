@@ -1,4 +1,4 @@
-{"id":"q-agent-eval-sampling","title":"Agent 评测集应该怎么抽样，样本量怎么定？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"从独立任务、专项切片和统计误差出发。","tags":["Agent 评测"],"related":["agent-eval-dataset-judge"],"stage":"实验评测","source":"本地面试问答与技术知识原稿 Q215；K302","status":"initial","factStatus":"通用原理"}
+{"id":"q-agent-eval-sampling","title":"如何构建代表真实业务分布的 Agent 评测集？如何分层抽样、设置样本量并衡量统计不确定性？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"从独立任务、专项切片和统计误差出发。","tags":["Agent 评测"],"related":["agent-eval-dataset-judge"],"stage":"实验评测","source":"本地面试问答与技术知识原稿 Q215；K302","status":"needs-research","factStatus":"通用原理","updatedAt":"2026-12-03T08:32:55.000Z","followups":["q-interview-079-6","q-interview-022-1","q-interview-022-4","q-interview-350","q-interview-060"]}
 
 ## 参考回答
 

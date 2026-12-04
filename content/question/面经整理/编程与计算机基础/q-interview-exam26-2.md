@@ -1,4 +1,4 @@
-{"id":"q-interview-exam26-2","title":"用单调栈查找右侧第一个严格更大元素时，当前值大于栈顶对应值，在入栈前要做什么？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-exam26-2","title":"如何使用单调栈寻找数组中每个元素右侧第一个严格更大的元素？处理重复值和不存在答案的情况。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

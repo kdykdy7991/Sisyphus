@@ -1,4 +1,4 @@
-{"id":"q-agent-eval-repeated-runs","title":"评估 Agent 的多次执行时，至少一次成功与每次都成功怎么选？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"从业务能否容忍重试解释重复运行的三种统计口径。","tags":["重复评测","稳定性"],"related":["agent-eval-lifecycle"],"stage":"实验评测","status":"initial","source":"本地面试问答 Q217；技术知识 K304","factStatus":"通用原理；示例为教学"}
+{"id":"q-agent-eval-repeated-runs","title":"如何评估随机性 Agent 的重复执行可靠性？如何区分单次成功率、至少一次成功与连续全部成功？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"从业务能否容忍重试解释重复运行的三种统计口径。","tags":["重复评测","稳定性"],"related":["agent-eval-lifecycle"],"stage":"实验评测","status":"needs-research","source":"本地面试问答 Q217；技术知识 K304","factStatus":"通用原理；示例为教学","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 参考回答
 

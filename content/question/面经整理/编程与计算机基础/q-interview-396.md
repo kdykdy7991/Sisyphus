@@ -1,4 +1,4 @@
-{"id":"q-interview-396","title":"Docker 和虚拟机的区别是什么？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"基础定义","status":"initial","followups":["q-interview-397-1"]}
+{"id":"q-interview-396","title":"容器与虚拟机在内核、资源隔离、启动成本和安全边界上有什么区别？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"基础定义","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 
@@ -23,7 +23,7 @@
 
 ## 可能追问
 
-- [容器与虚拟机在操作系统内核的使用上有什么不同？](#/doc/q-interview-397-1)（`26_英伟达Agent测试开发.md:535`，原条目 `397-1`）
+- 容器与虚拟机在操作系统内核的使用上有什么不同？（`26_英伟达Agent测试开发.md:535`，原条目 `397-1`）
 
 ## 来源
 

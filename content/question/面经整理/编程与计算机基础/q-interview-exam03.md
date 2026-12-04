@@ -1,4 +1,4 @@
-{"id":"q-interview-exam03","title":"如何求包含所有给定字符串的最短超串？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"initial"}
+{"id":"q-interview-exam03","title":"给定若干字符串，如何求包含所有字符串作为子串的最短超串？说明适用输入规模及重复、包含关系的处理。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

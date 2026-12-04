@@ -1,4 +1,4 @@
-{"id":"q-interview-160","title":"算法题：实现带过期属性的LRU。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-160","title":"实现支持 TTL 过期和容量淘汰的 LRU 缓存，说明 get/put、过期清理和复杂度要求。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

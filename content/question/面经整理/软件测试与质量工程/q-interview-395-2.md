@@ -1,4 +1,4 @@
-{"id":"q-interview-395-2","title":"你的自动化测试依赖 AI 执行，还是已实现为可自动运行的测试代码？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-394"}
+{"id":"q-interview-395-2","title":"如何区分 AI 辅助测试生成、AI 执行测试与确定性自动化验收？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":["q-interview-129"],"stage":"实现机制","status":"needs-research","parent":"q-agent-sdd-deliverable","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

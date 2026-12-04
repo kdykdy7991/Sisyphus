@@ -1,4 +1,4 @@
-{"id":"q-interview-067","title":"如果线上出现了回答质量问题，是如何及时发现的？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-067","title":"如何通过在线质量抽检、用户反馈、异常指标和告警发现退化？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-159"}
 
 ## 题目信息
 

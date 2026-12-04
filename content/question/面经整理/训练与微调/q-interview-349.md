@@ -1,4 +1,4 @@
-{"id":"q-interview-349","title":"为什么要训练端侧小模型输出固定 Schema？你怎样训练并将它接入研发流程？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["端侧部署","微调"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-349","title":"如何将窄领域模型的训练目标、输出契约与运行时校验结合？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["端侧部署","微调"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-143"}
 
 ## 题目信息
 

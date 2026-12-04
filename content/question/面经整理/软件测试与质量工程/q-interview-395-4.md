@@ -1,4 +1,4 @@
-{"id":"q-interview-395-4","title":"接入 CI/CD 的测试用例由你编写还是同事负责？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-394"}
+{"id":"q-interview-395-4","title":"AI 辅助开发过程中，测试与验收由谁负责？如何证明个人贡献？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"needs-research","parent":"q-interview-129","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

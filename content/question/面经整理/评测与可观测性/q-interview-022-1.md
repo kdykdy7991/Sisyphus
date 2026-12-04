@@ -1,4 +1,4 @@
-{"id":"q-interview-022-1","title":"Bug 修复评测的工单是否来自真实且已人工修复的案例？数据集是什么时候整理的？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","自动修复"],"related":[],"stage":"实验评测","status":"initial","parent":"q-interview-022"}
+{"id":"q-interview-022-1","title":"如何选择真实历史任务并确定评测数据的时间范围与标注依据？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","自动修复"],"related":[],"stage":"实验评测","status":"needs-research","parent":"q-agent-eval-sampling","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

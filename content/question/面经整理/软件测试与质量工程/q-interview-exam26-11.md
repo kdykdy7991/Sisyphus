@@ -1,4 +1,4 @@
-{"id":"q-interview-exam26-11","title":"如何用 GNU 工具递归找出大于 1 MiB 的普通文件，并按大小和相对路径生成报告？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"工程实践","status":"initial"}
+{"id":"q-interview-exam26-11","title":"如何用 GNU/Linux 工具递归查找严格大于 1 MiB 的普通文件，按指定大小顺序输出大小和相对路径，并正确处理含空格等特殊字符的文件名？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"工程实践","status":"needs-research","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

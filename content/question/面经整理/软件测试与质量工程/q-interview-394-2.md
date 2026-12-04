@@ -1,4 +1,4 @@
-{"id":"q-interview-394-2","title":"在获取 UI 元素时，是否遇到过测试不稳定？怎样排查？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-393"}
+{"id":"q-interview-394-2","title":"UI 元素定位失败时如何区分选择器、动态渲染、遮挡和等待条件问题？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"实现机制","status":"needs-research","parent":"q-interview-393","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

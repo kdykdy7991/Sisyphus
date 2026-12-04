@@ -1,4 +1,4 @@
-{"id":"q-interview-079-6","title":"如何构建用于智能日历 Agent 路径评估的数据集？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","微调","评测","智能日历"],"related":["q-agent-sandbox-permission-layers"],"stage":"实验评测","status":"initial"}
+{"id":"q-interview-079-6","title":"如何构造包含多种合法工具路径、失败分支及终态的 Agent 评测样本？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","微调","评测","智能日历"],"related":["q-agent-sandbox-permission-layers"],"stage":"实验评测","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-agent-eval-sampling"}
 
 ## 题目信息
 

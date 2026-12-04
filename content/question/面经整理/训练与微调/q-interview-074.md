@@ -1,4 +1,4 @@
-{"id":"q-interview-074","title":"为什么项目需要 LoRA 微调？实际效果如何？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","LoRA"],"related":[],"stage":"核心原理","status":"initial"}
+{"id":"q-interview-074","title":"为什么领域决策模型采用 LoRA？如何证明微调收益来自领域适配？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","LoRA"],"related":[],"stage":"核心原理","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-143"}
 
 ## 题目信息
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-143","title":"请结合项目介绍 LoRA 微调的基座选择、语料标注及 rank、学习率等超参数的设置。","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","LoRA","模型选型"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-143","title":"结合 Jev-like 项目说明基座选择、LoRA 与决策头的训练方式、超参数、训练排障及效果验证。","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","LoRA","模型选型"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","followups":["q-interview-074","q-interview-075","q-interview-288","q-interview-310-1","q-interview-337","q-interview-349","q-interview-hr09-8"]}
 
 ## 题目信息
 

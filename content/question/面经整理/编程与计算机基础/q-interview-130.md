@@ -1,4 +1,4 @@
-{"id":"q-interview-130","title":"你有接触一些web侧的开发吗？比如FastAPI?","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-130-1"]}
+{"id":"q-interview-130","title":"你的 Agent 服务通过什么 Web 框架和 API 接入业务系统？如何验证接口行为？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-021-3"}
 
 ## 题目信息
 

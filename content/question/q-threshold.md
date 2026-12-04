@@ -1,4 +1,4 @@
-{"id": "q-threshold", "title": "人工复核容量有限时，怎样选择拒判阈值？", "type": "question", "category": "领域决策模型", "date": "2026-11-29", "summary": "通过风险、覆盖率和人工容量解释决策阈值。", "tags": ["概率校准", "模型拒判"], "related": ["calibration", "record-station"], "stage": "实验评测"}
+{"id":"q-threshold","title":"如何对领域决策模型进行概率校准，并结合 Coverage–Risk、错误代价和人工复核容量选择拒判阈值？如何独立验证阈值？","type":"question","category":"领域决策模型","date":"2026-11-29","summary":"通过风险、覆盖率和人工容量解释决策阈值。","tags":["概率校准","模型拒判"],"related":["calibration","record-station"],"stage":"实验评测","updatedAt":"2026-12-03T08:38:03.000Z","status":"needs-research"}
 
 ## 参考回答
 

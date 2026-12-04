@@ -1,4 +1,4 @@
-{"id":"q-interview-051-2","title":"线上修复中完全无人介入完成的比例是多少？哪些仍需要人工处理？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-051"}
+{"id":"q-interview-051-2","title":"如何定义全自动完成率、人工介入率与人机协同可用率？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":["q-agent-eval-gate"],"stage":"个人项目","status":"needs-research","parent":"q-interview-065","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `03_字节一面.md:373`，原条目 `051-2`。该出处的上级提问为 [你用哪些指标跟踪自动 Bug 修复平台的版本效果？](#/doc/q-interview-051)。
+- `03_字节一面.md:373`，原条目 `051-2`。该出处的上级提问为 你用哪些指标跟踪自动 Bug 修复平台的版本效果？。
 
   > 具体数据是多少？是所有 Bug 都能修好，还是只有六成左右不用人工介入，剩下约四成还得人工来处理？（44:44–45:16）

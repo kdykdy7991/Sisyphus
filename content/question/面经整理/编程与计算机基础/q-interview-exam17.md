@@ -1,4 +1,4 @@
-{"id":"q-interview-exam17","title":"给定字符串及一个单词数组，如何统计其中有多少单词是该字符串的子序列？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"initial"}
+{"id":"q-interview-exam17","title":"给定字符串 s 和单词列表，如何高效统计其中作为 s 子序列的单词数量？重复单词按出现次数统计。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-051-3","title":"如果要提高无人介入的 Bug 修复成功率，你会从哪些环节入手？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","自动修复"],"related":[],"stage":"实验评测","status":"initial","parent":"q-interview-051"}
+{"id":"q-interview-051-3","title":"如何通过失败轨迹归因决定优化数据、检索、工具、模型或执行策略？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","自动修复"],"related":["q-agent-eval-gate"],"stage":"实验评测","status":"needs-research","parent":"q-interview-065","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `03_字节一面.md:377`，原条目 `051-3`。该出处的上级提问为 [你用哪些指标跟踪自动 Bug 修复平台的版本效果？](#/doc/q-interview-051)。
+- `03_字节一面.md:377`，原条目 `051-3`。该出处的上级提问为 你用哪些指标跟踪自动 Bug 修复平台的版本效果？。
 
   > 如果要继续提高这六成左右的无人介入修复成功率，你会从哪里入手？（45:30）

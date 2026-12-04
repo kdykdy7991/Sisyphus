@@ -1,4 +1,4 @@
-{"id":"q-agent-platform-build-or-extend","title":"企业为什么要基于已有 Agent 执行底座扩展自己的平台？哪些能力应该复用，哪些应该自建？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按可复用能力和自己必须控制的业务边界做成本对照。","tags":[],"related":["agent-framework-evaluation","spec-driven-agent-work"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q054–Q057；K107、K108、K116–K118、K262；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:08:36.000Z"}
+{"id":"q-agent-platform-build-or-extend","title":"企业为什么要基于已有 Agent 执行底座扩展自己的平台？哪些能力应该复用，哪些应该自建？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"按可复用能力和自己必须控制的业务边界做成本对照。","tags":[],"related":["agent-framework-evaluation","spec-driven-agent-work"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q054–Q057；K107、K108、K116–K118、K262；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T06:08:36.000Z","followups":["q-project-provenance-evidence"]}
 
 ## 参考回答
 

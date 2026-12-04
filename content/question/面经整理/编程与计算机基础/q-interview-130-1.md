@@ -1,4 +1,4 @@
-{"id":"q-interview-130-1","title":"Python里面实现一个异步任务要怎么做？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"区分协程调度、非阻塞 I/O 与 CPU 并行。","tags":["并发","Python"],"related":["agent-service-operations"],"stage":"实现机制","status":"initial","parent":"q-interview-130","source":"本地原稿 Q144；K236","factStatus":"通用原理；项目实践为验证方案"}
+{"id":"q-interview-130-1","title":"Python 中如何创建、等待和取消协程任务？它和需要持久化的后台任务有什么区别？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"区分协程调度、非阻塞 I/O 与 CPU 并行。","tags":["并发","Python"],"related":["agent-service-operations"],"stage":"实现机制","status":"needs-research","parent":"q-interview-388","source":"本地原稿 Q144；K236","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

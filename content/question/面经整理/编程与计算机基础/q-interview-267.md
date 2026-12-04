@@ -1,4 +1,4 @@
-{"id":"q-interview-267","title":"算法题 - 岛屿数量（LC:200）","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-267","title":"给定二维 0/1 网格，如何统计按上下左右连通的岛屿数量？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

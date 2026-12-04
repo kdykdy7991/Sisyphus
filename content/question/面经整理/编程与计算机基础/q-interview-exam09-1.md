@@ -1,4 +1,4 @@
-{"id":"q-interview-exam09-1","title":"如何求字符串中最长的不含重复字符的子串？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"initial"}
+{"id":"q-interview-exam09-1","title":"如何求字符串中最长无重复字符子串的长度，并分析复杂度？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

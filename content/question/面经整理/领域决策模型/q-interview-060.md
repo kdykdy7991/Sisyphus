@@ -1,4 +1,4 @@
-{"id":"q-interview-060","title":"假设反欺诈 Agent 的召回率为 85%，模型保持不变，如何通过提示词迭代验证召回率能否提升到 86%？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","提示词"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-060","title":"同一测试集上召回率由 85% 升至 86%，如何设计配对实验并判断改进是否可信？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","提示词"],"related":["q-agent-eval-gate","q-prompt-task-contract"],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:38:03.000Z","parent":"q-agent-eval-sampling"}
 
 ## 题目信息
 

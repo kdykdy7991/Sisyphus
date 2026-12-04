@@ -1,4 +1,4 @@
-{"id":"q-interview-386","title":"Python 测试框架的一个 Library 文件里有很多函数，每个函数被 Case 调用时，都需要打印开始和结束时间戳。怎样减少重复逻辑，不必给每个函数都单独写一遍日志代码？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Python","测试"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-387-1"]}
+{"id":"q-interview-386","title":"如何使用 Python 装饰器为多个函数统一记录开始、结束及异常信息？如何保留函数元数据并支持异步函数？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Python","测试"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 
@@ -23,7 +23,7 @@
 
 ## 可能追问
 
-- [如何写一个 Python 装饰器，为测试函数打印开始和结束时间戳？](#/doc/q-interview-387-1)（`26_英伟达Agent测试开发.md:479`，原条目 `387-1`）
+- 如何写一个 Python 装饰器，为测试函数打印开始和结束时间戳？（`26_英伟达Agent测试开发.md:479`，原条目 `387-1`）
 
 ## 来源
 

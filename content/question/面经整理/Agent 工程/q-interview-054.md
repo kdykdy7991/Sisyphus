@@ -1,4 +1,4 @@
-{"id":"q-interview-054","title":"如何设计实时交易欺诈检测系统？Agent 应该承担什么职责？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何设计实时交易欺诈检测系统？Agent 应该承担什么职责？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T08:04:14.000Z","source":"用户提供的第三批面经审核稿"}
+{"id":"q-interview-054","title":"如何设计实时交易欺诈检测系统？Agent 应该承担什么职责？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第三批面经整理：如何设计实时交易欺诈检测系统？Agent 应该承担什么职责？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T08:04:14.000Z","source":"用户提供的第三批面经审核稿","followups":["q-interview-059","q-interview-057"]}
 
 ## 参考回答
 我会先确定该系统是交易授权前的实时风控，还是交易后的可疑事件调查。如果需要在严格时延内给出批准、二次验证或拒绝决策，我不会把开放式 LLM Agent 放在关键链路上。历史交易、商户信息和行为统计本质上是结构化分类问题，更适合规则和经过训练、校准的判别式模型。

@@ -1,4 +1,4 @@
-{"id":"q-llm-sft-adapter-selection","title":"全参 SFT、LoRA 和 Prompt Tuning 怎么选择？","type":"question","category":"训练与微调","date":"2026-12-02","summary":"从需要学习的行为、参数预算和上线复杂度选适配方式。","tags":[],"related":["llm-training-decision","lora"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q088–Q091；K169–K173","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-llm-sft-adapter-selection","title":"如何在全参数微调、LoRA、Prompt Tuning 和其他参数高效适配方法之间选型？","type":"question","category":"训练与微调","date":"2026-12-02","summary":"从需要学习的行为、参数预算和上线复杂度选适配方式。","tags":[],"related":["llm-training-decision","lora"],"stage":"技术选型","status":"needs-research","source":"本地技术与面试问答原稿 Q088–Q091；K169–K173","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 参考回答
 

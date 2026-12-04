@@ -1,4 +1,4 @@
-{"id":"q-interview-397","title":"Kubernetes 你是怎么用的？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-398-1","q-interview-398-2","q-interview-398-3"]}
+{"id":"q-interview-397","title":"你是否实际使用 Kubernetes 部署服务？做过哪些操作，哪些仅了解原理？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-398-2"}
 
 ## 题目信息
 

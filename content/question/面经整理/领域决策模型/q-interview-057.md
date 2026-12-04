@@ -1,4 +1,4 @@
-{"id":"q-interview-057","title":"如何为新发生的交易计算欺诈风险分数？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["领域决策模型"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-057","title":"实时交易风险评分如何定义输入、模型输出与风险决策？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["领域决策模型"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:38:03.000Z","parent":"q-interview-054"}
 
 ## 题目信息
 

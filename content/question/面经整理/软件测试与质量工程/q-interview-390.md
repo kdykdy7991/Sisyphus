@@ -1,4 +1,4 @@
-{"id":"q-interview-390","title":"如果 Linux 上的应用或服务发生异常，你会去哪里获取日志、排查故障？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Linux","测试"],"related":[],"stage":"异常与边界","status":"initial","followups":["q-interview-391-1","q-interview-391-2"]}
+{"id":"q-interview-390","title":"Linux 服务发生异常时，如何结合日志、进程、资源、网络和磁盘定位根因，并验证故障已经恢复？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Linux","测试"],"related":[],"stage":"异常与边界","status":"needs-research","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 
@@ -23,8 +23,8 @@
 
 ## 可能追问
 
-- [你平时会用 Linux 机器吗？](#/doc/q-interview-391-1)（`26_英伟达Agent测试开发.md:499`，原条目 `391-1`）
-- [你如何使用 Linux 日志定位服务异常原因？](#/doc/q-interview-391-2)（`26_英伟达Agent测试开发.md:501`，原条目 `391-2`）
+- 你平时会用 Linux 机器吗？（`26_英伟达Agent测试开发.md:499`，原条目 `391-1`）
+- 你如何使用 Linux 日志定位服务异常原因？（`26_英伟达Agent测试开发.md:501`，原条目 `391-2`）
 
 ## 来源
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-393","title":"在单元测试、集成测试或端到端测试中，你有没有遇到过不稳定的自动化测试 Case？你是怎么确定原因并修复的？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-394-1","q-interview-394-2"]}
+{"id":"q-interview-393","title":"如何识别、复现、归因并修复 Flaky Test（不稳定的自动化测试）？如何区分环境、共享状态、并发和等待条件问题？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"实现机制","status":"needs-research","followups":["q-interview-394-1","q-interview-394-2"],"updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

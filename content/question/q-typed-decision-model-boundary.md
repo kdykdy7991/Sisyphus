@@ -1,4 +1,4 @@
-{"id":"q-typed-decision-model-boundary","title":"有类型的决策模型适合解决什么问题？怎样验证输出概率？","type":"question","category":"领域决策模型","date":"2026-12-02","summary":"区分限定候选的概率决策、开放生成和经过实证的校准。","tags":[],"related":["calibration","receiver-decision-eval"],"stage":"技术选型","status":"initial","source":"本地技术与面试问答原稿 Q086、Q087；K165–K168","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-typed-decision-model-boundary","title":"Jev-like 类型化决策模型如何将 State–Question–Options 建模为动态候选判别任务？其决策头、候选约束、适用边界和输出概率应如何理解与验证？","type":"question","category":"领域决策模型","date":"2026-12-02","summary":"区分限定候选的概率决策、开放生成和经过实证的校准。","tags":[],"related":["calibration","receiver-decision-eval"],"stage":"技术选型","status":"needs-research","source":"本地技术与面试问答原稿 Q086、Q087；K165–K168","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 参考回答
 

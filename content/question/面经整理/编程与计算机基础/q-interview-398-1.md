@@ -1,4 +1,4 @@
-{"id":"q-interview-398-1","title":"你是否使用 Kubernetes 做过部署？通常怎样执行？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-397"}
+{"id":"q-interview-398-1","title":"如何将一个 HTTP 推理服务部署到 Kubernetes，并检查其就绪与滚动更新？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"实现机制","status":"needs-research","parent":"q-interview-398-2","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

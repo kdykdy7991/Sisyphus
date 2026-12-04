@@ -1,4 +1,4 @@
-{"id":"q-interview-366","title":"你如何评价自己刚完成的笔试表现？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":[],"stage":"工程实践","status":"initial","followups":["q-interview-367-2","q-interview-367-3","q-interview-367-4","q-interview-367-5"]}
+{"id":"q-interview-366","title":"你如何评价自己刚完成的笔试表现？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["求职与项目经历"],"related":[],"stage":"工程实践","status":"initial","followups":["q-interview-367-3","q-interview-367-5"]}
 
 ## 题目信息
 
@@ -23,9 +23,9 @@
 
 ## 可能追问
 
-- [笔试中生成大文件报告的 Linux 题，你是否完成？](#/doc/q-interview-367-2)（`26_英伟达Agent测试开发.md:205`，原条目 `367-2`）
+- [如何用 GNU 工具递归找出大于 1 MiB 的普通文件，并按大小和相对路径生成报告？](#/doc/q-interview-exam26-11)（`26_英伟达Agent测试开发.md:205`，原条目 `367-2`）
 - [笔试中哪一题最耗时或最困难，遇到了哪些具体问题？](#/doc/q-interview-367-3)（`26_英伟达Agent测试开发.md:207`，原条目 `367-3`）
-- [完成 Linux 笔试题时，你遇到的主要障碍是记不住所需命令吗？](#/doc/q-interview-367-4)（`26_英伟达Agent测试开发.md:209`，原条目 `367-4`）
+- 完成 Linux 笔试题时，你遇到的主要障碍是记不住所需命令吗？（`26_英伟达Agent测试开发.md:209`，原条目 `367-4`）
 - [你在笔试中提交的代码是否都是自己编写的？](#/doc/q-interview-367-5)（`26_英伟达Agent测试开发.md:211`，原条目 `367-5`）
 
 ## 来源

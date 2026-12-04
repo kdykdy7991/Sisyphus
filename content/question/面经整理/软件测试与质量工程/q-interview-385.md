@@ -1,4 +1,4 @@
-{"id":"q-interview-385","title":"多个测试 Case 共用一份字典数据，第一个 Case 浅拷贝这份字典后，修改嵌套的 tags 列表，例如把 smoke 改为 smoke1，另一个 Case 使用这份数据时会受到影响吗？拿到的 tags 是什么？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"基础定义","status":"initial","followups":["q-interview-386-1"]}
+{"id":"q-interview-385","title":"Python 的浅拷贝和深拷贝有何区别？共享字典的嵌套列表与顶层字段被修改时，其他测试用例会受到什么影响？如何隔离测试数据？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"基础定义","status":"needs-research","followups":["q-interview-386-1"],"updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

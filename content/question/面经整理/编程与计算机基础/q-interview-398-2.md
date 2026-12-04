@@ -1,4 +1,4 @@
-{"id":"q-interview-398-2","title":"Kubernetes 主要有哪些组件？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-397"}
+{"id":"q-interview-398-2","title":"Kubernetes 的控制平面与节点组件如何协作，将一个应用部署并维持在期望状态？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","followups":["q-interview-397","q-interview-398-1","q-interview-398-3"]}
 
 ## 题目信息
 

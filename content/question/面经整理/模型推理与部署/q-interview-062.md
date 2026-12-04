@@ -1,4 +1,4 @@
-{"id":"q-interview-062","title":"如何在不影响现有业务的情况下升级和替换模型？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"第十一批面经整理：如何在不影响现有业务的情况下升级和替换模型？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第十一批面经审核稿"}
+{"id":"q-interview-062","title":"如何在不影响现有业务的情况下升级和替换模型？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"第十一批面经整理：如何在不影响现有业务的情况下升级和替换模型？","tags":["Agent"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第十一批面经审核稿","followups":["q-interview-058"]}
 
 ## 参考回答
 我会把模型版本作为独立发布单元，绑定 checkpoint、tokenizer、chat template、tool parser、采样默认值和能力配置。先用历史业务样本进行离线对照，再 shadow（影子运行）比较新旧模型的任务质量和延迟；灰度只对新 Run 分流，在途 Run 保留原快照，避免一次调查中途无意更换模型。出现质量、错误率或 SLA 回归时停止放量并回滚新请求。旧模型退役前要处理已固定到该版本的任务。若涉及风控等判别式模型，还要重新校准概率和决策阈值，不能直接沿用旧模型置信度。

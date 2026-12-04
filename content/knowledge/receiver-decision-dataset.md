@@ -1,4 +1,4 @@
-{"id": "receiver-decision-dataset", "title": "从运维工单到决策样本：事件归并、时点快照与标注", "type": "knowledge", "category": "领域决策模型", "date": "2026-12-01", "summary": "用一条接收机失联时间线解释决策粒度、证据可用性与防泄漏切分。", "tags": ["样本工程", "时序泄漏", "接收机"], "related": ["receiver-decision-eval", "q-receiver-dataset", "q-receiver-point-in-time", "q-receiver-action-label"]}
+{"id":"receiver-decision-dataset","title":"从运维工单到决策样本：事件归并、时点快照与标注","type":"knowledge","category":"领域决策模型","date":"2026-12-01","summary":"用一条接收机失联时间线解释决策粒度、证据可用性与防泄漏切分。","tags":["样本工程","时序泄漏","接收机"],"related":["receiver-decision-eval","q-interview-139","q-receiver-point-in-time","q-receiver-action-label"]}
 
 ## 一个故障事件可包含多个决策
 

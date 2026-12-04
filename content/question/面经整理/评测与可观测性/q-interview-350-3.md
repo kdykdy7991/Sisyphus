@@ -1,4 +1,4 @@
-{"id":"q-interview-350-3","title":"怎样判断模型从工单中抽取的信息是正确的？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-350"}
+{"id":"q-interview-350-3","title":"如何根据原始证据、字段标注和语义等价关系核验抽取结果？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性"],"related":[],"stage":"实现机制","status":"needs-research","parent":"q-interview-350-4","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

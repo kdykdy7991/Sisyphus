@@ -1,4 +1,4 @@
-{"id":"q-interview-202","title":"如何实现 Agent 系统的可观测性？LangSmith 提供了哪些能力？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第四批面经整理：如何实现 Agent 系统的可观测性？LangSmith 提供了哪些能力？","tags":["Agent","LangSmith"],"related":[],"stage":"核心原理","status":"initial","updatedAt":"2026-12-03T05:45:23.000Z","source":"用户提供的第四批面经审核稿"}
+{"id":"q-interview-202","title":"如何实现 Agent 系统的可观测性？LangSmith 提供了哪些能力？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第四批面经整理：如何实现 Agent 系统的可观测性？LangSmith 提供了哪些能力？","tags":["Agent","LangSmith"],"related":[],"stage":"核心原理","status":"initial","updatedAt":"2026-12-03T05:45:23.000Z","source":"用户提供的第四批面经审核稿","followups":["q-interview-235"]}
 
 ## 参考回答
 

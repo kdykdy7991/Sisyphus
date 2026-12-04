@@ -1,4 +1,4 @@
-{"id":"q-interview-139","title":"你如何构建模型微调所需的训练数据集？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["微调"],"related":[],"stage":"实验评测","status":"initial"}
+{"id":"q-interview-139","title":"如何从真实业务数据构建领域模型训练集？如何保证标签质量、时间一致性、数据划分与防止泄漏？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 2 份面经。","tags":["微调"],"related":[],"stage":"实验评测","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","followups":["q-interview-336-2"]}
 
 ## 题目信息
 

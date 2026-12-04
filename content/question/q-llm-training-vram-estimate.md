@@ -1,4 +1,4 @@
-{"id":"q-llm-training-vram-estimate","title":"估算 7B 模型做 SFT 或偏好训练的显存时，该如何拆账？","type":"question","category":"训练与微调","date":"2026-12-02","summary":"分别预算权重、梯度、优化器、激活和在线生成。","tags":[],"related":["llm-training-decision"],"stage":"性能影响","status":"initial","source":"本地技术与面试问答原稿 Q080、Q081；K153–K157","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-llm-training-vram-estimate","title":"如何估算 7B 模型进行全参 SFT、LoRA 或偏好训练的显存需求？如何选择混合精度、梯度累积、检查点和 ZeRO 等策略？","type":"question","category":"训练与微调","date":"2026-12-02","summary":"分别预算权重、梯度、优化器、激活和在线生成。","tags":[],"related":["llm-training-decision"],"stage":"性能影响","status":"needs-research","source":"本地技术与面试问答原稿 Q080、Q081；K153–K157","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 参考回答
 

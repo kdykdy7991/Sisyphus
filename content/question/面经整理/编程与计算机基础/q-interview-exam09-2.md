@@ -1,4 +1,4 @@
-{"id":"q-interview-exam09-2","title":"怎样计算两个字符串之间的编辑距离？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"initial"}
+{"id":"q-interview-exam09-2","title":"如何计算两个字符串的编辑距离？允许单字符插入、删除和替换，代价均为 1。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

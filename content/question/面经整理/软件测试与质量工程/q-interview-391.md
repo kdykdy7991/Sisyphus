@@ -1,4 +1,4 @@
-{"id":"q-interview-391","title":"结合你的开发和测试经验，讲一下软件测试的整体工作流程是什么样的。","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Workflow","测试"],"related":[],"stage":"基础定义","status":"initial","followups":["q-interview-392-1","q-interview-392-2"]}
+{"id":"q-interview-391","title":"如何从需求和风险出发设计软件测试体系？单元、接口、集成、端到端与回归测试如何分工，并建立验收标准？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Workflow","测试"],"related":[],"stage":"基础定义","status":"needs-research","followups":["q-interview-392-2","q-interview-036-1","q-interview-384","q-interview-387","q-interview-392","q-interview-394"],"updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 
@@ -23,7 +23,7 @@
 
 ## 可能追问
 
-- [除了执行测试和编写用例，测试工程师还有哪些工作职责？](#/doc/q-interview-392-1)（`26_英伟达Agent测试开发.md:507`，原条目 `392-1`）
+- 除了执行测试和编写用例，测试工程师还有哪些工作职责？（`26_英伟达Agent测试开发.md:507`，原条目 `392-1`）
 - [在写测试用例前，测试工程师需要做哪些需求分析等前置工作？](#/doc/q-interview-392-2)（`26_英伟达Agent测试开发.md:509`，原条目 `392-2`）
 
 ## 来源

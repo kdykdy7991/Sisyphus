@@ -1,4 +1,4 @@
-{"id":"q-interview-336-2","title":"日历模型的训练数据由谁构造，规模是多少？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","智能日历"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-336"}
+{"id":"q-interview-336-2","title":"你的领域数据集如何分工构建，各数据划分的样本量和来源是什么？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","智能日历"],"related":["q-interview-143"],"stage":"个人项目","status":"needs-research","parent":"q-interview-139","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `23_米连科技.md:142`，原条目 `336-2`。该出处的上级提问为 [你刚才提到做了一些模型训练、微调，核心是为了提升什么能力？](#/doc/q-interview-336)。
+- `23_米连科技.md:142`，原条目 `336-2`。该出处的上级提问为 你刚才提到做了一些模型训练、微调，核心是为了提升什么能力？。
 
   > 这个数据集谁来构造？当时构造了多少条？

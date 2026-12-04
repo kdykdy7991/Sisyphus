@@ -1,4 +1,4 @@
-{"id":"q-interview-016","title":"请介绍你的职业经历及转向 AI 的过程","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"第十二批面经整理：请介绍你的职业经历及转向 AI 的过程","tags":["Agent"],"related":[],"stage":"工程实践","status":"initial","updatedAt":"2026-12-03T08:04:14.000Z","source":"用户提供的第十二批面经审核稿"}
+{"id":"q-interview-016","title":"请介绍你的职业经历及转向 AI 的过程","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"第十二批面经整理：请介绍你的职业经历及转向 AI 的过程","tags":["Agent"],"related":[],"stage":"工程实践","status":"initial","updatedAt":"2026-12-03T08:04:14.000Z","source":"用户提供的第十二批面经审核稿","followups":["q-interview-087"]}
 
 ## 考察意图
 核对时间线、实际研发经验、岗位变化，以及能力迁移是否合理。避免将科研经历、软件开发年限和 AI 专职年限混为一谈。

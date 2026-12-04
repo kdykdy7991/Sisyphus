@@ -1,4 +1,4 @@
-{"id":"q-interview-075","title":"LoRA 微调时遇到过什么问题吗？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","LoRA"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-075","title":"微调过程中如何定位过拟合、标签噪声、训练不稳定或验证效果下降？实际遇到过哪些？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","LoRA"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-143"}
 
 ## 题目信息
 

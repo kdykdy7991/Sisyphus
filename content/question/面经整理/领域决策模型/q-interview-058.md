@@ -1,4 +1,4 @@
-{"id":"q-interview-058","title":"欺诈风险评分切换模型后，如何判断新旧分数是否兼容？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["领域决策模型"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-058","title":"切换评分模型时，如何比较新旧分数的校准、分布、排序与业务阈值，并验证兼容性？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["领域决策模型"],"related":["q-threshold"],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:38:03.000Z","parent":"q-interview-062"}
 
 ## 题目信息
 

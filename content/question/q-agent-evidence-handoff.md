@@ -1,4 +1,4 @@
-{"id":"q-agent-evidence-handoff","title":"怎样让告警研判 Agent 的结论可核查？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"检查证据、推断、不确定性和处置权限，再验证业务终态。","tags":[],"related":["agent-eval-lifecycle"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q123；K249、K300、K305、K306","status":"initial","factStatus":"通用原理"}
+{"id":"q-agent-evidence-handoff","title":"如何设计告警研判报告的证据引用、工具轨迹关联与人工复核机制，使诊断结论可追溯、可核查？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"检查证据、推断、不确定性和处置权限，再验证业务终态。","tags":[],"related":["agent-eval-lifecycle"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q123；K249、K300、K305、K306","status":"needs-research","factStatus":"通用原理","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 参考回答
 

@@ -1,4 +1,4 @@
-{"id":"q-database-index-coverage","title":"为什么关系数据库常用 B+ 树，以及什么时候会回表？","type":"question","category":"编程与计算机基础","date":"2026-12-02","summary":"从存储页、范围访问和查询投影判断索引适用性。","tags":[],"related":["database-async-foundations"],"stage":"核心原理","status":"initial","source":"本地技术与面试问答原稿 Q141–Q143；K224、K235","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-database-index-coverage","title":"B+ 树索引为什么适合数据库？聚簇索引、二级索引、覆盖索引与回表有什么关系？","type":"question","category":"编程与计算机基础","date":"2026-12-02","summary":"从存储页、范围访问和查询投影判断索引适用性。","tags":[],"related":["database-async-foundations"],"stage":"核心原理","status":"needs-research","source":"本地技术与面试问答原稿 Q141–Q143；K224、K235","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 参考回答
 

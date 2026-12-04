@@ -1,4 +1,4 @@
-{"id":"q-interview-310-1","title":"这后训练是你做的吗？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-085"}
+{"id":"q-interview-310-1","title":"你在数据构建、训练配置、执行和评测中分别承担什么职责？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调"],"related":["q-interview-143"],"stage":"个人项目","status":"needs-research","parent":"q-interview-143","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 
@@ -23,6 +23,6 @@
 
 ## 来源
 
-- `22_深圳边端智能研究院.md:316`，原条目 `310-1`。该出处的上级提问为 [你做过哪些大模型微调或训练工作？](#/doc/q-interview-085)。
+- `22_深圳边端智能研究院.md:316`，原条目 `310-1`。该出处的上级提问为 你做过哪些大模型微调或训练工作？。
 
   > 这后训练是你做的吗？

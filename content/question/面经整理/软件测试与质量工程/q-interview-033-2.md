@@ -1,4 +1,4 @@
-{"id":"q-interview-033-2","title":"自动修复桌面应用 Bug 后，怎样做 UI 端到端验证？使用哪些工具？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试","自动修复"],"related":[],"stage":"实现机制","status":"initial","parent":"q-interview-033"}
+{"id":"q-interview-033-2","title":"如何为修复后的 GUI 应用建立可重复的端到端验收流程？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试","自动修复"],"related":["q-interview-393"],"stage":"实现机制","status":"needs-research","parent":"q-interview-033","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

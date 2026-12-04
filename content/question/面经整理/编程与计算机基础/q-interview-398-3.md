@@ -1,4 +1,4 @@
-{"id":"q-interview-398-3","title":"你在实际工作中把 Kubernetes 用到了什么程度？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-397"}
+{"id":"q-interview-398-3","title":"你在实际工作中把 Kubernetes 用到了什么程度？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["容器"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-398-2"}
 
 ## 题目信息
 

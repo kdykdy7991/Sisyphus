@@ -1,4 +1,4 @@
-{"id":"q-interview-104","title":"如何寻找数组的多数元素？不存在时返回 -1。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"实现机制","status":"initial"}
+{"id":"q-interview-104","title":"给定整数数组，如何找出出现次数严格超过 n/2 的元素？不存在时返回 -1。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"实现机制","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

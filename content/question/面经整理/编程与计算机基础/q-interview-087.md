@@ -1,4 +1,4 @@
-{"id":"q-interview-087","title":"你做的实时通信系统采用了什么底层通信协议？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-087","title":"你此前的无人机通信或定位数据播发业务使用了哪些通信协议？各自承担什么职责？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-016"}
 
 ## 题目信息
 

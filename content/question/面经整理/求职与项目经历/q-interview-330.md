@@ -1,4 +1,4 @@
-{"id":"q-interview-330","title":"智能日历项目从何时开始，持续了多久？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["智能日历"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-330-1","q-interview-330-2"]}
+{"id":"q-interview-330","title":"智能日历项目从何时开始，持续了多久？","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["智能日历"],"related":[],"stage":"个人项目","status":"initial","followups":["q-interview-330-1"]}
 
 ## 题目信息
 
@@ -24,7 +24,7 @@
 ## 可能追问
 
 - [智能日历项目暂停后是否仍有迭代？](#/doc/q-interview-330-1)（`23_米连科技.md:88`，原条目 `330-1`）
-- [智能日历开发完成后，如何判断是否达到了内部质量标准？](#/doc/q-interview-330-2)（`23_米连科技.md:90`，原条目 `330-2`）
+- [如何给 Agent 的新版本设计发布门禁？](#/doc/q-agent-eval-gate)（`23_米连科技.md:90`，原条目 `330-2`）
 
 ## 来源
 

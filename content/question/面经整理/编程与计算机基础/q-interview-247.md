@@ -1,4 +1,4 @@
-{"id":"q-interview-247","title":"你使用过哪些操作系统内核对象？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-247","title":"互斥锁、信号量、事件或其他同步原语解决什么问题？哪些属于你实际使用过的机制？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-exam26-5"}
 
 ## 题目信息
 

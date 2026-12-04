@@ -1,4 +1,4 @@
-{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"结合告警研判，比较规则、固定工作流与 Agent 的适用边界、运行时控制和验证方法。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿；用户提供的专题更新稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:18:36.000Z"}
+{"id":"q-agent-workflow-boundary","title":"为什么你的告警研判系统需要 Agent，而不是规则引擎或固定工作流？哪些环节仍应由程序控制？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"结合告警研判，比较规则、固定工作流与 Agent 的适用边界、运行时控制和验证方法。","tags":[],"related":["agent-architecture-selection"],"stage":"架构质疑","status":"initial","source":"本地技术与面试问答原稿 Q047–Q049、Q051–Q053；K101–K115；用户提供的第一批面经审核稿；用户提供的专题更新稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:27:32.000Z"}
 
 ## 参考回答
 
@@ -16,7 +16,7 @@
 
 这种设计既利用了大模型处理复杂、不确定问题的能力，又避免了将业务系统的可靠性和安全性完全建立在模型的判断之上。
 
-## 深入理解
+## 2. 深入理解
 
 ### 2.1 规则引擎、Workflow 和 Agent 的本质区别
 
@@ -184,7 +184,7 @@ LLM 并不直接操作业务系统，而是生成工具调用请求，由运行�
 
 同样，不能让模型自己判断是否已经超过最大执行轮次，而应该由程序记录并强制执行限制。
 
-## 项目实践
+## 3. 项目实践
 
 在我的卫星物联网告警研判项目中，整体架构可以从三个层次理解。
 
@@ -216,7 +216,7 @@ Router 负责异步调度、任务状态持久化、执行恢复和取消语义�
 
 **将不确定性限制在智能决策环节，而不是让不确定性扩散到整个业务系统。**
 
-## 如何验证 Agent 确实有价值？
+## 4. 如何验证 Agent 确实有价值？
 
 不能仅凭 Agent 能够生成一份看起来专业的研判报告，就证明引入 Agent 是合理的。
 
@@ -239,7 +239,7 @@ Router 负责异步调度、任务状态持久化、执行恢复和取消语义�
 
 如果固定 Workflow 已经能够达到业务要求，并且成本更低、稳定性更高，那么没有必要进一步引入 Agent。
 
-## 可能追问
+## 5. 可能追问
 
 ### Q1：为什么不先对告警进行分类，再为每种类型设计固定排查流程？
 
@@ -352,6 +352,6 @@ feasible = available_time >= travel_time + buffer
 
 这与告警研判系统的设计原则完全一致。
 
-## 参考来源
+## 6. 参考来源
 
 - [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)：重点阅读 *What are agents?*、*When (and when not) to use agents* 和 *Agents* 三个章节。

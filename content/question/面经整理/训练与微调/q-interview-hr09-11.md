@@ -1,4 +1,4 @@
-{"id":"q-interview-hr09-11","title":"LoRA 微调的基本原理是什么？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","LoRA"],"related":[],"stage":"核心原理","status":"initial"}
+{"id":"q-interview-hr09-11","title":"LoRA 的低秩参数化原理是什么？rank、alpha、目标层、参数量和权重合并如何影响训练与推理？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","LoRA"],"related":[],"stage":"核心原理","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

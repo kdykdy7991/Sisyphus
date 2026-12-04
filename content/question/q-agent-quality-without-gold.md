@@ -1,4 +1,4 @@
-{"id":"q-agent-quality-without-gold","title":"线上没有标准答案，怎样评估 Agent 回答质量？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"用业务真值、开放量规、抽样和公共基准构建不同层次的证据。","tags":[],"related":["agent-eval-lifecycle","agent-eval-dataset-judge"],"stage":"实验评测","status":"initial","source":"本地技术与面试问答原稿 Q045、Q213、Q220、Q224；K023、K024、K300、K301、K304","factStatus":"通用原理；示例为教学或验证方案"}
+{"id":"q-agent-quality-without-gold","title":"线上任务缺少标准答案时，如何利用 Rubric、可验证事实、人工评审和业务反馈评估 Agent 质量？","type":"question","category":"评测与可观测性","date":"2026-12-02","summary":"用业务真值、开放量规、抽样和公共基准构建不同层次的证据。","tags":[],"related":["agent-eval-lifecycle","agent-eval-dataset-judge"],"stage":"实验评测","status":"needs-research","source":"本地技术与面试问答原稿 Q045、Q213、Q220、Q224；K023、K024、K300、K301、K304","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 参考回答
 

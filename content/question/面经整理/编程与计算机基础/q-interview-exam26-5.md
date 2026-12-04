@@ -1,4 +1,4 @@
-{"id":"q-interview-exam26-5","title":"同一进程的不同线程共享哪些内存资源，又有哪些独立的执行状态？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"initial"}
+{"id":"q-interview-exam26-5","title":"进程与线程分别拥有哪些独立状态和共享资源？如何选择线程间同步与跨进程通信机制？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"个人项目","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","followups":["q-interview-247"]}
 
 ## 题目信息
 

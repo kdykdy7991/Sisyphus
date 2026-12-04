@@ -1,4 +1,4 @@
-{"id":"q-interview-386-1","title":"测试用例浅拷贝一个共享字典后，修改顶层 timeout 值会不会影响其他用例？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-385"}
+{"id":"q-interview-386-1","title":"浅拷贝后重新赋值顶层 timeout 与修改嵌套 tags 列表有何区别？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"needs-research","parent":"q-interview-385","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

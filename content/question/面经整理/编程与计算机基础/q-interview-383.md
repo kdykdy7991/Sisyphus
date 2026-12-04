@@ -1,4 +1,4 @@
-{"id":"q-interview-383","title":"Python 函数如何接收可变数量的位置参数和任意名称的关键字参数？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Python"],"related":[],"stage":"实现机制","status":"initial","followups":["q-interview-384-1","q-interview-384-2","q-interview-384-3","q-interview-384-4"]}
+{"id":"q-interview-383","title":"Python 的 *args、**kwargs 如何收集参数、解包和转发？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Python"],"related":[],"stage":"实现机制","status":"needs-research","followups":["q-interview-384-3","q-interview-384-4"],"updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 
@@ -23,8 +23,8 @@
 
 ## 可能追问
 
-- [请现场写出 Python 函数接收可变位置参数和关键字参数的声明形式。](#/doc/q-interview-384-1)（`26_英伟达Agent测试开发.md:449`，原条目 `384-1`）
-- [如何区分 Python 可变位置参数与可变关键字参数的写法？](#/doc/q-interview-384-2)（`26_英伟达Agent测试开发.md:451`，原条目 `384-2`）
+- 请现场写出 Python 函数接收可变位置参数和关键字参数的声明形式。（`26_英伟达Agent测试开发.md:449`，原条目 `384-1`）
+- 如何区分 Python 可变位置参数与可变关键字参数的写法？（`26_英伟达Agent测试开发.md:451`，原条目 `384-2`）
 - [Python 函数内部以什么数据类型保存可变位置参数和关键字参数？](#/doc/q-interview-384-3)（`26_英伟达Agent测试开发.md:453`，原条目 `384-3`）
 - [如何把收到的可变位置参数和关键字参数转发给另一个 Python 函数？](#/doc/q-interview-384-4)（`26_英伟达Agent测试开发.md:455`，原条目 `384-4`）
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-392-2","title":"在写测试用例前，测试工程师需要做哪些需求分析等前置工作？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-391"}
+{"id":"q-interview-392-2","title":"设计测试用例之前，如何识别业务约束、异常场景、风险和可验收需求？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"needs-research","parent":"q-interview-391","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

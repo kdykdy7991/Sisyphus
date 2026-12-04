@@ -1,4 +1,4 @@
-{"id":"q-interview-159","title":"你如何保证你使用数据集测试的结果 和用户真正使用的时候是一致的呢？就是数据集也许跑得好，但是在用户使用的时候，效果不好，怎么办？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","测试"],"related":[],"stage":"实验评测","status":"initial","followups":["q-interview-159-1","q-interview-159-2"]}
+{"id":"q-interview-159","title":"为什么离线 Agent 评测与真实线上效果可能不一致？如何通过影子评测、分布监控、反馈采样和回归集迭代缩小差距？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["评测","可观测性","测试"],"related":[],"stage":"实验评测","status":"needs-research","followups":["q-interview-159-1","q-interview-159-2","q-interview-067"],"updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

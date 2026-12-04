@@ -1,4 +1,4 @@
-{"id":"q-interview-022","title":"你是如何评测自研研发 Agent 与通用 Coding Agent 的 Bug 修复成功率差异的？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","评测","可观测性","自动修复"],"related":[],"stage":"实验评测","status":"initial","followups":["q-interview-022-1","q-interview-022-2","q-interview-022-3","q-interview-022-4"]}
+{"id":"q-interview-022","title":"如何公平对比两种 Agent 的端到端任务成功率，并统一任务、权限、模型预算与验收口径？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["Agent","评测","可观测性","自动修复"],"related":[],"stage":"实验评测","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-065"}
 
 ## 题目信息
 
@@ -24,8 +24,8 @@
 ## 可能追问
 
 - [Bug 修复评测的工单是否来自真实且已人工修复的案例？数据集是什么时候整理的？](#/doc/q-interview-022-1)（`02_二面.md:105`，原条目 `022-1`）
-- [构建 Bug 修复基准数据集时，有哪些用例纳入要求？](#/doc/q-interview-022-2)（`02_二面.md:109`，原条目 `022-2`）
-- [从大量历史 Bug 中选取评测样本时，具体用什么标准决定哪些工单能入选？](#/doc/q-interview-022-3)（`02_二面.md:113`，原条目 `022-3`）
+- [Agent 评测集应该怎么抽样，样本量怎么定？](#/doc/q-agent-eval-sampling)（`02_二面.md:109`，原条目 `022-2`）
+- [Agent 评测集应该怎么抽样，样本量怎么定？](#/doc/q-agent-eval-sampling)（`02_二面.md:113`，原条目 `022-3`）
 - [你是否参与构建 Bug 修复用例库？人员投入与耗时是多少？](#/doc/q-interview-022-4)（`02_二面.md:119`，原条目 `022-4`）
 
 ## 来源

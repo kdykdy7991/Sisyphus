@@ -1,4 +1,4 @@
-{"id":"q-interview-159-1","title":"Agent 上线后，怎样收集能够用于评估的线上数据？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"靠 Trace 和分层抽样找到可复现的线上坏例。","tags":["Agent","评测","可观测性"],"related":["agent-eval-lifecycle","agent-eval-dataset-judge"],"stage":"实验评测","status":"initial","parent":"q-interview-159","source":"本地原稿 Q042–Q044；K096–K100、K305","factStatus":"通用原理；项目实践为验证方案"}
+{"id":"q-interview-159-1","title":"如何合规采集线上任务、轨迹、用户反馈和人工评审结果，并转入评测集？","type":"question","category":"评测与可观测性","date":"2026-12-01","summary":"靠 Trace 和分层抽样找到可复现的线上坏例。","tags":["Agent","评测","可观测性"],"related":["agent-eval-lifecycle","agent-eval-dataset-judge"],"stage":"实验评测","status":"needs-research","parent":"q-interview-159","source":"本地原稿 Q042–Q044；K096–K100、K305","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

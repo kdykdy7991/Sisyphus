@@ -1,4 +1,4 @@
-{"id":"q-interview-394-1","title":"请举一个 UI 端到端自动化测试不稳定的实际案例。","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"initial","parent":"q-interview-393"}
+{"id":"q-interview-394-1","title":"如何分析 GUI 端到端测试偶发失败？实际经历与假设示例如何区分？","type":"question","category":"软件测试与质量工程","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["测试"],"related":[],"stage":"个人项目","status":"needs-research","parent":"q-interview-393","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 题目信息
 

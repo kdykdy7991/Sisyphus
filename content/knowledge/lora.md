@@ -1,4 +1,4 @@
-{"id": "lora", "title": "LoRA 微调的参数预算与选型", "type": "knowledge", "category": "训练与微调", "date": "2026-11-26", "summary": "用一个投影层计算可训练参数量，理解秩、目标层与评测之间的关系。", "tags": ["LoRA", "低秩适配", "微调"], "related": ["calibration", "q-lora"]}
+{"id":"lora","title":"LoRA 微调的参数预算与选型","type":"knowledge","category":"训练与微调","date":"2026-11-26","summary":"用一个投影层计算可训练参数量，理解秩、目标层与评测之间的关系。","tags":["LoRA","低秩适配","微调"],"related":["calibration","q-interview-143"]}
 
 ## 一个投影层需要多少参数
 

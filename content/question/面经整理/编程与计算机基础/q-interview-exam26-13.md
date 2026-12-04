@@ -1,4 +1,4 @@
-{"id":"q-interview-exam26-13","title":"如何规范化 JSON 记录，递归排序对象键、保持数组顺序，并拒绝非法 JSON 和非有限数字？","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"initial"}
+{"id":"q-interview-exam26-13","title":"如何实现确定性的 JSON 规范化？递归排序对象键、保持数组顺序，并明确非法输入、重复键和非有限数字的处理规则。","type":"question","category":"编程与计算机基础","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["编程与计算机基础"],"related":[],"stage":"工程实践","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 
