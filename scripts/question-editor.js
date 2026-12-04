@@ -3,6 +3,10 @@ import { readdir, readFile, realpath, rename, rm, stat, writeFile } from "node:f
 import { dirname, join } from "node:path";
 import { Marked } from "marked";
 import { idPattern, internalDocId, isAnswerHeading, publicAsset } from "../content-links.js";
+import { prepareQuestionImport, publishQuestionImport, QuestionImportError } from "./question-import.js";
+import { deleteQuestion, QuestionDeleteError } from "./question-delete.js";
+import { editQuestionGroups, groupActions, questionGroups, QuestionGroupError } from "./question-groups.js";
+import { defaultRatingsFile, ratingsMiddleware } from "./server-ratings.js";
 
 const endpoint = "/__question-editor";
 const documentTypes = ["knowledge", "question", "record", "reference"];
@@ -19,27 +23,32 @@ class EditError extends Error {
   }
 }
 
-function isLocalRequest(req) {
+function isLocalRequest(req, requireOrigin = true) {
   const host = req.headers.host;
   return loopback.has(req.socket.remoteAddress) &&
     /^(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/.test(host) &&
-    req.headers.origin === "http://" + host;
+    (req.headers.origin === "http://" + host || (!requireOrigin && req.headers.origin === undefined));
 }
 
-async function readRequest(req) {
-  const limit = 512 * 1024;
-  if (Number(req.headers["content-length"]) > limit) throw new EditError(413, "编辑内容过长。");
+async function readBody(req, limit, message) {
+  if (Number(req.headers["content-length"]) > limit) throw new EditError(413, message);
   const chunks = [];
   let size = 0;
   for await (const chunk of req.iterator({ destroyOnReturn: false })) {
     size += chunk.length;
-    if (size > limit) throw new EditError(413, "编辑内容过长。");
+    if (size > limit) throw new EditError(413, message);
     chunks.push(chunk);
   }
+  return Buffer.concat(chunks);
+}
+
+async function readRequest(req) {
+  const body = await readBody(req, 512 * 1024, "编辑内容过长。");
   try {
-    const value = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    const value = JSON.parse(body.toString("utf8"));
+    if (value?.action === "track-create") return value;
     if (value && typeof value.id === "string" && idPattern.test(value.id) &&
-      (value.action === "read" || value.action === "save")) return value;
+      (["read", "save", "delete-info", "delete"].includes(value.action) || groupActions.has(value.action))) return value;
   } catch {}
   throw new EditError(400, "编辑请求无效。");
 }
@@ -65,12 +74,12 @@ async function* content(root, types) {
   }
 }
 
-export async function questionDocuments(root) {
+export async function questionDocuments(root, includeGroups = false) {
   const questions = [];
   for await (const { raw, meta } of content(root, ["question"])) {
     if (meta.type === "question") questions.push(raw);
   }
-  return questions;
+  return includeGroups ? { questions, ...await questionGroups(root) } : questions;
 }
 
 export async function ratingDocumentIds(root) {
@@ -167,25 +176,84 @@ async function saveQuestion(root, question, parts, input) {
   }
 }
 
-export function questionEditorMiddleware(root, logger, localOnly = true) {
+export function questionEditorMiddleware(root, logger, localOnly = true, rateableIds) {
   const saving = new Set();
+  let bulkSaving = false;
   return async (req, res) => {
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
     try {
       if (req.method !== "POST") throw new EditError(405, "不支持此操作。");
       if (localOnly && !isLocalRequest(req)) throw new EditError(403, "请从本机开发站点打开编辑功能。");
+      if (/^application\/zip(?:\s*;|$)/i.test(req.headers["content-type"] || "")) {
+        const mode = new URL(req.url, "http://localhost").searchParams.get("mode");
+        if (mode !== "preview" && mode !== "save") throw new EditError(400, "请选择预览或导入。");
+        if (bulkSaving || (mode === "save" && saving.size)) throw new EditError(409, "有题目正在保存，请稍后重试。");
+        if (mode === "save") bulkSaving = true;
+        try {
+          const archive = await readBody(req, 8 * 1024 * 1024, "上传的 ZIP 不能超过 8 MB。");
+          const documents = await Array.fromAsync(content(root, documentTypes));
+          const plan = await prepareQuestionImport(root, archive, documents);
+          if (mode === "save") {
+            if (req.headers["if-match"] !== `"${plan.revision}"`)
+              throw new EditError(409, "题目在预览后已变化，请重新预览。");
+            await publishQuestionImport(root, plan);
+            for (const { id } of plan.changes) rateableIds?.add(id);
+          }
+          res.end(JSON.stringify({ revision: plan.revision, images: plan.assets.size,
+            questions: plan.changes.map(({ id, title, category, stage, body, previous }) =>
+              ({ id, title, category, stage, body, replacing: Boolean(previous) })) }));
+        } finally {
+          if (mode === "save") bulkSaving = false;
+        }
+        return;
+      }
       if (!/^application\/json\b/i.test(req.headers["content-type"]))
         throw new EditError(415, "编辑请求须使用 JSON。");
       const input = await readRequest(req);
+      if (groupActions.has(input.action)) {
+        if (bulkSaving || saving.size) throw new EditError(409, "有题目或编排正在保存，请稍后重试。");
+        bulkSaving = true;
+        try {
+          if (input.action === "question-groups") {
+            let exists = false;
+            for await (const { meta } of content(root, ["question"])) {
+              if (meta.type !== "question" || meta.id !== input.id) continue;
+              exists = true;
+              break;
+            }
+            if (!exists) throw new EditError(404, "找不到这道题。");
+          }
+          res.end(JSON.stringify(await editQuestionGroups(root, input)));
+        } finally { bulkSaving = false; }
+        return;
+      }
+      if (input.action === "delete") {
+        if (bulkSaving || saving.size) throw new EditError(409, "有题目正在保存，请稍后重试。");
+        bulkSaving = true;
+        try {
+          const documents = await Array.fromAsync(content(root, documentTypes));
+          const question = documents.find(({ meta }) => meta.id === input.id && meta.type === "question");
+          if (!question) throw new EditError(404, "找不到这道题的 Markdown 文件。");
+          if (revisionOf(question.raw) !== input.revision) throw new EditError(409, "题目已更新，请重新确认删除。");
+          await deleteQuestion(root, question, documents);
+          rateableIds?.delete(input.id);
+          res.end(JSON.stringify({ deleted: true }));
+        } finally { bulkSaving = false; }
+        return;
+      }
       for await (const question of content(root, ["question"])) {
         if (question.meta.id !== input.id || question.meta.type !== "question") continue;
+        if (input.action === "delete-info") {
+          res.end(JSON.stringify({ title: question.meta.title, revision: revisionOf(question.raw) }));
+          return;
+        }
         const parts = splitQuestion(question.raw);
         if (input.action === "read") {
           res.end(JSON.stringify({ title: question.meta.title, answer: parts.answer, revision: revisionOf(question.raw) }));
           return;
         }
-        if (saving.has(question.path)) throw new EditError(409, "正在保存这道题，请稍后重试。");
+        if (bulkSaving || saving.has(question.path)) throw new EditError(409, "正在保存题目，请稍后重试。");
         saving.add(question.path);
         try {
           await saveQuestion(root, question, parts, input);
@@ -197,7 +265,8 @@ export function questionEditorMiddleware(root, logger, localOnly = true) {
       }
       throw new EditError(404, "找不到这道题的 Markdown 文件。");
     } catch (error) {
-      res.statusCode = error instanceof EditError ? error.status : 500;
+      res.statusCode = error instanceof EditError || error instanceof QuestionImportError ||
+        error instanceof QuestionDeleteError || error instanceof QuestionGroupError ? error.status : 500;
       if (res.statusCode === 500) logger.error(String(error));
       res.end(JSON.stringify({ message: res.statusCode === 500 ? "无法读取或保存题目文件。" : error.message }));
     }
@@ -211,6 +280,20 @@ export function questionEditor() {
     async configureServer(server) {
       const root = await realpath(server.config.root);
       server.middlewares.use(endpoint, questionEditorMiddleware(root, server.config.logger));
+      const ratings = ratingsMiddleware(join(root, defaultRatingsFile), () => ratingDocumentIds(root));
+      server.middlewares.use("/__ratings", (req, res, next) => {
+        if (!isLocalRequest(req, req.method !== "GET")) return res.writeHead(403).end();
+        ratings(req, res).catch(next);
+      });
+      server.middlewares.use("/__question-documents", async (req, res, next) => {
+        if (req.method !== "GET") return res.writeHead(405).end();
+        try {
+          const { searchParams } = new URL(req.url, "http://localhost");
+          const questions = await questionDocuments(root, searchParams.get("include") === "groups");
+          res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+          res.end(JSON.stringify(questions));
+        } catch (error) { next(error); }
+      });
     },
   };
 }

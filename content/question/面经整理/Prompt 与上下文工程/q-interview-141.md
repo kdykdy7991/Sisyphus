@@ -1,6 +1,7 @@
-{"id":"q-interview-141","title":"Temperature、Top-P、Top-K 和重复惩罚如何影响模型输出？如何调参？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第八批面经整理：Temperature、Top-P、Top-K 和重复惩罚如何影响模型输出？如何调参？","tags":["上下文管理","提示词"],"related":["prompt-sampling-reliability"],"stage":"实现机制","status":"initial","source":"本地原稿 Q003；K005；用户提供的第八批面经审核稿","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-03T06:51:58.000Z"}
+{"id":"q-interview-141","title":"Temperature、Top-P、Top-K 和重复惩罚如何影响模型输出？如何调参？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第八批面经整理：Temperature、Top-P、Top-K 和重复惩罚如何影响模型输出？如何调参？","tags":["上下文管理","提示词"],"related":["prompt-sampling-reliability"],"stage":"实现机制","status":"initial","source":"本地原稿 Q003；K005；用户提供的第八批面经审核稿；用户提供的 llm-sampling-parameters.zip","factStatus":"通用原理；项目实践为验证方案","updatedAt":"2026-12-04T07:20:02.808Z"}
 
 ## 参考回答
+
 模型每步输出 logits，经过温度缩放和 softmax 得到候选 token 的概率，再按采样策略选择下一个 token。Temperature 调整分布尖锐程度，Top-K 限制候选数量，Top-P 保留累计概率达到阈值的一组候选。频率惩罚、存在惩罚和重复惩罚则改变历史 token 再次出现的倾向。
 
 我不会用一套参数覆盖所有任务。字段抽取、工具调用和候选决策重视稳定性，通常从模型推荐配置或较低随机性的设置开始，并结合结构化输出和业务校验。开放式调查、创意生成或多路径搜索可能需要更大的多样性，但仍受任务预算和验收控制。思考模型的推荐温度不一定低，不能套用通用经验。
@@ -65,3 +66,50 @@ $$p_i = \frac{e^{z_i/T}}{\sum_j e^{z_j/T}}$$
 ## 参考来源
 - [vLLM SamplingParams](https://docs.vllm.ai/en/stable/api/vllm/sampling_params/)
 - [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create/)
+
+## 推理参数图解与边界
+
+### 推理参数速查
+
+| 参数 | 核心作用 | 如何理解 |
+|---|---|---|
+| Temperature | 调整概率分布 | 越低越倾向于高概率 Token |
+| Top-p | 限制累计概率范围 | 从累计概率达到阈值的最小候选集合中采样 |
+| Top-k | 限制候选数量 | 只考虑概率最高的 K 个 Token |
+| Min-p | 过滤低概率候选 | 根据最高概率 Token 的概率设置相对阈值 |
+| Presence Penalty | 存在惩罚 | 对已经出现过的 Token 施加固定惩罚 |
+| Frequency Penalty | 频率惩罚 | Token 出现次数越多，惩罚越大 |
+| Repetition Penalty | 重复惩罚 | 通过调整 Logits 抑制或鼓励重复生成 |
+| Max Tokens | 最大生成长度 | 限制一次请求生成的 Token 数量 |
+| Seed | 随机种子 | 有助于提高实验可复现性，但不保证完全一致 |
+
+注意，Presence Penalty、Frequency Penalty 和 Repetition Penalty 并不是同一个参数的不同名称，其具体计算方式和适用范围也存在区别。
+
+### 采样分布示意
+
+![Temperature 与 Top-p 采样演示](/media/q-import-42fa270e9f34af10215bafa3.svg)
+
+### 常见参数组合
+
+| 参数组合 | 通常产生的效果 |
+|---|---|
+| 低 Temperature + 小 Top-p | 输出更加集中、保守 |
+| 低 Temperature + 大 Top-p | 整体稳定，但保留更多候选可能性 |
+| 高 Temperature + 小 Top-p | 在受限候选范围内增加随机性 |
+| 高 Temperature + 大 Top-p | 输出更加多样，随机性较强 |
+
+不需要背诵每个业务场景对应的固定参数，因为不同模型的最佳采样配置可能存在很大差异。
+
+### Q3：三种重复惩罚参数有什么区别？
+
+假设某个 Token 已经出现了三次：
+
+![三种重复惩罚参数的区别](/media/q-import-b659355118337f59dd28604d.svg)
+
+*假设惩罚系数为正，示意不同惩罚机制。*
+
+Presence Penalty 关注是否出现过，Frequency Penalty 关注出现次数，Repetition Penalty 则采用不同的 Logits 调整方式。
+
+在 Coding Agent 和告警研判场景中，不宜盲目提高重复惩罚，因为代码、设备编号、工具参数和专业术语本身就可能需要反复出现。
+
+项目配置见[告警研判 Agent 如何选择推理采样参数](#/doc/q-alert-agent-sampling-config)。

@@ -1,4 +1,4 @@
-{"id":"q-pi-session-tree-recovery-compaction","title":"Pi 会话树、Compaction 与 Harness 恢复：模型到底能看到哪些历史？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"以卫星终端回传异常为场景，讲清 Pi 的 JSONL 会话树、父链投影、Compaction 切点与提交、证据回读，以及 Harness 的 ReFold、Handoff 和任务恢复边界。","tags":["Pi Agent","会话树","上下文压缩","ReFold","Handoff","证据回读"],"related":["q-pi-session-recovery-compaction","q-pi-session-recovery-compaction-evidence","q-pi-session-recovery-compaction-rewind","q-pi-session-recovery-compaction-failure","q-pi-session-recovery-compaction-evaluation","ctx-compaction","archive-satellite-agent","agent-framework-evaluation","q-ctx-handoff","q-interview-030-1"],"stage":"实现机制","status":"initial","source":"基于 q-pi-session-recovery-compaction 及其四个追问重写；Pi 机制按项目内置 0.83.0 源码和官方会话/压缩文档核对，项目事实来自 Harness 平台档案","factStatus":"Pi 机制与项目配置按引用资料核对；外部副作用幂等协议和故障注入方案为设计建议，实验数字仅在对应条件下成立","updatedAt":"2026-12-03T14:53:46.000Z","followups":["q-pi-session-recovery-compaction-evidence","q-pi-session-recovery-compaction-rewind","q-pi-session-recovery-compaction-failure","q-pi-session-recovery-compaction-evaluation"]}
+{"id":"q-pi-session-tree-recovery-compaction","title":"Pi 会话树、Compaction 与 Harness 恢复：模型到底能看到哪些历史？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"以卫星终端回传异常为场景，讲清 Pi 的 JSONL 会话树、父链投影、Compaction 切点与提交、证据回读，以及 Harness 的 ReFold、Handoff 和任务恢复边界。","tags":["Pi Agent","会话树","上下文压缩","ReFold","Handoff","证据回读"],"related":["q-pi-session-recovery-compaction","q-pi-session-recovery-compaction-rewind","q-pi-session-recovery-compaction-failure","ctx-compaction","archive-satellite-agent","agent-framework-evaluation","q-ctx-handoff","q-interview-030-1"],"stage":"实现机制","status":"initial","source":"基于 q-pi-session-recovery-compaction 及其四个追问重写；Pi 机制按项目内置 0.83.0 源码和官方会话/压缩文档核对，项目事实来自 Harness 平台档案","factStatus":"Pi 机制与项目配置按引用资料核对；外部副作用幂等协议和故障注入方案为设计建议，实验数字仅在对应条件下成立","updatedAt":"2026-12-04T09:01:04.961Z","followups":["q-pi-session-recovery-compaction-rewind","q-pi-session-recovery-compaction-failure"]}
 
 ## 参考回答
 
@@ -155,7 +155,7 @@ ReFold 的模型输出只提供折叠候选，运行时检查 Step 完整性、�
 
 先区分“这一轮不给模型看”和“从记录里永久删除”。压缩后的模型请求不需要带全部旧消息，但审计、复核与回读仍需要原始结果。摘要只保留稳定的事实和引用，不复制大字段；模型要确认具体值时，用引用回到已存档的事件。
 
-实现上，引用应绑定到 Operation、源事件和提交范围。回读时重新验证租户、Task、事件序号和预算，逐项返回恢复状态。若引用越界或原文已按策略清除，要明确拒绝或失效，而不是让模型把摘要措辞当成新的观测。验证样例应包含“同设备不同时间”“同时间不同设备”“跨 Task 引用”和两次连续压缩，检查未确认事项是否被保留。只检查摘要变短，会漏掉最关键的事实退化。现有追问条目见 [旧消息与证据回读](#/doc/q-pi-session-recovery-compaction-evidence)。
+实现上，引用应绑定到 Operation、源事件和提交范围。回读时重新验证租户、Task、事件序号和预算，逐项返回恢复状态。若引用越界或原文已按策略清除，要明确拒绝或失效，而不是让模型把摘要措辞当成新的观测。验证样例应包含“同设备不同时间”“同时间不同设备”“跨 Task 引用”和两次连续压缩，检查未确认事项是否被保留。只检查摘要变短，会漏掉最关键的事实退化。现有追问条目见 旧消息与证据回读。
 
 ### 追问二：回到旧分支或重启 Worker 后，已经执行的外部动作怎么处理？
 
@@ -173,7 +173,7 @@ ReFold 的模型输出只提供折叠候选，运行时检查 Step 完整性、�
 
 因为 Token 总量、未命中 Token、缓存命中和耗时是不同指标。压缩少传了一段输入，却要额外做摘要；如果改写的是稳定前缀，还可能减少缓存读取。R4 长轨迹的累计 Token 大幅下降，但组内 warm 控制的未命中 Token 反而增加，耗时也没有等比例下降。R1 短轨迹未实际折叠时，新增协议和摘要开销让总 Token 上升。
 
-判断值得上线要做两组对照：固定轨迹看实际请求构成与缓存冷热，任务级配对看完成率、证据可复核和未完成项延续。设置预算与质量阈值后，再按场景灰度，并追踪回读成功、超限重试与每任务成本。详见 [压缩效果评测](#/doc/q-pi-session-recovery-compaction-evaluation)。
+判断值得上线要做两组对照：固定轨迹看实际请求构成与缓存冷热，任务级配对看完成率、证据可复核和未完成项延续。设置预算与质量阈值后，再按场景灰度，并追踪回读成功、超限重试与每任务成本。详见 压缩效果评测。
 
 ### 追问五：Pi 恢复和 Harness 恢复分别解决什么问题？
 

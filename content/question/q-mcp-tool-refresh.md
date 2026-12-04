@@ -1,4 +1,4 @@
-{"id":"q-mcp-tool-refresh","title":"MCP 工具如何发现、注册、路由及刷新？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：MCP 工具如何发现、注册、路由及刷新？","tags":["MCP","工具接入"],"related":["mcp-tool-discovery","tool-injection","q-agent-tool-granularity","q-ctx-prefix-fold"],"stage":"工程实践","status":"initial","factStatus":"通用原理","source":"原问答 Q019、K029/K030；MCP Tools 规范；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-mcp-tool-refresh","title":"MCP 工具如何发现、注册、路由及刷新？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：MCP 工具如何发现、注册、路由及刷新？","tags":["MCP","工具接入"],"related":["mcp-tool-discovery","tool-injection","q-ctx-prefix-fold"],"stage":"工程实践","status":"initial","factStatus":"通用原理","source":"原问答 Q019、K029/K030；MCP Tools 规范；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 服务端工具定义变化后，客户端需要重新发现并更新自己的工具目录，模型不会因为服务端新增工具就立即知道。Host 还需要将更新后的工具按权限和任务策略转换为模型 API 可接受的定义，只有后续使用新定义的推理请求才能看到变化。

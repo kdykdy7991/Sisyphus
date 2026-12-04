@@ -4,14 +4,10 @@ import assert from "node:assert/strict";
 import { Marked } from "marked";
 import { idPattern, internalDocId, isAnswerHeading, publicAsset } from "../content-links.js";
 import { archiveCategory, archiveProjects, archiveAliases } from "../project-archives.js";
+import { questionStages } from "./question-stages.js";
 
 const privateDirs = new Set(["private", "inbox", "sources", "raw", "maintenance"]);
 const types = ["knowledge", "question", "record", "reference"];
-const stages = [
-  "基础定义", "技术背景", "核心原理", "实现机制", "技术对比", "技术选型",
-  "工程实践", "性能影响", "异常与边界", "个人项目", "实验评测",
-  "架构质疑", "方案改进",
-];
 const statuses = ["initial", "needs-research", "verified"];
 const docs = new Map();
 const assets = new Set();
@@ -80,7 +76,7 @@ async function loadDoc(path, type) {
     assert.equal(headings.length, 1, path + " 需要一个 ## 参考回答 章节");
     const next = tokens.slice(tokens.indexOf(headings[0]) + 1).find((token) => token.type !== "space");
     assert(next && !(next.type === "heading" && next.depth <= 2), path + " 参考回答为空");
-    assert(stages.includes(d.stage), path + " 考查层次无效");
+    assert(questionStages.includes(d.stage), path + " 考查层次无效");
     if (Object.hasOwn(d, "status")) assert(statuses.includes(d.status), path + " 答案状态无效");
     if (Object.hasOwn(d, "parent"))
       assert(typeof d.parent === "string" && idPattern.test(d.parent), path + " parent 无效");

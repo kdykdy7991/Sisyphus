@@ -1,13 +1,15 @@
 import "./style.css";
 import { icon } from "./icons.js";
 import { renderReader, mountReader, mountProse } from "./reader.js";
-import tracks from "./tracks.json";
-import projects from "./projects.json";
+import bundledTracks from "./tracks.json";
+import bundledProjects from "./projects.json";
 import { paintRatings, ratingControl, ratingLabels, readRatings, syncRatings } from "./ratings.js";
 import { docHref as href } from "./content-links.js";
 import { archiveCategory, archiveProjects, archiveAliases, archiveDocumentId } from "./project-archives.js";
 import { writeClipboard } from "./content-id.js";
 import { sortQuestions } from "./question-order.js";
+import { importQuestionsControl, mountQuestionImport } from "./question-import-ui.js";
+import { mountQuestionGroups, mountTrackEditor, trackEditorControl } from "./question-organizer-ui.js";
 const files = import.meta.glob([
   "./content/{knowledge,question,record,reference}/**/*.md",
   "!**/{private,inbox,sources,raw,maintenance}/**",
@@ -25,10 +27,10 @@ const docs = Object.entries(files)
   .sort((a, b) => b.date.localeCompare(a.date));
 const byId = (id) => docs.find((d) => d.id === archiveDocumentId(id));
 const names = {
-  home: "首页", knowledge: "知识库", question: "题库", archive: archiveCategory, record: "面经",
+  home: "首页", knowledge: "知识文章", question: "题库", archive: archiveCategory, record: "面经",
   search: "搜索", recent: "最近更新", reference: "外部面经",
 };
-const navKeys = ["home", "knowledge", "question", "archive", "record"];
+const navKeys = ["home", "question", "archive", "record"];
 const contentSection = (d) => d.archiveProject ? "archive" : d.type;
 
 const esc = (s) =>
@@ -88,21 +90,15 @@ const contentRow = (d, title = link(href(d.id), d.title)) =>
   `<div class="entry content-entry">${title}</div>`;
 const list = (items) => items.map((d) => contentRow(d)).join("");
 const empty = (message) => `<p class="empty">${message}</p>`;
-const questions = docs.filter((d) => d.type === "question");
 const articles = docs.filter((d) => d.type === "knowledge");
-const rateableIds = new Set([...questions, ...articles].map((d) => d.id));
 const knowledgeCategories = groups(articles, "category");
-const categoryNames = [...knowledgeCategories.keys()].filter((name) => name !== archiveCategory)
-  .sort(new Intl.Collator("zh-CN").compare);
-const firstCategory = knowledgeCategories.has("模型推理与部署") ? "模型推理与部署" : categoryNames[0];
 const knowledgeListViews = new Map();
 const questionListViews = new Map();
-const categoryHref = (category) => "#/knowledge/" + encodeURIComponent(category);
+const knowledgeSearchHref = (category) => "#/search?" + new URLSearchParams({ type: "knowledge", q: category });
 const archiveHref = (project) => "#/archive" + (project ? "/" + project : "");
 const archiveArticles = groups(knowledgeCategories.get(archiveCategory) || [], "archiveProject");
 const projectArticles = (id) => [...(archiveArticles.get(id) || [])].sort((a, b) =>
   Number(b.id === "archive-" + id) - Number(a.id === "archive-" + id));
-const mainQuestions = questions.filter((d) => !d.parent);
 function withFollowups(items) {
   const seen = new Set(items.map((item) => item.id));
   const ordered = [];
@@ -117,26 +113,31 @@ function withFollowups(items) {
   items.forEach(append);
   return ordered;
 }
-const visibleTracks = Object.fromEntries(Object.entries(tracks).filter(([, track]) => !track.mergedInto));
-const trackQuestionIds = new Set(Object.values(visibleTracks).flatMap((track) =>
-  withFollowups(sequenceItems(track)).map((item) => item.id)));
-const otherQuestions = withFollowups(mainQuestions).filter((item) => !trackQuestionIds.has(item.id));
-
-function knowledgeSidebar(category) {
-  return categoryNames.length ? `<nav class="bank-sidebar" aria-label="知识分类">
-    ${categoryNames.map((name) => link(categoryHref(name), name, "", name === category)).join("")}
-  </nav>` : "";
+let tracks = bundledTracks, projects = bundledProjects;
+let visibleTracks, defaultQuestionPath, groupRevision;
+const allQuestionsPath = "question/all";
+let rateableIds, mainQuestions, otherQuestions;
+function indexQuestions() {
+  visibleTracks = Object.fromEntries(Object.entries(tracks).filter(([, track]) => !track.mergedInto));
+  defaultQuestionPath = "track/" + (Object.keys(visibleTracks)[0] || "other");
+  const questions = docs.filter((d) => d.type === "question");
+  rateableIds = new Set([...questions, ...articles].map((d) => d.id));
+  mainQuestions = questions.filter((d) => !d.parent);
+  const trackQuestionIds = new Set(Object.values(visibleTracks).flatMap((track) =>
+    withFollowups(sequenceItems(track)).map((item) => item.id)));
+  otherQuestions = withFollowups(mainQuestions).filter((item) => !trackQuestionIds.has(item.id));
 }
+indexQuestions();
+
 function restoreListScroll(view) {
   if (!view) return;
   requestAnimationFrame(() => {
     if (view.hash === location.hash) scrollTo(0, view.scrollY);
   });
 }
-function readerSidebar({ title, label, backHref, backLabel }) {
+function readerSidebar({ title, label }) {
   const expanded = matchMedia("(min-width: 661px)").matches;
   return `<aside class="bank-sidebar reader-sidebar">
-    <a class="reader-back" href="${esc(backHref)}">${icon("back")}<span>${backLabel}</span></a>
     <div class="reader-sidebar-heading">${label}</div>
     <details${expanded ? " open" : ""}>
       <summary>${esc(title)}</summary>
@@ -234,19 +235,6 @@ function articleList(items, url, query, message) {
       <div class="bank-row"><h3>${numberedLink(href(d.id), d.title, offset + index)}</h3></div>
     </li>`).join("")}</ol>${nav}` : empty(message);
 }
-function knowledge(category, query) {
-  const sidebar = knowledgeSidebar(category);
-  return `<div class="catalog knowledge-catalog">
-    ${heading(names.knowledge)}
-    <div class="bank-content${sidebar ? " with-bank-sidebar" : ""}">
-      ${sidebar}
-      <div class="bank-list">
-        ${category ? `<div class="bank-list-header"><h2>${esc(category)}</h2></div>` : ""}
-        ${articleList(knowledgeCategories.get(category) || [], categoryHref(category), query, "暂无知识文章")}
-      </div>
-    </div>
-  </div>`;
-}
 function archiveIndex(project, query) {
   if (project) return `<div class="catalog knowledge-catalog">
     <a class="reader-back archive-back" href="${archiveHref()}">${icon("back")}<span>返回项目档案</span></a>
@@ -291,8 +279,12 @@ function select(id, label, options) {
   return `<select id="${id}" aria-label="${label}">${options.map(([value, title]) =>
     `<option value="${esc(value)}">${esc(title)}</option>`).join("")}</select>`;
 }
-function questionIndex(title, route) {
+function questionIndex(title, route, materials = []) {
   const mode = route.split("/")[0];
+  const materialRows = materials.map((doc) => contentRow(doc, `<div class="bank-row">
+    ${link(href(doc.id) + (doc.type === "knowledge" && mode === "track" ? "?" + route : ""), doc.title)}
+    ${rateableIds.has(doc.id) ? ratingControl(doc.id) : ""}
+  </div>`)).join("");
   const navigation = (path, label, active) =>
     `<a href="#/${esc(path)}" data-question-route="${esc(path)}"${active ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
   const sections = mode === "project" ? projects : { ...visibleTracks, other: { title: "其他技术问题" } };
@@ -304,9 +296,9 @@ function questionIndex(title, route) {
     ${heading(names.question)}
     <div class="bank-toolbar">
       <nav class="bank-tabs" aria-label="题库浏览方式">
+        ${navigation(mode === "track" ? route : defaultQuestionPath, "按技术专题", mode === "track")}
         ${Object.keys(projects).length ? navigation(mode === "project" ? route : "project/" + Object.keys(projects)[0], "按简历", mode === "project") : ""}
-        ${navigation(mode === "track" ? route : "track/" + (Object.keys(visibleTracks)[0] || "other"), "按技术专题", mode === "track")}
-        ${navigation("question", "全部问答", mode === "question")}
+        ${navigation(allQuestionsPath, "全部问答", mode === "question")}
       </nav>
       <div class="filters">
         ${select("quality-filter", "问答评分", [["", "问答评分"], ...ratingLabels.map((label, n) => [n, n ? n + " 星 · " + label : "未评分"])])}
@@ -319,9 +311,13 @@ function questionIndex(title, route) {
         <div class="bank-list-header">
           <h2>${esc(mode === "question" ? "全部问答" : title)}</h2>
           <div class="bank-actions">
+            ${mode === "track" && groupRevision ? trackEditorControl : ""}
+            ${import.meta.env.DEV || window.questionEditing ? importQuestionsControl : ""}
             ${select("favorite-filter", "收藏状态", [["", "收藏状态"], ["saved", "已收藏"], ["unsaved", "未收藏"]])}
           </div>
         </div>
+        ${materials.length === 1 ? `<div data-bank-materials>${materialRows}</div>` : materials.length > 1
+          ? `<details class="bank-materials" data-bank-materials><summary>专题资料</summary>${materialRows}</details>` : ""}
         <div class="question-list" id="question-results"></div>
       </div>
     </div>
@@ -367,7 +363,7 @@ function render() {
   }
   if (k === "review" || k === "favorites") {
     const filter = k === "favorites" ? "?favorite=saved" : "";
-    history.replaceState(null, "", "#/question" + filter);
+    history.replaceState(null, "", "#/" + allQuestionsPath + filter);
     return render();
   }
   const categoryPath = location.hash.slice(2);
@@ -375,6 +371,14 @@ function render() {
   const legacyArchive = k.match(/^knowledge\/项目档案(?:\/([a-z-]+))?$/);
   if (legacyArchive) {
     history.replaceState(null, "", archiveHref(legacyArchive[1]) + (query ? "?" + query : ""));
+    return render();
+  }
+  if (k === "knowledge" || k.startsWith("knowledge/")) {
+    history.replaceState(null, "", knowledgeSearchHref(k.slice("knowledge/".length)));
+    return render();
+  }
+  if (k === "question") {
+    history.replaceState(null, "", "#/" + (query ? allQuestionsPath + "?" + query : defaultQuestionPath));
     return render();
   }
   const trackRoute = k.startsWith("doc/") ? action : k;
@@ -386,12 +390,16 @@ function render() {
     history.replaceState(null, "", "#/" + next);
     return render();
   }
+  if (!k.startsWith("doc/") && legacyTrackId && legacyTrackId !== "other" && !Object.hasOwn(tracks, legacyTrackId)) {
+    history.replaceState(null, "", "#/track/other" + (query ? "?" + query : ""));
+    return render();
+  }
   const isHome = k === "home";
   const [groupKind, groupId] = k.split("/");
   const track = groupKind === "track" && Object.hasOwn(tracks, groupId) ? tracks[groupId] : null;
   const project = groupKind === "project" && Object.hasOwn(projects, groupId) ? projects[groupId] : null;
   const other = k === "track/other";
-  const inQuestionBank = k === "question" || track || project || other;
+  const inQuestionBank = k === allQuestionsPath || track || project || other;
   const d = current();
   let content;
   let sidebarConfig;
@@ -404,21 +412,22 @@ function render() {
       ? otherQuestions
       : kind === "track" && Object.hasOwn(tracks, id) ? withFollowups(sequenceItems(tracks[id]))
       : kind === "project" && Object.hasOwn(projects, id) ? withFollowups(sequenceItems(projects[id])) : [];
-    const defaultTrack = Object.values(visibleTracks).find((track) => withFollowups(sequenceItems(track)).includes(d));
     const inSequence = action === kind + "/" + id && requested.includes(d);
-    const sequence = inSequence ? requested : defaultTrack ? withFollowups(sequenceItems(defaultTrack)) : [];
     const context = inSequence ? kind + "/" + id : "";
-    const reader = renderReader(d, docs, api, sequence, context);
     if (d.type === "knowledge") {
       const project = d.archiveProject;
+      const topicPath = kind === "track" && Object.hasOwn(tracks, id) && tracks[id].related?.includes(d.id)
+        ? "track/" + id : "";
       sidebarConfig = {
         item: d, items: project ? projectArticles(project) : knowledgeCategories.get(d.category),
         title: project ? archiveProjects[project] : d.category, label: "文章目录",
-        backHref: knowledgeListViews.get(project || d.category)?.hash || (project ? archiveHref() : categoryHref(d.category)),
-        backLabel: project ? "返回项目档案" : "返回知识库",
+        backHref: topicPath ? questionListViews.get(topicPath)?.hash || "#/" + topicPath
+          : project ? knowledgeListViews.get(project)?.hash || archiveHref() : knowledgeSearchHref(d.category),
+        backLabel: topicPath ? "返回专题" : project ? "返回项目档案" : "搜索同类文章",
+        context: topicPath,
       };
     } else if (d.type === "question") {
-      const scope = context || "question";
+      const scope = context || allQuestionsPath;
       const group = kind === "project" ? projects[id] : tracks[id];
       const backHref = questionListViews.get(scope)?.hash || "#/" + scope;
       const items = inSequence ? requested : withFollowups(mainQuestions);
@@ -432,6 +441,7 @@ function render() {
         backHref, backLabel: "返回题库", context,
       };
     }
+    const reader = renderReader(d, docs, api, sidebarConfig, d.type === "question" && Boolean(groupRevision));
     content = sidebarConfig
       ? `<div class="catalog bank-content with-bank-sidebar">${readerSidebar(sidebarConfig)}${reader}</div>`
       : `<div class="spread">${reader}</div>`;
@@ -441,19 +451,10 @@ function render() {
     title = groupId ? archiveProjects[groupId] : archiveCategory;
     content = archiveIndex(groupId, query);
     restoreListScroll(knowledgeListViews.get(groupId || archiveCategory));
-  } else if (k === "knowledge" || k.startsWith("knowledge/")) {
-    active = "knowledge";
-    const category = k === "knowledge" ? firstCategory :
-      categoryNames.find((name) => "knowledge/" + name === k);
-    if (k === "knowledge" || knowledgeCategories.has(category)) {
-      title = category || names.knowledge;
-      content = knowledge(category, query);
-      restoreListScroll(knowledgeListViews.get(category));
-    }
   } else if (inQuestionBank) {
     active = "question";
     title = track?.title || project?.title || (other ? "其他技术问题" : names.question);
-    content = questionIndex(title, k);
+    content = questionIndex(title, k, track?.related?.map(byId).filter(Boolean));
   } else {
     const views = { home, record: recordIndex, search: searchView };
     if (Object.hasOwn(views, k)) content = views[k]();
@@ -467,7 +468,7 @@ function render() {
   document.querySelector("#app").innerHTML = `
     <header class="mast${isHome ? " home-mast" : ""}"><div class="mast-inner">
       ${isHome ? "" : `<span class="brand">${icon("book", 24)}知序</span>`}
-      <nav aria-label="全局导航">${navKeys.map((key) => link(key === "knowledge" && d && contentSection(d) === "knowledge" ? categoryHref(d.category) : "#/" + key, names[key], "nav", active === key)).join("")}</nav>
+      <nav aria-label="全局导航">${navKeys.map((key) => link("#/" + (key === "question" ? defaultQuestionPath : key), names[key], "nav", active === key)).join("")}</nav>
       ${isHome ? "" : `<a class="search-link" href="#/search" aria-label="搜索"${k === "search" ? ' aria-current="page"' : ""}>${icon("search")}<span>搜索</span></a>`}
     </div></header>
     <main${isHome ? ' class="home-page"' : ""}>${content || `<div class="catalog">${heading("找不到该内容")}</div>`}
@@ -516,8 +517,10 @@ function render() {
       const ratings = await syncRatings({ id, score });
       if (!score && document.activeElement === button) control.querySelector("button").focus({ preventScroll: true });
       ratingsChanged(ratings, id);
-    } catch {
-      notice("评分未能保存。请登录服务器站点后重试。", "error");
+    } catch (error) {
+      notice(error.cause === 401
+        ? "评分未能保存。请登录服务器站点后重试。"
+        : "评分未能保存。请确认评分服务正在运行后重试。", "error");
     }
   });
   if (d) {
@@ -529,11 +532,20 @@ function render() {
         if (contextualHref) link.href = contextualHref;
       }
     }
-    mountReader(d, api, action === "resume");
+    for (const link of main.querySelectorAll('.r-prose a[href^="#/doc/"]')) {
+      if (!byId(link.hash.slice("#/doc/".length))) link.replaceWith(...link.childNodes);
+    }
+    const next = d.type === "question" ? sidebarConfig.items[sidebarConfig.items.indexOf(d) + 1] : null;
+    const nextAfterDelete = next ? href(next.id) + (sidebarConfig.context ? "?" + sidebarConfig.context : "") : sidebarConfig?.backHref;
+    mountReader(d, api, action === "resume", nextAfterDelete);
+    mountQuestionGroups(main, d, visibleTracks, projects, groupRevision);
   } else if (inQuestionBank) {
+    mountQuestionImport(main);
+    mountTrackEditor(main, visibleTracks, groupRevision, groupId);
     const filter = document.querySelector("#quality-filter");
     const favorite = document.querySelector("#favorite-filter");
     const results = document.querySelector("#question-results");
+    const materials = main.querySelector("[data-bank-materials]");
     results.addEventListener("click", (event) => {
       if (event.target.closest(".question-line .numbered-link")) {
         questionListViews.set(k, { hash: location.hash, scrollY });
@@ -556,20 +568,21 @@ function render() {
       return values.size ? "?" + values : "";
     };
     const matchScore = (ratings, id) => !filter.value || (ratings.get(id) || 0) === Number(filter.value);
-    const emptyQuestions = empty("没有符合条件的问题");
+    const emptyQuestions = !candidates.length && track?.related?.some(byId) ? "" : empty("没有符合条件的问题");
     const refresh = (ratings = readRatings()) => {
       const found = sortQuestions(candidates.filter((item) =>
         matchesQuestionFilters(item, ratings, filter.value, favorite.value)), filters.sort.value, ratings);
-      const saved = k === "question" && favorite.value === "saved" && !filter.value
+      const saved = k === allQuestionsPath && favorite.value === "saved" && !filter.value
         ? docs.filter((item) => item.type !== "question" && api.fav(item.id)) : [];
       const pageParams = new URLSearchParams(filterQuery());
       const requestedPage = new URLSearchParams(location.hash.split("?")[1]).get("page");
       if (requestedPage) pageParams.set("page", requestedPage);
       const { entries, offset, nav, url } = paginate(found, k, pageParams);
       if (requestedPage && url !== location.hash) history.replaceState(null, "", url);
-      results.innerHTML = (questionRun(entries, k !== "question" ? k : "", offset) + nav +
+      results.innerHTML = (questionRun(entries, k !== allQuestionsPath ? k : "", offset) + nav +
         (saved.length && !offset ? `<section class="index-section"><h2>其他收藏</h2>${list(saved)}</section>` : "")) || emptyQuestions;
       paintRatings(results, ratings);
+      if (materials) paintRatings(materials, ratings);
     };
     const updateScopeLinks = () => {
       for (const link of main.querySelectorAll("[data-question-route]"))
@@ -592,6 +605,7 @@ function render() {
         return;
       }
       paintRatings(results, ratings);
+      if (materials) paintRatings(materials, ratings);
     };
     refresh();
   } else if (isHome) {
@@ -644,19 +658,31 @@ window.addEventListener("hashchange", () => {
 function refreshRatings() {
   return syncRatings().then((ratings) => ratingsChanged(ratings)).catch(() => {});
 }
-window.addEventListener("focus", refreshRatings);
-if (import.meta.env.DEV) {
-  render();
-  refreshRatings();
-} else Promise.allSettled([refreshRatings(), fetch("/__question-documents", { cache: "no-store" }).then(async (response) => {
+async function loadLiveQuestions() {
+  const response = await fetch("/__question-documents?include=groups", { cache: "no-store" });
   if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return;
-  const updated = await response.json();
+  const library = await response.json();
+  const updated = Array.isArray(library) ? library : library.questions;
   if (!Array.isArray(updated)) return;
+  const liveQuestions = [];
   for (const raw of updated) {
     const newline = raw.indexOf("\n");
     const meta = JSON.parse(raw.slice(0, newline));
-    const doc = byId(meta.id);
-    if (doc && doc.type === "question") Object.assign(doc, meta, { body: raw.slice(newline + 1) });
+    if (meta.type === "question") liveQuestions.push({ ...meta, body: raw.slice(newline + 1) });
   }
+  docs.splice(0, docs.length, ...docs.filter((doc) => doc.type !== "question"), ...liveQuestions);
+  docs.sort((a, b) => b.date.localeCompare(a.date));
+  if (library.tracks && library.projects && typeof library.revision === "string") {
+    tracks = library.tracks;
+    projects = library.projects;
+    groupRevision = library.revision;
+  }
+  indexQuestions();
   window.questionEditing = true;
-})]).then(render);
+}
+window.addEventListener("focus", refreshRatings);
+const liveQuestionsReady = loadLiveQuestions();
+if (import.meta.env.DEV) {
+  liveQuestionsReady.catch(() => {}).then(render);
+  refreshRatings();
+} else Promise.allSettled([refreshRatings(), liveQuestionsReady]).then(render);

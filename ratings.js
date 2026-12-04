@@ -16,7 +16,7 @@ export function syncRatings(change) {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(change),
     } : { cache: "no-store" });
     if (!response.ok || !response.headers.get("content-type")?.includes("application/json"))
-      throw new Error("评分服务不可用。");
+      throw new Error("评分服务不可用。", { cause: response.status });
     ratings = new Map(Object.entries(await response.json())
       .filter(([id, score]) => idPattern.test(id) && scores.includes(score)));
     return ratings;

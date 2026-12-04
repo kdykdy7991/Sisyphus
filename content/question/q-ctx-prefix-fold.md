@@ -1,4 +1,4 @@
-{"id":"q-ctx-prefix-fold","title":"上下文压缩如何影响 Prefix Cache，应该怎样权衡？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：上下文压缩如何影响 Prefix Cache，应该怎样权衡？","tags":["Prefix Cache","Folding","技术权衡"],"related":["cache","ctx-compaction","q-context"],"stage":"技术选型","status":"initial","source":"阶段二 POC 文章 D-INFER-02、既有题 Q120；用户提供的第七批面经审核稿","factStatus":"既有资料项目口径/待核实","updatedAt":"2026-12-03T07:45:01.000Z"}
+{"id":"q-ctx-prefix-fold","title":"上下文压缩如何影响 Prefix Cache，应该怎样权衡？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：上下文压缩如何影响 Prefix Cache，应该怎样权衡？","tags":["Prefix Cache","Folding","技术权衡"],"related":["cache","ctx-compaction","q-context"],"stage":"技术选型","status":"initial","source":"阶段二 POC 文章 D-INFER-02、既有题 Q120；用户提供的第七批面经审核稿","factStatus":"既有资料项目口径/待核实","updatedAt":"2026-12-04T09:28:43.448Z"}
 
 ## 参考回答
 Prefix Cache 缓存的是已计算过的前缀 KV 等模型状态，使后续请求在前缀 token 一致且缓存仍有效时复用计算。vLLM 的自动前缀缓存按块管理，块的身份不仅依赖当前块 token，还依赖之前的前缀哈希。因此，只要前面某个 token 改变，即使后面的文本完全相同，也通常不能复用对应的后续块。
@@ -48,7 +48,7 @@ h2 = hash(h1, tokens(B2))
 
 ## 补充追问
 
-工具定义也是模型输入的一部分，通常由 chat template 序列化到上下文前部。工具名、顺序、描述或 schema 变化可能使该处之后的前缀块失效；即使仅增加一个工具也不能保证旧缓存保留。固定常用工具顺序、按 Run 冻结定义，动态候选应评估工具召回率、实际 cached tokens、TTFT 及任务总成本。定义膨胀与工具结果膨胀分别治理，新题 [q-agent-tool-granularity](#/doc/q-agent-tool-granularity) 展开预算计算。
+工具定义也是模型输入的一部分，通常由 chat template 序列化到上下文前部。工具名、顺序、描述或 schema 变化可能使该处之后的前缀块失效；即使仅增加一个工具也不能保证旧缓存保留。固定常用工具顺序、按 Run 冻结定义，动态候选应评估工具召回率、实际 cached tokens、TTFT 及任务总成本。定义膨胀与工具结果膨胀分别治理，新题 q-agent-tool-granularity 展开预算计算。
 
 ## 补充追问
 

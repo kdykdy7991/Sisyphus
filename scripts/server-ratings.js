@@ -3,10 +3,12 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { idPattern } from "../content-links.js";
 
+export const defaultRatingsFile = "private/shared-ratings.json";
+
 const isScore = (value) => Number.isInteger(value) && value >= 1 && value <= 5;
 const isObject = (value) => value && typeof value === "object" && !Array.isArray(value);
 
-export function ratingsMiddleware(file, ids) {
+export function ratingsMiddleware(file, getIds) {
   async function readRatings() {
     const raw = await readFile(file, "utf8").catch((error) => {
       if (error.code === "ENOENT") return "{}";
@@ -42,7 +44,11 @@ export function ratingsMiddleware(file, ids) {
     const imported = isObject(input.import) ? Object.entries(input.import) : null;
     if (imported) {
       if (imported.some(([id, score]) => !idPattern.test(id) || !isScore(score))) return res.writeHead(400).end();
-    } else if (!ids.has(input.id) || !(input.score === 0 || isScore(input.score))) return res.writeHead(400).end();
+    } else if (typeof input.id !== "string" || !idPattern.test(input.id) ||
+      !(input.score === 0 || isScore(input.score))) return res.writeHead(400).end();
+
+    const ids = await getIds();
+    if (!imported && !ids.has(input.id)) return res.writeHead(400).end();
 
     const write = writes.then(async () => {
       const ratings = await readRatings();
@@ -53,7 +59,7 @@ export function ratingsMiddleware(file, ids) {
       } else if (input.score === 0) ratings.delete(input.id);
       else ratings.set(input.id, input.score);
 
-      const json = JSON.stringify(Object.fromEntries(ratings));
+      const json = JSON.stringify(Object.fromEntries(ratings), [...ratings.keys()].sort(), 2);
       await mkdir(dirname(file), { recursive: true, mode: 0o700 });
       const temp = file + "." + randomUUID() + ".tmp";
       try {

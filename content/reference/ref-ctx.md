@@ -1,4 +1,4 @@
-{"id":"ref-ctx","title":"上下文管理相关面经摘录（他人经历）","type":"reference","category":"他人面经","date":"2026-12-01","summary":"从 26 份原始面经中提取与本专题相关的真实考点，保留来源性质。","tags":["外部面经","上下文压缩","来源说明"],"related":["q-context","q-ctx-handoff","q-agent-tool-granularity","q-ctx-prefix-fold","q-cache","q-agent-scaling-bottleneck"]}
+{"id":"ref-ctx","title":"上下文管理相关面经摘录（他人经历）","type":"reference","category":"他人面经","date":"2026-12-01","summary":"从 26 份原始面经中提取与本专题相关的真实考点，保留来源性质。","tags":["外部面经","上下文压缩","来源说明"],"related":["q-context","q-ctx-handoff","q-ctx-prefix-fold","q-cache","q-agent-scaling-bottleneck"],"updatedAt":"2026-12-04T09:28:43.448Z"}
 
 ## 来源与性质
 
@@ -21,7 +21,7 @@
 - 问题 005 / 375 → [q-ctx-handoff](q-ctx-handoff)、[q-ctx-folding](#/doc/q-context)
 - 问题 298 系列 → [q-ctx-rewrite](#/doc/q-context)、[q-ctx-three-features](#/doc/q-agent-workflow-boundary)
 - 问题 201 与缓存追问 → [KV Cache 与 Prefix Cache 的工作原理是什么？为什么只缓存 K 和 V？](#/doc/q-cache)
-- 问题 379 → [如何设计工具粒度、描述、Schema，并管理大规模工具集合？](#/doc/q-agent-tool-granularity)
+- 问题 379 → 如何设计工具粒度、描述、Schema，并管理大规模工具集合？
 
 ## 反面提醒
 

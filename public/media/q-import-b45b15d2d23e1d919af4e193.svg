@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="1085" viewBox="0 0 1430 1085">
+<title>一次正常发布页语音交互</title><desc>纵向表示顺序，不表示实测时间。句内音频生成与播放并行，后续文本可继续到达。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#42607f"/></marker></defs>
+<rect width="1430" height="1085" fill="#f5f8fc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="38" y="49" font-size="28" text-anchor="start" font-weight="700" fill="#142f4d">一次正常发布页语音交互</text>
+<text x="38" y="81" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">纵向表示顺序，不表示实测时间。句内音频生成与播放并行，后续文本可继续到达。</text>
+<rect x="18.0" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="110.0" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">用户／Web Audio</text>
+<line x1="110.0" y1="142" x2="110.0" y2="1068" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<rect x="260.0" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="352.0" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">发布页控制器</text>
+<line x1="352.0" y1="142" x2="352.0" y2="1068" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<rect x="502.0" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="594.0" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">Debussy Voice Proxy</text>
+<line x1="594.0" y1="142" x2="594.0" y2="1068" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<rect x="744.0" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="836.0" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">VoxEMW Voice Service</text>
+<line x1="836.0" y1="142" x2="836.0" y2="1068" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<rect x="986.0" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="1078.0" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">Chat WS／Pi Runtime</text>
+<line x1="1078.0" y1="142" x2="1078.0" y2="1068" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<rect x="1228.0" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="1320.0" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">模型 Provider</text>
+<line x1="1320.0" y1="142" x2="1320.0" y2="1068" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<line x1="110.0" y1="177" x2="352.0" y2="177" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="231.0" y="170" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">开启语音</text>
+<line x1="352.0" y1="220" x2="594.0" y2="220" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="473.0" y="213" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">申请票据、升级 WS</text>
+<line x1="594.0" y1="263" x2="836.0" y2="263" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="715.0" y="256" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">带 Bearer 连接</text>
+<line x1="836.0" y1="306" x2="352.0" y2="306" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="594.0" y="299" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">voice.ready 通知</text>
+<line x1="352.0" y1="349" x2="836.0" y2="349" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="594.0" y="342" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">asr.start / 连续 asr.audio（经代理）</text>
+<path d="M836.0 392h32v15h-32" fill="none" stroke="#42607f" marker-end="url(#arrow)"/>
+<text x="845.0" y="385" font-size="14" text-anchor="start" font-weight="400" fill="#142f4d">VAD 判停，ASR 线程整段转写</text>
+<line x1="836.0" y1="435" x2="352.0" y2="435" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="594.0" y="428" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">asr.final（经代理）</text>
+<line x1="352.0" y1="478" x2="110.0" y2="478" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="231.0" y="471" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">停止麦克风</text>
+<line x1="352.0" y1="521" x2="1078.0" y2="521" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="715.0" y="514" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">turn.start（当前 Conversation）</text>
+<line x1="1078.0" y1="564" x2="1320.0" y2="564" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1199.0" y="557" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">模型流式调用／可选工具循环</text>
+<line x1="1320.0" y1="607" x2="1078.0" y2="607" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1199.0" y="600" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">text / thinking / tools</text>
+<line x1="1078.0" y1="650" x2="352.0" y2="650" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="715.0" y="643" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">message.delta，路由到可见消息</text>
+<path d="M352.0 693h32v15h-32" fill="none" stroke="#42607f" marker-end="url(#arrow)"/>
+<text x="361.0" y="686" font-size="14" text-anchor="start" font-weight="400" fill="#142f4d">Markdown 投影、标点分句</text>
+<line x1="352.0" y1="736" x2="836.0" y2="736" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="594.0" y="729" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">第一段 tts.synthesize（经代理）</text>
+<path d="M836.0 779h32v15h-32" fill="none" stroke="#42607f" marker-end="url(#arrow)"/>
+<text x="845.0" y="772" font-size="14" text-anchor="start" font-weight="400" fill="#142f4d">codec 逐块解码、PCM 切块</text>
+<line x1="836.0" y1="822" x2="352.0" y2="822" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="594.0" y="815" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">tts.audio(sequence=0…)（经代理）</text>
+<line x1="352.0" y1="865" x2="110.0" y2="865" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="231.0" y="858" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">排程首帧，后续音频加入同一时间轴</text>
+<line x1="1078.0" y1="908" x2="352.0" y2="908" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="715.0" y="901" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">后续增量、message.completed，flush 尾句</text>
+<line x1="836.0" y1="951" x2="352.0" y2="951" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="594.0" y="944" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">tts.completed（经代理）</text>
+<line x1="352.0" y1="994" x2="836.0" y2="994" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="594.0" y="987" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">派发下一句，上句尾音可继续播放</text>
+<line x1="352.0" y1="1037" x2="110.0" y2="1037" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="231.0" y="1030" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">自然播完，麦克风等待重新启用</text>
+</g></svg>

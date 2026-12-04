@@ -10,6 +10,7 @@ import bash from "highlight.js/lib/languages/bash";
 import mermaidURL from "mermaid/dist/mermaid.min.js?url";
 import { icon } from "./icons.js";
 import { docHref, internalDocId, isAnswerHeading, publicAsset } from "./content-links.js";
+import { editQuestion, questionGroupsControl, questionGroupsDialog } from "./question-organizer-ui.js";
 import { ratingControl } from "./ratings.js";
 import { contentId, writeClipboard } from "./content-id.js";
 import { answerHeading, headingMarkup } from "./heading-markup.js";
@@ -131,12 +132,11 @@ function questionAnswer(d, docs, { ancestors = [] } = {}) {
   const followups = (d.followups || []).map((id) => docs.find((item) => item.id === id))
     .filter((item) => item && !path.includes(item.id));
   return `${prompt.trim() ? `<div class="r-prose question-prompt">${prose(prompt)}</div>` : ""}
-    <div class="r-prose answer-text"><h2>${headingMarkup(answerHeading(answer), 2)}</h2>${prose(answer)}
-      ${ratingControl(d.id)}
-    </div>
+    <div class="r-prose answer-text"><h2>${headingMarkup(answerHeading(answer), 2)}</h2>${prose(answer)}</div>
     ${followups.length ? `<section class="r-follow" aria-label="连续追问"><p class="follow-label">连续追问</p>
       <ol>${followups.map((item) => `<li class="follow-item">
         <h3><a href="${docHref(item.id)}">${esc(item.title.replace(/^追问[：:]/, ""))}</a></h3>
+        ${ratingControl(item.id)}
         ${questionAnswer(item, docs, { ancestors: path })}
       </li>`).join("")}</ol></section>` : ""}`;
 }
@@ -153,17 +153,18 @@ const questionEditorDialog = `<dialog class="question-editor" aria-labelledby="q
     </div>
   </form>
 </dialog>`;
-
-async function editQuestion(id, fields) {
-  const res = await fetch("/__question-editor", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ id, ...fields }),
-  });
-  const result = await res.json().catch(() => null);
-  if (!res.ok || !result) throw new Error(result?.message || "无法连接编辑服务。");
-  return result;
-}
+const questionDeleteDialog = `<dialog class="question-editor" data-delete-dialog aria-labelledby="question-delete-title">
+  <form>
+    <h2 id="question-delete-title">删除题目？</h2>
+    <p data-delete-title></p>
+    <p>题目会从题库移除并存入私有归档。追问会保留，指向这道题的链接会解除。</p>
+    <p class="question-editor-status" role="status" aria-live="polite" hidden></p>
+    <div class="question-editor-actions">
+      <button type="button" class="mode-button" data-cancel autofocus>取消</button>
+      <button type="submit" class="mode-button" disabled>确认删除</button>
+    </div>
+  </form>
+</dialog>`;
 
 function mountQuestionEditor(button, dialog, id) {
   const form = dialog.querySelector("form");
@@ -219,35 +220,99 @@ function mountQuestionEditor(button, dialog, id) {
   };
 }
 
-export function renderReader(d, docs, api, sequence, context) {
+function mountQuestionDelete(button, dialog, id, destination) {
+  const form = dialog.querySelector("form");
+  const status = dialog.querySelector('[role="status"]');
+  const cancel = dialog.querySelector("[data-cancel]");
+  const confirm = dialog.querySelector('[type="submit"]');
+  const title = dialog.querySelector("[data-delete-title]");
+  let revision;
+  let deleting = false;
+  const showStatus = (message = "") => {
+    status.textContent = message;
+    status.hidden = !message;
+  };
+  button.onclick = async () => {
+    revision = undefined;
+    title.textContent = "";
+    confirm.disabled = cancel.disabled = true;
+    showStatus("正在核对题目…");
+    dialog.showModal();
+    try {
+      const current = await editQuestion(id, { action: "delete-info" });
+      title.textContent = current.title;
+      revision = current.revision;
+      confirm.disabled = false;
+      showStatus();
+    } catch (error) { showStatus(error.message); }
+    finally { cancel.disabled = false; cancel.focus(); }
+  };
+  cancel.onclick = () => dialog.close();
+  dialog.addEventListener("cancel", (event) => {
+    if (deleting || cancel.disabled) event.preventDefault();
+  });
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (!revision || deleting) return;
+    deleting = confirm.disabled = cancel.disabled = true;
+    showStatus("正在归档并删除…");
+    try {
+      await editQuestion(id, { action: "delete", revision });
+      history.replaceState(null, "", destination);
+      location.reload();
+    } catch (error) {
+      revision = undefined;
+      deleting = cancel.disabled = false;
+      showStatus(error.message);
+      cancel.focus();
+    }
+  };
+}
+
+export function renderReader(d, docs, api, directory, organize) {
   const question = d.type === "question";
   const editable = (import.meta.env.DEV || window.questionEditing) && question;
   const parent = docs.find((item) => item.id === d.parent);
-  const book = d.type === "knowledge" ? docs.filter((item) =>
-    item.type === "knowledge" && item.category === d.category) : sequence;
+  const { items: book = [], context, backHref, backLabel } = directory || {};
   const position = book.indexOf(d);
-  const adjacent = position < 0 ? [] : [book[position - 1], book[position + 1]];
+  const showPager = position >= 0 && book.length > 1;
+  const pageLink = (item, direction, label) => item
+    ? `<a class="icon-button" rel="${direction}" aria-label="${label}" title="${label}" href="${docHref(item.id)}${context ? "?" + context : ""}">${icon("chev", 16)}</a>`
+    : `<button class="icon-button" type="button" aria-label="${label}" disabled>${icon("chev", 16)}</button>`;
   const toc = !question && (d.body.match(/^##[ \t]+/gm) || []).length >= 3;
   const facts = d.type === "record" ? `<dl class="r-record-facts">${[
     ["日期", d.date], ["公司", d.company], ["岗位", d.role], ["轮次", d.round], ["结果", d.result],
   ].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || "未记录")}</dd></div>`).join("")}</dl>` : "";
   return `<div class="reader${toc ? " has-toc" : ""}">
     ${parent ? `<nav class="parent-reference" aria-label="主问题"><a class="reader-back" href="${docHref(parent.id)}">${icon("back")}<span>返回主问题：${esc(parent.title)}</span></a></nav>` : ""}
-    <header class="r-head"><div class="r-title"><h1>${esc(d.title)}</h1>${contentId(d.id)}</div>
-      <div class="r-tools">
-        ${editable ? `<button type="button" class="icon-button" data-edit-question aria-label="编辑题目" title="编辑题目">${icon("edit")}</button>` : ""}
-        <button class="icon-button" data-fav aria-label="收藏" title="收藏" aria-pressed="${!!api.fav(d.id)}">${icon("bookmark")}</button>
+    <header class="r-head">
+      ${backHref || showPager ? `<div class="r-head-nav">
+        ${backHref ? `<a class="reader-back" href="${esc(backHref)}">${icon("back", 16)}<span>${esc(backLabel)}</span></a>` : ""}
+        ${showPager ? `<nav class="r-next" aria-label="连续阅读">
+          ${pageLink(book[position - 1], "prev", question ? "上一题" : "上一篇")}
+          <span aria-label="第 ${position + 1} 项，共 ${book.length} 项">${position + 1} / ${book.length}</span>
+          ${pageLink(book[position + 1], "next", question ? "下一题" : "下一篇")}
+        </nav>` : ""}
+      </div>` : ""}
+      <h1>${esc(d.title)}</h1>
+      <div class="r-head-actions">
+        ${question || d.type === "knowledge" ? ratingControl(d.id) : ""}
+        <div class="r-tools">
+          ${contentId(d.id)}
+          <button class="icon-button" data-fav aria-label="收藏" title="收藏" aria-pressed="${!!api.fav(d.id)}">${icon("bookmark")}</button>
+          ${editable ? `<button type="button" class="icon-button" data-edit-question aria-label="编辑题目" title="编辑题目">${icon("edit")}</button>` : ""}
+          ${organize ? questionGroupsControl : ""}
+          ${editable ? '<button type="button" class="mode-button" data-delete-question>删除题目</button>' : ""}
+        </div>
       </div>
     </header>
     ${toc ? '<nav class="r-toc" aria-label="本篇目录"><p class="toc-title">本篇目录</p><div class="toc-links"></div></nav>' : ""}
     <div class="r-paper">
       ${facts}
       ${question ? questionAnswer(d, docs) : `<article class="r-prose">${prose(d.body)}</article>`}
-      ${d.type === "knowledge" ? ratingControl(d.id) : ""}
-      ${adjacent.some(Boolean) ? `<nav class="r-next" aria-label="连续阅读">${adjacent.map((item, index) =>
-        item ? `<div><a href="${docHref(item.id)}${context ? "?" + context : ""}"><span>${index ? "下一" : "上一"}${question ? "题" : "篇"}</span>${esc(item.title)}</a></div>` : "<span></span>").join("")}</nav>` : ""}
     </div>
-    ${editable ? questionEditorDialog : ""}
+    ${editable ? questionEditorDialog + questionDeleteDialog : ""}
+    ${organize ? questionGroupsDialog : ""}
   </div>`;
 }
 async function copyText(text, button, done) {
@@ -270,7 +335,7 @@ function loadMermaid() {
   return mermaidLoader;
 }
 let diagramId = 0;
-export function mountReader(d, api, resume) {
+export function mountReader(d, api, resume, nextAfterDelete) {
   const root = document.querySelector(".reader");
   const find = (sel) => root.querySelector(sel);
   const favorite = find("[data-fav]");
@@ -281,6 +346,8 @@ export function mountReader(d, api, resume) {
   if (import.meta.env.DEV || window.questionEditing) {
     const edit = find("[data-edit-question]");
     if (edit) mountQuestionEditor(edit, find(".question-editor"), d.id);
+    const remove = find("[data-delete-question]");
+    if (remove) mountQuestionDelete(remove, find("[data-delete-dialog]"), d.id, nextAfterDelete);
   }
   const headings = [...root.querySelectorAll(".r-paper > .r-prose h2")];
   const contents = find(".r-toc");

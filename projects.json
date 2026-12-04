@@ -1,6 +1,6 @@
 {
   "satellite-alert": {
-    "title": "告警研判 Agent",
+    "title": "Harness 平台和告警研判 Agent",
     "questions": [
       "q-ctx-tool-bloat",
       "q-context",
@@ -8,7 +8,10 @@
       "q-interview-002",
       "q-interview-006",
       "q-interview-021-3",
-      "q-interview-035"
+      "q-interview-035",
+      "q-agent-premature-termination",
+      "q-agent-tool-calling-optimization",
+      "q-alert-agent-sampling-config"
     ]
   },
   "station-receiver": {
@@ -19,35 +22,6 @@
       "q-receiver-baselines",
       "q-threshold",
       "q-receiver-action-boundary"
-    ]
-  },
-  "router-agent": {
-    "title": "Router Agent",
-    "questions": [
-      "q-context",
-      "q-ctx-handoff",
-      "q-ctx-prefix-fold",
-      "q-ctx-eval",
-      "q-pi-session-recovery-compaction",
-      "q-react-loop-execution",
-      "q-interview-030-1",
-      "q-agent-router-runtime-roles",
-      "q-interview-043-1",
-      "q-interview-047-1",
-      "q-interview-061",
-      "q-interview-093",
-      "q-interview-133-1",
-      "q-interview-134",
-      "q-interview-186",
-      "q-interview-202",
-      "q-interview-214",
-      "q-interview-233-1",
-      "q-interview-309-3",
-      "q-interview-334",
-      "q-interview-347",
-      "q-interview-121-1",
-      "q-interview-141",
-      "q-prompt-task-contract"
     ]
   }
 }

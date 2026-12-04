@@ -5,7 +5,7 @@ import { promisify } from "node:util";
 import { gzip } from "node:zlib";
 import { extname, join, resolve, sep } from "node:path";
 import { questionDocuments, questionEditorMiddleware, ratingDocumentIds } from "./question-editor.js";
-import { ratingsMiddleware } from "./server-ratings.js";
+import { defaultRatingsFile, ratingsMiddleware } from "./server-ratings.js";
 
 const root = await realpath(process.cwd());
 const dist = await realpath(join(root, "dist"));
@@ -54,11 +54,12 @@ ${brandIcon ? `<img src="${brandIcon}" alt="">` : ""}<h1>知序</h1><p>知识库
 <label for="password">访问密码</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 ${message ? `<p role="alert">${message}</p>` : ""}<button class="mode-button" type="submit">登录</button>
 </form></main></html>`);
-const edit = questionEditorMiddleware(root, console, false);
-const ratingsFile = resolve(root, process.env.RATINGS_FILE || "private/ratings.json");
+const rateableIds = await ratingDocumentIds(root);
+const edit = questionEditorMiddleware(root, console, false, rateableIds);
+const ratingsFile = resolve(root, process.env.RATINGS_FILE || defaultRatingsFile);
 if (ratingsFile === dist || ratingsFile.startsWith(dist + sep)) throw new Error("RATINGS_FILE 必须位于 dist 之外。");
-const ratings = ratingsMiddleware(ratingsFile, await ratingDocumentIds(root));
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json" };
+const ratings = ratingsMiddleware(ratingsFile, () => rateableIds);
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json" };
 
 const compress = promisify(gzip);
 function acceptsGzip(header = "") {
@@ -121,15 +122,16 @@ createServer(async (req, res) => {
     if (url.pathname === "/__question-documents" && req.method === "GET") {
       await sendCompressible(req, res, {
         "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store",
-      }, JSON.stringify(await questionDocuments(root)));
+      }, JSON.stringify(await questionDocuments(root, url.searchParams.get("include") === "groups")));
       return;
     }
     if (req.method !== "GET" && req.method !== "HEAD") {
       res.writeHead(405).end();
       return;
     }
-    const path = resolve(dist, "." + decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname));
-    if (!path.startsWith(dist + sep) || await realpath(path) !== path || !(await stat(path)).isFile()) {
+    const staticRoot = /^\/media\/q-import-[a-f0-9]{24}\.(?:svg|png|jpe?g|gif|webp|avif)$/.test(url.pathname) ? join(root, "public") : dist;
+    const path = resolve(staticRoot, "." + decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname));
+    if (!path.startsWith(staticRoot + sep) || await realpath(path) !== path || !(await stat(path)).isFile()) {
       res.writeHead(404).end();
       return;
     }

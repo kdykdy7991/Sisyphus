@@ -1,4 +1,4 @@
-{"id":"q-interview-081","title":"RAG 如何组织和持久化数据？关系数据库与向量数据库如何选型？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第九批面经整理：RAG 如何组织和持久化数据？关系数据库与向量数据库如何选型？","tags":["RAG"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:27:00.000Z","source":"用户提供的第九批面经审核稿"}
+{"id":"q-interview-081","title":"RAG 如何组织和持久化数据？关系数据库与向量数据库如何选型？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第九批面经整理：RAG 如何组织和持久化数据？关系数据库与向量数据库如何选型？","tags":["RAG"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-04T09:32:54.193Z","source":"用户提供的第九批面经审核稿"}
 
 ## 参考回答
 我会把原始资料与检索派生数据分开。原始文件保存到受权限控制的文件或对象存储；关系型元数据负责文档身份、版本、权限、处理状态和任务记录；每个 Chunk 保留文本、标题路径、页码、文档版本与稳定标识。向量与倒排索引是可从原始数据重新构建的检索结构，不是唯一事实源。查询时先确定知识库和访问范围，再召回候选，通过 Chunk ID 获取对应版本的证据。
@@ -57,4 +57,4 @@ FP16 理论裸向量约 30.72 GB，但是否支持及质量影响取决于引擎
 
 ## 补充追问
 
-个人知识库通过 tenant_id/owner_id、文档与 Chunk 的稳定身份组织。可共享物理索引并强制 ACL 前置过滤，或对强隔离/超大租户使用独立分片；由服务端身份决定查询范围，不接受模型扩大 tenant_id。向量数据库只是一种存储实现，与 MCP Client/Server 角色无关。对权限撤销与缓存失效做一致性测试，详见 [q-rag-cache-incremental-identity](#/doc/q-rag-cache-incremental-identity)。
+个人知识库通过 tenant_id/owner_id、文档与 Chunk 的稳定身份组织。可共享物理索引并强制 ACL 前置过滤，或对强隔离/超大租户使用独立分片；由服务端身份决定查询范围，不接受模型扩大 tenant_id。向量数据库只是一种存储实现，与 MCP Client/Server 角色无关。对权限撤销与缓存失效做一致性测试，详见 q-rag-cache-incremental-identity。

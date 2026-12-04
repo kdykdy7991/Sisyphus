@@ -5,6 +5,9 @@ dist/
 .env.*
 !.env.example
 private/
+!/private/
+/private/*
+!/private/shared-ratings.json
 inbox/
 handoff/
 *.local

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="694" viewBox="0 0 1260 694">
+<title>Debussy × VoxEMW 系统架构</title><desc>发布页控制两条独立 WebSocket，语音引擎按连接维护请求，Harness 按 Conversation 执行业务。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#42607f"/></marker></defs>
+<rect width="1260" height="694" fill="#f5f8fc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="38" y="49" font-size="28" text-anchor="start" font-weight="700" fill="#142f4d">Debussy × VoxEMW 系统架构</text>
+<text x="38" y="81" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">发布页控制两条独立 WebSocket，语音引擎按连接维护请求，Harness 按 Conversation 执行业务。</text>
+<rect x="40" y="125" width="320" height="235" rx="11" fill="#fff" stroke="#abc1da" stroke-width="1.5"/>
+<text x="58" y="156" font-size="19" text-anchor="start" font-weight="700" fill="#142f4d">浏览器 · Published Chat</text>
+<text x="58" y="184" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">麦克风 AEC/NS → AudioWorklet</text>
+<text x="58" y="207" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">16 kHz mono PCM16LE → Base64</text>
+<text x="58" y="230" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">ASR final → 同一文本提交入口</text>
+<text x="58" y="253" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">可见文本 → Markdown 投影／分句</text>
+<text x="58" y="276" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">串行 TTS FIFO → Web Audio</text>
+<rect x="470" y="125" width="330" height="205" rx="11" fill="#fff" stroke="#abc1da" stroke-width="1.5"/>
+<text x="488" y="156" font-size="19" text-anchor="start" font-weight="700" fill="#142f4d">Debussy · Voice Proxy</text>
+<text x="488" y="184" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">Embed Access Token → 一次性票据</text>
+<text x="488" y="207" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">Origin 校验、Redis 原子消费</text>
+<text x="488" y="230" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">服务间 Bearer、双向帧透传</text>
+<text x="488" y="253" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">不读取语音或 Agent 事件</text>
+<rect x="920" y="125" width="300" height="205" rx="11" fill="#fff" stroke="#abc1da" stroke-width="1.5"/>
+<text x="938" y="156" font-size="19" text-anchor="start" font-weight="700" fill="#142f4d">VoxEMW · aiohttp</text>
+<text x="938" y="184" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">ASR 请求 → Silero VAD</text>
+<text x="938" y="207" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">判停 → Qwen3-ASR 整段识别</text>
+<text x="938" y="230" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">TTS 请求 → Qwen3-TTS 流式 PCM</text>
+<text x="938" y="253" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">模型线程与 WebSocket loop 分离</text>
+<line x1="360" y1="196" x2="470" y2="196" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="470" y1="234" x2="360" y2="234" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="800" y1="196" x2="920" y2="196" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="920" y1="234" x2="800" y2="234" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="415" y="177" font-size="13" text-anchor="middle" font-weight="400" fill="#142f4d">同源 Voice WS</text>
+<text x="860" y="177" font-size="13" text-anchor="middle" font-weight="400" fill="#142f4d">上游 Voice WS</text>
+<rect x="470" y="402" width="330" height="190" rx="11" fill="#fff" stroke="#abc1da" stroke-width="1.5"/>
+<text x="488" y="433" font-size="19" text-anchor="start" font-weight="700" fill="#142f4d">Debussy · Agent Harness</text>
+<text x="488" y="461" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">Chat Realtime 绑定 Conversation</text>
+<text x="488" y="484" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">ConversationService → Pi Runtime</text>
+<text x="488" y="507" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">流式模型事件 → 可见增量和工具状态</text>
+<text x="488" y="530" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">文本模式与语音模式复用 Turn</text>
+<rect x="920" y="402" width="300" height="190" rx="11" fill="#fff" stroke="#abc1da" stroke-width="1.5"/>
+<text x="938" y="433" font-size="19" text-anchor="start" font-weight="700" fill="#142f4d">Provider 与持久化</text>
+<text x="938" y="461" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">发布 Revision 选择模型及工具</text>
+<text x="938" y="484" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">Provider stream 与多轮工具执行</text>
+<text x="938" y="507" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">PostgreSQL 会话与事件</text>
+<text x="938" y="530" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">Redis 票据及适用控制面</text>
+<line x1="220" y1="360" x2="220" y2="455" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="220" y1="455" x2="470" y2="455" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="470" y1="503" x2="270" y2="503" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="270" y1="503" x2="270" y2="360" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="800" y1="456" x2="920" y2="456" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="920" y1="505" x2="800" y2="505" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="363" y="441" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">Chat Realtime WS</text>
+<text x="40" y="649" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">另有独立路径：旧 VoxEMW Gateway / POC 与 Pi Voice Service HTTP 朗读。</text>
+</g></svg>

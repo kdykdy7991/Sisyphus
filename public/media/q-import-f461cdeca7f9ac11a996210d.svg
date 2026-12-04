@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="913" viewBox="0 0 1430 913">
+<title>用户开口、显式停播与旧链路打断</title><desc>从上到下为三个场景：发布页自动打断缺失、发布页显式退出、旧 Gateway 持续监听。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#42607f"/></marker></defs>
+<rect width="1430" height="913" fill="#f5f8fc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="38" y="49" font-size="28" text-anchor="start" font-weight="700" fill="#142f4d">用户开口、显式停播与旧链路打断</text>
+<text x="38" y="81" font-size="15" text-anchor="start" font-weight="400" fill="#142f4d">从上到下为三个场景：发布页自动打断缺失、发布页显式退出、旧 Gateway 持续监听。</text>
+<rect x="18.0" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="110.0" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">用户／扬声器</text>
+<line x1="110.0" y1="142" x2="110.0" y2="896" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<rect x="320.5" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="412.5" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">浏览器</text>
+<line x1="412.5" y1="142" x2="412.5" y2="896" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<rect x="623.0" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="715.0" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">VoxEMW Service</text>
+<line x1="715.0" y1="142" x2="715.0" y2="896" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<rect x="925.5" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="1017.5" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">Harness／旧 s2s</text>
+<line x1="1017.5" y1="142" x2="1017.5" y2="896" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<rect x="1228.0" y="104" width="184" height="38" rx="8" fill="#dceafa"/>
+<text x="1320.0" y="128" font-size="15" text-anchor="middle" font-weight="700" fill="#142f4d">旧 Gateway／RTC</text>
+<line x1="1320.0" y1="142" x2="1320.0" y2="896" stroke="#afc1d5" stroke-dasharray="5 5"/>
+<line x1="110.0" y1="177" x2="412.5" y2="177" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="261.25" y="170" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">① 播放时用户重新开口</text>
+<path d="M412.5 220h32v15h-32" fill="none" stroke="#42607f" marker-end="url(#arrow)"/>
+<text x="421.5" y="213" font-size="14" text-anchor="start" font-weight="400" fill="#142f4d">麦克风已关闭，无新 ASR</text>
+<line x1="412.5" y1="263" x2="110.0" y2="263" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="261.25" y="256" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">旧音频继续，Harness 无取消事件</text>
+<line x1="110.0" y1="306" x2="412.5" y2="306" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="261.25" y="299" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">② 用户点退出语音</text>
+<line x1="412.5" y1="349" x2="715.0" y2="349" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="563.75" y="342" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">tts.stop（如 active，经代理）</text>
+<line x1="412.5" y1="392" x2="110.0" y2="392" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="261.25" y="385" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">清文本/PCM 队列、停止节点、关 Context</text>
+<path d="M715.0 435h32v15h-32" fill="none" stroke="#42607f" marker-end="url(#arrow)"/>
+<text x="724.0" y="428" font-size="14" text-anchor="start" font-weight="400" fill="#142f4d">释放请求，旧线程结果失效</text>
+<line x1="715.0" y1="478" x2="412.5" y2="478" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="563.75" y="471" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">tts.stopped 可能在关连接前到达</text>
+<path d="M412.5 521h32v15h-32" fill="none" stroke="#42607f" marker-end="url(#arrow)"/>
+<text x="421.5" y="514" font-size="14" text-anchor="start" font-weight="400" fill="#142f4d">关闭 Voice WS，Agent Turn 自己收尾</text>
+<line x1="110.0" y1="564" x2="412.5" y2="564" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="261.25" y="557" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">③ 旧页面用户重新开口</text>
+<line x1="412.5" y1="607" x2="1320.0" y2="607" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="866.25" y="600" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">持续 WS PCM 上行</text>
+<line x1="1320.0" y1="650" x2="1017.5" y2="650" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1168.75" y="643" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">输入转发给旧 s2s VAD</text>
+<path d="M1017.5 693h32v15h-32" fill="none" stroke="#42607f" marker-end="url(#arrow)"/>
+<text x="1026.5" y="686" font-size="14" text-anchor="start" font-weight="400" fill="#142f4d">有效语音触发 response 取消与代次失效</text>
+<line x1="1017.5" y1="736" x2="1320.0" y2="736" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1168.75" y="729" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">speech_started</text>
+<path d="M1320.0 779h32v15h-32" fill="none" stroke="#42607f" marker-end="url(#arrow)"/>
+<text x="1311.0" y="772" font-size="14" text-anchor="end" font-weight="400" fill="#142f4d">RTC 清播、可选补写已听前缀</text>
+<line x1="1320.0" y1="822" x2="110.0" y2="822" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="715.0" y="815" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">停止继续投递旧音频，已缓冲尾部可能残留</text>
+<line x1="1017.5" y1="865" x2="1320.0" y2="865" stroke="#42607f" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="1168.75" y="858" font-size="14" text-anchor="middle" font-weight="400" fill="#142f4d">旧管线处理新一轮，POC Harness 无联动取消</text>
+</g></svg>

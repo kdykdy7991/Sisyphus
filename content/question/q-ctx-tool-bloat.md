@@ -1,4 +1,4 @@
-{"id":"q-ctx-tool-bloat","title":"如何处理 Agent 工具返回的大规模日志和超长结果？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：如何处理 Agent 工具返回的大规模日志和超长结果？","tags":["工具结果治理","上下文膨胀","工程实践"],"related":["context","q-ctx-assembly","q-agent-tool-granularity","q-ctx-prefix-fold"],"stage":"工程实践","status":"initial","source":"原始技术知识库 K003、Q014 推演；用户提供的第七批面经审核稿","factStatus":"既有资料项目口径/待核实","followups":[],"updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-ctx-tool-bloat","title":"如何处理 Agent 工具返回的大规模日志和超长结果？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：如何处理 Agent 工具返回的大规模日志和超长结果？","tags":["工具结果治理","上下文膨胀","工程实践"],"related":["context","q-ctx-assembly","q-ctx-prefix-fold"],"stage":"工程实践","status":"initial","source":"原始技术知识库 K003、Q014 推演；用户提供的第七批面经审核稿","factStatus":"既有资料项目口径/待核实","followups":[],"updatedAt":"2026-12-04T09:28:43.448Z"}
 
 ## 参考回答
 我会优先从源头控制工具返回，而不是等数千行日志进入上下文后再摘要。查询工具应支持时间范围、设备 ID、过滤条件、字段投影、聚合和分页；对于确实需要保留的原文，由服务端存储在有权限控制的证据记录中，只返回结构化摘要、代表性片段、原始记录引用和分页信息。模型需要更细节时按证据 ID 或游标回读。
@@ -70,4 +70,4 @@ def call_tool_with_budget(tool, args, ctx):
 
 ## 补充追问
 
-区分工具定义（每轮注入的名称、说明、schema）与工具返回（执行后的日志或证据）。前者通过权限过滤、固定序列化及候选目录控制，后者通过结构化投影、分页、截断元数据与原文回读治理。动态工具发现不属于现有 Router V1；应以候选 Recall、端到端正确率和缓存成本进行评估。详见 [q-agent-tool-granularity](#/doc/q-agent-tool-granularity)。
+区分工具定义（每轮注入的名称、说明、schema）与工具返回（执行后的日志或证据）。前者通过权限过滤、固定序列化及候选目录控制，后者通过结构化投影、分页、截断元数据与原文回读治理。动态工具发现不属于现有 Router V1；应以候选 Recall、端到端正确率和缓存成本进行评估。详见 q-agent-tool-granularity。

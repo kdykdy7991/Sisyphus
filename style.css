@@ -193,7 +193,7 @@ main { min-height: calc(100dvh - var(--mast-height)); padding: 58px var(--gutter
 .reader-back:active { background: var(--pressed); }
 .reader-sidebar { align-self: start; min-width: 0; }
 .reader-sidebar-heading {
-  margin-top: 12px; padding: 14px 10px 4px; border-top: 1px solid var(--divider);
+  padding: 4px 10px;
   color: var(--muted); font-size: 13px;
 }
 .reader-sidebar summary {
@@ -205,6 +205,8 @@ main { min-height: calc(100dvh - var(--mast-height)); padding: 58px var(--gutter
 .bank-list-header { justify-content: space-between; margin-bottom: 8px; }
 .bank-list-header h2 { margin: 0; font: 700 21px/1.4 var(--serif); }
 .bank-actions { gap: 6px; }
+.bank-materials { padding-block: 8px; }
+.bank-materials summary { cursor: pointer; }
 :is(.question-line, .article-line) { border-bottom: 1px solid var(--divider); }
 .bank-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 55px; padding-block: 5px; }
 .bank-row h3 { margin: 0; flex: 1 1 240px; font: 600 17px/1.5 var(--sans); scroll-margin-top: var(--mast-height); }

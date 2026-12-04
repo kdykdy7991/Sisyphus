@@ -1,4 +1,4 @@
-{"id":"rag-document-ingest-lifecycle","title":"PDF 怎么进 RAG：逐页解析、跨页证据和增量索引","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"用混合文档示例串起文件体检、版面解析、片段身份与版本发布。","tags":["PDF","OCR","增量索引"],"related":["rag-end-to-end","rag-chunking","rag-evaluation-diagnostics","q-rag-document-layout-ingest","q-rag-cache-incremental-identity"]}
+{"id":"rag-document-ingest-lifecycle","title":"PDF 怎么进 RAG：逐页解析、跨页证据和增量索引","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"用混合文档示例串起文件体检、版面解析、片段身份与版本发布。","tags":["PDF","OCR","增量索引"],"related":["rag-end-to-end","rag-chunking","rag-evaluation-diagnostics","q-rag-document-layout-ingest"]}
 
 ## 文件体检不负责提取正文
 

@@ -57,7 +57,6 @@
       "q-mcp-role",
       "q-mcp-transport-choice",
       "q-mcp-tool-refresh",
-      "q-agent-tool-granularity",
       "q-ctx-prefix-fold"
     ],
     "related": [
@@ -72,7 +71,6 @@
     "description": "从工具定义注入和结果回填出发，练习故障处理、幂等写入、任务恢复与评测。",
     "hint": "先讲清模型和运行时各做什么，再用写入已提交但响应丢失的场景检验恢复方案。",
     "questions": [
-      "q-agent-tool-granularity",
       "q-ctx-prefix-fold",
       "q-react-loop-execution",
       "q-tool-failure-policy",
@@ -97,7 +95,6 @@
       "q-computer-use-observation",
       "q-react-loop-execution",
       "q-agent-clarification-flow",
-      "q-agent-runtime-or-sdk",
       "q-agent-model-service-failure",
       "q-agent-sandbox-permission-layers",
       "q-agent-workflow-boundary",
@@ -105,7 +102,6 @@
       "q-agent-sdd-deliverable",
       "q-agent-router-runtime-roles",
       "q-agent-event-replay-run-config",
-      "q-computer-use-deployment-boundary",
       "q-computer-use-eval-budget",
       "q-agent-controlled-learning-loop",
       "q-pi-session-recovery-compaction",
@@ -157,12 +153,15 @@
       "q-interview-134",
       "q-cache",
       "q-ctx-prefix-fold",
+      "q-prompt-compression-cache",
       "q-ctx-eval",
       "q-prompt-task-contract",
+      "q-import-83d52a1ccb54808c",
       "q-interview-093",
       "q-interview-111",
       "q-interview-121-1",
       "q-interview-141",
+      "q-alert-agent-sampling-config",
       "q-agent-workflow-boundary",
       "q-agent-sandbox-permission-layers",
       "q-interview-061",
@@ -184,10 +183,11 @@
     "title": "工具调用与能力扩展",
     "questions": [
       "q-function-calling-training",
+      "q-agent-premature-termination",
+      "q-agent-tool-calling-optimization",
       "q-mcp-role",
       "q-mcp-transport-choice",
       "q-mcp-tool-refresh",
-      "q-agent-tool-granularity",
       "q-ctx-prefix-fold",
       "q-react-loop-execution",
       "q-tool-failure-policy",
@@ -202,7 +202,6 @@
       "q-interview-309-3",
       "q-agent-router-model-compat",
       "q-interview-081",
-      "q-rag-cache-incremental-identity",
       "q-interview-030-1",
       "q-ctx-tool-bloat",
       "q-agent-event-replay-run-config",
@@ -229,7 +228,6 @@
       "q-rag-rerank",
       "q-rag-document-layout-ingest",
       "q-interview-094",
-      "q-rag-cache-incremental-identity",
       "q-coding-agent-context-selection",
       "q-interview-007",
       "q-interview-020",
@@ -340,6 +338,13 @@
       "agent-service-operations"
     ]
   },
+  "agent-assessment": {
+    "title": "Agent测评",
+    "questions": [],
+    "related": [
+      "agent-assessment-00"
+    ]
+  },
   "interview-testing": {
     "title": "软件测试与质量工程",
     "questions": [
@@ -362,35 +367,40 @@
       "q-database-index-coverage",
       "q-agent-platform-build-or-extend",
       "q-interview-016",
-      "q-interview-104",
       "q-interview-093",
       "q-interview-021-3",
       "q-interview-388",
-      "q-interview-160",
-      "q-interview-217",
       "q-interview-exam26-5",
-      "q-interview-267",
-      "q-interview-365",
-      "q-interview-382",
       "q-interview-383",
       "q-interview-398-2",
       "q-interview-396",
-      "q-interview-exam03",
-      "q-interview-exam09",
-      "q-interview-exam09-1",
-      "q-interview-exam09-2",
-      "q-interview-exam13",
-      "q-interview-exam14-1",
-      "q-interview-exam14-2",
-      "q-interview-exam17",
-      "q-interview-exam26-13",
       "q-interview-exam26-14",
-      "q-interview-exam26-2",
       "q-interview-exam26-4"
     ],
     "related": [
       "database-async-foundations",
       "spec-driven-agent-work"
+    ]
+  },
+  "hands-on-algorithms": {
+    "title": "手撕算法",
+    "questions": [
+      "q-interview-382",
+      "q-interview-exam14-1",
+      "q-interview-104",
+      "q-interview-exam14-2",
+      "q-interview-exam09-1",
+      "q-interview-365",
+      "q-interview-exam17",
+      "q-interview-exam26-2",
+      "q-interview-217",
+      "q-interview-160",
+      "q-interview-exam26-13",
+      "q-interview-267",
+      "q-interview-exam13",
+      "q-interview-exam09",
+      "q-interview-exam09-2",
+      "q-interview-exam03"
     ]
   },
   "interview-career": {
@@ -489,6 +499,20 @@
       "q-interview-hr17-6",
       "q-interview-hr17-7",
       "q-interview-intro19"
+    ]
+  },
+  "track-79b6c42c-cbfd-4b66-8823-b94a3dfae5cd": {
+    "title": "Agent安全设计",
+    "questions": [],
+    "related": [
+      "agent-security-guide"
+    ]
+  },
+  "agent-resource-governance": {
+    "title": "Agent资源治理",
+    "questions": [],
+    "related": [
+      "agent-resource-governance-guide"
     ]
   }
 }
