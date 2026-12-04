@@ -88,7 +88,7 @@
 .r-code button {
   background: none; border: 0; font-size: 12px; padding: 5px 8px; color: var(--code-muted); border-radius: var(--radius-small);
 }
-.r-code button:hover { background: var(--code-hover); color: var(--surface); }
+.r-code button:hover { background: var(--code-hover); color: var(--code-fg); }
 .r-code button:focus-visible { outline-color: var(--code-accent); }
 .r-code pre, .r-diagram pre {
   overflow: auto; margin: 0; padding: 15px 16px; font-size: 13.5px; line-height: 1.75;
