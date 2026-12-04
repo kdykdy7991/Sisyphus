@@ -73,6 +73,14 @@ export async function questionDocuments(root) {
   return questions;
 }
 
+export async function ratingDocumentIds(root) {
+  const ids = new Set();
+  for await (const { meta } of content(root, ["knowledge", "question"])) {
+    if (meta.type === "knowledge" || meta.type === "question") ids.add(meta.id);
+  }
+  return ids;
+}
+
 function splitQuestion(raw) {
   const normalized = raw.replace(/\r\n/g, "\n");
   const newline = normalized.indexOf("\n");

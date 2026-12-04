@@ -15,16 +15,21 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
   try {
     await mkdir(join(root, "dist"));
     await mkdir(join(root, "content/question"), { recursive: true });
+    await mkdir(join(root, "content/knowledge"));
     await writeFile(join(root, "dist/index.html"), "hello");
     await writeFile(join(root, "dist/app.js"), "console.log(123);");
     const file = join(root, "content/question/test.md");
     await writeFile(file, '{"id":"test","type":"question","title":"原题"}\n\n## 参考回答\n\n原回答\n');
-    server = spawn(process.execPath, [resolve("scripts/edit-server.js")], { cwd: root, stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, EDIT_PASSWORD: password, EDIT_PORT: String(port) } });
-    await new Promise((ok, fail) => {
-      server.stdout.once("data", ok);
-      server.once("exit", (code) => fail(new Error(`服务提前退出: ${code}`)));
-      server.once("error", fail);
-    });
+    await writeFile(join(root, "content/knowledge/article.md"), '{"id":"article","type":"knowledge"}\n\n## 原理\n');
+    const start = () => {
+      server = spawn(process.execPath, [resolve("scripts/edit-server.js")], { cwd: root, stdio: ["ignore", "pipe", "inherit"], env: { ...process.env, EDIT_PASSWORD: password, EDIT_PORT: String(port), EDIT_ORIGIN: "", RATINGS_FILE: "private/ratings.json" } });
+      return new Promise((ok, fail) => {
+        server.stdout.once("data", ok);
+        server.once("exit", (code) => fail(new Error(`服务提前退出: ${code}`)));
+        server.once("error", fail);
+      });
+    };
+    await start();
     let cookie;
     const call = (path, data, authenticated = true, origin = `http://127.0.0.1:${port}`, encoding) => new Promise((ok, fail) => {
       const req = request({ hostname: "127.0.0.1", port, path, method: data ? "POST" : "GET", headers: {
@@ -69,6 +74,29 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
     assert.match((await call("/__question-documents")).body, /新回答/);
     assert.match(await readFile(file, "utf8"), /新题/);
     assert.match(JSON.parse((await readFile(file, "utf8")).split("\n")[0]).updatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+
+    const endpoint = "/__ratings";
+    assert.equal((await call(endpoint, undefined, false)).status, 401);
+    assert.equal((await call(endpoint, { id: "test", score: 5 }, false)).status, 401);
+    assert.equal((await call(endpoint, { id: "test", score: 5 }, true, "https://example.com")).status, 403);
+    assert.deepEqual(JSON.parse((await call(endpoint)).body), {});
+    assert.equal((await call(endpoint, { id: "test", score: 7 })).status, 400);
+    assert.equal((await call(endpoint, { id: "missing", score: 3 })).status, 400);
+    const writes = await Promise.all([call(endpoint, { id: "test", score: 5 }), call(endpoint, { id: "article", score: 3 })]);
+    assert.deepEqual(writes.map(({ status }) => status), [200, 200]);
+    const ratingsFile = join(root, "private/ratings.json");
+    assert.deepEqual(JSON.parse(await readFile(ratingsFile, "utf8")), { test: 5, article: 3 });
+    assert.equal((await call("/private/ratings.json")).status, 404);
+    const secondLogin = await call("/__login", new URLSearchParams({ password }).toString(), false);
+    cookie = secondLogin.headers["set-cookie"][0].split(";")[0];
+    assert.deepEqual(JSON.parse((await call(endpoint)).body), { test: 5, article: 3 });
+    assert.deepEqual(JSON.parse((await call(endpoint, { id: "article", score: 0 })).body), { test: 5 });
+    assert.deepEqual(JSON.parse((await call(endpoint, { import: { test: 1, article: 4, missing: 3 } })).body), { test: 5, article: 4 });
+    await new Promise((ok) => { server.once("exit", ok); server.kill(); });
+    await start();
+    const restartedLogin = await call("/__login", new URLSearchParams({ password }).toString(), false);
+    cookie = restartedLogin.headers["set-cookie"][0].split(";")[0];
+    assert.deepEqual(JSON.parse((await call(endpoint)).body), { test: 5, article: 4 });
   } finally {
     if (server) server.kill();
     await rm(root, { recursive: true, force: true });

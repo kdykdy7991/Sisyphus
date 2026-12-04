@@ -1,30 +1,28 @@
 import { idPattern } from "./content-links.js";
 import { icon } from "./icons.js";
 
-export const ratingKey = "ink-question-quality-v1";
 export const ratingLabels = [
   "尚未审查", "删除或合并候选", "重点研究与重写", "进一步补充与优化", "质量较好，可保留", "已满意，整理时保护",
 ];
 const scores = [1, 2, 3, 4, 5];
-const validScore = (score) => scores.includes(score);
+let ratings = new Map();
+let pending = Promise.resolve();
 
-export function readRatings() {
-  try {
-    const data = JSON.parse(localStorage.getItem(ratingKey));
-    if (![1, 2, 3].includes(data?.version)) return new Map();
-    const ratings = new Map();
-    for (const [id, value] of Object.entries(data.ratings || {})) {
-      const score = data.version === 2 ? value?.score : value;
-      if (idPattern.test(id) && validScore(score)) ratings.set(id, score);
-    }
+export const readRatings = () => ratings;
+
+export function syncRatings(change) {
+  const request = pending.then(async () => {
+    const response = await fetch("/__ratings", change ? {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(change),
+    } : { cache: "no-store" });
+    if (!response.ok || !response.headers.get("content-type")?.includes("application/json"))
+      throw new Error("评分服务不可用。");
+    ratings = new Map(Object.entries(await response.json())
+      .filter(([id, score]) => idPattern.test(id) && scores.includes(score)));
     return ratings;
-  } catch {
-    return new Map();
-  }
-}
-
-export function saveRatings(ratings) {
-  localStorage.setItem(ratingKey, JSON.stringify({ version: 3, ratings: Object.fromEntries(ratings) }));
+  });
+  pending = request.catch(() => {});
+  return request;
 }
 
 export function ratingControl(id) {

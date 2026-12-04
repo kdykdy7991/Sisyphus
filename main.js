@@ -3,7 +3,7 @@ import { icon } from "./icons.js";
 import { renderReader, mountReader, mountProse } from "./reader.js";
 import tracks from "./tracks.json";
 import projects from "./projects.json";
-import { paintRatings, ratingControl, ratingKey, ratingLabels, readRatings, saveRatings } from "./ratings.js";
+import { paintRatings, ratingControl, ratingLabels, readRatings, syncRatings } from "./ratings.js";
 import { docHref as href } from "./content-links.js";
 import { archiveCategory, archiveProjects, archiveAliases, archiveDocumentId } from "./project-archives.js";
 import { writeClipboard } from "./content-id.js";
@@ -40,6 +40,7 @@ const esc = (s) =>
       ],
   );
 let noticeTimer;
+let ratingsChanged = () => {};
 function notice(message, tone = "info") {
   const main = document.querySelector("main");
   if (!main) return;
@@ -503,30 +504,22 @@ function render() {
       status.textContent = "";
     }, 1800);
   });
-  let ratingsChanged = (ratings) => paintRatings(main, ratings);
-  main.addEventListener("click", (event) => {
+  ratingsChanged = (ratings) => paintRatings(main, ratings);
+  main.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-score]");
     if (!button) return;
     const control = button.closest("[data-rating]");
     const id = control.dataset.rating;
     if (!rateableIds.has(id)) return;
-    const ratings = readRatings();
     const score = Number(button.dataset.score);
-    if (score) ratings.set(id, score);
-    else ratings.delete(id);
     try {
-      saveRatings(ratings);
+      const ratings = await syncRatings({ id, score });
       if (!score && document.activeElement === button) control.querySelector("button").focus({ preventScroll: true });
       ratingsChanged(ratings, id);
     } catch {
-      notice("评分未能保存，请检查浏览器的本地存储。", "error");
+      notice("评分未能保存。请登录服务器站点后重试。", "error");
     }
   });
-  const syncRatings = (event) => {
-    if (event.key === ratingKey || event.key === null) ratingsChanged(readRatings());
-  };
-  window.addEventListener("storage", syncRatings);
-  window.addEventListener("hashchange", () => window.removeEventListener("storage", syncRatings), { once: true });
   if (d) {
     if (d.type === "question" && action) {
       const directoryLinks = new Map([...main.querySelectorAll(".reader-sidebar-items a")].map((link) =>
@@ -648,8 +641,14 @@ window.addEventListener("hashchange", () => {
   scrollTo(0, 0);
   render();
 });
-if (import.meta.env.DEV) render();
-else fetch("/__question-documents", { cache: "no-store" }).then(async (response) => {
+function refreshRatings() {
+  return syncRatings().then((ratings) => ratingsChanged(ratings)).catch(() => {});
+}
+window.addEventListener("focus", refreshRatings);
+if (import.meta.env.DEV) {
+  render();
+  refreshRatings();
+} else Promise.allSettled([refreshRatings(), fetch("/__question-documents", { cache: "no-store" }).then(async (response) => {
   if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return;
   const updated = await response.json();
   if (!Array.isArray(updated)) return;
@@ -660,4 +659,4 @@ else fetch("/__question-documents", { cache: "no-store" }).then(async (response)
     if (doc && doc.type === "question") Object.assign(doc, meta, { body: raw.slice(newline + 1) });
   }
   window.questionEditing = true;
-}).catch(() => {}).finally(render);
+})]).then(render);

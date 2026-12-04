@@ -4,7 +4,8 @@ import { createServer } from "node:http";
 import { promisify } from "node:util";
 import { gzip } from "node:zlib";
 import { extname, join, resolve, sep } from "node:path";
-import { questionDocuments, questionEditorMiddleware } from "./question-editor.js";
+import { questionDocuments, questionEditorMiddleware, ratingDocumentIds } from "./question-editor.js";
+import { ratingsMiddleware } from "./server-ratings.js";
 
 const root = await realpath(process.cwd());
 const dist = await realpath(join(root, "dist"));
@@ -54,6 +55,9 @@ ${brandIcon ? `<img src="${brandIcon}" alt="">` : ""}<h1>知序</h1><p>知识库
 ${message ? `<p role="alert">${message}</p>` : ""}<button class="mode-button" type="submit">登录</button>
 </form></main></html>`);
 const edit = questionEditorMiddleware(root, console, false);
+const ratingsFile = resolve(root, process.env.RATINGS_FILE || "private/ratings.json");
+if (ratingsFile === dist || ratingsFile.startsWith(dist + sep)) throw new Error("RATINGS_FILE 必须位于 dist 之外。");
+const ratings = ratingsMiddleware(ratingsFile, await ratingDocumentIds(root));
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json" };
 
 const compress = promisify(gzip);
@@ -79,7 +83,7 @@ createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   try {
     const url = new URL(req.url, "http://localhost");
-    const sameOrigin = req.headers.origin === `http://${req.headers.host}`;
+    const sameOrigin = req.headers.origin === (process.env.EDIT_ORIGIN || `http://${req.headers.host}`);
     if (url.pathname === "/__login" && req.method === "POST") {
       if (!sameOrigin) return res.writeHead(403).end();
       let body = "";
@@ -107,6 +111,11 @@ createServer(async (req, res) => {
         return;
       }
       await edit(req, res);
+      return;
+    }
+    if (url.pathname === "/__ratings") {
+      if (req.method === "POST" && !sameOrigin) return res.writeHead(403).end();
+      await ratings(req, res);
       return;
     }
     if (url.pathname === "/__question-documents" && req.method === "GET") {

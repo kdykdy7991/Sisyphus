@@ -43,7 +43,7 @@ npm run preview -- --host 192.168.1.20
 - 收藏保存在当前设备的浏览器站点存储中。同一台电脑上更换浏览器、协议、主机名或端口，也可能进入另一份学习状态。无痕模式、清理站点数据会影响保存期限。
 - Git 可同步代码、内容、维护记录、依赖锁文件。首次使用经本人确认的私有仓库地址执行 `git clone <私有仓库地址>`。后续在修改前先 `git pull --ff-only`，整理后用 `git status` 和 `git diff` 检查，再按路径暂存、提交和推送。两台设备有分歧时先合并并检查原始回答，再继续同步。
 
-构建后的前端包含所有可展示内容。搜索、主题、阅读及复习在浏览器内运行，不需要数据库账号或独立 API 服务。整个源码目录及开发服务器都应留在可信环境，仅向有权读取所有整理稿的人提供预览。原件不要放入 `public/`、内容目录或截图。
+构建后的前端包含所有可展示内容。搜索、主题、阅读及复习在浏览器内运行。共享质量评分通过现有 Node 服务保存。整个源码目录及开发服务器都应留在可信环境，仅向有权读取所有整理稿的人提供预览。原件不要放入 `public/`、内容目录或截图。
 
 ## 面试准备与阅读
 
@@ -53,9 +53,30 @@ npm run preview -- --host 192.168.1.20
 
 ## 内容质量评分
 
-知识文章正文末尾、题目和独立追问的回答末尾可点选一至五星，点 × 可取消。在面试题库按星级或未评分筛选。旧复习、内容审查和收藏链接会打开题库。质量评分按内容 ID 存在当前浏览器，和收藏分别保存。
+知识文章正文末尾、题目和独立追问的回答末尾可点选一至五星，点 × 可取消。在面试题库按星级或未评分筛选。旧复习、内容审查和收藏链接会打开题库。评分按内容 ID 保存，标题、正文和路径更新后仍沿用原评分。登录同一个服务的设备共享一份星级。
 
-评分关联内容标题与 Markdown 正文，路径和其他元数据变化不影响评分。标题或正文修改后，评分回到未评分。
+运行 `node scripts/edit-server.js` 提供评分接口。默认把评分保存在仓库下的 `private/ratings.json`，应随部署保留该文件。部署会替换仓库目录时，将 `RATINGS_FILE` 设置到持久化目录下的文件路径。由一个 Node 服务进程写入该文件。HTTPS 反向代理部署时，将 `EDIT_ORIGIN` 设为浏览器访问的完整来源（例如 `https://interview.example.com`）。静态预览可用于阅读，保存评分需要 Node 服务。
+
+迁移旧浏览器评分时，在原地址的开发者工具 Console 执行以下代码并复制输出。
+
+```js
+const { version, ratings } = JSON.parse(localStorage.getItem("ink-question-quality-v1"));
+console.log(JSON.stringify(Object.fromEntries(Object.entries(ratings).map(([id, value]) =>
+  [id, version === 2 ? value.score : value]))));
+```
+
+登录服务器站点后，在 Console 执行以下代码并粘贴刚才的输出。已存在的服务器评分优先保留。
+
+```js
+const ratings = JSON.parse(prompt("粘贴旧评分的文档 ID 到分数映射"));
+const response = await fetch("/__ratings", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ import: ratings }),
+});
+if (!response.ok) throw new Error("评分导入失败");
+location.reload();
+```
 
 ## 架构和维护
 
