@@ -1,4 +1,4 @@
-{"id":"q-pi-session-tree-recovery-compaction","title":"Pi 会话树、Compaction 与 Harness 恢复：模型到底能看到哪些历史？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"以卫星终端回传异常为场景，讲清 Pi 的 JSONL 会话树、父链投影、Compaction 切点与提交、证据回读，以及 Harness 的 ReFold、Handoff 和任务恢复边界。","tags":["Pi Agent","会话树","上下文压缩","ReFold","Handoff","证据回读"],"related":["q-pi-session-recovery-compaction","q-pi-session-recovery-compaction-rewind","q-pi-session-recovery-compaction-failure","ctx-compaction","archive-satellite-agent","agent-framework-evaluation","q-ctx-handoff","q-interview-030-1"],"stage":"实现机制","status":"initial","source":"基于 q-pi-session-recovery-compaction 及其四个追问重写；Pi 机制按项目内置 0.83.0 源码和官方会话/压缩文档核对，项目事实来自 Harness 平台档案","factStatus":"Pi 机制与项目配置按引用资料核对；外部副作用幂等协议和故障注入方案为设计建议，实验数字仅在对应条件下成立","updatedAt":"2026-12-04T09:01:04.961Z","followups":["q-pi-session-recovery-compaction-rewind","q-pi-session-recovery-compaction-failure"]}
+{"id":"q-pi-session-tree-recovery-compaction","title":"Pi 会话树、Compaction 与 Harness 恢复：模型到底能看到哪些历史？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"以卫星终端回传异常为场景，讲清 Pi 的 JSONL 会话树、父链投影、Compaction 切点与提交、证据回读，以及 Harness 的 ReFold、Handoff 和任务恢复边界。","tags":["Pi Agent","会话树","上下文压缩","ReFold","Handoff","证据回读"],"related":["q-pi-session-recovery-compaction","q-pi-session-recovery-compaction-failure","ctx-compaction","archive-satellite-agent","agent-framework-evaluation","q-ctx-handoff","q-interview-030-1"],"stage":"实现机制","status":"initial","source":"基于 q-pi-session-recovery-compaction 及其四个追问重写；Pi 机制按项目内置 0.83.0 源码和官方会话/压缩文档核对，项目事实来自 Harness 平台档案","factStatus":"Pi 机制与项目配置按引用资料核对；外部副作用幂等协议和故障注入方案为设计建议，实验数字仅在对应条件下成立","updatedAt":"2026-12-04T13:09:36.672Z","followups":["q-pi-session-recovery-compaction-failure"]}
 
 ## 参考回答
 
@@ -161,7 +161,7 @@ ReFold 的模型输出只提供折叠候选，运行时检查 Step 完整性、�
 
 回到旧分支只改变模型接下来读取的历史。外部工单已经创建，它仍然存在；Worker 重启也不会让网络请求自动消失。恢复时要分别核对 Operation 的持久状态和外部系统的实际状态，尤其关注“外部成功了，但本地没收到结果”这种窗口。
 
-如果工具支持幂等，用同一业务幂等键查询或重试，拿到原工单 ID 后补记结果；如果工具既不支持幂等，也查不出是否生效，就把动作标记为结果待核实，避免重复创建。还要用执行代际或租约令牌拒绝旧 Worker 的迟到提交。本地事务和 outbox 只能保护本地事实，不能撤销外部副作用；真要撤销，需要独立的、经过授权的取消动作。表中的幂等协议是设计建议，项目已知的是 Task/Operation 与 Session 解耦、持久状态和租约 fencing。详见 [分支回退与外部动作](#/doc/q-pi-session-recovery-compaction-rewind)。
+如果工具支持幂等，用同一业务幂等键查询或重试，拿到原工单 ID 后补记结果；如果工具既不支持幂等，也查不出是否生效，就把动作标记为结果待核实，避免重复创建。还要用执行代际或租约令牌拒绝旧 Worker 的迟到提交。本地事务和 outbox 只能保护本地事实，不能撤销外部副作用；真要撤销，需要独立的、经过授权的取消动作。表中的幂等协议是设计建议，项目已知的是 Task/Operation 与 Session 解耦、持久状态和租约 fencing。详见 分支回退与外部动作。
 
 ### 追问三：压缩超时、摘要过长或切断工具调用时，本轮怎样恢复？
 

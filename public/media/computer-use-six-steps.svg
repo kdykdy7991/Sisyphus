@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" role="img" aria-labelledby="title desc">
+  <title id="title">一次 Computer Use 任务的六步拆解</title>
+  <desc id="description">以打开网站、搜索关键词、复制第一条结果标题为例，依次展示任务解析、初始快照、状态理解与决策、执行与记录、循环推进、校验与输出六步，并标注每步的模型侧与工具侧分工。</desc>
+  <defs>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:19px;font-weight:650}.n{font-size:15px;font-weight:600}.s{font-size:12.5px;fill:#475569}
+      .tag{font-size:11px;font-weight:600}
+    </style>
+  </defs>
+  <rect width="920" height="560" fill="#f8fafc"/>
+  <text class="t h" x="460" y="34" text-anchor="middle">打开网站 → 搜索关键词 → 复制第一条结果标题：六步流程</text>
+
+  <!-- six step cards in 3x2 -->
+  <g>
+    <rect x="30" y="60" width="270" height="132" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <circle cx="56" cy="86" r="15" fill="#0ea5e9"/><text x="56" y="91" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700" font-family="sans-serif">1</text>
+    <text class="t n" x="80" y="91">任务解析与目标拆解</text>
+    <text class="t s" x="46" y="118">进站 → 找搜索框 → 输入 → 搜索</text>
+    <text class="t s" x="46" y="138">→ 定位首条标题 → 复制</text>
+    <rect x="46" y="152" width="88" height="24" rx="5" fill="#f3e8ff"/><text class="tag" x="90" y="168" text-anchor="middle" fill="#7c3aed">模型侧</text>
+    <rect x="142" y="152" width="136" height="24" rx="5" fill="#e0f2fe"/><text class="tag" x="210" y="168" text-anchor="middle" fill="#0369a1">随页面状态调整计划</text>
+
+    <rect x="325" y="60" width="270" height="132" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <circle cx="351" cy="86" r="15" fill="#0ea5e9"/><text x="351" y="91" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700" font-family="sans-serif">2</text>
+    <text class="t n" x="375" y="91">初始界面快照</text>
+    <text class="t s" x="341" y="118">截图确认打开什么页面、地址栏</text>
+    <text class="t s" x="341" y="138">位置、有无弹窗</text>
+    <rect x="341" y="152" width="88" height="24" rx="5" fill="#e0f2fe"/><text class="tag" x="385" y="168" text-anchor="middle" fill="#0369a1">工具侧</text>
+    <rect x="437" y="152" width="136" height="24" rx="5" fill="#f1f5f9"/><text class="tag" x="505" y="168" text-anchor="middle">可按需读语义树</text>
+
+    <rect x="620" y="60" width="270" height="132" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <circle cx="646" cy="86" r="15" fill="#0ea5e9"/><text x="646" y="91" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700" font-family="sans-serif">3</text>
+    <text class="t n" x="670" y="91">状态理解与动作生成</text>
+    <text class="t s" x="636" y="118">判断应先点地址栏，生成结构化</text>
+    <text class="t s" x="636" y="138">请求：动作类型 + 目标 + 参数</text>
+    <rect x="636" y="152" width="88" height="24" rx="5" fill="#f3e8ff"/><text class="tag" x="680" y="168" text-anchor="middle" fill="#7c3aed">模型侧</text>
+    <rect x="732" y="152" width="136" height="24" rx="5" fill="#f1f5f9"/><text class="tag" x="800" y="168" text-anchor="middle">坐标或元素引用</text>
+  </g>
+
+  <line x1="460" y1="200" x2="460" y2="228" stroke="#475569" stroke-width="2"/>
+
+  <g>
+    <rect x="30" y="316" width="270" height="132" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <circle cx="56" cy="342" r="15" fill="#16a34a"/><text x="56" y="347" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700" font-family="sans-serif">4</text>
+    <text class="t n" x="80" y="347">执行动作并记录结果</text>
+    <text class="t s" x="46" y="374">执行器完成点击 / 输入，取回</text>
+    <text class="t s" x="46" y="394">新界面：加载中 / 出结果 / 报错</text>
+    <rect x="46" y="408" width="88" height="24" rx="5" fill="#e0f2fe"/><text class="tag" x="90" y="424" text-anchor="middle" fill="#0369a1">工具侧</text>
+    <rect x="142" y="408" width="136" height="24" rx="5" fill="#f1f5f9"/><text class="tag" x="210" y="424" text-anchor="middle">反馈成为下次依据</text>
+
+    <rect x="325" y="316" width="270" height="132" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <circle cx="351" cy="342" r="15" fill="#16a34a"/><text x="351" y="347" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700" font-family="sans-serif">5</text>
+    <text class="t n" x="375" y="347">循环迭代直到任务完成</text>
+    <text class="t s" x="341" y="374">多轮「截图—理解—决策—执行」</text>
+    <text class="t s" x="341" y="394">记录阶段进度，避免重复输入</text>
+    <rect x="341" y="408" width="88" height="24" rx="5" fill="#f3e8ff"/><text class="tag" x="385" y="424" text-anchor="middle" fill="#7c3aed">模型侧</text>
+    <rect x="437" y="408" width="136" height="24" rx="5" fill="#e0f2fe"/><text class="tag" x="505" y="424" text-anchor="middle" fill="#0369a1">Harness 保存记录</text>
+
+    <rect x="620" y="316" width="270" height="132" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <circle cx="646" cy="342" r="15" fill="#d97706"/><text x="646" y="347" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="700" font-family="sans-serif">6</text>
+    <text class="t n" x="670" y="347">结果校验与输出</text>
+    <text class="t s" x="636" y="374">核对搜索词、是否首条、标题完整</text>
+    <text class="t s" x="636" y="394">可核对剪贴板，说明未验证部分</text>
+    <rect x="636" y="408" width="88" height="24" rx="5" fill="#f3e8ff"/><text class="tag" x="680" y="424" text-anchor="middle" fill="#7c3aed">模型侧</text>
+    <rect x="732" y="408" width="136" height="24" rx="5" fill="#fef3c7"/><text class="tag" x="800" y="424" text-anchor="middle" fill="#b45309">按原始要求验证</text>
+  </g>
+
+  <!-- flow arrows -->
+  <line x1="300" y1="126" x2="321" y2="126" stroke="#475569" stroke-width="1.8"/>
+  <line x1="595" y1="126" x2="616" y2="126" stroke="#475569" stroke-width="1.8"/>
+  <path d="M755 192 C755 250 165 250 165 312" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <line x1="300" y1="382" x2="321" y2="382" stroke="#475569" stroke-width="1.8"/>
+  <line x1="595" y1="382" x2="616" y2="382" stroke="#475569" stroke-width="1.8"/>
+
+  <text class="t s" x="460" y="486" text-anchor="middle">每一步都遵循「重新观察 → 理解状态 → 生成动作 → 执行回传」的结构；计划随页面状态动态调整。</text>
+  <text class="t s" x="460" y="512" text-anchor="middle">模型自述完成不等于界面真的变了——收尾必须按用户原始要求校验。</text>
+  <text class="t s" x="460" y="540" text-anchor="middle" fill="#0369a1">示例来源：用户提供的《6 Computer Use》章节操作拆解部分。</text>
+</svg>

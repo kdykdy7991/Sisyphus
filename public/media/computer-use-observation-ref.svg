@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-labelledby="title desc">
+  <title id="title">截图与无障碍树两种观测对照</title>
+  <desc id="description">左侧登录页截图展示账号框、密码框、记住我和登录按钮；右侧无障碍树给出对应元素的角色、名称、状态与 ref 引用，连线表示对应关系。</desc>
+  <style>
+    .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+    .h{font-size:19px;font-weight:650}.n{font-size:14px;font-weight:600}.s{font-size:12.5px;fill:#475569}
+    .ref{font-size:12px;fill:#1d4ed8;font-weight:600}
+  </style>
+  <rect width="900" height="460" fill="#f8fafc"/>
+  <text class="t h" x="450" y="34" text-anchor="middle">同一个登录页：截图看画面，无障碍树读语义</text>
+
+  <!-- left panel: screenshot -->
+  <rect x="34" y="60" width="360" height="370" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text class="t n" x="214" y="88" text-anchor="middle" fill="#0369a1">截图：看到实际画面</text>
+  <rect x="70" y="104" width="288" height="300" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="70" y="104" width="288" height="40" rx="8" fill="#e2e8f0"/>
+  <circle cx="214" cy="160" r="20" fill="#cbd5e1"/>
+  <text class="t s" x="214" y="200" text-anchor="middle">登录</text>
+  <!-- fields -->
+  <rect x="96" y="214" width="236" height="40" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="t s" x="110" y="239">账号</text>
+  <rect x="96" y="266" width="236" height="40" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="t s" x="110" y="291">密码</text>
+  <rect x="96" y="324" width="16" height="16" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text class="t s" x="122" y="337">记住我</text>
+  <rect x="96" y="354" width="236" height="38" rx="6" fill="#2563eb"/>
+  <text x="214" y="378" text-anchor="middle" font-size="14" fill="#ffffff" font-family="system-ui,sans-serif">登录</text>
+
+  <!-- right panel: a11y tree -->
+  <rect x="506" y="60" width="360" height="370" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text class="t n" x="686" y="88" text-anchor="middle" fill="#15803d">无障碍树：读取元素语义</text>
+  <rect x="524" y="104" width="324" height="300" rx="8" fill="#f7fee7" stroke="#a3e635"/>
+  <text class="t n" x="540" y="132">登录页面</text>
+  <text class="t s" x="544" y="164">输入框: 账号</text><text class="ref" x="790" y="164">ref_1</text>
+  <text class="t s" x="544" y="202">输入框: 密码</text><text class="ref" x="790" y="202">ref_2</text>
+  <text class="t s" x="544" y="240">复选框: 记住我, 未选中</text><text class="ref" x="790" y="240">ref_3</text>
+  <text class="t s" x="544" y="278">按钮: 登录</text><text class="ref" x="790" y="278">ref_4</text>
+  <line x1="540" y1="300" x2="832" y2="300" stroke="#a3e635" stroke-width="1"/>
+  <text class="t s" x="540" y="326">角色 · 名称 · 状态</text>
+  <text class="t s" x="540" y="350">+ 工具附加元素引用</text>
+  <text class="t s" x="540" y="378">无需视觉定位坐标</text>
+
+  <!-- mapping connectors -->
+  <path d="M332 234 C420 234 430 164 524 164" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <path d="M332 286 C420 286 430 202 524 202" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <path d="M120 332 C300 332 380 240 524 240" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <path d="M332 373 C420 373 430 278 524 278" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text class="t s" x="450" y="446" text-anchor="middle">操作靠语义定位，验证靠画面确认；树里没有有效目标时看截图。</text>
+</svg>

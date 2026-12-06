@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="700" viewBox="0 0 1250 700">
+<defs><style>
+.h{font:700 28px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#17212B}
+.t{font:700 21px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#FFFFFF}
+.s{font:14px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#253746}
+.b{font:600 16px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#253746}
+</style></defs>
+<rect width="1250" height="700" rx="22" fill="#F4F6F8"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="55" y="62" class="h">三类工具：规范管理、变更管理、执行纪律</text>
+<g>
+ <rect x="55" y="125" width="350" height="475" rx="20" fill="#E7F0FA" stroke="#4F78A8" stroke-width="2"/>
+ <rect x="55" y="125" width="350" height="100" rx="20" fill="#315C85"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="230" y="166" text-anchor="middle" class="t">GitHub Spec Kit</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="230" y="195" text-anchor="middle" font-size="14" fill="#EAF3FC">Feature-first / 规范驱动</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="85" y="275" class="b">核心对象</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="85" y="305" class="s">Constitution · Spec · Plan · Tasks</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="85" y="360" class="b">主要能力</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="85" y="390" class="s">需求澄清、技术规划、任务拆解</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="85" y="415" class="s">跨工件分析、实现完整性检查</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="85" y="470" class="b">适合解决</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="85" y="500" class="s">如何从需求持续追踪到交付</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="85" y="555" class="s">强调 Feature 级规范与阶段协作</text>
+</g>
+<g>
+ <rect x="450" y="125" width="350" height="475" rx="20" fill="#FBEBD9" stroke="#D08A3E" stroke-width="2"/>
+ <rect x="450" y="125" width="350" height="100" rx="20" fill="#A65E22"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="625" y="166" text-anchor="middle" class="t">OpenSpec</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="625" y="195" text-anchor="middle" font-size="14" fill="#FFF2E5">Change-first / 增量变更</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="480" y="275" class="b">核心对象</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="480" y="305" class="s">Change · Delta Specs · Main Specs</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="480" y="360" class="b">主要能力</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="480" y="390" class="s">Explore / Propose / Apply / Update</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="480" y="415" class="s">Sync / Archive</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="480" y="470" class="b">适合解决</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="480" y="500" class="s">已有系统如何管理一项项变更</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="480" y="555" class="s">强调变更工件与主规格同步</text>
+</g>
+<g>
+ <rect x="845" y="125" width="350" height="475" rx="20" fill="#E6F2EA" stroke="#49876B" stroke-width="2"/>
+ <rect x="845" y="125" width="350" height="100" rx="20" fill="#28654B"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1020" y="166" text-anchor="middle" class="t">Superpowers</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1020" y="195" text-anchor="middle" font-size="14" fill="#E7F7ED">Execution-first / 开发纪律</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="875" y="275" class="b">核心对象</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="875" y="305" class="s">Skills · Plans · Worktrees · Reviews</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="875" y="360" class="b">主要能力</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="875" y="390" class="s">Brainstorming / TDD / Debugging</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="875" y="415" class="s">Subagents / Code Review</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="875" y="470" class="b">适合解决</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="875" y="500" class="s">Agent 如何更有纪律地完成开发</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="875" y="555" class="s">强调执行步骤、测试和评审</text>
+</g>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="625" y="650" text-anchor="middle" font-size="15" fill="#52616B">关注点不同，可按项目缺口组合；不要为了覆盖全部功能而重复叠加流程</text>
+</svg>

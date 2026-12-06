@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><marker id="a" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#276C73"/></marker><marker id="b" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#C15C3C"/></marker></defs>
+<rect width="1600" height="900" fill="#FAFBFC"/>
+<text x="80" y="82" font-size="42" font-family="Arial,sans-serif" font-weight="700" fill="#182A35">RAG：离线索引与在线检索是两条不同的链路</text>
+<text x="82" y="125" font-size="22" font-family="Arial,sans-serif" fill="#60717A">文档处理通常由知识更新触发；查询处理由每次用户请求触发</text>
+<rect x="70" y="175" width="1460" height="280" rx="26" fill="#EAF5F3" stroke="#8CBDB5" stroke-width="3"/>
+<text x="105" y="225" font-size="30" font-family="Arial,sans-serif" font-weight="700" fill="#276C73">A. 离线数据准备 / 索引构建</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<g fill="#FFFFFF" stroke="#5B9F96" stroke-width="3">
+<rect x="110" y="275" width="205" height="110" rx="16"/><rect x="365" y="275" width="205" height="110" rx="16"/><rect x="620" y="275" width="205" height="110" rx="16"/><rect x="875" y="275" width="205" height="110" rx="16"/><rect x="1130" y="275" width="300" height="110" rx="16"/>
+</g>
+<g font-size="25" font-weight="700" fill="#173B3C">
+<text x="212" y="320">数据源</text><text x="467" y="320">解析与清洗</text><text x="722" y="320">结构化切分</text><text x="977" y="320">Embedding</text><text x="1280" y="320">索引与元数据存储</text>
+</g>
+<g font-size="18" fill="#426466"><text x="212" y="355">PDF / Wiki / DB / 代码</text><text x="467" y="355">正文、表格、页码</text><text x="722" y="355">Chunk + Parent</text><text x="977" y="355">模型版本一致</text><text x="1280" y="355">向量索引 + BM25 + ACL</text></g>
+</g>
+<g stroke="#276C73" stroke-width="5" fill="none" marker-end="url(#a)"><path d="M315 330 H355"/><path d="M570 330 H610"/><path d="M825 330 H865"/><path d="M1080 330 H1120"/></g>
+<rect x="70" y="500" width="1460" height="325" rx="26" fill="#FFF2EC" stroke="#D9A18B" stroke-width="3"/>
+<text x="105" y="550" font-size="30" font-family="Arial,sans-serif" font-weight="700" fill="#A64E35">B. 在线查询 / 检索生成</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<g fill="#FFFFFF" stroke="#C98268" stroke-width="3">
+<rect x="105" y="620" width="185" height="115" rx="16"/><rect x="335" y="620" width="205" height="115" rx="16"/><rect x="585" y="620" width="245" height="115" rx="16"/><rect x="875" y="620" width="205" height="115" rx="16"/><rect x="1125" y="620" width="315" height="115" rx="16"/>
+</g>
+<g font-size="24" font-weight="700" fill="#643B2D"><text x="197" y="665">用户问题</text><text x="437" y="665">查询理解</text><text x="707" y="665">多路召回 + RRF</text><text x="977" y="665">重排与过滤</text><text x="1282" y="665">上下文组装 + 生成</text></g>
+<g font-size="18" fill="#765447"><text x="197" y="700">Query</text><text x="437" y="700">改写 / 拆解 / ACL</text><text x="707" y="700">BM25 + Dense</text><text x="977" y="700">可选 Cross-Encoder</text><text x="1282" y="700">引用、拒答与答案</text></g>
+</g>
+<g stroke="#C15C3C" stroke-width="5" fill="none" marker-end="url(#b)"><path d="M290 677 H325"/><path d="M540 677 H575"/><path d="M830 677 H865"/><path d="M1080 677 H1115"/></g>
+<path d="M1280 385 V470 H707 V610" stroke="#8D6AA8" stroke-width="4" stroke-dasharray="12 10" fill="none" marker-end="url(#a)"/>
+<text x="1000" y="485" font-size="18" font-family="Arial,sans-serif" fill="#765A8A">离线索引供在线查询使用</text>
+<text x="105" y="790" font-size="19" font-family="Arial,sans-serif" fill="#765447">工程要点：索引更新、版本管理、权限过滤、失败重试与可追溯性都属于数据链路的一部分。</text>
+</svg>

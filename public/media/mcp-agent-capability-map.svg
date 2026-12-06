@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820">
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+  <style>
+    .title{font:700 30px Arial,"Noto Sans CJK SC",sans-serif;fill:#172033}
+    .sub{font:16px Arial,"Noto Sans CJK SC",sans-serif;fill:#475569}
+    .head{font:700 21px Arial,"Noto Sans CJK SC",sans-serif;fill:#172033}
+    .body{font:16px Arial,"Noto Sans CJK SC",sans-serif;fill:#334155}
+    .small{font:14px Arial,"Noto Sans CJK SC",sans-serif;fill:#475569}
+    .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+    .dash{stroke:#94a3b8;stroke-width:2;stroke-dasharray:7 6;fill:none}
+  </style>
+</defs>
+<rect width="1280" height="820" fill="#ffffff"/>
+<text x="60" y="58" class="title">MCP 与 Agent 周边技术：各自解决不同层面的问题</text>
+<text x="60" y="91" class="sub">不要把 Tool Search、Code Mode、Skills 当成同一层的 MCP 替代协议。</text>
+
+<!-- Skill layer -->
+<rect x="60" y="135" width="1160" height="115" rx="18" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+<text x="95" y="178" class="head">Agent Skills｜任务方法层</text>
+<text x="95" y="212" class="body">告诉 Agent 怎么完成任务：步骤、规则、脚本、参考资料和模板</text>
+<text x="1000" y="194" class="small">按需加载 SKILL.md</text>
+
+<!-- Agent Host -->
+<rect x="60" y="285" width="1160" height="260" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="95" y="326" class="head">Agent Host / Runtime｜任务规划与执行控制</text>
+
+<rect x="100" y="360" width="300" height="135" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="250" y="402" text-anchor="middle" class="head">Tool Search</text>
+<text x="250" y="438" text-anchor="middle" class="body">找出当前任务需要的工具</text>
+<text x="250" y="469" text-anchor="middle" class="small">搜索目录 · 过滤 · 延迟加载</text>
+
+<rect x="490" y="360" width="300" height="135" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="640" y="402" text-anchor="middle" class="head">Code Mode</text>
+<text x="640" y="438" text-anchor="middle" class="body">把多步操作组织成程序</text>
+<text x="640" y="469" text-anchor="middle" class="small">模型写流程 · 沙箱负责执行</text>
+
+<rect x="880" y="360" width="300" height="135" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="1030" y="402" text-anchor="middle" class="head">Agent Orchestrator</text>
+<text x="1030" y="438" text-anchor="middle" class="body">决定任务目标与下一步</text>
+<text x="1030" y="469" text-anchor="middle" class="small">规划 · 状态 · 恢复 · 人审</text>
+
+<path d="M400 427 L480 427" class="arrow"/>
+<path d="M790 427 L870 427" class="arrow"/>
+
+<!-- MCP -->
+<rect x="60" y="580" width="1160" height="135" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="95" y="622" class="head">MCP｜标准化外部能力接入层</text>
+<text x="95" y="658" class="body">统一连接业务 Server，暴露 Tools / Resources / Prompts，并按协议发现和调用</text>
+<text x="95" y="690" class="small">Server 负责参数校验、身份授权、业务执行和审计；模型不能绕过这些边界</text>
+
+<path d="M250 495 L250 565" class="arrow"/>
+<path d="M640 495 L640 565" class="arrow"/>
+<path d="M1030 495 L1030 565" class="arrow"/>
+
+<!-- cross-cutting -->
+<rect x="60" y="745" width="555" height="52" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="85" y="778" class="body">Tasks 扩展：管理长时间请求的异步状态与结果</text>
+<rect x="645" y="745" width="575" height="52" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="670" y="778" class="body">身份与权限委托：明确谁代表谁、能做什么</text>
+</svg>

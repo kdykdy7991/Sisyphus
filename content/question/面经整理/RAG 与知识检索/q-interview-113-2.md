@@ -1,4 +1,4 @@
-{"id":"q-interview-113-2","title":"RAG 如何进行查询改写，处理多轮对话和复杂检索需求？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第九批面经整理：RAG 如何进行查询改写，处理多轮对话和复杂检索需求？","tags":["RAG"],"related":[],"stage":"实现机制","status":"initial","updatedAt":"2026-12-03T07:12:33.000Z","source":"用户提供的第九批面经审核稿"}
+{"id":"q-interview-113-2","title":"RAG 如何进行查询改写，处理多轮对话和复杂检索需求？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第九批面经整理：RAG 如何进行查询改写，处理多轮对话和复杂检索需求？","tags":["RAG"],"related":["rag-retrieval-methods","rag-end-to-end","rag-agentic-and-graph"],"stage":"实现机制","status":"initial","updatedAt":"2026-12-05T09:54:04.328Z","source":"用户提供的第九批面经审核稿；RAG专题最终接入包_20261205.zip"}
 
 ## 参考回答
 用户问题常包含指代、省略、口语或多个子问题，直接做向量化可能召回错误。我会根据任务需要把对话中的已确认实体、时间和约束转换成独立查询，并保留原始查询和必须匹配的关键字段。简单问题直接检索，只有存在上下文依赖或检索不足时才改写。复杂问题可以拆成几个子查询并行检索，然后融合排序、去重和组装证据。
@@ -53,3 +53,61 @@ return fuse_with_query_weights(results)
 ## 参考来源
 - [Azure RAG 信息检索：查询策略、融合与重排](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-information-retrieval)
 - [Azure Semantic Ranking：查询改写](https://learn.microsoft.com/en-us/azure/search/semantic-search-overview)
+
+## 专题补充 · Query Rewrite、Query Expansion 和 Query Decomposition 分别解决什么问题？
+
+**技术标签**：RAG、Query Processing、Agentic RAG\
+**题型标签**：概念辨析、技术选型
+
+**关联知识**：K123、K127、K128、K133
+
+> 来源说明：第三批本地问答 Q02；按原始问法保留。
+
+### Q：Query Rewrite、Query Expansion 和 Query Decomposition 分别解决什么问题？
+
+### 一、考察知识点
+
+-   查询改写、查询扩展和查询分解的目标。
+-   HyDE 与普通 Query Rewrite 的区别。
+-   Query Routing 与工具选择。
+-   不同策略的代价和适用条件。
+
+### 二、推荐面试回答
+
+这几个策略都是检索前处理，但解决的问题不同：
+
+1.  Query Rewrite 是把用户原始问题改写得更明确，尤其是补全上下文、指代和口语表达。
+2.  Query Expansion 是补充同义词、缩写和领域术语，扩大召回覆盖。
+3.  Query Decomposition 是把一个复杂问题拆成多个子问题，分别检索后再整合。
+4.  HyDE 是先生成假设性文档，再用它辅助向量检索；假设文本不是最终答案证据。
+5.  Query Routing 是根据问题选择知识库或检索工具。
+
+我不会对每个问题都执行这些步骤，而是先判断 Query 的问题类型，再选择必要的策略。
+
+### 三、深入理解与实现
+
+例如用户说"它为什么会掉线"，如果上下文已经明确讨论设备 A，可以 Rewrite 为"设备 A 的通信链路中断有哪些常见原因"。如果文档中使用"链路保持失败"，而用户说"掉线"，可以 Expansion 增加同义术语。
+
+如果用户问"比较两个版本的鉴权差异，并说明对长任务恢复的影响"，就需要 Decomposition，把版本 A、版本 B、差异点和恢复影响拆开检索。
+
+### 四、延伸追问
+
+**追问 1：Query Expansion 越多越好吗？**
+
+不是。扩展词过多会带来噪声，应该结合领域词典和召回评测控制范围。
+
+**追问 2：HyDE 生成的内容能直接作为证据吗？**
+
+不能。它只是帮助找到真实文档的检索线索，答案必须基于实际召回的可信证据。
+
+**追问 3：分解后的子问题应该并行还是串行？**
+
+彼此独立时可以并行；后续问题依赖前一轮结果时适合迭代检索。
+
+**状态**：已整理；问题与回答按原始资料整理，不代表本人项目已实现其中所有候选组件。
+
+## 关联专题资料
+
+- [第二章｜数据特征与检索技术谱系](#/doc/rag-retrieval-methods)
+- [第三章｜传统 RAG 工程实现](#/doc/rag-end-to-end)
+- [第五章｜Agentic RAG 与 GraphRAG：让检索具备动态决策能力](#/doc/rag-agentic-and-graph)

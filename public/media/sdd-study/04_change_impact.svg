@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700">
+<defs>
+<marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#546E7A"/></marker>
+<style>
+.h{font:700 25px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#263238}
+.t{font:700 17px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#263238}
+.s{font:14px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#455A64}
+</style></defs>
+<rect width="1100" height="700" rx="22" fill="#F8F7FB"/>
+<text x="55" y="58" class="h">变更从哪里进入，就从哪里向下检查</text>
+<text x="55" y="88" class="s">检查依赖影响，不代表每一层都必须修改</text>
+<g>
+<rect x="390" y="125" width="320" height="66" rx="10" fill="#E8EAF6" stroke="#5C6BC0" stroke-width="2"/>
+<text x="550" y="165" text-anchor="middle" class="t">需求</text>
+<rect x="390" y="240" width="320" height="66" rx="10" fill="#E0F2F1" stroke="#00897B" stroke-width="2"/>
+<text x="550" y="280" text-anchor="middle" class="t">设计与契约</text>
+<rect x="390" y="355" width="320" height="66" rx="10" fill="#FFF3E0" stroke="#FB8C00" stroke-width="2"/>
+<text x="550" y="395" text-anchor="middle" class="t">任务</text>
+<rect x="390" y="470" width="320" height="66" rx="10" fill="#FCE4EC" stroke="#D81B60" stroke-width="2"/>
+<text x="550" y="510" text-anchor="middle" class="t">实现</text>
+<rect x="390" y="585" width="320" height="66" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+<text x="550" y="625" text-anchor="middle" class="t">验证</text>
+<path d="M550 191 V232 M550 306 V347 M550 421 V462 M550 536 V577" stroke="#546E7A" stroke-width="2.5" marker-end="url(#arr2)"/>
+</g>
+<g class="s">
+<text x="75" y="160">需求变化</text><path d="M175 155 H375" stroke="#5C6BC0" stroke-width="2" marker-end="url(#arr2)"/>
+<text x="75" y="275">方案 / 接口变化</text><path d="M230 270 H375" stroke="#00897B" stroke-width="2" marker-end="url(#arr2)"/>
+<text x="75" y="390">任务拆分变化</text><path d="M195 385 H375" stroke="#FB8C00" stroke-width="2" marker-end="url(#arr2)"/>
+<text x="75" y="505">实现 Bug</text><path d="M175 500 H375" stroke="#D81B60" stroke-width="2" marker-end="url(#arr2)"/>
+</g>
+<rect x="770" y="130" width="270" height="500" rx="14" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="2"/>
+<text x="905" y="170" text-anchor="middle" class="t">处理原则</text>
+<text x="795" y="220" class="s">需求变化</text><text x="795" y="247" class="s">→ 检查设计、契约、任务、</text><text x="795" y="270" class="s">   实现与验证</text>
+<path d="M795 295 H1015" stroke="#CFD8DC"/>
+<text x="795" y="330" class="s">方案 / 接口变化</text><text x="795" y="357" class="s">→ 检查调用方、任务、代码</text><text x="795" y="380" class="s">   与测试；必要时记录 ADR</text>
+<path d="M795 405 H1015" stroke="#CFD8DC"/>
+<text x="795" y="440" class="s">任务拆分变化</text><text x="795" y="467" class="s">→ 调整任务和依赖，映射已有</text><text x="795" y="490" class="s">   产物，不必重写需求设计</text>
+<path d="M795 515 H1015" stroke="#CFD8DC"/>
+<text x="795" y="550" class="s">实现 Bug</text><text x="795" y="577" class="s">→ 先对照规范，修代码并补</text><text x="795" y="600" class="s">   复现测试，再做相关回归</text>
+</svg>

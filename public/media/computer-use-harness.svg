@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="title desc">
+  <title id="title">Harness 执行链路</title>
+  <desc id="description">模型输出动作请求进入 Harness，依次经过组织任务上下文、分发工具调用与权限校验、执行器执行，落到电脑或浏览器；敏感操作需用户审批；界面变化与执行结果回传给模型。</desc>
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#475569"/></marker>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:19px;font-weight:650}.n{font-size:14px;font-weight:600}.s{font-size:12.5px;fill:#475569}
+    </style>
+  </defs>
+  <rect width="900" height="480" fill="#f8fafc"/>
+  <text class="t h" x="450" y="34" text-anchor="middle">Harness：把模型的决定安全地落到界面上</text>
+
+  <!-- model -->
+  <rect x="28" y="196" width="120" height="84" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text class="t n" x="88" y="226" text-anchor="middle">模型</text>
+  <text class="t s" x="88" y="248" text-anchor="middle">生成动作请求</text>
+  <text class="t s" x="88" y="266" text-anchor="middle">选择动作</text>
+  <line x1="148" y1="238" x2="196" y2="238" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text class="t s" x="172" y="228" text-anchor="middle">①</text>
+
+  <!-- harness container -->
+  <rect x="198" y="86" width="440" height="304" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text class="t n" x="418" y="112" text-anchor="middle" fill="#1d4ed8">Harness（外部运行框架）</text>
+
+  <rect x="218" y="128" width="400" height="56" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text class="t n" x="418" y="152" text-anchor="middle">组织任务上下文</text>
+  <text class="t s" x="418" y="172" text-anchor="middle">保存目标、历史、阶段性结果与观测 ID</text>
+  <line x1="418" y1="184" x2="418" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="218" y="208" width="400" height="56" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text class="t n" x="418" y="232" text-anchor="middle">分发工具调用与权限校验</text>
+  <text class="t s" x="418" y="252" text-anchor="middle">解析动作类型与目标，校验参数与访问范围</text>
+  <line x1="418" y1="264" x2="418" y2="286" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="218" y="288" width="400" height="56" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text class="t n" x="418" y="312" text-anchor="middle">执行器执行</text>
+  <text class="t s" x="418" y="332" text-anchor="middle">坐标换算 · 鼠标键盘 / 浏览器自动化 · 目标有效性</text>
+
+  <!-- user approval -->
+  <rect x="244" y="356" width="348" height="26" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text class="t s" x="418" y="373" text-anchor="middle">敏感操作需用户审批 · 无效目标返回错误而非继续执行</text>
+
+  <!-- environment -->
+  <rect x="664" y="188" width="150" height="96" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text class="t n" x="739" y="218" text-anchor="middle">电脑 / 浏览器</text>
+  <text class="t s" x="739" y="240" text-anchor="middle">应用界面与网页</text>
+  <text class="t s" x="739" y="260" text-anchor="middle">真实鼠标键盘事件</text>
+  <line x1="638" y1="236" x2="660" y2="236" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- feedback loop -->
+  <path d="M739 284 L739 424 L88 424 L88 282" fill="none" stroke="#ea580c" stroke-width="2.2" marker-end="url(#ar)"/>
+  <text class="t s" x="430" y="444" text-anchor="middle" fill="#c2410c">界面变化与执行结果回传，成为模型下一次决策的依据</text>
+  <text class="t s" x="450" y="470" text-anchor="middle">模型提出请求 ≠ 自动获得执行权限；权限边界在 Harness 与宿主环境。</text>
+</svg>

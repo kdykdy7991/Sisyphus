@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 700" width="920" height="700" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="920" height="700" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">一次 Skill 触发的完整链路</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">元数据由宿主预注入；正文与资源由模型发起工具调用、宿主执行读取——加载时机由模型决定</text>
+
+  <!-- 列标题 -->
+  <rect x="60" y="86" width="120" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="120" y="108" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">用户</text>
+
+  <rect x="370" y="86" width="120" height="34" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="430" y="108" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">宿主 / Harness</text>
+
+  <rect x="640" y="86" width="120" height="34" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="700" y="108" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">模型</text>
+
+  <!-- 生命线 -->
+  <g stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5">
+    <path d="M120 124 L120 660"/>
+    <path d="M430 124 L430 660"/>
+    <path d="M700 124 L700 660"/>
+  </g>
+
+  <!-- 1 用户 -> 宿主 -->
+  <g stroke="#334155" stroke-width="1.8" fill="none"><path d="M120 172 L422 172"/></g>
+  <path d="M430 172 l-10 -5 l0 10 z" fill="#334155"/>
+  <text x="275" y="164" font-size="13" fill="#0f172a" text-anchor="middle">① 任务请求</text>
+
+  <!-- 2 宿主 -> 模型 -->
+  <g stroke="#3b82f6" stroke-width="1.8" fill="none"><path d="M430 222 L692 222"/></g>
+  <path d="M700 222 l-10 -5 l0 10 z" fill="#3b82f6"/>
+  <text x="565" y="214" font-size="13" fill="#1e3a8a" text-anchor="middle">② 全部 skill 元数据 + 用户消息</text>
+
+  <!-- 3 模型自处理 -->
+  <rect x="624" y="250" width="152" height="40" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="700" y="275" font-size="13" fill="#5b21b6" text-anchor="middle">③ 匹配并选定 skill</text>
+
+  <!-- 4 模型 -> 宿主 -->
+  <g stroke="#8b5cf6" stroke-width="1.8" fill="none"><path d="M700 322 L438 322"/></g>
+  <path d="M430 322 l10 -5 l0 10 z" fill="#8b5cf6"/>
+  <text x="565" y="314" font-size="13" fill="#5b21b6" text-anchor="middle">④ 读取 SKILL.md</text>
+
+  <!-- 5 宿主 -> 模型 -->
+  <g stroke="#f59e0b" stroke-width="1.8" fill="none"><path d="M430 372 L692 372"/></g>
+  <path d="M700 372 l-10 -5 l0 10 z" fill="#f59e0b"/>
+  <text x="565" y="364" font-size="13" fill="#92400e" text-anchor="middle">⑤ 返回正文（指令层加载）</text>
+
+  <!-- 6 模型 -> 宿主 -->
+  <g stroke="#8b5cf6" stroke-width="1.8" fill="none"><path d="M700 422 L438 422"/></g>
+  <path d="M430 422 l10 -5 l0 10 z" fill="#8b5cf6"/>
+  <text x="565" y="414" font-size="13" fill="#5b21b6" text-anchor="middle">⑥ 按需读取 references/</text>
+
+  <!-- 7 宿主 -> 模型 -->
+  <g stroke="#10b981" stroke-width="1.8" fill="none"><path d="M430 472 L692 472"/></g>
+  <path d="M700 472 l-10 -5 l0 10 z" fill="#10b981"/>
+  <text x="565" y="464" font-size="13" fill="#065f46" text-anchor="middle">⑦ 返回引用内容（资源层）</text>
+
+  <!-- 8 模型 -> 宿主 -->
+  <g stroke="#8b5cf6" stroke-width="1.8" fill="none"><path d="M700 522 L438 522"/></g>
+  <path d="M430 522 l10 -5 l0 10 z" fill="#8b5cf6"/>
+  <text x="565" y="514" font-size="13" fill="#5b21b6" text-anchor="middle">⑧ 执行 scripts/（脚本不进上下文）</text>
+
+  <!-- 9 宿主 -> 模型 -->
+  <g stroke="#10b981" stroke-width="1.8" fill="none"><path d="M430 572 L692 572"/></g>
+  <path d="M700 572 l-10 -5 l0 10 z" fill="#10b981"/>
+  <text x="565" y="564" font-size="13" fill="#065f46" text-anchor="middle">⑨ 返回脚本输出</text>
+
+  <!-- 10 模型 -> 用户 -->
+  <g stroke="#334155" stroke-width="1.8" fill="none"><path d="M700 622 L128 622"/></g>
+  <path d="M120 622 l10 -5 l0 10 z" fill="#334155"/>
+  <text x="410" y="614" font-size="13" fill="#0f172a" text-anchor="middle">⑩ 最终回答</text>
+
+  <!-- 阶段标注 -->
+  <rect x="790" y="150" width="110" height="60" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="845" y="176" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">L1 元数据</text>
+  <text x="845" y="196" font-size="12" fill="#1e3a8a" text-anchor="middle">启动时已常驻</text>
+
+  <rect x="790" y="296" width="110" height="90" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="845" y="322" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">L2 指令层</text>
+  <text x="845" y="342" font-size="12" fill="#92400e" text-anchor="middle">命中后整篇加载</text>
+  <text x="845" y="362" font-size="12" fill="#92400e" text-anchor="middle">仅被选中的那个</text>
+
+  <rect x="790" y="396" width="110" height="90" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="1.2"/>
+  <text x="845" y="422" font-size="13" font-weight="700" fill="#065f46" text-anchor="middle">L3 资源层</text>
+  <text x="845" y="442" font-size="12" fill="#065f46" text-anchor="middle">按需读取</text>
+  <text x="845" y="462" font-size="12" fill="#065f46" text-anchor="middle">正文点名才读</text>
+
+  <rect x="790" y="496" width="110" height="90" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="1.2"/>
+  <text x="845" y="522" font-size="13" font-weight="700" fill="#065f46" text-anchor="middle">L3 脚本执行</text>
+  <text x="845" y="542" font-size="12" fill="#065f46" text-anchor="middle">确定性操作</text>
+  <text x="845" y="562" font-size="12" fill="#065f46" text-anchor="middle">只回填结果</text>
+
+  <text x="40" y="684" font-size="12" fill="#94a3b8">依据：Anthropic《Equipping agents for the real world with Agent Skills》对 PDF skill 的加载序列描述；核验日期 2026-12-05。具体实现随宿主而异。</text>
+</svg>

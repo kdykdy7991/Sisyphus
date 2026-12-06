@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820">
+<rect width="1500" height="820" fill="#F8F9FC"/>
+<text x="70" y="78" font-size="40" font-family="Arial,sans-serif" font-weight="700" fill="#263746">Context Assembly：把检索结果变成可用的上下文</text>
+<g font-family="Arial,sans-serif">
+<rect x="80" y="180" width="260" height="420" rx="20" fill="#EAF1F8" stroke="#8CA8C2" stroke-width="3"/>
+<text x="210" y="225" font-size="27" font-weight="700" text-anchor="middle" fill="#3A5C7D">候选证据</text>
+<g fill="#FFFFFF" stroke="#9DB3C7" stroke-width="2"><rect x="115" y="265" width="190" height="55" rx="10"/><rect x="115" y="340" width="190" height="55" rx="10"/><rect x="115" y="415" width="190" height="55" rx="10"/><rect x="115" y="490" width="190" height="55" rx="10"/></g>
+<g font-size="18" text-anchor="middle" fill="#48647B"><text x="210" y="300">Chunk A</text><text x="210" y="375">Chunk B</text><text x="210" y="450">Chunk C</text><text x="210" y="525">Chunk D</text></g>
+<path d="M340 390 H420" stroke="#536A7A" stroke-width="5"/><path d="M410 378L430 390L410 402" fill="none" stroke="#536A7A" stroke-width="5"/>
+<rect x="440" y="180" width="290" height="420" rx="20" fill="#F4F0FA" stroke="#A18EC1" stroke-width="3"/>
+<text x="585" y="225" font-size="27" font-weight="700" text-anchor="middle" fill="#6B5791">组装策略</text>
+<g fill="#FFFFFF" stroke="#B6A7CE" stroke-width="2"><rect x="480" y="265" width="210" height="55" rx="10"/><rect x="480" y="340" width="210" height="55" rx="10"/><rect x="480" y="415" width="210" height="55" rx="10"/><rect x="480" y="490" width="210" height="55" rx="10"/></g>
+<g font-size="18" text-anchor="middle" fill="#65577C"><text x="585" y="300">去重 / 合并邻块</text><text x="585" y="375">保留来源与页码</text><text x="585" y="450">按相关性与覆盖排序</text><text x="585" y="525">截断并控制 Token 预算</text></g>
+<path d="M730 390 H810" stroke="#536A7A" stroke-width="5"/><path d="M800 378L820 390L800 402" fill="none" stroke="#536A7A" stroke-width="5"/>
+<rect x="830" y="180" width="280" height="420" rx="20" fill="#EEF5ED" stroke="#94B18A" stroke-width="3"/>
+<text x="970" y="225" font-size="27" font-weight="700" text-anchor="middle" fill="#527447">Prompt 结构</text>
+<g fill="#FFFFFF" stroke="#A8C09F" stroke-width="2"><rect x="870" y="265" width="200" height="55" rx="10"/><rect x="870" y="340" width="200" height="55" rx="10"/><rect x="870" y="415" width="200" height="55" rx="10"/><rect x="870" y="490" width="200" height="55" rx="10"/></g>
+<g font-size="18" text-anchor="middle" fill="#5B7552"><text x="970" y="300">系统约束</text><text x="970" y="375">任务与用户问题</text><text x="970" y="450">检索证据（带引用）</text><text x="970" y="525">输出格式与拒答规则</text></g>
+<path d="M1110 390 H1190" stroke="#536A7A" stroke-width="5"/><path d="M1180 378L1200 390L1180 402" fill="none" stroke="#536A7A" stroke-width="5"/>
+<rect x="1210" y="300" width="220" height="180" rx="20" fill="#FFF0E6" stroke="#D5A17B" stroke-width="3"/>
+<text x="1320" y="365" font-size="27" font-weight="700" text-anchor="middle" fill="#A65E35">LLM</text><text x="1320" y="410" font-size="20" text-anchor="middle" fill="#80563F">基于证据生成</text><text x="1320" y="445" font-size="18" text-anchor="middle" fill="#80563F">答案 / 引用 / 拒答</text>
+</g>
+<text x="80" y="690" font-size="20" font-family="Arial,sans-serif" fill="#53636D">关键：不要把 Top-K 直接拼接就结束；还要处理重复、相邻上下文、证据覆盖、来源、权限与总 Token 预算。</text>
+</svg>

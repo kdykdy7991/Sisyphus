@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="540" viewBox="0 0 1140 540" font-family="Noto Sans CJK SC, sans-serif">
+  <rect width="1140" height="540" fill="#ffffff"/>
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#26354a">四类故障与恢复策略</text>
+  <text x="30" y="66" font-size="15" fill="#607287">先判断故障属于哪一类，再决定恢复动作。判断错了，恢复动作本身会放大故障。</text>
+
+  <rect x="30" y="90" width="1080" height="36" fill="#f4f6f8"/>
+  <rect x="30" y="126" width="180" height="90" fill="#fff3df"/>
+  <rect x="30" y="216" width="180" height="90" fill="#eff4f7"/>
+  <rect x="30" y="306" width="180" height="90" fill="#fce9e5"/>
+  <rect x="30" y="396" width="180" height="90" fill="#f4f2f7"/>
+  <rect x="30" y="90" width="1080" height="396" fill="none" stroke="#c7d2de" stroke-width="1.4"/>
+  <line x1="30" y1="126" x2="1110" y2="126" stroke="#c7d2de" stroke-width="1.4"/>
+  <line x1="30" y1="216" x2="1110" y2="216" stroke="#c7d2de" stroke-width="1.4"/>
+  <line x1="30" y1="306" x2="1110" y2="306" stroke="#c7d2de" stroke-width="1.4"/>
+  <line x1="30" y1="396" x2="1110" y2="396" stroke="#c7d2de" stroke-width="1.4"/>
+  <line x1="210" y1="90" x2="210" y2="486" stroke="#c7d2de" stroke-width="1.4"/>
+  <line x1="450" y1="90" x2="450" y2="486" stroke="#c7d2de" stroke-width="1.4"/>
+  <line x1="690" y1="90" x2="690" y2="486" stroke="#c7d2de" stroke-width="1.4"/>
+  <line x1="940" y1="90" x2="940" y2="486" stroke="#c7d2de" stroke-width="1.4"/>
+
+  <text x="120" y="114" font-size="14" font-weight="700" fill="#26354a" text-anchor="middle">故障类型</text>
+  <text x="330" y="114" font-size="14" font-weight="700" fill="#26354a" text-anchor="middle">典型表现</text>
+  <text x="570" y="114" font-size="14" font-weight="700" fill="#26354a" text-anchor="middle">判据</text>
+  <text x="815" y="114" font-size="14" font-weight="700" fill="#26354a" text-anchor="middle">恢复策略</text>
+  <text x="1025" y="114" font-size="14" font-weight="700" fill="#26354a" text-anchor="middle">不要做</text>
+
+  <text x="120" y="164" font-size="16" font-weight="700" fill="#a8763a" text-anchor="middle">确定性错误</text>
+  <text x="120" y="186" font-size="13" fill="#526579" text-anchor="middle">请求本身有错</text>
+  <text x="222" y="156" font-size="13" fill="#26354a">参数缺失、类型错误、</text>
+  <text x="222" y="176" font-size="13" fill="#26354a">权限不足、</text>
+  <text x="222" y="196" font-size="13" fill="#26354a">Schema 校验失败</text>
+  <text x="462" y="156" font-size="13" fill="#26354a">错误由请求内容决定，</text>
+  <text x="462" y="176" font-size="13" fill="#26354a">原样重试不会变正确</text>
+  <text x="702" y="156" font-size="13" fill="#26354a">返回结构化错误，</text>
+  <text x="702" y="176" font-size="13" fill="#26354a">修正参数或重新授权</text>
+  <text x="702" y="196" font-size="13" fill="#26354a">后重新发起调用</text>
+  <text x="1025" y="176" font-size="13" font-weight="700" fill="#b3402f" text-anchor="middle">原样重试</text>
+
+  <text x="120" y="254" font-size="16" font-weight="700" fill="#33759B" text-anchor="middle">瞬时技术故障</text>
+  <text x="120" y="276" font-size="13" fill="#526579" text-anchor="middle">可能自行恢复</text>
+  <text x="222" y="246" font-size="13" fill="#26354a">连接中断、请求超时、</text>
+  <text x="222" y="266" font-size="13" fill="#26354a">HTTP 429、部分 5xx、</text>
+  <text x="222" y="286" font-size="13" fill="#26354a">MCP Server 短暂不可用</text>
+  <text x="462" y="246" font-size="13" fill="#26354a">与请求内容无关，</text>
+  <text x="462" y="266" font-size="13" fill="#26354a">等待一段时间可能恢复</text>
+  <text x="702" y="246" font-size="13" fill="#26354a">单次超时 + 任务总预算，</text>
+  <text x="702" y="266" font-size="13" fill="#26354a">指数退避 + 随机抖动，</text>
+  <text x="702" y="286" font-size="13" fill="#26354a">遵守 Retry-After</text>
+  <text x="1025" y="266" font-size="13" font-weight="700" fill="#b3402f" text-anchor="middle">无限重试</text>
+
+  <text x="120" y="344" font-size="16" font-weight="700" fill="#b3402f" text-anchor="middle">持续不可用</text>
+  <text x="120" y="366" font-size="13" fill="#526579" text-anchor="middle">重试预算已用尽</text>
+  <text x="222" y="336" font-size="13" fill="#26354a">多次重试仍失败、</text>
+  <text x="222" y="356" font-size="13" fill="#26354a">长时间无响应、</text>
+  <text x="222" y="376" font-size="13" fill="#26354a">下游临时关闭</text>
+  <text x="462" y="336" font-size="13" fill="#26354a">窗口内失败率超阈值，</text>
+  <text x="462" y="356" font-size="13" fill="#26354a">且样本量足够</text>
+  <text x="702" y="336" font-size="13" fill="#26354a">熔断隔离，再切换备用</text>
+  <text x="702" y="356" font-size="13" fill="#26354a">工具、缓存、部分结果</text>
+  <text x="702" y="376" font-size="13" fill="#26354a">或转人工</text>
+  <text x="1025" y="356" font-size="13" font-weight="700" fill="#b3402f" text-anchor="middle">熔断后继续硬打</text>
+
+  <text x="120" y="434" font-size="16" font-weight="700" fill="#725F9E" text-anchor="middle">静默能力退化</text>
+  <text x="120" y="456" font-size="13" fill="#526579" text-anchor="middle">接口成功但业务无效</text>
+  <text x="222" y="426" font-size="13" fill="#26354a">接口返回 200，但工具</text>
+  <text x="222" y="446" font-size="13" fill="#26354a">参数错误、违反业务</text>
+  <text x="222" y="466" font-size="13" fill="#26354a">规则或遗漏用户要求</text>
+  <text x="462" y="426" font-size="13" fill="#26354a">技术可用性与业务</text>
+  <text x="462" y="446" font-size="13" fill="#26354a">有效性不一致</text>
+  <text x="702" y="426" font-size="13" fill="#26354a">监控质量指标 + 代表性</text>
+  <text x="702" y="446" font-size="13" fill="#26354a">探测任务；高风险结果</text>
+  <text x="702" y="466" font-size="13" fill="#26354a">经规则校验或人工复核</text>
+  <text x="1025" y="446" font-size="13" font-weight="700" fill="#b3402f" text-anchor="middle">只看接口成功率</text>
+
+  <text x="30" y="512" font-size="13" fill="#607287">故障分类来自用户提供的第 12 章整理稿；熔断与退避的实现参数参考 Azure Architecture Center 与 Resilience4j 文档。</text>
+</svg>

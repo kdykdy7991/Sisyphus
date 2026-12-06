@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420">
+<rect width="1100" height="420" rx="18" fill="#f8fafc"/>
+<text x="48" y="55" font-size="28" font-family="Arial,sans-serif" font-weight="700" fill="#172554">LoRA：冻结基础权重，训练低秩更新</text>
+<rect x="65" y="125" width="270" height="180" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="200" y="180" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">W₀</text>
+<text x="200" y="220" text-anchor="middle" font-size="18" fill="#1e3a8a">预训练权重</text>
+<text x="200" y="260" text-anchor="middle" font-size="16" fill="#1e40af">冻结，不更新</text>
+<text x="385" y="225" font-size="34" font-family="Arial" fill="#334155">+</text>
+<rect x="455" y="145" width="170" height="140" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="540" y="200" text-anchor="middle" font-size="24" font-weight="700" fill="#92400e">B</text>
+<text x="540" y="235" text-anchor="middle" font-size="16" fill="#92400e">d × r</text>
+<text x="650" y="225" font-size="30" fill="#334155">×</text>
+<rect x="710" y="145" width="170" height="140" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="795" y="200" text-anchor="middle" font-size="24" font-weight="700" fill="#166534">A</text>
+<text x="795" y="235" text-anchor="middle" font-size="16" fill="#166534">r × k</text>
+<path d="M 900 215 L 970 215" stroke="#64748b" stroke-width="3" fill="none"/>
+<path d="M 958 205 L 970 215 L 958 225" stroke="#64748b" stroke-width="3" fill="none"/>
+<text x="970" y="180" text-anchor="middle" font-size="18" fill="#334155">ΔW</text>
+<text x="550" y="355" text-anchor="middle" font-size="20" fill="#334155">W = W₀ + (α / r) · B A</text>
+<text x="550" y="390" text-anchor="middle" font-size="15" fill="#64748b">r 控制低秩维度；A、B 是训练参数；W₀ 保持冻结</text>
+</svg>

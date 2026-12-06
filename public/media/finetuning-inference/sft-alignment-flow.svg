@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540">
+<rect width="1200" height="540" rx="18" fill="#fbfbfe"/>
+<text x="45" y="55" font-size="28" font-family="Arial,sans-serif" font-weight="700" fill="#172554">SFT 与偏好对齐：从示范学习到偏好优化</text>
+<rect x="55" y="130" width="205" height="105" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="157" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">预训练模型</text>
+<text x="157" y="205" text-anchor="middle" font-size="16" fill="#1e40af">通用能力</text>
+<path d="M260 182 H330" stroke="#64748b" stroke-width="3"/><path d="M318 172 L330 182 L318 192" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="340" y="130" width="205" height="105" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="442" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#166534">SFT</text>
+<text x="442" y="205" text-anchor="middle" font-size="16" fill="#166534">学习示范答案</text>
+<path d="M545 182 H615" stroke="#64748b" stroke-width="3"/><path d="M603 172 L615 182 L603 192" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="625" y="130" width="205" height="105" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="727" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#92400e">偏好数据</text>
+<text x="727" y="205" text-anchor="middle" font-size="16" fill="#92400e">Chosen / Rejected</text>
+<path d="M830 182 H900" stroke="#64748b" stroke-width="3"/><path d="M888 172 L900 182 L888 192" stroke="#64748b" stroke-width="3" fill="none"/>
+<rect x="910" y="130" width="235" height="105" rx="14" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+<text x="1027" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#6b21a8">偏好优化</text>
+<text x="1027" y="205" text-anchor="middle" font-size="16" fill="#6b21a8">DPO / RLHF / GRPO</text>
+<path d="M727 235 V315 H440 V360" stroke="#d97706" stroke-width="2.5" fill="none"/>
+<rect x="270" y="360" width="340" height="105" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="440" y="400" text-anchor="middle" font-size="21" font-weight="700" fill="#9a3412">RLHF 经典路径</text>
+<text x="440" y="435" text-anchor="middle" font-size="16" fill="#9a3412">偏好排序 → Reward Model → PPO</text>
+<path d="M830 235 V315 H930 V360" stroke="#9333ea" stroke-width="2.5" fill="none"/>
+<rect x="760" y="360" width="340" height="105" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+<text x="930" y="400" text-anchor="middle" font-size="21" font-weight="700" fill="#6b21a8">直接或组相对优化</text>
+<text x="930" y="435" text-anchor="middle" font-size="16" fill="#6b21a8">DPO 直接偏好；GRPO 组内相对奖励</text>
+<text x="600" y="510" text-anchor="middle" font-size="15" fill="#64748b">概念关系示意：RLHF 是反馈/训练范式，PPO、DPO、GRPO 的层级与目标不同</text>
+</svg>

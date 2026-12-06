@@ -1,4 +1,4 @@
-{"id":"q-mcp-tool-refresh","title":"MCP 工具如何发现、注册、路由及刷新？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：MCP 工具如何发现、注册、路由及刷新？","tags":["MCP","工具接入"],"related":["mcp-tool-discovery","tool-injection","q-ctx-prefix-fold"],"stage":"工程实践","status":"initial","factStatus":"通用原理","source":"原问答 Q019、K029/K030；MCP Tools 规范；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-mcp-tool-refresh","title":"MCP 工具如何发现、注册、路由及刷新？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：MCP 工具如何发现、注册、路由及刷新？","tags":["MCP","工具接入"],"related":["mcp-tool-discovery","tool-injection","q-ctx-prefix-fold","mcp-protocol-server-practice"],"stage":"工程实践","status":"initial","factStatus":"通用原理","source":"原问答 Q019、K029/K030；MCP Tools 规范；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 服务端工具定义变化后，客户端需要重新发现并更新自己的工具目录，模型不会因为服务端新增工具就立即知道。Host 还需要将更新后的工具按权限和任务策略转换为模型 API 可接受的定义，只有后续使用新定义的推理请求才能看到变化。
@@ -53,3 +53,59 @@ V1 的已确认约束是预注册 MCP、API Key 配置、Run 级 allowed_tools �
 - [MCP Tools 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
 - [MCP TypeScript SDK 协议版本](https://ts.sdk.modelcontextprotocol.io/v2/protocol-versions)
 - [MCP 订阅机制](https://php.sdk.modelcontextprotocol.io/run/subscriptions/)
+
+### 补充回答：MCP 工具如何发现、调用和动态更新？
+
+**考察重点**
+
+- 是否理解工具目录不是模型凭空知道的；
+- 是否能说清 `tools/list` 与 `tools/call`；
+- 是否理解动态更新、缓存和权限过滤。
+
+**面试回答**
+
+MCP Client 通过 `tools/list` 获取 Server
+当前可用的工具列表。每个工具包含名称、描述、输入 Schema，还可以包含输出
+Schema 和行为注解。Host
+再根据任务、权限和上下文预算决定向模型暴露哪些工具。
+
+模型选中某个工具后，Host 将工具名称和参数交给 MCP Client，由 Client 发送
+`tools/call` 请求。Server 执行后返回结果。
+
+如果工具目录发生变化，Server 可以声明 `listChanged`
+能力，并在目录变化时发送通知；Client
+收到通知后重新获取工具目录。新版本还提供列表缓存提示，Client 可以根据
+TTL 和缓存范围决定何时刷新。
+
+**深入理解**
+
+需要区分三个环节：
+
+1.  **发现：** `tools/list` 获取工具定义；
+2.  **调用：** `tools/call` 请求执行指定工具；
+3.  **刷新：** 目录变化通知、重新拉取和缓存失效。
+
+动态发现不等于每次推理前都必须重新拉取全部工具。对于工具较多的
+Agent，Host
+可以维护工具目录缓存，再结合权限过滤、按需选择和缓存更新机制控制上下文开销。
+
+**可能追问**
+
+- 工具列表变化后，模型会自动知道吗？
+
+  不一定。Server 发出通知后，还需要 Client
+  订阅并处理通知、重新拉取目录，再由 Host
+  更新模型可见的工具定义。是否自动更新取决于完整实现链路。
+
+- 多个 Server 都有一个 `search` 工具怎么办？
+
+  聚合多个 Server 工具时需要避免名称冲突，例如在内部路由名中加入 Server
+  标识，或者使用命名空间映射。
+
+- 工具目录是否可以按用户权限不同而不同？
+
+  可以。Server
+  可以根据每次请求携带的授权信息返回该调用方有权使用的工具集合，但必须保证
+  `tools/list` 和 `tools/call` 的授权判断一致。
+
+专题资料：[MCP：协议原理与 Server 工程实践](#/doc/mcp-protocol-server-practice)

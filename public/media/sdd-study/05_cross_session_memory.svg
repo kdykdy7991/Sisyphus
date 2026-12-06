@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="660" viewBox="0 0 1150 660">
+<defs><style>
+.h{font:700 28px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#28264B}
+.t{font:700 17px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#28264B}
+.s{font:14px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#4F4B78}
+.w{font:600 15px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#FFFFFF}
+</style>
+<marker id="memarr" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0 0 L0 8 L9 4z" fill="#7068A8"/></marker></defs>
+<rect width="1150" height="660" rx="22" fill="#F7F6FC"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="55" y="60" class="h">跨会话恢复：持久化已确认的项目事实</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="55" y="92" class="s">共享的不是聊天全文，而是可定位、可验证、与代码版本关联的开发工件</text>
+<rect x="55" y="155" width="250" height="100" rx="16" fill="#443C78"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="180" y="195" text-anchor="middle" class="w">当前会话</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="180" y="225" text-anchor="middle" font-size="13" fill="#E9E6FF">讨论 / 实现 / 验证</text>
+<path d="M305 205 H365" stroke="#7068A8" stroke-width="3" marker-end="url(#memarr)"/>
+<rect x="375" y="135" width="380" height="140" rx="18" fill="#FFFFFF" stroke="#8A83B8" stroke-width="2"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="565" y="170" text-anchor="middle" class="t">仓库内的权威工件</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="410" y="205" class="s">Constitution / AGENTS.md</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="410" y="232" class="s">spec.md / plan.md / contracts</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="410" y="259" class="s">tasks.md / 验证证据 / ADR</text>
+<path d="M755 205 H820" stroke="#7068A8" stroke-width="3" marker-end="url(#memarr)"/>
+<rect x="830" y="155" width="260" height="100" rx="16" fill="#5C8D78"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="960" y="195" text-anchor="middle" class="w">Git 版本与评审</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="960" y="225" text-anchor="middle" font-size="13" fill="#E9FFF3">分支 / 提交 / Review</text>
+<path d="M960 255 V355 H565 V305" fill="none" stroke="#7068A8" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#memarr)"/>
+<rect x="375" y="355" width="380" height="100" rx="16" fill="#E8E5F5" stroke="#8A83B8" stroke-width="2"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="565" y="395" text-anchor="middle" class="t">新会话 / 新开发者</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="565" y="425" text-anchor="middle" class="s">从入口定位 Feature、代码和任务断点</text>
+<path d="M565 455 V515" stroke="#7068A8" stroke-width="3" marker-end="url(#memarr)"/>
+<rect x="375" y="525" width="380" height="85" rx="16" fill="#DCEDE6" stroke="#5C8D78" stroke-width="2"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="565" y="560" text-anchor="middle" class="t">核对状态与证据后继续执行</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="565" y="587" text-anchor="middle" class="s">不依赖聊天摘要或未经验证的 Done</text>
+<rect x="55" y="375" width="250" height="170" rx="16" fill="#F3E5E8" stroke="#B36C7C" stroke-width="2"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="180" y="415" text-anchor="middle" class="t">不要直接共享</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="180" y="450" text-anchor="middle" class="s">整段聊天记录</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="180" y="480" text-anchor="middle" class="s">未确认猜测 / 废弃方案</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="180" y="510" text-anchor="middle" class="s">凭据 / 生产敏感数据</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="565" y="640" text-anchor="middle" class="s">开发记忆是外部项目状态，不等同模型参数记忆或运行时向量记忆</text>
+</svg>

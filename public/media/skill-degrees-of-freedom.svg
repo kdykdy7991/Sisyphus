@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="920" height="540" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">自由度三档与高自由度任务的收窄手段</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">任务越脆弱、越要求一致性，自由度越低；越依赖上下文判断，自由度越高。翻车几乎都发生在高自由度档。</text>
+
+  <!-- 高自由度 -->
+  <rect x="40" y="80" width="560" height="110" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="60" y="108" font-size="15" font-weight="700" fill="#991b1b">高自由度：文本指令</text>
+  <text x="60" y="132" font-size="13" fill="#1e293b">适用：多种方案都可行、决策依赖上下文、靠启发式判断</text>
+  <text x="60" y="154" font-size="13" fill="#1e293b">形式：自然语言步骤 + 判断标准 + 边界说明</text>
+  <text x="60" y="176" font-size="13" fill="#b91c1c">风险：没有「什么算完成」的判据时，模型容易过度发挥</text>
+
+  <!-- 中自由度 -->
+  <rect x="40" y="206" width="560" height="110" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="60" y="234" font-size="15" font-weight="700" fill="#92400e">中自由度：伪代码或带参数脚本</text>
+  <text x="60" y="258" font-size="13" fill="#1e293b">适用：存在首选模式、允许部分变化、配置影响行为</text>
+  <text x="60" y="280" font-size="13" fill="#1e293b">形式：模板 + 参数化脚本 + 明确的默认值与兜底</text>
+  <text x="60" y="302" font-size="13" fill="#b45309">风险：默认值没给清，模型在多个选项间反复权衡浪费 token</text>
+
+  <!-- 低自由度 -->
+  <rect x="40" y="332" width="560" height="110" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="60" y="360" font-size="15" font-weight="700" fill="#065f46">低自由度：具体脚本、少量参数</text>
+  <text x="60" y="384" font-size="13" fill="#1e293b">适用：操作脆弱易错、一致性关键、必须按特定顺序执行</text>
+  <text x="60" y="406" font-size="13" fill="#1e293b">形式：确定性脚本 + 自校验 + 失败即停</text>
+  <text x="60" y="428" font-size="13" fill="#065f46">收益：结果可复现，不受模型发挥影响</text>
+
+  <!-- 右侧：收窄手段 -->
+  <text x="620" y="72" font-size="14" font-weight="700" fill="#0f172a">高自由度任务怎么收窄</text>
+
+  <rect x="620" y="80" width="260" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="636" y="106" font-size="14" font-weight="700" fill="#0f172a">① rubric + 打分 + 阈值</text>
+  <text x="636" y="128" font-size="13" fill="#1e293b">每个结论按档位打分，</text>
+  <text x="636" y="148" font-size="13" fill="#1e293b">只输出 ≥ 阈值的结论</text>
+  <text x="636" y="172" font-size="12" fill="#64748b">官方 code-review 阈值 80</text>
+
+  <rect x="620" y="206" width="260" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="636" y="232" font-size="14" font-weight="700" fill="#0f172a">② 显式 false-positive 清单</text>
+  <text x="636" y="254" font-size="13" fill="#1e293b">列出「什么不该报」让模型</text>
+  <text x="636" y="274" font-size="13" fill="#1e293b">自查，而不是靠阈值兜底</text>
+  <text x="636" y="298" font-size="12" fill="#64748b">pre-existing、linter 能抓的</text>
+
+  <rect x="620" y="332" width="260" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="636" y="358" font-size="14" font-weight="700" fill="#0f172a">③ 硬标准 + 独立验证</text>
+  <text x="636" y="380" font-size="13" fill="#1e293b">只报编译失败、必然错误</text>
+  <text x="636" y="400" font-size="13" fill="#1e293b">结果、可引用的确切违规</text>
+  <text x="636" y="424" font-size="12" fill="#64748b">不确定就不报，再独立复核</text>
+
+  <text x="40" y="468" font-size="13" fill="#334155">收窄的代价：阈值过高会漏报，过低回到噪声；false-positive 清单写太长会变成新的长正文，重新稀释指令。</text>
+  <text x="40" y="490" font-size="13" fill="#334155">判断依据只有一条：这件事的正确性依赖模型理解吗？依赖就留在指令里，不依赖就交给脚本。</text>
+  <text x="40" y="516" font-size="12" fill="#94a3b8">依据：Anthropic skill-creator 的三档自由度定义；code-review 命令源码的 HIGH SIGNAL 标准与误报清单；核验日期 2026-12-05。</text>
+</svg>

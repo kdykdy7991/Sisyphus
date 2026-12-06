@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="920" height="500" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">五种典型范式：按任务特征选择，可叠加</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">范式是组织指令的结构方式，不是互斥分类；同一个 Skill 常常同时用到两到三种</text>
+
+  <!-- 判据条 -->
+  <rect x="40" y="80" width="880" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="56" y="114" font-size="13" font-weight="700" fill="#334155">任务特征</text>
+
+  <text x="124" y="114" font-size="13" fill="#1e3a8a" text-anchor="middle">顺序固定？</text>
+  <text x="302" y="114" font-size="13" fill="#92400e" text-anchor="middle">跨多个 MCP？</text>
+  <text x="480" y="114" font-size="13" fill="#065f46" text-anchor="middle">需多轮提质？</text>
+  <text x="658" y="114" font-size="13" fill="#5b21b6" text-anchor="middle">按场景选工具？</text>
+  <text x="836" y="114" font-size="13" fill="#991b1b" text-anchor="middle">依赖领域知识？</text>
+
+  <!-- 卡片 1 -->
+  <rect x="40" y="160" width="168" height="240" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="52" y="186" font-size="13" font-weight="700" fill="#1e3a8a">① 顺序工作流编排</text>
+  <line x1="52" y1="196" x2="196" y2="196" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="52" y="218" font-size="12" font-weight="700" fill="#64748b">结构</text>
+  <text x="52" y="238" font-size="12" fill="#1e293b">Step1 → Step2 → Step3</text>
+  <text x="52" y="256" font-size="12" fill="#1e293b">上一步产出是下一步输入</text>
+  <text x="52" y="284" font-size="12" font-weight="700" fill="#64748b">核心约束</text>
+  <text x="52" y="304" font-size="12" fill="#1e293b">· 步骤顺序与依赖</text>
+  <text x="52" y="322" font-size="12" fill="#1e293b">· 每一步如何验证</text>
+  <text x="52" y="340" font-size="12" fill="#1e293b">· 失败时如何回滚</text>
+  <text x="52" y="368" font-size="12" font-weight="700" fill="#b91c1c">典型错误</text>
+  <text x="52" y="388" font-size="12" fill="#b91c1c">跳步或并行执行</text>
+
+  <!-- 卡片 2 -->
+  <rect x="218" y="160" width="168" height="240" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="230" y="186" font-size="13" font-weight="700" fill="#92400e">② 多 MCP 协作</text>
+  <line x1="230" y1="196" x2="374" y2="196" stroke="#fde68a" stroke-width="1.2"/>
+  <text x="230" y="218" font-size="12" font-weight="700" fill="#64748b">结构</text>
+  <text x="230" y="238" font-size="12" fill="#1e293b">Phase1 → Phase2 → …</text>
+  <text x="230" y="256" font-size="12" fill="#1e293b">每阶段归属不同 Server</text>
+  <text x="230" y="284" font-size="12" font-weight="700" fill="#64748b">核心约束</text>
+  <text x="230" y="304" font-size="12" fill="#1e293b">· 跨 MCP 数据传递</text>
+  <text x="230" y="322" font-size="12" fill="#1e293b">· 错误与异常处理</text>
+  <text x="230" y="340" font-size="12" fill="#1e293b">· 清晰的步骤界限</text>
+  <text x="230" y="368" font-size="12" font-weight="700" fill="#b91c1c">典型错误</text>
+  <text x="230" y="388" font-size="12" fill="#b91c1c">阶段间靠模型记忆传数据</text>
+
+  <!-- 卡片 3 -->
+  <rect x="396" y="160" width="168" height="240" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="408" y="186" font-size="13" font-weight="700" fill="#065f46">③ 迭代优化</text>
+  <line x1="408" y1="196" x2="552" y2="196" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="408" y="218" font-size="12" font-weight="700" fill="#64748b">结构</text>
+  <text x="408" y="238" font-size="12" fill="#1e293b">初稿 → 质检 → 修复</text>
+  <text x="408" y="256" font-size="12" fill="#1e293b">循环直到达到质量阈值</text>
+  <text x="408" y="284" font-size="12" font-weight="700" fill="#64748b">核心约束</text>
+  <text x="408" y="304" font-size="12" fill="#1e293b">· 清晰的质量标准</text>
+  <text x="408" y="322" font-size="12" fill="#1e293b">· 验证脚本可执行</text>
+  <text x="408" y="340" font-size="12" fill="#1e293b">· 何时停止迭代</text>
+  <text x="408" y="368" font-size="12" font-weight="700" fill="#b91c1c">典型错误</text>
+  <text x="408" y="388" font-size="12" fill="#b91c1c">没有终止条件，无限循环</text>
+
+  <!-- 卡片 4 -->
+  <rect x="574" y="160" width="168" height="240" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="586" y="186" font-size="13" font-weight="700" fill="#5b21b6">④ 上下文感知选工具</text>
+  <line x1="586" y1="196" x2="730" y2="196" stroke="#ddd6fe" stroke-width="1.2"/>
+  <text x="586" y="218" font-size="12" font-weight="700" fill="#64748b">结构</text>
+  <text x="586" y="238" font-size="12" fill="#1e293b">决策树 → 执行 → 解释</text>
+  <text x="586" y="256" font-size="12" fill="#1e293b">按场景特征选不同工具</text>
+  <text x="586" y="284" font-size="12" font-weight="700" fill="#64748b">核心约束</text>
+  <text x="586" y="304" font-size="12" fill="#1e293b">· 清晰的选择策略</text>
+  <text x="586" y="322" font-size="12" fill="#1e293b">· 明确的兜底选择</text>
+  <text x="586" y="340" font-size="12" fill="#1e293b">· 选择理由对用户透明</text>
+  <text x="586" y="368" font-size="12" font-weight="700" fill="#b91c1c">典型错误</text>
+  <text x="586" y="388" font-size="12" fill="#b91c1c">没有兜底分支</text>
+
+  <!-- 卡片 5 -->
+  <rect x="752" y="160" width="168" height="240" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="764" y="186" font-size="13" font-weight="700" fill="#991b1b">⑤ 领域专业智能</text>
+  <line x1="764" y1="196" x2="908" y2="196" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="764" y="218" font-size="12" font-weight="700" fill="#64748b">结构</text>
+  <text x="764" y="238" font-size="12" fill="#1e293b">前置检查 → 处理 → 审计</text>
+  <text x="764" y="256" font-size="12" fill="#1e293b">不通过则走复核分支</text>
+  <text x="764" y="284" font-size="12" font-weight="700" fill="#64748b">核心约束</text>
+  <text x="764" y="304" font-size="12" fill="#1e293b">· 专业知识嵌入逻辑</text>
+  <text x="764" y="322" font-size="12" fill="#1e293b">· 合规性有保证</text>
+  <text x="764" y="340" font-size="12" fill="#1e293b">· 详尽的领域文档</text>
+  <text x="764" y="368" font-size="12" font-weight="700" fill="#b91c1c">典型错误</text>
+  <text x="764" y="388" font-size="12" fill="#b91c1c">把合规判断交给模型自由裁量</text>
+
+  <text x="40" y="428" font-size="13" fill="#334155">范式可叠加：例如「领域专业智能 + 顺序工作流 + 迭代优化」——合规检查按固定顺序执行，处理结果再经校验脚本多轮修正。</text>
+  <text x="40" y="450" font-size="13" fill="#334155">选择顺序：先看是否受合规与领域知识约束，再看是否跨多个系统，最后看是否需要多轮提升质量。</text>
+  <text x="40" y="478" font-size="12" fill="#94a3b8">范式与示例来自用户提供的第三方整理稿，属示意性写法，不是官方规范；其中的 MCP 工具名与参数为示意，不是真实接口。</text>
+</svg>

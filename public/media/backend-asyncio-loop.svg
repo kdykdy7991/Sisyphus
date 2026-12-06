@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+  <title id="title">asyncio 事件循环与 await 恢复机制</title>
+  <desc id="description">事件循环在就绪队列中的多个 Task 间切换；某 Task await Future 时让出控制权，Future 完成后由 set_result 或回调使其重新入队；阻塞调用会卡住整个循环。</desc>
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#475569"/></marker>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:18px;font-weight:650}.n{font-size:13.5px;font-weight:600}.s{font-size:11.5px;fill:#475569}
+    </style>
+  </defs>
+  <rect width="900" height="470" fill="#f8fafc"/>
+  <text class="t h" x="450" y="32" text-anchor="middle">asyncio：协作式调度与完成通知</text>
+
+  <!-- event loop center -->
+  <rect x="322" y="180" width="256" height="112" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+  <text class="t n" x="450" y="210" text-anchor="middle" fill="#1d4ed8">事件循环 event loop</text>
+  <text class="t s" x="450" y="232" text-anchor="middle">一次只运行一个 Task</text>
+  <text class="t s" x="450" y="252" text-anchor="middle">运行任务与回调 · 执行网络 I/O</text>
+  <text class="t s" x="450" y="274" text-anchor="middle">等待时切去执行其他 Task</text>
+
+  <!-- ready queue -->
+  <rect x="36" y="70" width="240" height="128" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <text class="t n" x="56" y="94">就绪队列</text>
+  <rect x="52" y="106" width="208" height="26" rx="4" fill="#f3e8ff" stroke="#c4b5fd"/>
+  <text class="s" x="62" y="124">Task 1（运行中）</text>
+  <rect x="52" y="136" width="208" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="s" x="62" y="154">Task 2（等待调度）</text>
+  <rect x="52" y="166" width="208" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="s" x="62" y="184">Task 3（等待调度）</text>
+  <path d="M276 150 C300 150 300 208 318 216" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+
+  <!-- awaiting future -->
+  <rect x="624" y="70" width="240" height="128" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text class="t n" x="644" y="94" fill="#b45309">Task 1 等待 Future</text>
+  <text class="s" x="644" y="118">await future / await task</text>
+  <text class="s" x="644" y="140">→ 挂起，让出控制权</text>
+  <text class="s" x="644" y="162">→ 事件循环运行其他 Task</text>
+  <text class="s" x="644" y="184">→ 结果就绪后恢复本协程</text>
+  <path d="M578 216 C600 180 606 150 620 140" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+
+  <!-- completion notify -->
+  <rect x="624" y="316" width="240" height="112" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text class="t n" x="644" y="340" fill="#047857">完成通知的两条路径</text>
+  <text class="s" x="644" y="364">① await 直接返回结果</text>
+  <text class="s" x="644" y="386">② future.set_result(value)</text>
+  <text class="s" x="644" y="408">　 或 add_done_callback(…)</text>
+  <path d="M744 316 L744 200" fill="none" stroke="#10b981" stroke-width="1.8" marker-end="url(#a)"/>
+
+  <!-- blocking warning -->
+  <rect x="36" y="316" width="352" height="112" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text class="t n" x="56" y="340" fill="#b91c1c">不要让阻塞卡住循环</text>
+  <text class="s" x="56" y="364">同步阻塞即使写在协程里，也会阻塞同一循环</text>
+  <text class="s" x="56" y="386">网络 I/O 用 async 库；CPU 密集 / 阻塞文件 I/O 用</text>
+  <text class="s" x="56" y="408">asyncio.to_thread() 或 executor</text>
+
+  <text class="t s" x="450" y="458" text-anchor="middle" fill="#0369a1">来源：Python 3.15 asyncio 官方文档（Coroutines and Tasks、Event Loop）；图示按官方机制自绘。</text>
+</svg>

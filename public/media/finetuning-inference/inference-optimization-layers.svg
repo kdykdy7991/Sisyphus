@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510">
+<rect width="1200" height="510" rx="18" fill="#fbfbfe"/>
+<text x="45" y="55" font-size="28" font-family="Arial,sans-serif" font-weight="700" fill="#172554">推理服务的三个协同层次</text>
+<rect x="55" y="110" width="325" height="300" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="217" y="155" text-anchor="middle" font-size="23" font-weight="700" fill="#1e3a8a">缓存管理</text>
+<rect x="90" y="190" width="255" height="65" rx="10" fill="#dbeafe"/>
+<text x="217" y="230" text-anchor="middle" font-size="20" fill="#1e3a8a">PagedAttention</text>
+<rect x="90" y="275" width="255" height="65" rx="10" fill="#bfdbfe"/>
+<text x="217" y="315" text-anchor="middle" font-size="20" fill="#1e3a8a">Prefix Caching</text>
+<text x="217" y="380" text-anchor="middle" font-size="15" fill="#1e40af">Block 分配 / 前缀复用</text>
+<rect x="435" y="110" width="325" height="300" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="597" y="155" text-anchor="middle" font-size="23" font-weight="700" fill="#166534">计算优化</text>
+<rect x="470" y="190" width="255" height="65" rx="10" fill="#dcfce7"/>
+<text x="597" y="230" text-anchor="middle" font-size="20" fill="#166534">FlashAttention</text>
+<rect x="470" y="275" width="255" height="65" rx="10" fill="#bbf7d0"/>
+<text x="597" y="315" text-anchor="middle" font-size="20" fill="#166534">Speculative Decoding</text>
+<text x="597" y="380" text-anchor="middle" font-size="15" fill="#166534">降低 IO / 减少串行 Decode</text>
+<rect x="815" y="110" width="325" height="300" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="977" y="155" text-anchor="middle" font-size="23" font-weight="700" fill="#9a3412">请求调度</text>
+<rect x="850" y="190" width="255" height="65" rx="10" fill="#ffedd5"/>
+<text x="977" y="230" text-anchor="middle" font-size="20" fill="#9a3412">Continuous Batching</text>
+<rect x="850" y="275" width="255" height="65" rx="10" fill="#fed7aa"/>
+<text x="977" y="315" text-anchor="middle" font-size="20" fill="#9a3412">Chunked Prefill</text>
+<text x="977" y="380" text-anchor="middle" font-size="15" fill="#9a3412">动态加入 / 退出 / 调度</text>
+<path d="M380 260 H435 M760 260 H815" stroke="#64748b" stroke-width="3"/>
+<path d="M423 250 L435 260 L423 270 M803 250 L815 260 L803 270" stroke="#64748b" stroke-width="3" fill="none"/>
+<text x="600" y="465" text-anchor="middle" font-size="16" fill="#64748b">示意图：三类机制解决不同瓶颈，可在同一推理引擎中协同使用</text>
+</svg>

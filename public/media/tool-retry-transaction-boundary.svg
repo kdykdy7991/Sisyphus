@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="530" viewBox="0 0 1140 530" font-family="Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8Z" fill="#66788c"/>
+    </marker>
+  </defs>
+  <rect width="1140" height="530" fill="#ffffff"/>
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#26354a">事务边界与不确定结果的收敛</text>
+  <text x="30" y="66" font-size="15" fill="#607287">本地事务只覆盖本地数据。跨系统靠下游幂等、状态查询或对账收敛，不靠「本地写成功」推断外部结果。</text>
+
+  <text x="30" y="104" font-size="14" font-weight="700" fill="#607287">情形一：业务写与结果登记同库</text>
+  <rect x="30" y="114" width="280" height="60" rx="6" fill="#eff4f7" stroke="#33759B" stroke-width="1.4"/>
+  <text x="170" y="140" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">业务写与结果登记</text>
+  <text x="170" y="161" font-size="13" fill="#526579" text-anchor="middle">同一数据库</text>
+  <rect x="350" y="114" width="260" height="60" rx="6" fill="#eff4f7" stroke="#33759B" stroke-width="1.4"/>
+  <text x="480" y="140" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">同一事务提交</text>
+  <text x="480" y="161" font-size="13" fill="#526579" text-anchor="middle">幂等记录一并写入</text>
+  <rect x="650" y="114" width="240" height="60" rx="6" fill="#e4f4e9" stroke="#94c6a6" stroke-width="1.4"/>
+  <text x="770" y="140" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">原子生效</text>
+  <text x="770" y="161" font-size="13" fill="#526579" text-anchor="middle">不存在中间态</text>
+  <rect x="930" y="114" width="180" height="60" rx="6" fill="#e4f4e9" stroke="#94c6a6" stroke-width="1.4"/>
+  <text x="1020" y="140" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">本地即可判定</text>
+  <text x="1020" y="161" font-size="13" fill="#526579" text-anchor="middle">无需跨系统对账</text>
+
+  <text x="30" y="244" font-size="14" font-weight="700" fill="#607287">情形二：跨远程服务，有幂等契约或可查询状态</text>
+  <rect x="30" y="254" width="280" height="60" rx="6" fill="#eff4f7" stroke="#33759B" stroke-width="1.4"/>
+  <text x="170" y="280" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">跨远程服务</text>
+  <text x="170" y="301" font-size="13" fill="#526579" text-anchor="middle">本地事务只覆盖本地数据</text>
+  <rect x="350" y="254" width="260" height="60" rx="6" fill="#fff3df" stroke="#e2bb82" stroke-width="1.4"/>
+  <text x="480" y="280" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">事务 Outbox</text>
+  <text x="480" y="301" font-size="13" fill="#526579" text-anchor="middle">与业务写同事务持久化发送意图</text>
+  <rect x="650" y="254" width="240" height="60" rx="6" fill="#fff3df" stroke="#e2bb82" stroke-width="1.4"/>
+  <text x="770" y="280" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">转发器投递</text>
+  <text x="770" y="301" font-size="13" fill="#526579" text-anchor="middle">可能重复投递</text>
+  <rect x="930" y="254" width="180" height="60" rx="6" fill="#eff4f7" stroke="#33759B" stroke-width="1.4"/>
+  <text x="1020" y="280" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">下游幂等或查询</text>
+  <text x="1020" y="301" font-size="13" fill="#526579" text-anchor="middle">收敛重复与不确定</text>
+
+  <text x="30" y="384" font-size="14" font-weight="700" fill="#607287">情形三：跨远程服务，无幂等保障</text>
+  <rect x="30" y="394" width="280" height="60" rx="6" fill="#fce9e5" stroke="#e3a698" stroke-width="1.4"/>
+  <text x="170" y="420" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">无幂等保障</text>
+  <text x="170" y="441" font-size="13" fill="#526579" text-anchor="middle">结果不明</text>
+  <rect x="350" y="394" width="260" height="60" rx="6" fill="#fff3df" stroke="#e2bb82" stroke-width="1.4"/>
+  <text x="480" y="420" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">查业务状态</text>
+  <text x="480" y="441" font-size="13" fill="#526579" text-anchor="middle">暂未发现不等于未提交</text>
+  <rect x="650" y="394" width="240" height="60" rx="6" fill="#fce9e5" stroke="#e3a698" stroke-width="1.4"/>
+  <text x="770" y="420" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">对账或人工确认</text>
+  <text x="770" y="441" font-size="13" fill="#526579" text-anchor="middle">以权威记录为准</text>
+  <rect x="930" y="394" width="180" height="60" rx="6" fill="#fce9e5" stroke="#e3a698" stroke-width="1.4"/>
+  <text x="1020" y="420" font-size="16" font-weight="700" fill="#26354a" text-anchor="middle">暂停并交人工</text>
+  <text x="1020" y="441" font-size="13" fill="#526579" text-anchor="middle">不自动重发写操作</text>
+
+  <text x="30" y="500" font-size="13" fill="#607287">Outbox 解决本地状态与待发送事件的一致性，不保证外部只被调用一次；恰好一次效果需要下游幂等或对账。</text>
+
+  <line x1="310" y1="144" x2="350" y2="144" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="610" y1="144" x2="650" y2="144" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="890" y1="144" x2="930" y2="144" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="310" y1="284" x2="350" y2="284" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="610" y1="284" x2="650" y2="284" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="890" y1="284" x2="930" y2="284" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="310" y1="424" x2="350" y2="424" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="610" y1="424" x2="650" y2="424" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="890" y1="424" x2="930" y2="424" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+</svg>

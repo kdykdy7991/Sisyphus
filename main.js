@@ -205,11 +205,12 @@ function numberedLink(url, title, index, active = false) {
   return `<a class="numbered-link" href="${url}"${active ? ' aria-current="page"' : ""}><span class="list-number">${index + 1}.</span><span>${esc(title)}</span></a>`;
 }
 const listPageSize = 30;
-function paginate(items, route, query) {
+const questionPageSize = 8;
+function paginate(items, route, query, pageSize = listPageSize) {
   const params = new URLSearchParams(query);
-  const last = Math.max(1, Math.ceil(items.length / listPageSize));
+  const last = Math.max(1, Math.ceil(items.length / pageSize));
   const page = Math.min(last, Math.max(1, parseInt(params.get("page"), 10) || 1));
-  const offset = (page - 1) * listPageSize;
+  const offset = (page - 1) * pageSize;
   const pageHref = (number) => {
     const next = new URLSearchParams(params);
     if (number > 1) next.set("page", number);
@@ -226,7 +227,7 @@ function paginate(items, route, query) {
         `<a href="${esc(pageHref(number))}" aria-label="第 ${number} 页">${number}</a>`)).join("")}
     ${page < last ? link(pageHref(page + 1), "下一页") : ""}
   </nav>` : "";
-  return { entries: items.slice(offset, offset + listPageSize), offset, nav, url: pageHref(page) };
+  return { entries: items.slice(offset, offset + pageSize), offset, nav, url: pageHref(page) };
 }
 function articleList(items, url, query, message) {
   const { entries, offset, nav } = paginate(items, url.slice(2), query);
@@ -266,13 +267,25 @@ function questionRun(items, sequence, offset) {
     </div>
   </section>`).join("");
 }
+function questionBankTable(doc) {
+  const lines = (doc?.body || "").split("\n").map((line) => line.trim()).filter((line) => line.startsWith("|"));
+  const cells = (line) => line.slice(1, -1).split("|").map((cell) => cell.trim());
+  const [header, , ...rows] = lines;
+  if (!header || !rows.length) return "";
+  return `<div class="question-bank-table-wrap"><table class="question-bank-table">
+    <thead><tr>${cells(header).map((cell) => `<th>${esc(cell)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map((row) => `<tr>${cells(row).map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
+}
 function recordIndex() {
+  const questionBankSection = questionBankTable(byId("ref-question-bank"));
   return `<div class="catalog">${heading(names.record)}
+    ${questionBankSection ? `<section class="index-section sequence-support"><h2>面试问题库</h2>${questionBankSection}</section>` : ""}
     <div class="record-list">${docs.filter((d) => d.type === "record").map((d) =>
       contentRow(d, `<a class="record-entry" href="${href(d.id)}"><strong>${esc(d.title)}</strong>
         <time datetime="${esc(d.date)}">${esc(d.date)}</time></a>`)).join("")}</div>
     <section class="index-section sequence-support"><h2>外部面经</h2>
-      ${list(docs.filter((d) => d.type === "reference"))}</section></div>`;
+      ${list(docs.filter((d) => d.type === "reference" && d.id !== "ref-question-bank"))}</section></div>`;
 }
 
 function select(id, label, options) {
@@ -281,16 +294,21 @@ function select(id, label, options) {
 }
 function questionIndex(title, route, materials = []) {
   const mode = route.split("/")[0];
-  const materialRows = materials.map((doc) => contentRow(doc, `<div class="bank-row">
-    ${link(href(doc.id) + (doc.type === "knowledge" && mode === "track" ? "?" + route : ""), doc.title)}
-    ${rateableIds.has(doc.id) ? ratingControl(doc.id) : ""}
-  </div>`)).join("");
+  const isTopic = mode === "track";
+  const materialRows = materials.map((doc) => {
+    const context = doc.type === "knowledge" ? "?" + route : "";
+    return `<li><a class="topic-material-link" href="${href(doc.id) + context}">
+      ${icon("record")}<span>${esc(doc.title)}</span>${icon("chev", 16)}
+    </a></li>`;
+  }).join("");
+  const questionResults = '<div class="question-list" id="question-results"></div>';
   const navigation = (path, label, active) =>
     `<a href="#/${esc(path)}" data-question-route="${esc(path)}"${active ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
   const sections = mode === "project" ? projects : { ...visibleTracks, other: { title: "其他技术问题" } };
   const sidebar = mode === "question" ? "" : `<nav class="bank-sidebar" aria-label="${mode === "project" ? "简历项目" : "技术专题"}">
-    ${Object.entries(sections).map(([id, section]) =>
-      navigation(mode + "/" + id, section.title, route === mode + "/" + id)).join("")}
+    ${Object.entries(sections).map(([id, section], index) =>
+      navigation(mode + "/" + id, isTopic ? `${index + 1}. ${section.title}` : section.title,
+        route === mode + "/" + id)).join("")}
   </nav>`;
   return `<div class="catalog question-bank">
     ${heading(names.question)}
@@ -307,7 +325,7 @@ function questionIndex(title, route, materials = []) {
     </div>
     <div class="bank-content${sidebar ? " with-bank-sidebar" : ""}">
       ${sidebar}
-      <div class="bank-list">
+      <div class="bank-list${isTopic ? " topic-bank-list" : ""}">
         <div class="bank-list-header">
           <h2>${esc(mode === "question" ? "全部问答" : title)}</h2>
           <div class="bank-actions">
@@ -316,9 +334,14 @@ function questionIndex(title, route, materials = []) {
             ${select("favorite-filter", "收藏状态", [["", "收藏状态"], ["saved", "已收藏"], ["unsaved", "未收藏"]])}
           </div>
         </div>
-        ${materials.length === 1 ? `<div data-bank-materials>${materialRows}</div>` : materials.length > 1
-          ? `<details class="bank-materials" data-bank-materials><summary>专题资料</summary>${materialRows}</details>` : ""}
-        <div class="question-list" id="question-results"></div>
+        ${isTopic ? `<section class="topic-bank-section" aria-labelledby="topic-materials-heading">
+          <div class="topic-section-heading"><h3 id="topic-materials-heading">专题资料</h3><span>${materials.length} 篇</span></div>
+          ${materialRows ? `<ul class="topic-materials">${materialRows}</ul>` : empty("暂无专题资料")}
+        </section>
+        <section class="topic-bank-section" aria-labelledby="topic-questions-heading">
+          <div class="topic-section-heading"><h3 id="topic-questions-heading">面试问答</h3><span id="topic-question-count"></span></div>
+          ${questionResults}
+        </section>` : questionResults}
       </div>
     </div>
   </div>`;
@@ -545,7 +568,7 @@ function render() {
     const filter = document.querySelector("#quality-filter");
     const favorite = document.querySelector("#favorite-filter");
     const results = document.querySelector("#question-results");
-    const materials = main.querySelector("[data-bank-materials]");
+    const questionCount = main.querySelector("#topic-question-count");
     results.addEventListener("click", (event) => {
       if (event.target.closest(".question-line .numbered-link")) {
         questionListViews.set(k, { hash: location.hash, scrollY });
@@ -568,21 +591,21 @@ function render() {
       return values.size ? "?" + values : "";
     };
     const matchScore = (ratings, id) => !filter.value || (ratings.get(id) || 0) === Number(filter.value);
-    const emptyQuestions = !candidates.length && track?.related?.some(byId) ? "" : empty("没有符合条件的问题");
+    const emptyQuestions = empty("没有符合条件的问题");
     const refresh = (ratings = readRatings()) => {
       const found = sortQuestions(candidates.filter((item) =>
         matchesQuestionFilters(item, ratings, filter.value, favorite.value)), filters.sort.value, ratings);
+      if (questionCount) questionCount.textContent = found.length + " 道";
       const saved = k === allQuestionsPath && favorite.value === "saved" && !filter.value
         ? docs.filter((item) => item.type !== "question" && api.fav(item.id)) : [];
       const pageParams = new URLSearchParams(filterQuery());
       const requestedPage = new URLSearchParams(location.hash.split("?")[1]).get("page");
       if (requestedPage) pageParams.set("page", requestedPage);
-      const { entries, offset, nav, url } = paginate(found, k, pageParams);
+      const { entries, offset, nav, url } = paginate(found, k, pageParams, questionPageSize);
       if (requestedPage && url !== location.hash) history.replaceState(null, "", url);
       results.innerHTML = (questionRun(entries, k !== allQuestionsPath ? k : "", offset) + nav +
         (saved.length && !offset ? `<section class="index-section"><h2>其他收藏</h2>${list(saved)}</section>` : "")) || emptyQuestions;
       paintRatings(results, ratings);
-      if (materials) paintRatings(materials, ratings);
     };
     const updateScopeLinks = () => {
       for (const link of main.querySelectorAll("[data-question-route]"))
@@ -605,7 +628,6 @@ function render() {
         return;
       }
       paintRatings(results, ratings);
-      if (materials) paintRatings(materials, ratings);
     };
     refresh();
   } else if (isHome) {

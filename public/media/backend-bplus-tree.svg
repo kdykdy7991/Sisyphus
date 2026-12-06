@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" role="img" aria-labelledby="title desc">
+  <title id="title">B+ 树索引与聚簇/二级索引</title>
+  <desc id="description">左侧为一棵三层的 B+ 树，非叶子节点只存键与指针，叶子节点有序并用链表串联；右侧对比聚簇索引叶子存完整行、二级索引叶子存索引列与主键，并画出回表路径。</desc>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/></marker>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:18px;font-weight:650}.n{font-size:13px;font-weight:600}.s{font-size:11px;fill:#475569}
+      .k{font-size:11px;fill:#0f172a}
+    </style>
+  </defs>
+  <rect width="940" height="460" fill="#f8fafc"/>
+  <text class="t h" x="470" y="32" text-anchor="middle">B+ 树：低树高、有序叶子、范围扫描友好</text>
+
+  <!-- left: B+ tree -->
+  <rect x="24" y="56" width="500" height="382" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="t n" x="44" y="82">B+ 树结构（示意）</text>
+
+  <!-- root -->
+  <rect x="180" y="98" width="188" height="34" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
+  <text class="k" x="274" y="120" text-anchor="middle">键 10 | 键 20 | 键 30（仅导航）</text>
+  <!-- internal -->
+  <rect x="80" y="166" width="150" height="30" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+  <text class="k" x="155" y="186" text-anchor="middle">&lt;10 · 10~20</text>
+  <rect x="254" y="166" width="150" height="30" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+  <text class="k" x="329" y="186" text-anchor="middle">20~30 · ≥30</text>
+  <!-- leaves -->
+  <rect x="44" y="244" width="108" height="46" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+  <text class="k" x="98" y="264" text-anchor="middle">1 | 4 | 7</text><text class="s" x="98" y="280" text-anchor="middle">→ 行</text>
+  <rect x="164" y="244" width="108" height="46" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+  <text class="k" x="218" y="264" text-anchor="middle">10 | 13 | 17</text><text class="s" x="218" y="280" text-anchor="middle">→ 行</text>
+  <rect x="284" y="244" width="108" height="46" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+  <text class="k" x="338" y="264" text-anchor="middle">20 | 24 | 27</text><text class="s" x="338" y="280" text-anchor="middle">→ 行</text>
+  <rect x="404" y="244" width="100" height="46" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+  <text class="k" x="454" y="264" text-anchor="middle">30 | 40 | …</text><text class="s" x="454" y="280" text-anchor="middle">→ 行</text>
+
+  <!-- links -->
+  <path d="M230 132 L155 162 M318 132 L329 162" fill="none" stroke="#64748b" stroke-width="1.4"/>
+  <path d="M120 196 L98 240 M190 196 L218 240 M294 196 L338 240 M364 196 L454 240" fill="none" stroke="#64748b" stroke-width="1.4"/>
+  <text class="s" x="270" y="316" text-anchor="middle">叶子节点有序，且用双向链表串联 → 范围查询与 ORDER BY 可顺序扫描</text>
+
+  <rect x="44" y="336" width="460" height="84" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text class="t n" x="60" y="358" fill="#b45309">为什么树矮很重要</text>
+  <text class="s" x="60" y="380">索引通常不能全放内存；一个节点容纳更多键 → 分支更多 → 树高更低 → 磁盘 I/O 更少。</text>
+  <text class="s" x="60" y="400">相比 B 树：非叶子不存完整行记录；相比哈希：叶子有序可范围扫描、可排序。</text>
+
+  <!-- right: clustered vs secondary -->
+  <rect x="544" y="56" width="372" height="382" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="t n" x="564" y="82">InnoDB 两类索引</text>
+
+  <rect x="564" y="98" width="332" height="128" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="t n" x="580" y="120" fill="#1d4ed8">聚簇索引（主键）</text>
+  <text class="s" x="580" y="144">叶子节点存完整行数据</text>
+  <rect x="580" y="156" width="300" height="26" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+  <text class="k" x="592" y="174">id=10 → 行(全部字段)</text>
+  <text class="s" x="580" y="206">通过聚簇索引查行，通常省一次磁盘 I/O</text>
+
+  <rect x="564" y="242" width="332" height="128" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text class="t n" x="580" y="264" fill="#6d28d9">二级索引</text>
+  <text class="s" x="580" y="288">叶子节点存「索引列 + 主键」</text>
+  <rect x="580" y="300" width="300" height="26" rx="4" fill="#ffffff" stroke="#c4b5fd"/>
+  <text class="k" x="592" y="318">name='Ann' → id=10</text>
+  <text class="s" x="580" y="350">所需字段不全在索引里 → 按主键再查聚簇索引（回表）</text>
+
+  <path d="M744 326 L744 168" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#a)"/>
+  <text class="s" x="752" y="252" fill="#dc2626">回表</text>
+
+  <text class="s" x="730" y="394" text-anchor="middle">覆盖索引：所需字段都在二级索引中 → 免回表</text>
+  <text class="s" x="730" y="414" text-anchor="middle">主键越短，所有二级索引越省空间（官方文档）</text>
+
+  <text class="t s" x="470" y="452" text-anchor="middle">来源：MySQL 8.4 Reference Manual「Clustered and Secondary Indexes」；B+ 树示意按整理稿机制重绘。</text>
+</svg>

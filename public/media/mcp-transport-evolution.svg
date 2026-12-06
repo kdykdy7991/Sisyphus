@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650">
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+  <style>
+    .h{font:700 26px Arial,"Noto Sans CJK SC",sans-serif;fill:#172033}
+    .t{font:700 20px Arial,"Noto Sans CJK SC",sans-serif;fill:#172033}
+    .s{font:16px Arial,"Noto Sans CJK SC",sans-serif;fill:#334155}
+    .sm{font:14px Arial,"Noto Sans CJK SC",sans-serif;fill:#475569}
+    .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+  </style>
+</defs>
+<rect width="1200" height="650" fill="#fff"/>
+<text x="55" y="58" class="h">MCP 传输与协议演进</text>
+<text x="55" y="88" class="s">区分传输方式的变化与协议生命周期的变化，避免把 SSE 与无状态化混为一谈。</text>
+
+<rect x="55" y="135" width="300" height="350" rx="18" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="205" y="175" text-anchor="middle" class="t">stdio</text>
+<text x="85" y="220" class="s">本地子进程</text>
+<text x="85" y="255" class="sm">Client 启动 Server</text>
+<text x="85" y="285" class="sm">请求：stdin</text>
+<text x="85" y="315" class="sm">响应：stdout</text>
+<text x="85" y="345" class="sm">日志：stderr</text>
+<text x="85" y="405" class="sm">适合本地工具、IDE、</text>
+<text x="85" y="430" class="sm">桌面应用集成</text>
+
+<rect x="450" y="135" width="300" height="350" rx="18" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="600" y="175" text-anchor="middle" class="t">旧版 HTTP+SSE</text>
+<text x="480" y="220" class="s">2024-11-05 时代</text>
+<text x="480" y="255" class="sm">HTTP POST 发送请求</text>
+<text x="480" y="285" class="sm">独立 SSE 通道推送消息</text>
+<text x="480" y="315" class="sm">连接与会话管理更复杂</text>
+<text x="480" y="405" class="sm">2025-03-26 起由</text>
+<text x="480" y="430" class="sm">Streamable HTTP 取代</text>
+
+<rect x="845" y="135" width="300" height="350" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="995" y="175" text-anchor="middle" class="t">Streamable HTTP</text>
+<text x="875" y="220" class="s">统一 MCP HTTP Endpoint</text>
+<text x="875" y="255" class="sm">POST 发送 JSON-RPC</text>
+<text x="875" y="285" class="sm">响应可为 JSON 或 SSE</text>
+<text x="875" y="315" class="sm">SSE 用于请求级流式响应</text>
+<text x="875" y="345" class="sm">及订阅通知</text>
+<text x="875" y="405" class="sm">2026-07-28：无协议会话，</text>
+<text x="875" y="430" class="sm">移除独立 GET 事件流端点</text>
+
+<path d="M355 305 L440 305" class="line"/>
+<path d="M750 305 L835 305" class="line"/>
+
+<rect x="55" y="525" width="1090" height="85" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<text x="85" y="560" class="t">协议生命周期变化（独立于传输方式）</text>
+<text x="85" y="590" class="sm">2025-11-25 及以前：initialize 握手 / 连接级会话  →  2026-07-28 及以后：每请求携带版本与能力元数据 / 无协议级会话</text>
+</svg>

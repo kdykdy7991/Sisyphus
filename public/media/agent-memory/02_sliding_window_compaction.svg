@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+<defs>
+  <marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#56657B"/></marker>
+  <style>
+    .title{font:700 42px "Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#202B3C}
+    .sub{font:400 21px "Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#69778A}
+    .head{font:700 25px "Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#24344A}
+    .body{font:500 20px "Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#34465B}
+    .small{font:400 17px "Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#65758A}
+    .line{stroke:#56657B;stroke-width:3;fill:none;marker-end:url(#arr)}
+  </style>
+</defs>
+<rect width="1600" height="1040" fill="#FFFFFF"/>
+<text x="80" y="80" class="title">滑动窗口 + 历史摘要：压缩如何让任务继续</text>
+<text x="82" y="120" class="sub">示意流程；具体窗口比例、触发阈值和摘要字段应由业务场景与回放评测确定</text>
+
+<!-- timeline -->
+<text x="90" y="190" class="head">压缩前：历史不断增长</text>
+<rect x="90" y="220" width="1420" height="150" rx="16" fill="#F5F7FA" stroke="#C8D1DD" stroke-width="2"/>
+<rect x="120" y="250" width="500" height="88" rx="12" fill="#F4E8E5" stroke="#D8A59B" stroke-width="2"/>
+<text x="370" y="285" text-anchor="middle" class="head">较早历史</text>
+<text x="370" y="316" text-anchor="middle" class="small">已完成阶段 / 早期工具轨迹 / 旧讨论</text>
+<rect x="645" y="250" width="390" height="88" rx="12" fill="#EDE9F8" stroke="#B5A8D8" stroke-width="2"/>
+<text x="840" y="285" text-anchor="middle" class="head">中间历史</text>
+<text x="840" y="316" text-anchor="middle" class="small">决策变化 / 约束补充 / 关键证据</text>
+<rect x="1060" y="250" width="420" height="88" rx="12" fill="#E3F0F4" stroke="#8FB8C8" stroke-width="2"/>
+<text x="1270" y="285" text-anchor="middle" class="head">近期原文窗口</text>
+<text x="1270" y="316" text-anchor="middle" class="small">最近交互 / 最新工具结果 / 未完成操作</text>
+
+<!-- trigger -->
+<path d="M370 372 V425 H800" class="line"/>
+<rect x="520" y="425" width="560" height="82" rx="15" fill="#FFF2D8" stroke="#D6B36E" stroke-width="2"/>
+<text x="800" y="460" text-anchor="middle" class="head">达到压缩触发条件</text>
+<text x="800" y="490" text-anchor="middle" class="small">固定提示 + State + 工具材料 + 输出预留 + 安全余量</text>
+
+<!-- split -->
+<path d="M800 507 V555 H430 V590" class="line"/>
+<path d="M800 555 H1170 V590" class="line"/>
+<rect x="110" y="590" width="640" height="160" rx="18" fill="#F2ECFA" stroke="#B6A4D7" stroke-width="2"/>
+<text x="430" y="635" text-anchor="middle" class="head">较早历史 → 结构化摘要</text>
+<text x="155" y="680" class="body">• 当前目标与已确认事实</text>
+<text x="155" y="715" class="body">• 用户约束、关键决策及原因</text>
+<text x="465" y="680" class="body">• 已完成进度与未解决问题</text>
+<text x="465" y="715" class="body">• 下一步计划、证据引用 ID</text>
+
+<rect x="850" y="590" width="640" height="160" rx="18" fill="#E8F2F6" stroke="#91B9C9" stroke-width="2"/>
+<text x="1170" y="635" text-anchor="middle" class="head">近期历史 → 保留原文</text>
+<text x="895" y="680" class="body">• 最近的用户指令和纠正</text>
+<text x="895" y="715" class="body">• 尚未闭合的工具调用链</text>
+<text x="1205" y="680" class="body">• 近期关键代码 / 日志片段</text>
+<text x="1205" y="715" class="body">• 下一步执行所需的细节</text>
+
+<!-- recombine -->
+<path d="M430 750 V795 H800 V830" class="line"/>
+<path d="M1170 750 V795 H800" fill="none" stroke="#56657B" stroke-width="3"/>
+<rect x="220" y="830" width="1160" height="135" rx="18" fill="#EAF3EC" stroke="#8EB99A" stroke-width="2"/>
+<text x="800" y="875" text-anchor="middle" class="head">压缩后的新上下文</text>
+<text x="800" y="915" text-anchor="middle" class="body">系统指令 + 当前 State + 历史摘要 + 近期原文 + 必要证据 + 输出预留</text>
+<text x="800" y="945" text-anchor="middle" class="small">完整原始轨迹仍保留在外部存储；摘要不能替代原始证据</text>
+</svg>

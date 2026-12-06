@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img" aria-labelledby="title desc">
+  <title id="title">两数之和哈希表遍历过程</title>
+  <desc id="description">以 nums = [2,7,11,15]、target = 9 为例，逐行展示遍历：每步算补数 need = 9 - x，查字典 seen，查不到就存入，到 x=7 时补数 2 已在字典中，返回下标 [0,1]。</desc>
+  <defs>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:18px;font-weight:650}.n{font-size:13px;font-weight:600}.s{font-size:12px;fill:#475569}
+      .mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+    </style>
+  </defs>
+  <rect width="920" height="520" fill="#f8fafc"/>
+  <text class="t h" x="460" y="34" text-anchor="middle">两数之和：一边走一边查表</text>
+  <text class="s" x="460" y="56" text-anchor="middle">nums = [2, 7, 11, 15]，target = 9，need = 9 − x</text>
+
+  <!-- header -->
+  <rect x="30" y="72" width="860" height="34" rx="6" fill="#e2e8f0"/>
+  <text class="n" x="80" y="94" text-anchor="middle">当前 x（下标 i）</text>
+  <text class="n" x="270" y="94" text-anchor="middle">补数 need = 9 − x</text>
+  <text class="n" x="500" y="94" text-anchor="middle">查字典 seen</text>
+  <text class="n" x="760" y="94" text-anchor="middle">操作后 seen（值→下标）</text>
+
+  <!-- row x=2 miss -->
+  <rect x="30" y="110" width="860" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="mono" x="80" y="145" text-anchor="middle">2 (i=0)</text>
+  <text class="mono" x="270" y="145" text-anchor="middle">7</text>
+  <text class="s" x="385" y="145">7 不在表里 → 记下 2</text>
+  <text class="mono" x="760" y="145" text-anchor="middle">{2: 0}</text>
+
+  <!-- row x=7 hit -->
+  <rect x="30" y="172" width="860" height="58" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.6"/>
+  <text class="mono" x="80" y="207" text-anchor="middle">7 (i=1)</text>
+  <text class="mono" x="270" y="207" text-anchor="middle">2</text>
+  <text class="s" x="385" y="207" fill="#15803d">2 在表里 → 命中下标 0，返回 [0, 1]</text>
+  <text class="mono" x="760" y="207" text-anchor="middle">{2: 0}</text>
+
+  <!-- rows not reached (faded) -->
+  <rect x="30" y="234" width="860" height="46" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+  <text class="mono" x="80" y="263" text-anchor="middle" fill="#94a3b8">11 (i=2)</text>
+  <text class="mono" x="270" y="263" text-anchor="middle" fill="#94a3b8">−2</text>
+  <text class="s" x="385" y="263" fill="#94a3b8">不会执行——已经找到答案，提前返回</text>
+  <text class="s" x="760" y="263" text-anchor="middle" fill="#94a3b8">—</text>
+
+  <rect x="30" y="284" width="860" height="46" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+  <text class="mono" x="80" y="313" text-anchor="middle" fill="#94a3b8">15 (i=3)</text>
+  <text class="mono" x="270" y="313" text-anchor="middle" fill="#94a3b8">−6</text>
+  <text class="s" x="385" y="313" fill="#94a3b8">不会执行</text>
+  <text class="s" x="760" y="313" text-anchor="middle" fill="#94a3b8">—</text>
+
+  <!-- key rule -->
+  <rect x="30" y="350" width="860" height="64" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text class="n" x="50" y="376" fill="#b45309">关键顺序：先查，后存</text>
+  <text class="s" x="50" y="399">先查 need 在不在表里（命中就是答案），查不到再把当前 x 存进表；顺序反了，[3, 3] 会错误返回 [0, 0]。</text>
+
+  <!-- result -->
+  <rect x="30" y="428" width="860" height="52" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+  <text class="n" x="60" y="460">结果</text>
+  <text class="mono" x="200" y="460">two_sum([2,7,11,15], 9) = [0, 1]</text>
+  <text class="s" x="620" y="460">因为 2 + 7 = 9，对应下标 0 和 1</text>
+
+  <text class="s" x="460" y="506" text-anchor="middle">来源：用户提供的 Deepwisdom 面经原题；遍历过程按 LeetCode Two Sum 官方一遍哈希解法绘制。</text>
+</svg>

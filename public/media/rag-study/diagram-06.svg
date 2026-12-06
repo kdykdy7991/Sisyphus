@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="950" viewBox="0 0 1500 950">
+<rect width="1500" height="950" fill="#FBFAF7"/>
+<text x="70" y="80" font-size="40" font-family="Arial,sans-serif" font-weight="700" fill="#263238">Long Context 与 RAG：按数据和任务约束选架构</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="570" y="130" width="360" height="90" rx="18" fill="#E9EEF7" stroke="#7794B9" stroke-width="3"/>
+<text x="750" y="185" font-size="27" font-weight="700" fill="#365C85">先看数据与查询特征</text>
+<path d="M750 220 V275" stroke="#526777" stroke-width="4"/>
+<path d="M750 275 L470 375 M750 275 L1030 375" stroke="#526777" stroke-width="4" fill="none"/>
+<rect x="150" y="375" width="520" height="340" rx="24" fill="#EAF4F3" stroke="#72A9A0" stroke-width="3"/>
+<rect x="830" y="375" width="520" height="340" rx="24" fill="#FFF1E7" stroke="#D6A27B" stroke-width="3"/>
+<text x="410" y="430" font-size="31" font-weight="700" fill="#276C73">Long Context 倾向</text>
+<text x="1090" y="430" font-size="31" font-weight="700" fill="#A65D32">RAG 倾向</text>
+<g font-size="21" fill="#3E5C5B" text-anchor="start">
+<text x="195" y="490">• 资料范围有限且边界清晰</text><text x="195" y="535">• 需要跨章节、跨文档整体推理</text><text x="195" y="580">• 更新频率低，访问权限简单</text><text x="195" y="625">• 输入成本和延迟可以接受</text>
+</g>
+<g font-size="21" fill="#76513C" text-anchor="start">
+<text x="875" y="490">• 知识库规模大且持续增长</text><text x="875" y="535">• 查询只需要少量相关证据</text><text x="875" y="580">• 需要增量更新、过滤和权限控制</text><text x="875" y="625">• 对成本、延迟和检索可观测性有要求</text>
+</g>
+<path d="M410 715 V770 H750 M1090 715 V770 H750 V805" stroke="#526777" stroke-width="4" fill="none"/>
+<rect x="475" y="805" width="550" height="95" rx="18" fill="#F0EAF8" stroke="#A18BC3" stroke-width="3"/>
+<text x="750" y="845" font-size="27" font-weight="700" fill="#705994">混合架构：检索 + 关键上下文直注入</text>
+<text x="750" y="880" font-size="18" fill="#756A86">保留全局约束、近期状态与任务摘要；按需检索细节证据</text>
+</g>
+</svg>

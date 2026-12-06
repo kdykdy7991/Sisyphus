@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+  <title id="title">文档自动更新：唯一任务标识与版本号乐观锁</title>
+  <desc id="description">上半部分展示同一任务重试时沿用唯一业务标识，靠唯一约束原子提交，已成功则返回已有结果；下半部分展示两个任务读取 V1 后并发修改，A 提交升到 V2，B 因版本不一致被拒并重新读取合并。</desc>
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#475569"/></marker>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:18px;font-weight:650}.n{font-size:13px;font-weight:600}.s{font-size:11px;fill:#475569}
+    </style>
+  </defs>
+  <rect width="900" height="470" fill="#f8fafc"/>
+  <text class="t h" x="450" y="32" text-anchor="middle">两类问题：重复执行 vs 并发覆盖</text>
+
+  <!-- top: same task idempotency -->
+  <rect x="24" y="54" width="852" height="172" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text class="t n" x="44" y="78" fill="#1d4ed8">① 同一任务重复执行：唯一业务标识 + 原子提交</text>
+
+  <rect x="44" y="92" width="180" height="52" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+  <text class="t n" x="134" y="112" text-anchor="middle">任务提交</text>
+  <text class="s" x="134" y="132" text-anchor="middle">携带唯一 task_id</text>
+
+  <rect x="252" y="92" width="200" height="52" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+  <text class="t n" x="352" y="112" text-anchor="middle">超时重试沿用同一 ID</text>
+  <text class="s" x="352" y="132" text-anchor="middle">不重新生成标识</text>
+
+  <rect x="480" y="92" width="200" height="52" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+  <text class="t n" x="580" y="112" text-anchor="middle" fill="#047857">唯一约束原子提交</text>
+  <text class="s" x="580" y="132" text-anchor="middle">同一任务只能成功一次</text>
+
+  <rect x="708" y="92" width="148" height="52" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+  <text class="t n" x="782" y="112" text-anchor="middle" fill="#047857">已成功</text>
+  <text class="s" x="782" y="132" text-anchor="middle">返回已有结果</text>
+
+  <line x1="224" y1="118" x2="248" y2="118" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="452" y1="118" x2="476" y2="118" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="680" y1="118" x2="704" y2="118" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+  <text class="s" x="44" y="176">不能只在开始时查「有没有处理过」——两个重复请求可能同时查到没有，然后各自执行。</text>
+  <text class="s" x="44" y="204">提交时用唯一约束或等价原子机制兜底，这是幂等的真正落点。</text>
+
+  <!-- bottom: optimistic lock -->
+  <rect x="24" y="244" width="852" height="200" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text class="t n" x="44" y="268" fill="#6d28d9">② 不同任务并发修改：版本号乐观锁</text>
+
+  <rect x="44" y="284" width="150" height="46" rx="7" fill="#ffffff" stroke="#c4b5fd"/>
+  <text class="t n" x="119" y="304" text-anchor="middle">文档当前 V1</text>
+  <text class="s" x="119" y="322" text-anchor="middle">A、B 都读到 V1</text>
+
+  <rect x="222" y="284" width="170" height="46" rx="7" fill="#ffffff" stroke="#c4b5fd"/>
+  <text class="t n" x="307" y="304" text-anchor="middle">任务 A 与 B 并行准备</text>
+  <text class="s" x="307" y="322" text-anchor="middle">各自生成修改内容</text>
+
+  <rect x="420" y="284" width="170" height="46" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+  <text class="t n" x="505" y="304" text-anchor="middle" fill="#047857">A 先提交成功</text>
+  <text class="s" x="505" y="322" text-anchor="middle">版本升到 V2</text>
+
+  <rect x="618" y="284" width="238" height="46" rx="7" fill="#fee2e2" stroke="#dc2626"/>
+  <text class="t n" x="737" y="304" text-anchor="middle" fill="#b91c1c">B 提交：版本不一致 → 拒绝</text>
+  <text class="s" x="737" y="322" text-anchor="middle">不覆盖 A 的结果</text>
+
+  <line x1="194" y1="307" x2="218" y2="307" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="392" y1="307" x2="416" y2="307" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="590" y1="307" x2="614" y2="307" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+
+  <rect x="44" y="352" width="812" height="76" rx="8" fill="#ffffff" stroke="#c4b5fd"/>
+  <text class="s" x="60" y="374">B 被拒后：重新读取 V2 → 基于最新内容重新生成或安全合并 → 再次校验版本并提交。</text>
+  <text class="s" x="60" y="396">冲突频繁时可让同一篇文档更新排队、不同文档并行；排队只是减少冲突，不能替代幂等与版本校验。</text>
+  <text class="s" x="60" y="416">结论：唯一任务标识保证「同一更新不重复生效」；版本号校验保证「不同更新不互相覆盖」。</text>
+
+  <text class="t s" x="450" y="462" text-anchor="middle" fill="#0369a1">整理依据：2026 年 10 月字节一面第 3 组原题；方案按「唯一业务任务标识 + 乐观锁/版本号」展开。</text>
+</svg>

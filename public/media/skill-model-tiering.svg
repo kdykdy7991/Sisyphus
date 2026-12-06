@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="920" height="520" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">成本结构与模型分级：按「要不要读懂代码」分档</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">多 agent 并行的收益是上下文隔离，代价是 token 叠加；分级省的是钱，不是判断力</text>
+
+  <!-- 成本构成 -->
+  <rect x="40" y="80" width="840" height="90" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="106" font-size="14" font-weight="700" fill="#0f172a">成本从哪来：四段都要算</text>
+  <text x="60" y="132" font-size="13" fill="#1e293b">L1 元数据：常驻，随 Skill 数量线性增长</text>
+  <text x="60" y="154" font-size="13" fill="#1e293b">L2 正文：命中后整篇进入上下文</text>
+  <text x="470" y="132" font-size="13" fill="#1e293b">L3 资源：按需读取，长文件无目录易被整篇读入</text>
+  <text x="470" y="154" font-size="13" fill="#1e293b">子代理：每路独立上下文，成本按路数叠加</text>
+
+  <!-- Haiku -->
+  <rect x="40" y="190" width="270" height="210" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="60" y="218" font-size="15" font-weight="700" fill="#065f46">Haiku：机械高频活</text>
+  <text x="60" y="244" font-size="13" fill="#1e293b">特征：判断规则固定，</text>
+  <text x="60" y="262" font-size="13" fill="#1e293b">不需要理解代码语义</text>
+  <text x="60" y="290" font-size="13" font-weight="700" fill="#64748b">典型任务</text>
+  <text x="60" y="310" font-size="13" fill="#1e293b">· 资格检查（是否需要 review）</text>
+  <text x="60" y="328" font-size="13" fill="#1e293b">· 收集文件路径列表</text>
+  <text x="60" y="346" font-size="13" fill="#1e293b">· 打分、摘要、格式过滤</text>
+  <text x="60" y="376" font-size="12" fill="#065f46">指令要更明确，示例要更具体</text>
+
+  <!-- Sonnet -->
+  <rect x="325" y="190" width="270" height="210" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="345" y="218" font-size="15" font-weight="700" fill="#1e3a8a">Sonnet：默认档</text>
+  <text x="345" y="244" font-size="13" fill="#1e293b">特征：需要读懂 diff 或</text>
+  <text x="345" y="262" font-size="13" fill="#1e293b">上下文才能判断</text>
+  <text x="345" y="290" font-size="13" font-weight="700" fill="#64748b">典型任务</text>
+  <text x="345" y="310" font-size="13" fill="#1e293b">· 规范合规判断</text>
+  <text x="345" y="328" font-size="13" fill="#1e293b">· 变更摘要</text>
+  <text x="345" y="346" font-size="13" fill="#1e293b">· 规则是否适用于该文件</text>
+  <text x="345" y="376" font-size="12" fill="#1e3a8a">指令清晰高效，中等细节</text>
+
+  <!-- Opus -->
+  <rect x="610" y="190" width="270" height="210" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="630" y="218" font-size="15" font-weight="700" fill="#5b21b6">Opus：按需升级</text>
+  <text x="630" y="244" font-size="13" fill="#1e293b">特征：需要跨文件推理或</text>
+  <text x="630" y="262" font-size="13" fill="#1e293b">定位隐蔽问题</text>
+  <text x="630" y="290" font-size="13" font-weight="700" fill="#64748b">典型任务</text>
+  <text x="630" y="310" font-size="13" fill="#1e293b">· 跨文件架构问题</text>
+  <text x="630" y="328" font-size="13" fill="#1e293b">· 隐蔽并发</text>
+  <text x="630" y="346" font-size="13" fill="#1e293b">· 安全 bug</text>
+  <text x="630" y="376" font-size="12" fill="#5b21b6">避免过度解释，信任推理</text>
+
+  <text x="40" y="428" font-size="13" fill="#334155">分档原则：按「要不要读懂代码」而不是按「任务听起来难不难」——机械判断派给便宜模型，需要语义理解留在默认档。</text>
+  <text x="40" y="450" font-size="13" fill="#b91c1c">风险：把需要判断的活派给便宜模型会直接降低质量；该升级时省钱，代价是漏掉高价值问题。</text>
+  <text x="40" y="472" font-size="13" fill="#334155">多 agent 并行的真实收益：每个子代理独立上下文、只回传结论，不污染主对话——上下文隔离是优势，代价只是 token。</text>
+  <text x="40" y="498" font-size="12" fill="#94a3b8">依据：官方 code-review 命令源码的模型分档（haiku 做资格检查与路径收集、sonnet 做摘要与合规、Opus 查 bug）；模型适配建议来自第三方清单；核验日期 2026-12-05。</text>
+</svg>

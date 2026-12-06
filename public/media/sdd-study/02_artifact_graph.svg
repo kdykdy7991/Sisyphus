@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<defs><style>
+.h{font:700 28px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#2D3142}
+.t{font:700 18px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#2D3142}
+.s{font:14px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#50566F}
+.tag{font:600 13px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#FFFFFF}
+</style>
+<marker id="artarr" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0 0 L0 8 L9 4z" fill="#6C7185"/></marker></defs>
+<rect width="1200" height="760" rx="24" fill="#F8F7F3"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="55" y="60" class="h">Spec Kit 的工件关系：从长期原则到 Feature 交付</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="55" y="92" class="s">不是所有文件都必需；每类事实应有清晰归属和权威来源</text>
+<rect x="355" y="130" width="490" height="95" rx="18" fill="#3D405B"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="600" y="169" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">Constitution</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="600" y="198" text-anchor="middle" font-size="15" fill="#E8E8EF">跨 Feature 的长期原则 / 约束</text>
+<path d="M600 225 V275" stroke="#6C7185" stroke-width="3" marker-end="url(#artarr)"/>
+<rect x="355" y="285" width="490" height="95" rx="18" fill="#6D597A"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="600" y="324" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">Spec</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="600" y="353" text-anchor="middle" font-size="15" fill="#F1EAF5">本 Feature 的目标、范围、行为和验收</text>
+<path d="M600 380 V430" stroke="#6C7185" stroke-width="3" marker-end="url(#artarr)"/>
+<rect x="355" y="440" width="490" height="95" rx="18" fill="#457B9D"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="600" y="479" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">Plan</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="600" y="508" text-anchor="middle" font-size="15" fill="#EAF4FA">架构、模块、接口、数据和技术取舍</text>
+<path d="M600 535 V585" stroke="#6C7185" stroke-width="3" marker-end="url(#artarr)"/>
+<rect x="355" y="595" width="490" height="95" rx="18" fill="#2A9D8F"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="600" y="634" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">Tasks</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="600" y="663" text-anchor="middle" font-size="15" fill="#E9FFFA">依赖有序的任务、执行状态与交付项</text>
+<g>
+ <rect x="45" y="300" width="245" height="125" rx="14" fill="#E9E5F0" stroke="#8A7CA8"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="167" y="338" text-anchor="middle" class="t">可选辅助工件</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="167" y="370" text-anchor="middle" class="s">research.md</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="167" y="394" text-anchor="middle" class="s">data-model.md / contracts/</text>
+ <path d="M290 360 H345" stroke="#8A7CA8" stroke-width="2" stroke-dasharray="5 5"/>
+ <rect x="910" y="300" width="245" height="125" rx="14" fill="#FCE8D5" stroke="#D68A42"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1032" y="338" text-anchor="middle" class="t">质量辅助工件</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1032" y="370" text-anchor="middle" class="s">requirements checklist</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1032" y="394" text-anchor="middle" class="s">custom checklists</text>
+ <path d="M855 360 H900" stroke="#D68A42" stroke-width="2" stroke-dasharray="5 5"/>
+ <rect x="910" y="525" width="245" height="125" rx="14" fill="#E2EBD9" stroke="#799A63"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1032" y="563" text-anchor="middle" class="t">交付与验证</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1032" y="595" text-anchor="middle" class="s">代码 / 测试 / 运行证据</text>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1032" y="619" text-anchor="middle" class="s">任务完成与剩余风险</text>
+ <path d="M845 640 H900" stroke="#799A63" stroke-width="2" marker-end="url(#artarr)"/>
+</g>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="600" y="730" text-anchor="middle" class="s">入口文件负责索引；不复制所有规范内容，不制造多份权威来源</text>
+</svg>

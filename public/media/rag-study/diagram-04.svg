@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="850" viewBox="0 0 1500 850">
+<rect width="1500" height="850" fill="#FCFBF7"/>
+<text x="70" y="78" font-size="40" font-family="Arial,sans-serif" font-weight="700" fill="#263238">Chunking：不是把文本平均切碎，而是定义检索单元</text>
+<text x="72" y="120" font-size="21" font-family="Arial,sans-serif" fill="#6D7778">同一份文档，不同切分方式会改变召回粒度、上下文完整性和索引规模</text>
+<g font-family="Arial,sans-serif">
+<rect x="65" y="170" width="430" height="560" rx="22" fill="#EEF4FA" stroke="#83A8C9" stroke-width="3"/>
+<text x="95" y="220" font-size="29" font-weight="700" fill="#315E85">固定长度切分</text>
+<text x="95" y="260" font-size="19" fill="#526A7D">按 token / 字符数切片</text>
+<rect x="100" y="310" width="360" height="62" rx="9" fill="#D6E7F5"/><rect x="100" y="383" width="360" height="62" rx="9" fill="#AFCDE5"/><rect x="100" y="456" width="360" height="62" rx="9" fill="#D6E7F5"/><rect x="100" y="529" width="360" height="62" rx="9" fill="#AFCDE5"/>
+<g fill="#315E85" font-size="20"><text x="120" y="349">Chunk 1：字数窗口</text><text x="120" y="422">Chunk 2：字数窗口</text><text x="120" y="495">Chunk 3：字数窗口</text><text x="120" y="568">Chunk 4：字数窗口</text></g>
+<text x="100" y="635" font-size="18" fill="#526A7D">优点：简单、吞吐稳定</text><text x="100" y="672" font-size="18" fill="#526A7D">风险：句子 / 章节可能被截断</text>
+<rect x="535" y="170" width="430" height="560" rx="22" fill="#F2F6EA" stroke="#A2B879" stroke-width="3"/>
+<text x="565" y="220" font-size="29" font-weight="700" fill="#58743B">递归 / 结构切分</text>
+<text x="565" y="260" font-size="19" fill="#657450">优先沿标题、段落、句子边界切分</text>
+<rect x="570" y="310" width="360" height="95" rx="9" fill="#DDEACB"/><rect x="570" y="416" width="360" height="65" rx="9" fill="#C8DDA9"/><rect x="570" y="492" width="360" height="105" rx="9" fill="#DDEACB"/>
+<g fill="#58743B" font-size="20"><text x="590" y="350">章节 A</text><text x="590" y="386" font-size="17">段落 A1 / A2</text><text x="590" y="455">章节 B</text><text x="590" y="532">章节 C</text><text x="590" y="568" font-size="17">段落 C1 / C2 / C3</text></g>
+<text x="570" y="635" font-size="18" fill="#657450">优点：保留自然结构</text><text x="570" y="672" font-size="18" fill="#657450">风险：块长不均，需处理超长段</text>
+<rect x="1005" y="170" width="430" height="560" rx="22" fill="#FBF0F1" stroke="#D69BA5" stroke-width="3"/>
+<text x="1035" y="220" font-size="29" font-weight="700" fill="#9B4F5B">语义切分</text>
+<text x="1035" y="260" font-size="19" fill="#805E64">根据主题 / 语义变化形成边界</text>
+<rect x="1040" y="310" width="360" height="90" rx="9" fill="#F2D9DD"/><rect x="1040" y="411" width="360" height="90" rx="9" fill="#E9C1C8"/><rect x="1040" y="512" width="360" height="90" rx="9" fill="#F2D9DD"/>
+<g fill="#9B4F5B" font-size="20"><text x="1060" y="350">主题 1：概念定义</text><text x="1060" y="451">主题 2：实现机制</text><text x="1060" y="552">主题 3：边界与案例</text></g>
+<text x="1040" y="635" font-size="18" fill="#805E64">优点：语义单元更完整</text><text x="1040" y="672" font-size="18" fill="#805E64">风险：切分成本与参数复杂度高</text>
+</g>
+<text x="75" y="790" font-size="20" font-family="Arial,sans-serif" fill="#46545A">实际系统常组合使用：先尊重文档结构，再对超长段落递归切分；是否使用语义切分应由评测收益决定。</text>
+</svg>

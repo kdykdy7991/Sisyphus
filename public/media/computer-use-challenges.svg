@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title desc">
+  <title id="title">Computer Use 难点全景</title>
+  <desc id="description">三栏归纳难点：模型训练层的泛化、定位与纠错；Harness 层的坐标映射、鼠标轨迹与上下文；跨层安全的数据与指令边界、注入防御与人工确认。</desc>
+  <defs>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:19px;font-weight:650}.n{font-size:15px;font-weight:600}.s{font-size:12.5px;fill:#475569}
+    </style>
+  </defs>
+  <rect width="920" height="500" fill="#f8fafc"/>
+  <text class="t h" x="460" y="36" text-anchor="middle">从 Demo 到产品：三栏难点全景</text>
+
+  <!-- column 1: model -->
+  <rect x="28" y="60" width="272" height="360" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text class="t n" x="164" y="92" text-anchor="middle" fill="#6d28d9">模型训练层</text>
+  <text class="t s" x="164" y="112" text-anchor="middle">核心难点：泛化</text>
+  <rect x="44" y="128" width="240" height="58" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text class="t n" x="58" y="152">陌生界面与版本变化</text>
+  <text class="t s" x="58" y="172">不能复述熟悉的操作顺序</text>
+  <rect x="44" y="196" width="240" height="58" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text class="t n" x="58" y="220">界面理解与元素定位</text>
+  <text class="t s" x="58" y="240">屏幕理解、操作推理</text>
+  <rect x="44" y="264" width="240" height="58" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text class="t n" x="58" y="288">障碍后的纠错重试</text>
+  <text class="t s" x="58" y="308">易「自以为成功」不核对</text>
+  <text class="t s" x="44" y="356">单步 95%，30 步整体约 21%</text>
+  <text class="t s" x="44" y="380">→ 评测看端到端成功率</text>
+
+  <!-- column 2: harness -->
+  <rect x="324" y="60" width="272" height="360" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text class="t n" x="460" y="92" text-anchor="middle" fill="#1d4ed8">Harness 层</text>
+  <text class="t s" x="460" y="112" text-anchor="middle">核心难点：观察与执行对齐</text>
+  <rect x="340" y="128" width="240" height="58" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+  <text class="t n" x="354" y="152">坐标系映射</text>
+  <text class="t s" x="354" y="172">缩放 · 裁剪 · 窗口偏移 · 多屏</text>
+  <rect x="340" y="196" width="240" height="58" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+  <text class="t n" x="354" y="220">鼠标轨迹异常</text>
+  <text class="t s" x="354" y="240">需放慢移动，避免被判为异常</text>
+  <rect x="340" y="264" width="240" height="58" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+  <text class="t n" x="354" y="288">上下文占用</text>
+  <text class="t s" x="354" y="308">每轮回传截图，易占满上下文</text>
+  <text class="t s" x="340" y="356">请求 ≠ 权限，权限在运行时</text>
+  <text class="t s" x="340" y="380">无效目标应返回错误</text>
+
+  <!-- column 3: security -->
+  <rect x="620" y="60" width="272" height="360" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text class="t n" x="756" y="92" text-anchor="middle" fill="#b91c1c">跨层安全</text>
+  <text class="t s" x="756" y="112" text-anchor="middle">核心难点：数据与指令边界塌陷</text>
+  <rect x="636" y="128" width="240" height="58" rx="7" fill="#ffffff" stroke="#fecaca"/>
+  <text class="t n" x="650" y="152">屏幕文字即输入</text>
+  <text class="t s" x="650" y="172">网页 / 邮件 / PDF 均可藏指令</text>
+  <rect x="636" y="196" width="240" height="58" rx="7" fill="#ffffff" stroke="#fecaca"/>
+  <text class="t n" x="650" y="220">训练抵抗 + 截图分类器</text>
+  <text class="t s" x="650" y="240">发现疑似注入先问用户</text>
+  <rect x="636" y="264" width="240" height="58" rx="7" fill="#ffffff" stroke="#fecaca"/>
+  <text class="t n" x="650" y="288">隔离与人工确认</text>
+  <text class="t s" x="650" y="308">凭据不入 prompt，不可逆需审批</text>
+  <text class="t s" x="636" y="356">无单一防线，必须组合防御</text>
+  <text class="t s" x="636" y="380">不同研究口径不可横向比较</text>
+
+  <text class="t s" x="460" y="452" text-anchor="middle">Demo 能跑通，并不等于产品稳定可用；差距来自模型、Harness 与安全三层的交叉工程。</text>
+  <text class="t s" x="460" y="480" text-anchor="middle" fill="#0369a1">整理依据：用户提供的《6 Computer Use》难点章节 + Anthropic / OpenAI 官方安全说明。</text>
+</svg>

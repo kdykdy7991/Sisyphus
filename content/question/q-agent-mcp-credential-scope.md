@@ -1,4 +1,4 @@
-{"id":"q-agent-mcp-credential-scope","title":"Agent 平台如何实现 MCP 工具授权与凭据治理？","type":"question","category":"工具调用与能力扩展","date":"2026-12-02","summary":"第十批面经整理：Agent 平台如何实现 MCP 工具授权与凭据治理？","tags":[],"related":["mcp-integration-design","agent-sandbox-review"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q121；K029、K083、K088、K297；用户提供的第十批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-agent-mcp-credential-scope","title":"Agent 平台如何实现 MCP 工具授权与凭据治理？","type":"question","category":"工具调用与能力扩展","date":"2026-12-02","summary":"第十批面经整理：Agent 平台如何实现 MCP 工具授权与凭据治理？","tags":[],"related":["mcp-integration-design","agent-sandbox-review","mcp-protocol-server-practice"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q121；K029、K083、K088、K297；用户提供的第十批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 我的设计是把 MCP 连接认证和工具业务参数认证分开。连接认证由平台统一管理，凭据加密存储；业务系统访问所需的敏感参数由调用方按请求提供，运行时按照 Server、Tool 和参数名的绑定规则注入，不将真实凭据传给模型。
@@ -60,3 +60,74 @@ def dispatch(call, run, operation):
 ## 参考来源
 - [MCP Authorization（历史版本）](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)
 - [MCP 2026-07-28 规范演进](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
+
+### 补充回答：在 Agent 平台中，如何实现 MCP 工具授权与敏感凭据治理？
+
+**考察重点**
+
+- 是否理解连接认证、工具授权和业务凭据是不同层次；
+- 是否能将 MCP 接入和 Agent 平台运行时治理结合；
+- 是否能解释权限如何进入一次具体 Run，而不是只说“做了鉴权”。
+
+**面试回答（结合项目实践）**
+
+我会把它拆成三层。
+
+第一层是平台接入授权。平台通过 API Key
+管理调用方可使用的模型、Skills、MCP Server/Tool 和执行策略，并在创建 Run
+时冻结配置，避免任务执行过程中权限配置发生漂移。Run 级别还会明确
+`allowed_tools`，限制本次执行真正可调用的工具范围。
+
+第二层是 MCP Server 连接凭据。连接外部 MCP Server
+所需的认证凭据由平台统一配置和保管，不要求调用方在每次 Task 或 Operation
+请求中重复传递连接凭据。
+
+第三层是工具业务敏感参数。比如某个工单查询工具需要业务系统的
+`authToken`，它属于工具执行所需的业务凭据，不应直接暴露给模型。调用方按请求提供相应的
+`tool_credential`，平台依据 MCP Revision
+的参数注入规则，在执行时注入敏感参数，模型只看到普通工具定义和非敏感参数。
+
+这样可以把“谁能接入哪个 Server”“本次 Run 能调用哪些 Tool”和“执行某个
+Tool 时使用什么业务身份”分开治理。
+
+**深入理解**
+
+| 层次            | 管理对象                                         | 核心问题                             |
+|-----------------|--------------------------------------------------|--------------------------------------|
+| 平台授权        | API Key、模型、Skills、MCP Server/Tool、执行策略 | 这个调用方允许使用哪些能力？         |
+| Server 连接认证 | MCP Server 的连接凭据                            | 平台如何合法连接外部 MCP Server？    |
+| 工具业务凭据    | 请求级 `tool_credential`、敏感参数注入规则       | 本次工具调用以什么业务身份访问数据？ |
+
+**可能追问**
+
+- 为什么不把 Token 直接放在 Tool Schema 中？
+
+  Schema 是模型可见的调用契约。把 Token
+  放进去会让模型接触敏感凭据，也会增加日志、上下文和提示注入导致泄露的风险。应由平台在受控执行阶段注入。
+
+- 为什么连接凭据不跟着每次 Task 请求传？
+
+  MCP Server
+  的连接身份属于平台管理的接入配置，统一保存和轮换更容易治理；业务调用所需的请求级凭据则按工具和调用场景单独处理，二者不应混为一谈。
+
+- `allowed_tools` 是否足够？
+
+  不够。它解决的是本次 Run 可以调用哪些工具；Server
+  仍需验证业务用户、租户、资源范围和操作权限。工具列表可见不代表调用者一定有权访问所有业务数据。
+
+------------------------------------------------------------------------
+
+专题资料：[MCP：协议原理与 Server 工程实践](#/doc/mcp-protocol-server-practice)
+
+## 本批复习优先级
+
+建议按以下顺序掌握：
+
+1.  **必须能讲清：** MCP 解决什么问题、Host/Client/Server 分工、MCP 与
+    Function Calling 的区别。
+2.  **必须能讲清：** stdio、旧版 HTTP+SSE、Streamable HTTP 的差异，以及
+    2025/2026 协议版本变化。
+3.  **必须能展开：** Tool 的
+    Schema、结果、错误、Annotations、粒度和安全设计。
+4.  **结合项目准备：** 平台授权、Server
+    连接凭据、请求级业务凭据注入三层治理。

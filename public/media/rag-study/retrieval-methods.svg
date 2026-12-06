@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#536579"/></marker>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f8fbff"/><stop offset="1" stop-color="#fffaf4"/></linearGradient>
+    <style>
+      .h{font:700 34px 'Noto Sans SC','Microsoft YaHei',sans-serif;fill:#172b4d}
+      .sub{font:400 18px 'Noto Sans SC','Microsoft YaHei',sans-serif;fill:#52657a}
+      .t{font:700 23px 'Noto Sans SC','Microsoft YaHei',sans-serif;fill:#172b4d}
+      .s{font:400 17px 'Noto Sans SC','Microsoft YaHei',sans-serif;fill:#334155}
+      .xs{font:400 15px 'Noto Sans SC','Microsoft YaHei',sans-serif;fill:#52657a}
+      .tag{font:700 15px 'Noto Sans SC','Microsoft YaHei',sans-serif}
+    </style>
+  </defs>
+  <rect width="1400" height="760" rx="28" fill="url(#bg)"/>
+  <text x="64" y="76" class="h">检索方式谱系：先看查询，再选工具</text>
+  <text x="64" y="112" class="sub">从精确匹配到语义理解；需要时组合多路检索，而不是默认全部向量化</text>
+
+  <path d="M95 188 H1300" stroke="#8ca0b3" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="95" y="164" class="xs">查询越明确、越接近原文</text>
+  <text x="1290" y="164" class="xs" text-anchor="end">查询越模糊、越依赖语义</text>
+
+  <g transform="translate(64 225)">
+    <rect width="280" height="250" rx="22" fill="#e8f2ff" stroke="#3978c5" stroke-width="2.5"/>
+    <rect x="22" y="22" width="112" height="30" rx="15" fill="#3978c5"/>
+    <text x="78" y="43" text-anchor="middle" class="tag" fill="#fff">精确匹配</text>
+    <text x="24" y="94" class="t">grep / ripgrep</text>
+    <text x="24" y="132" class="s">函数名、变量名、路径</text>
+    <text x="24" y="163" class="s">错误码、配置键、符号</text>
+    <path d="M24 190 H252" stroke="#a7c6e9" stroke-width="1.5"/>
+    <text x="24" y="222" class="xs">快而直接；不理解同义表达</text>
+  </g>
+  <g transform="translate(374 225)">
+    <rect width="280" height="250" rx="22" fill="#fff2df" stroke="#d58b2b" stroke-width="2.5"/>
+    <rect x="22" y="22" width="112" height="30" rx="15" fill="#d58b2b"/>
+    <text x="78" y="43" text-anchor="middle" class="tag" fill="#fff">词项相关</text>
+    <text x="24" y="94" class="t">BM25</text>
+    <text x="24" y="132" class="s">关键词、专有名词</text>
+    <text x="24" y="163" class="s">词频、IDF、长度归一化</text>
+    <path d="M24 190 H252" stroke="#efd0a6" stroke-width="1.5"/>
+    <text x="24" y="222" class="xs">有排序能力；词面差异会漏召回</text>
+  </g>
+  <g transform="translate(684 225)">
+    <rect width="280" height="250" rx="22" fill="#e8f7ef" stroke="#27956a" stroke-width="2.5"/>
+    <rect x="22" y="22" width="112" height="30" rx="15" fill="#27956a"/>
+    <text x="78" y="43" text-anchor="middle" class="tag" fill="#fff">语义相似</text>
+    <text x="24" y="94" class="t">Embedding</text>
+    <text x="24" y="132" class="s">同义表达、概念相近</text>
+    <text x="24" y="163" class="s">向量相似度、近邻检索</text>
+    <path d="M24 190 H252" stroke="#addcc7" stroke-width="1.5"/>
+    <text x="24" y="222" class="xs">理解语义；精确标识符未必占优</text>
+  </g>
+  <g transform="translate(994 225)">
+    <rect width="342" height="250" rx="22" fill="#f1ebff" stroke="#7956c8" stroke-width="2.5"/>
+    <rect x="22" y="22" width="112" height="30" rx="15" fill="#7956c8"/>
+    <text x="78" y="43" text-anchor="middle" class="tag" fill="#fff">组合召回</text>
+    <text x="24" y="94" class="t">Hybrid Search</text>
+    <text x="24" y="132" class="s">BM25 + Dense Retrieval</text>
+    <text x="24" y="163" class="s">RRF / 分数融合 / 可选重排</text>
+    <path d="M24 190 H314" stroke="#cfc1ef" stroke-width="1.5"/>
+    <text x="24" y="222" class="xs">兼顾精确词项与语义召回；成本更高</text>
+  </g>
+
+  <rect x="64" y="525" width="1272" height="170" rx="24" fill="#edf5f7" stroke="#4e8795" stroke-width="2"/>
+  <text x="94" y="570" class="t" fill="#20566a">不是同一条检索轴：结构化查询与 GraphRAG 解决不同问题</text>
+  <g transform="translate(96 596)">
+    <rect width="520" height="66" rx="14" fill="#fff" stroke="#4e8795" stroke-width="1.5"/>
+    <text x="22" y="28" class="s" font-weight="700">SQL / Metadata</text>
+    <text x="22" y="51" class="xs">按 ID、作者、时间、状态、权限等确定字段过滤</text>
+  </g>
+  <g transform="translate(652 596)">
+    <rect width="650" height="66" rx="14" fill="#fff" stroke="#4e8795" stroke-width="1.5"/>
+    <text x="22" y="28" class="s" font-weight="700">GraphRAG</text>
+    <text x="22" y="51" class="xs">抽取实体关系、构建社区结构，支持局部关系与全局主题问题</text>
+  </g>
+</svg>

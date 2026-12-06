@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980">
+<rect width="1500" height="980" fill="#F7F4EC"/>
+<text x="60" y="62" font-size="38" font-family="Arial" font-weight="bold" fill="#333B38">RAG 检索架构选型：先识别数据与查询，再决定工具</text>
+<text x="60" y="101" font-size="18" font-family="Arial" fill="#7A817B">不要按“先进程度”选技术；选择能满足目标的最轻方案</text>
+<rect x="510" y="140" width="480" height="78" rx="18" fill="#263F3A" stroke="#5C8778" stroke-width="3"/>
+<text x="750" y="188" text-anchor="middle" font-size="27" font-family="Arial" font-weight="bold" fill="#F3F1E7">用户查询 + 数据形态</text>
+<path d="M750 218V255" stroke="#64756A" stroke-width="4"/>
+<rect x="505" y="255" width="490" height="76" rx="16" fill="#E8E0CB" stroke="#B5A477" stroke-width="3"/>
+<text x="750" y="302" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#625538">查询目标是什么？</text>
+<path d="M750 331V370M170 370H1330" stroke="#8B8C7E" stroke-width="3" fill="none"/>
+<path d="M170 370V405M460 370V405M750 370V405M1040 370V405M1330 370V405" stroke="#8B8C7E" stroke-width="3"/>
+<g font-family="Arial" text-anchor="middle">
+<rect x="50" y="405" width="240" height="110" rx="15" fill="#E1EBE7" stroke="#6F9A8D" stroke-width="3"/>
+<text x="170" y="449" font-size="22" font-weight="bold" fill="#37685B">精确标识符</text><text x="170" y="481" font-size="17" fill="#57766C">函数 / 变量 / 错误码</text>
+<rect x="340" y="405" width="240" height="110" rx="15" fill="#E7E6F0" stroke="#8D8BB5" stroke-width="3"/>
+<text x="460" y="449" font-size="22" font-weight="bold" fill="#57568A">词法关键词</text><text x="460" y="481" font-size="17" fill="#6E6D92">术语 / 型号 / 专有名词</text>
+<rect x="630" y="405" width="240" height="110" rx="15" fill="#F3E4D6" stroke="#C28F64" stroke-width="3"/>
+<text x="750" y="449" font-size="22" font-weight="bold" fill="#915D35">语义表达</text><text x="750" y="481" font-size="17" fill="#A27D5D">同义词 / 跨语言 / 概念</text>
+<rect x="920" y="405" width="240" height="110" rx="15" fill="#E7EFE0" stroke="#91A76E" stroke-width="3"/>
+<text x="1040" y="449" font-size="22" font-weight="bold" fill="#5F773C">结构化条件</text><text x="1040" y="481" font-size="17" fill="#778A5C">作者 / 时间 / 权限 / JOIN</text>
+<rect x="1210" y="405" width="240" height="110" rx="15" fill="#F1E2EA" stroke="#B7839D" stroke-width="3"/>
+<text x="1330" y="449" font-size="22" font-weight="bold" fill="#8D5572">全局 / 多跳 / 探索</text><text x="1330" y="481" font-size="17" fill="#9C7187">全文比较 / 动态搜索 / 关系</text>
+</g>
+<path d="M170 515V565M460 515V565M750 515V565M1040 515V565M1330 515V565" stroke="#8B8C7E" stroke-width="3"/>
+<g font-family="Arial" text-anchor="middle">
+<rect x="50" y="565" width="240" height="94" rx="14" fill="#D6E8E0" stroke="#6F9A8D" stroke-width="2"/><text x="170" y="604" font-size="23" font-weight="bold" fill="#37685B">grep / 文件导航</text><text x="170" y="633" font-size="16" fill="#57766C">直接定位文件与内容</text>
+<rect x="340" y="565" width="240" height="94" rx="14" fill="#DEDFEE" stroke="#8D8BB5" stroke-width="2"/><text x="460" y="604" font-size="23" font-weight="bold" fill="#57568A">BM25 / 倒排索引</text><text x="460" y="633" font-size="16" fill="#6E6D92">词法召回与排序</text>
+<rect x="630" y="565" width="240" height="94" rx="14" fill="#F0DCCB" stroke="#C28F64" stroke-width="2"/><text x="750" y="604" font-size="23" font-weight="bold" fill="#915D35">Embedding / 向量</text><text x="750" y="633" font-size="16" fill="#A27D5D">语义相似召回</text>
+<rect x="920" y="565" width="240" height="94" rx="14" fill="#E2EBD6" stroke="#91A76E" stroke-width="2"/><text x="1040" y="604" font-size="23" font-weight="bold" fill="#5F773C">SQL / 元数据索引</text><text x="1040" y="633" font-size="16" fill="#778A5C">过滤、排序、关联</text>
+<rect x="1210" y="565" width="240" height="94" rx="14" fill="#EED9E4" stroke="#B7839D" stroke-width="2"/><text x="1330" y="604" font-size="23" font-weight="bold" fill="#8D5572">按任务组合</text><text x="1330" y="633" font-size="16" fill="#9C7187">长上下文 / Agent / 图检索</text>
+</g>
+<path d="M170 659V715H750M460 659V715M750 659V715M1040 659V715M1330 659V715" stroke="#7D897F" stroke-width="3" fill="none"/>
+<rect x="430" y="715" width="640" height="86" rx="17" fill="#E6E1D3" stroke="#A69B7E" stroke-width="3"/>
+<text x="750" y="751" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#5B513A">规模 / SLA / 隐私 / 新鲜度 / 维护成本</text>
+<text x="750" y="780" text-anchor="middle" font-size="17" font-family="Arial" fill="#756A51">决定是否组合、预建索引、动态搜索或扩大上下文</text>
+<path d="M750 801V836" stroke="#64756A" stroke-width="4"/>
+<rect x="300" y="836" width="900" height="92" rx="18" fill="#263F3A" stroke="#5C8778" stroke-width="3"/>
+<text x="750" y="875" text-anchor="middle" font-size="26" font-family="Arial" font-weight="bold" fill="#F3F1E7">用真实查询集验证质量、延迟、成本与维护负担</text>
+<text x="750" y="904" text-anchor="middle" font-size="17" font-family="Arial" fill="#D2DDD5">最轻且满足要求的方案优先；效果不足再增加复杂度</text>
+</svg>

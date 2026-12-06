@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+<rect width="1500" height="900" fill="#20242E"/>
+<text x="60" y="62" font-size="38" font-family="Arial" font-weight="bold" fill="#F1F0EA">可组合检索架构：路由、召回、融合、证据与生成</text>
+<text x="60" y="101" font-size="18" font-family="Arial" fill="#B6BCC5">每次请求只调用必要的通道；授权、预算和数据边界由程序控制</text>
+<rect x="70" y="150" width="250" height="100" rx="16" fill="#31485A" stroke="#75A7C6" stroke-width="3"/>
+<text x="195" y="190" text-anchor="middle" font-size="24" font-family="Arial" font-weight="bold" fill="#D8EDF7">用户 Query</text><text x="195" y="222" text-anchor="middle" font-size="17" font-family="Arial" fill="#B9D5E3">问题 / 身份 / 预算</text>
+<rect x="390" y="150" width="300" height="100" rx="16" fill="#4A3D57" stroke="#A38AB8" stroke-width="3"/>
+<text x="540" y="190" text-anchor="middle" font-size="24" font-family="Arial" font-weight="bold" fill="#E7DDF0">Query 理解与路由</text><text x="540" y="222" text-anchor="middle" font-size="17" font-family="Arial" fill="#CDBED8">意图 / 改写 / 工具选择</text>
+<path d="M320 200H380M690 200H735V310M735 310H130M735 310H1360" stroke="#9DA7B0" stroke-width="3" fill="none"/>
+<g font-family="Arial" text-anchor="middle">
+<rect x="60" y="350" width="210" height="110" rx="15" fill="#2C4C4B" stroke="#70B4A7" stroke-width="3"/><text x="165" y="394" font-size="22" font-weight="bold" fill="#CFF1E9">grep / Glob</text><text x="165" y="426" font-size="16" fill="#A7D0C5">精确 / 文件导航</text>
+<rect x="300" y="350" width="210" height="110" rx="15" fill="#38445D" stroke="#8099C8" stroke-width="3"/><text x="405" y="394" font-size="22" font-weight="bold" fill="#DCE6FA">BM25</text><text x="405" y="426" font-size="16" fill="#B5C5E4">词法召回</text>
+<rect x="540" y="350" width="210" height="110" rx="15" fill="#594638" stroke="#D3A36D" stroke-width="3"/><text x="645" y="394" font-size="22" font-weight="bold" fill="#F8E6CF">向量检索</text><text x="645" y="426" font-size="16" fill="#D9BA91">语义召回</text>
+<rect x="780" y="350" width="210" height="110" rx="15" fill="#40503A" stroke="#9DB77E" stroke-width="3"/><text x="885" y="394" font-size="22" font-weight="bold" fill="#E5F1D5">SQL / 元数据</text><text x="885" y="426" font-size="16" fill="#C3D6A9">字段过滤 / JOIN</text>
+<rect x="1020" y="350" width="210" height="110" rx="15" fill="#4D3F59" stroke="#B092C1" stroke-width="3"/><text x="1125" y="394" font-size="22" font-weight="bold" fill="#E8DDF2">Graph Search</text><text x="1125" y="426" font-size="16" fill="#CBB7D9">实体 / 多跳关系</text>
+<rect x="1260" y="350" width="180" height="110" rx="15" fill="#5A3D48" stroke="#C58A9D" stroke-width="3"/><text x="1350" y="394" font-size="22" font-weight="bold" fill="#F5DCE4">Agentic</text><text x="1350" y="426" font-size="16" fill="#DAB4C0">多轮动态探索</text>
+</g>
+<path d="M165 310V340M405 310V340M645 310V340M885 310V340M1125 310V340M1350 310V340" stroke="#9DA7B0" stroke-width="3"/>
+<path d="M165 460V515M405 460V515M645 460V515M885 460V515M1125 460V515M1350 460V515M165 515H1350" stroke="#9DA7B0" stroke-width="3" fill="none"/>
+<rect x="480" y="545" width="540" height="100" rx="16" fill="#3C4650" stroke="#9CA9B4" stroke-width="3"/>
+<text x="750" y="585" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#E4E9EC">候选融合与排序</text><text x="750" y="617" text-anchor="middle" font-size="17" font-family="Arial" fill="#C1CBD1">权限过滤 · 去重 · RRF · Rerank</text>
+<path d="M750 645V690" stroke="#9DA7B0" stroke-width="4"/>
+<rect x="480" y="690" width="540" height="90" rx="16" fill="#2E514A" stroke="#75B29F" stroke-width="3"/>
+<text x="750" y="728" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#D9F1E7">证据组装与来源保留</text><text x="750" y="756" text-anchor="middle" font-size="17" font-family="Arial" fill="#B6D7C9">文档 ID / Chunk ID / 版本 / 引用</text>
+<path d="M750 780V820" stroke="#9DA7B0" stroke-width="4"/>
+<rect x="480" y="820" width="540" height="65" rx="15" fill="#E9E4D7" stroke="#BDAE83" stroke-width="3"/>
+<text x="750" y="861" text-anchor="middle" font-size="24" font-family="Arial" font-weight="bold" fill="#544B35">LLM 生成 + 引用检查 / 质量评估</text>
+</svg>

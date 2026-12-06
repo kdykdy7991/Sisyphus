@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="920" height="520" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">Skill、MCP 与 Harness 的职责边界</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">三者回答三个不同的问题：怎么做、能不能做、能访问什么。混淆其中两个，就会写出无法落地的设计</text>
+
+  <rect x="40" y="78" width="840" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="106" font-size="14" font-weight="700" fill="#0f172a">MCP connects Claude to data, Skills teach Claude what to do with data.</text>
+  <text x="860" y="106" font-size="13" fill="#64748b" text-anchor="end">—— Anthropic</text>
+
+  <!-- Skill -->
+  <rect x="40" y="140" width="250" height="260" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="60" y="168" font-size="15" font-weight="700" fill="#1e3a8a">Skill：怎么做</text>
+  <text x="60" y="192" font-size="13" fill="#1e293b">SKILL.md 指令与流程</text>
+  <text x="60" y="212" font-size="13" fill="#1e293b">references/ 领域知识</text>
+  <text x="60" y="232" font-size="13" fill="#1e293b">scripts/ 确定性操作</text>
+  <text x="60" y="252" font-size="13" fill="#1e293b">assets/ 模板与素材</text>
+  <text x="60" y="282" font-size="13" font-weight="700" fill="#64748b">回答的问题</text>
+  <text x="60" y="302" font-size="13" fill="#1e293b">这类任务应该按什么</text>
+  <text x="60" y="320" font-size="13" fill="#1e293b">方法、步骤、规范完成</text>
+  <text x="60" y="350" font-size="13" fill="#b91c1c">不授予任何权限</text>
+  <text x="60" y="370" font-size="13" fill="#b91c1c">不建立任何连接</text>
+  <text x="60" y="390" font-size="13" fill="#b91c1c">不提供外部数据</text>
+
+  <!-- Harness -->
+  <rect x="335" y="140" width="250" height="260" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="355" y="168" font-size="15" font-weight="700" fill="#0f172a">Harness：能不能做</text>
+  <text x="355" y="192" font-size="13" fill="#1e293b">工具注册与授权</text>
+  <text x="355" y="212" font-size="13" fill="#1e293b">凭据注入（对模型不可见）</text>
+  <text x="355" y="232" font-size="13" fill="#1e293b">沙箱与人工审批</text>
+  <text x="355" y="252" font-size="13" fill="#1e293b">上下文与轨迹管理</text>
+  <text x="355" y="282" font-size="13" font-weight="700" fill="#64748b">回答的问题</text>
+  <text x="355" y="302" font-size="13" fill="#1e293b">这次执行允许访问什么、</text>
+  <text x="355" y="320" font-size="13" fill="#1e293b">由谁执行、如何留痕</text>
+  <text x="355" y="350" font-size="13" fill="#065f46">真正的权限边界在这一层</text>
+  <text x="355" y="370" font-size="13" fill="#1e293b">Skill 指令无法越过</text>
+  <text x="355" y="390" font-size="13" fill="#1e293b">冻结配置后按快照执行</text>
+
+  <!-- MCP -->
+  <rect x="630" y="140" width="250" height="260" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="650" y="168" font-size="15" font-weight="700" fill="#065f46">MCP：能访问什么</text>
+  <text x="650" y="192" font-size="13" fill="#1e293b">Server / Tools / Resources</text>
+  <text x="650" y="212" font-size="13" fill="#1e293b">协议消息与参数 Schema</text>
+  <text x="650" y="232" font-size="13" fill="#1e293b">服务端认证与授权</text>
+  <text x="650" y="252" font-size="13" fill="#1e293b">跨客户端统一接入</text>
+  <text x="650" y="282" font-size="13" font-weight="700" fill="#64748b">回答的问题</text>
+  <text x="650" y="302" font-size="13" fill="#1e293b">外部系统的数据与能力</text>
+  <text x="650" y="320" font-size="13" fill="#1e293b">如何以标准方式接入</text>
+  <text x="650" y="350" font-size="13" fill="#065f46">接入 ≠ 获得全部业务权限</text>
+  <text x="650" y="370" font-size="13" fill="#1e293b">权限由 Server 侧决定</text>
+  <text x="650" y="390" font-size="13" fill="#1e293b">工具定义可按需加载</text>
+
+  <!-- 箭头 -->
+  <g stroke="#94a3b8" stroke-width="1.6" fill="none">
+    <path d="M290 230 L327 230"/>
+    <path d="M585 230 L622 230"/>
+    <path d="M622 300 L593 300"/>
+  </g>
+  <g fill="#94a3b8">
+    <path d="M335 230 l-8 -4 l0 8 z"/>
+    <path d="M630 230 l-8 -4 l0 8 z"/>
+    <path d="M585 300 l8 -4 l0 8 z"/>
+  </g>
+  <text x="310" y="222" font-size="11" fill="#64748b" text-anchor="middle">读取指令</text>
+  <text x="607" y="222" font-size="11" fill="#64748b" text-anchor="middle">协议调用</text>
+  <text x="607" y="316" font-size="11" fill="#64748b" text-anchor="middle">返回结果</text>
+
+  <text x="40" y="428" font-size="14" font-weight="700" fill="#0f172a">两个可落地的工程做法</text>
+  <text x="40" y="450" font-size="13" fill="#1e293b">① 在 MCP Server 文档中附 Skill 链接：让模型知道这个 Server 怎么用、遇到问题怎么排查，调用结果更稳定。</text>
+  <text x="40" y="472" font-size="13" fill="#1e293b">② 用 Skill 编排多个 MCP Server：Skill 只负责顺序与数据传递，不负责数据访问；跨 Server 数据要显式传递，不靠模型记忆。</text>
+  <text x="40" y="498" font-size="12" fill="#94a3b8">依据：Anthropic 工程博客与 news、Claude Platform 工具上下文管理文档；核验日期 2026-12-05。</text>
+</svg>

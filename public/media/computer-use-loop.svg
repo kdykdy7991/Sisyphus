@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img" aria-labelledby="title desc">
+  <title id="title">Computer Use 核心闭环</title>
+  <desc id="description">工具获取界面、模型理解决策、Harness 执行动作、获取操作后的界面，四段首尾相接形成循环；任务作为输入进入循环。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:19px;font-weight:650}.s{font-size:13px;fill:#475569}.n{font-size:14px;font-weight:600}
+      .box{stroke-width:2;rx:12}
+    </style>
+  </defs>
+  <rect width="880" height="470" fill="#f8fafc"/>
+  <text class="t h" x="440" y="36" text-anchor="middle">Computer Use 核心闭环：观察 → 决策 → 执行 → 再观察</text>
+
+  <!-- task input -->
+  <rect x="40" y="196" width="126" height="66" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text class="t n" x="103" y="222" text-anchor="middle">用户任务</text>
+  <text class="t s" x="103" y="244" text-anchor="middle">自然语言输入</text>
+  <line x1="166" y1="229" x2="212" y2="229" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- four stages -->
+  <rect class="box" x="214" y="80" width="206" height="86" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="t n" x="317" y="110" text-anchor="middle">① 工具获取界面</text>
+  <text class="t s" x="317" y="132" text-anchor="middle">截图 / 无障碍树</text>
+  <text class="t s" x="317" y="152" text-anchor="middle">回传为新工具结果</text>
+
+  <rect class="box" x="470" y="80" width="206" height="86" fill="#ede9fe" stroke="#7c3aed"/>
+  <text class="t n" x="573" y="110" text-anchor="middle">② 模型理解决策</text>
+  <text class="t s" x="573" y="132" text-anchor="middle">结合目标与历史</text>
+  <text class="t s" x="573" y="152" text-anchor="middle">输出结构化动作请求</text>
+
+  <rect class="box" x="470" y="286" width="206" height="86" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="t n" x="573" y="316" text-anchor="middle">③ Harness 执行动作</text>
+  <text class="t s" x="573" y="338" text-anchor="middle">解析请求 · 权限校验</text>
+  <text class="t s" x="573" y="358" text-anchor="middle">鼠标 / 键盘 / 浏览器</text>
+
+  <rect class="box" x="214" y="286" width="206" height="86" fill="#ffedd5" stroke="#ea580c"/>
+  <text class="t n" x="317" y="316" text-anchor="middle">④ 获取操作后的界面</text>
+  <text class="t s" x="317" y="338" text-anchor="middle">新截图 / 新状态</text>
+  <text class="t s" x="317" y="358" text-anchor="middle">供模型校验结果</text>
+
+  <!-- arrows clockwise -->
+  <line x1="420" y1="123" x2="466" y2="123" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="573" y1="166" x2="573" y2="282" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="470" y1="329" x2="424" y2="329" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M317 286 L317 172" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- loop note -->
+  <rect x="700" y="120" width="150" height="230" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text class="t n" x="775" y="148" text-anchor="middle">关键边界</text>
+  <text class="t s" x="714" y="176">模型只输出</text>
+  <text class="t s" x="714" y="196">动作请求，</text>
+  <text class="t s" x="714" y="216">不直接控制</text>
+  <text class="t s" x="714" y="236">真实桌面。</text>
+  <text class="t s" x="714" y="268">max_iterations</text>
+  <text class="t s" x="714" y="288">限制循环轮数，</text>
+  <text class="t s" x="714" y="308">防止成本失控。</text>
+  <text class="t s" x="714" y="336">无工具调用时</text>
+</svg>

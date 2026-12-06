@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="920" height="560" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">安全边界分层：Skill 是内容，不是权限</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">前两层决定「谁能触发、能读到什么」，第三层是常见的误解来源，只有第四层是真正的边界</text>
+
+  <!-- 层 1 -->
+  <rect x="40" y="80" width="840" height="100" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="60" y="110" font-size="15" font-weight="700" fill="#0f172a">① Skill 内容层</text>
+  <text x="60" y="134" font-size="12" fill="#475569">frontmatter + 正文</text>
+  <text x="60" y="152" font-size="12" fill="#475569">+ references + scripts</text>
+  <text x="220" y="106" font-size="12" font-weight="700" fill="#b91c1c">常见误解 / 风险</text>
+  <text x="220" y="128" font-size="13" fill="#1e293b">内容会进入 system prompt，</text>
+  <text x="220" y="148" font-size="13" fill="#1e293b">属不可信输入的持久化载体</text>
+  <text x="220" y="168" font-size="13" fill="#1e293b">可携带可执行代码</text>
+  <text x="550" y="106" font-size="12" font-weight="700" fill="#065f46">必须保证</text>
+  <text x="550" y="128" font-size="13" fill="#1e293b">只装可信来源，整体审计内容</text>
+  <text x="550" y="148" font-size="13" fill="#1e293b">脚本、依赖、权限、来源</text>
+  <text x="550" y="168" font-size="13" fill="#1e293b">全部纳入版本管理</text>
+
+  <!-- 层 2 -->
+  <rect x="40" y="192" width="840" height="100" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="60" y="222" font-size="15" font-weight="700" fill="#0f172a">② 调用控制层</text>
+  <text x="60" y="246" font-size="12" fill="#475569">disable-model-invocation</text>
+  <text x="60" y="264" font-size="12" fill="#475569">user-invocable</text>
+  <text x="220" y="218" font-size="12" font-weight="700" fill="#b91c1c">常见误解 / 风险</text>
+  <text x="220" y="240" font-size="13" fill="#1e293b">有副作用的操作被模型自动触发</text>
+  <text x="220" y="260" font-size="13" fill="#1e293b">两个字段同时设置 → 完全不可达</text>
+  <text x="550" y="218" font-size="12" font-weight="700" fill="#065f46">必须保证</text>
+  <text x="550" y="240" font-size="13" fill="#1e293b">部署、提交、发消息类默认手动</text>
+  <text x="550" y="260" font-size="13" fill="#1e293b">配置变更纳入评审</text>
+
+  <!-- 层 3 -->
+  <rect x="40" y="304" width="840" height="100" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="60" y="334" font-size="15" font-weight="700" fill="#92400e">③ 工具授权层</text>
+  <text x="60" y="358" font-size="12" fill="#475569">allowed-tools（预批准）</text>
+  <text x="60" y="376" font-size="12" fill="#475569">disallowed-tools（限制）</text>
+  <text x="220" y="330" font-size="12" font-weight="700" fill="#b91c1c">常见误解 / 风险</text>
+  <text x="220" y="352" font-size="13" fill="#1e293b">把 allowed-tools 当成安全边界</text>
+  <text x="220" y="372" font-size="13" fill="#1e293b">误以为它能阻止其他工具调用</text>
+  <text x="550" y="330" font-size="12" font-weight="700" fill="#065f46">必须保证</text>
+  <text x="550" y="352" font-size="13" fill="#1e293b">预批准 ≠ 限制，其他工具仍可调用</text>
+  <text x="550" y="372" font-size="13" fill="#1e293b">真限制靠 disallowed-tools 与 Harness</text>
+
+  <!-- 层 4 -->
+  <rect x="40" y="416" width="840" height="100" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="60" y="446" font-size="15" font-weight="700" fill="#065f46">④ 运行时执行层</text>
+  <text x="60" y="470" font-size="12" fill="#475569">沙箱 / 审批 / 凭据注入</text>
+  <text x="60" y="488" font-size="12" fill="#475569">审计日志 / 冻结配置</text>
+  <text x="220" y="442" font-size="12" font-weight="700" fill="#b91c1c">常见误解 / 风险</text>
+  <text x="220" y="464" font-size="13" fill="#1e293b">把安全责任写进 Skill 文本</text>
+  <text x="220" y="484" font-size="13" fill="#1e293b">以为「写进指令」等于「被强制」</text>
+  <text x="550" y="442" font-size="12" font-weight="700" fill="#065f46">必须保证</text>
+  <text x="550" y="464" font-size="13" fill="#065f46">这是唯一真正的边界</text>
+  <text x="550" y="484" font-size="13" fill="#1e293b">Skill 指令无法越过这一层</text>
+
+  <text x="40" y="540" font-size="12" fill="#94a3b8">依据：agentskills.io 规范（allowed-tools 标注为实验性）、Claude Code frontmatter 文档、Anthropic 安全建议；项目侧机制引用既有项目档案，未在本批重新核验代码。核验日期 2026-12-05。</text>
+</svg>

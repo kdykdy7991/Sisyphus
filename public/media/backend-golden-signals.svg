@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" role="img" aria-labelledby="title desc">
+  <title id="title">四黄金信号与因果链</title>
+  <desc id="description">延迟、流量、错误、饱和度四个信号围绕请求链；箭头表示流量推高饱和度、饱和度拉高延迟、延迟恶化导致错误，形成反馈环。</desc>
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#b45309"/></marker>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:18px;font-weight:650}.n{font-size:14px;font-weight:600}.s{font-size:11.5px;fill:#475569}
+    </style>
+  </defs>
+  <rect width="880" height="480" fill="#f8fafc"/>
+  <text class="t h" x="440" y="34" text-anchor="middle">Google SRE 四黄金信号：从流量到错误的因果链</text>
+
+  <!-- center request chain -->
+  <rect x="330" y="196" width="220" height="90" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text class="t n" x="440" y="224" text-anchor="middle">请求链</text>
+  <text class="t s" x="440" y="246" text-anchor="middle">网关 → Agent → 推理 → 存储</text>
+  <text class="t s" x="440" y="266" text-anchor="middle">沿链路逐层观测</text>
+
+  <!-- four signal boxes -->
+  <rect x="44" y="70" width="216" height="94" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text class="t n" x="152" y="96" text-anchor="middle" fill="#1d4ed8">流量 Traffic</text>
+  <text class="t s" x="60" y="118">系统当前有多少工作</text>
+  <text class="t s" x="60" y="138">RPS · 并发任务 · Token 吞吐</text>
+  <text class="t s" x="60" y="156">工具调用次数</text>
+
+  <rect x="620" y="70" width="216" height="94" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text class="t n" x="728" y="96" text-anchor="middle" fill="#b45309">饱和度 Saturation</text>
+  <text class="t s" x="636" y="118">距离资源上限还有多远</text>
+  <text class="t s" x="636" y="138">GPU · 显存 · KV Cache · 队列</text>
+  <text class="t s" x="636" y="156">连接池 · 并发槽位</text>
+
+  <rect x="620" y="318" width="216" height="100" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text class="t n" x="728" y="344" text-anchor="middle" fill="#b91c1c">错误 Errors</text>
+  <text class="t s" x="636" y="366">有多少工作没正常完成</text>
+  <text class="t s" x="636" y="386">4xx/5xx · 超时 · 模型/工具失败</text>
+  <text class="t s" x="636" y="404">HTTP 200 但任务未达成</text>
+
+  <rect x="44" y="318" width="216" height="100" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text class="t n" x="152" y="344" text-anchor="middle" fill="#6d28d9">延迟 Latency</text>
+  <text class="t s" x="60" y="366">用户需要等待多久</text>
+  <text class="t s" x="60" y="386">端到端 · P95/P99</text>
+  <text class="t s" x="60" y="404">TTFT · TPS · TPOT</text>
+
+  <!-- causal arrows clockwise -->
+  <path d="M260 118 C360 118 520 118 616 118" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#a)"/>
+  <text class="t s" x="440" y="108" text-anchor="middle" fill="#b45309">流量增加 → 资源趋向饱和</text>
+
+  <path d="M728 164 L728 314" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#a)"/>
+  <text class="t s" x="736" y="244" fill="#b45309">排队变长</text>
+
+  <path d="M620 368 C520 368 360 368 264 368" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#a)"/>
+  <text class="t s" x="440" y="358" text-anchor="middle" fill="#b45309">延迟上升 → 超时与失败</text>
+
+  <path d="M152 318 L152 168" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#a)"/>
+  <text class="t s" x="160" y="244" fill="#b45309">延迟恶化</text>
+
+  <!-- outer links to center -->
+  <path d="M152 164 L330 210" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M620 164 L550 210" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M620 340 L550 272" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M260 340 L330 272" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <text class="t s" x="440" y="452" text-anchor="middle">压测目标不是崩溃前的最高 QPS，而是任务质量、延迟、错误率与成本都满足 SLO 时的最大稳定容量。</text>
+  <text class="t s" x="440" y="472" text-anchor="middle" fill="#0369a1">来源：Google SRE Book 第 6 章；LLM/Agent 指标落点依据整理稿与官方推理指标文档。</text>
+</svg>

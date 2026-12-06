@@ -1,4 +1,4 @@
-{"id":"agent-ui-operation","title":"Computer Use：从界面观测到可验证操作","type":"knowledge","category":"Agent 工程","date":"2026-12-02","summary":"比较截图、无障碍树和 DOM，说明动作验证、恢复与权限。","tags":["Computer Use","界面自动化","可访问性"],"related":["agent-runtime-loop","agent-eval-lifecycle"]}
+{"id":"agent-ui-operation","title":"Computer Use：从界面观测到可验证操作","type":"knowledge","category":"Agent 工程","date":"2026-12-02","updatedAt":"2026-12-05T23:57:00.000Z","summary":"比较截图、无障碍树和 DOM，说明动作验证、恢复与权限。","tags":["Computer Use","界面自动化","可访问性"],"related":["computer-use","q-computer-use-observation","q-computer-use-eval-budget","agent-runtime-loop","agent-eval-lifecycle"]}
 
 ## 先选可重复的操作界面
 

@@ -1,4 +1,4 @@
-{"id":"q-mcp-transport-choice","title":"stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","tags":["MCP","工具接入"],"related":["mcp-transport-versioning"],"stage":"技术选型","status":"initial","factStatus":"通用原理","source":"K027/K028，外部面经 10 第 132 题、12 第 155 题\nraw_result3 面经出现频次：1 份面经，1 处原问\n12_字节跳动抖音.md:17，原条目 155。\n　MCP有本地模式和远程模式，他们有一些什么区别，开发的时候如何选择？；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-mcp-transport-choice","title":"stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","tags":["MCP","工具接入"],"related":["mcp-transport-versioning","mcp-protocol-server-practice"],"stage":"技术选型","status":"initial","factStatus":"通用原理","source":"K027/K028，外部面经 10 第 132 题、12 第 155 题\nraw_result3 面经出现频次：1 份面经，1 处原问\n12_字节跳动抖音.md:17，原条目 155。\n　MCP有本地模式和远程模式，他们有一些什么区别，开发的时候如何选择？；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 stdio 通常适合由 Host 启动本地子进程，通过标准输入输出交换 MCP JSON-RPC 消息，部署简单但需要管理依赖、进程和权限。传统 HTTP+SSE 传输使用 SSE 接收服务端消息、HTTP POST 发送请求；后续 Streamable HTTP 通过统一 MCP endpoint 处理请求，响应可以是 JSON 或 SSE 流，适合远程共享服务、统一认证和独立部署。
@@ -46,3 +46,60 @@ SSE 是服务端向客户端推送事件的 HTTP 流式机制；Streamable HTTP 
 - [MCP 2026-07-28 规范发布](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 - [MCP TypeScript SDK 协议版本](https://ts.sdk.modelcontextprotocol.io/v2/protocol-versions)
 - [MCP Go SDK 生命周期](https://go.sdk.modelcontextprotocol.io/protocol/)
+
+### 补充回答：stdio、SSE、Streamable HTTP 有什么区别？协议版本如何兼容？
+
+**考察重点**
+
+- 是否知道 SSE 和 Streamable HTTP 的历史关系；
+- 是否能讲清 2025 与 2026 规范的关键变化；
+- 是否能避免把“无状态”和“SSE 消失”混为一谈。
+
+**面试回答**
+
+stdio 主要用于本地 MCP Server，由 Client 启动子进程，通过 stdin/stdout
+传输 JSON-RPC 消息。旧版远程 MCP 曾采用 HTTP+SSE，客户端通过 POST
+发送请求，服务端通过独立 SSE 通道推送消息。
+
+2025-03-26 引入 Streamable HTTP，使用统一的 MCP HTTP Endpoint，Client
+通过 POST 发送请求，Server 可以返回 JSON，也可以返回 SSE
+流。它取代了旧版 HTTP+SSE 传输方式。
+
+2026-07-28 规范又进一步移除了协议级会话和 `initialize`
+握手，每个请求携带自己的版本、客户端身份和能力元数据；Streamable HTTP
+也移除了独立 GET 事件流端点。但 SSE
+仍然可以用于请求级流式响应和订阅通知。
+
+所以现在不能简单说“SSE 已经完全被移除”，也不能把 2025 年引入 Streamable
+HTTP 和 2026 年的无状态协议改造当成同一次更新。
+
+**深入理解：版本差异**
+
+| 版本              | 生命周期                                                               |
+|-------------------|------------------------------------------------------------------------|
+| 2025-11-25 及以前 | 通过 `initialize` 握手建立连接级会话                                   |
+| 2026-07-28 及以后 | 每个请求携带协议版本和能力元数据，不再依赖 initialize 和协议级 session |
+
+要兼容两代协议，Client/Server
+需要实现版本探测、协商或回退机制。实际开发中还要确认使用的 SDK
+版本是否支持对应协议版本，不能只看包名或 API 名称。
+
+**可能追问**
+
+- stdio 的 stdout 能不能输出日志？
+
+  不应该。stdout 是 MCP 消息通道，必须保持协议消息格式；普通日志应输出到
+  stderr，否则会干扰 Client 解析。
+
+- Streamable HTTP 还使用 SSE 吗？
+
+  使用，但用途和旧版 HTTP+SSE 不同。当前规范下，SSE
+  可以承载某个请求的流式响应，也可以用于订阅通知；它不再是旧版那种独立
+  GET 事件流传输架构。
+
+- 2026 版为什么要移除会话？
+
+  主要是降低服务端会话管理和长连接依赖，让请求更容易被任意服务实例处理，便于负载均衡和横向扩展。应用仍可通过显式业务
+  ID 管理跨调用状态。
+
+专题资料：[MCP：协议原理与 Server 工程实践](#/doc/mcp-protocol-server-practice)

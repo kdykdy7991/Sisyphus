@@ -1,4 +1,4 @@
-{"id":"agent-service-operations","title":"Agent 服务化：异步任务、容量和故障定位","type":"knowledge","category":"模型推理与部署","date":"2026-12-02","summary":"用入口到 Worker 的链路解释延迟、并发、取消和扩容。","tags":["服务化","异步队列","可观测性"],"related":["agent-runtime-loop","agent-eval-lifecycle","tool-retry-safety","cache"]}
+{"id":"agent-service-operations","title":"Agent 服务化：异步任务、容量和故障定位","type":"knowledge","category":"模型推理与部署","date":"2026-12-02","updatedAt":"2026-12-06T00:44:00.000Z","summary":"用入口到 Worker 的链路解释延迟、并发、取消和扩容。","tags":["服务化","异步队列","可观测性"],"related":["backend-service","agent-runtime-loop","agent-eval-lifecycle","tool-retry-safety","cache"]}
 
 ## 入口、调度与执行分别负责任务的一段
 

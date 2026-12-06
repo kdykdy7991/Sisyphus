@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+<rect width="1400" height="850" fill="#F7F9FC"/>
+<text x="60" y="65" font-size="38" font-family="Arial" font-weight="bold" fill="#293746">Self-RAG 训练：Critic 生成标签，Generator 学习反思 Token</text>
+<rect x="60" y="130" width="1280" height="290" rx="22" fill="#EEF0F8" stroke="#8994B6" stroke-width="3"/>
+<rect x="60" y="455" width="1280" height="330" rx="22" fill="#EDF5F1" stroke="#7DAA96" stroke-width="3"/>
+<text x="100" y="180" font-size="27" font-family="Arial" font-weight="bold" fill="#56658E">阶段一：Critic 监督数据与训练</text>
+<text x="100" y="505" font-size="27" font-family="Arial" font-weight="bold" fill="#47765F">阶段二：Generator 训练</text>
+<g font-family="Arial" text-anchor="middle">
+  <rect x="110" y="230" width="220" height="115" rx="15" fill="#fff" stroke="#9AA5C4" stroke-width="2"/>
+  <rect x="420" y="230" width="220" height="115" rx="15" fill="#fff" stroke="#9AA5C4" stroke-width="2"/>
+  <rect x="730" y="230" width="220" height="115" rx="15" fill="#fff" stroke="#9AA5C4" stroke-width="2"/>
+  <rect x="1040" y="230" width="220" height="115" rx="15" fill="#fff" stroke="#9AA5C4" stroke-width="2"/>
+  <g font-size="21" font-weight="bold" fill="#4F5D85">
+    <text x="220" y="275">原始任务样本</text>
+    <text x="220" y="310" font-size="16" font-weight="normal">Input / Output</text>
+    <text x="530" y="275">GPT-4 生成标签</text>
+    <text x="530" y="310" font-size="16" font-weight="normal">反思监督数据</text>
+    <text x="840" y="275">Critic 训练</text>
+    <text x="840" y="310" font-size="16" font-weight="normal">预测 Reflection Tokens</text>
+    <text x="1150" y="275">Critic 标注</text>
+    <text x="1150" y="310" font-size="16" font-weight="normal">离线插入训练语料</text>
+  </g>
+  <path d="M330 287H410 M640 287H720 M950 287H1030" stroke="#7784A7" stroke-width="4" fill="none"/>
+  <rect x="130" y="565" width="240" height="135" rx="15" fill="#fff" stroke="#88B39E" stroke-width="2"/>
+  <rect x="450" y="565" width="240" height="135" rx="15" fill="#fff" stroke="#88B39E" stroke-width="2"/>
+  <rect x="770" y="565" width="240" height="135" rx="15" fill="#fff" stroke="#88B39E" stroke-width="2"/>
+  <rect x="1090" y="565" width="190" height="135" rx="15" fill="#fff" stroke="#88B39E" stroke-width="2"/>
+  <g font-size="21" font-weight="bold" fill="#47765F">
+    <text x="250" y="615">Retriever</text>
+    <text x="250" y="650" font-size="16" font-weight="normal">候选证据段落</text>
+    <text x="570" y="615">Critic + 数据</text>
+    <text x="570" y="650" font-size="16" font-weight="normal">生成反思标签</text>
+    <text x="890" y="615">扩展词表</text>
+    <text x="890" y="650" font-size="16" font-weight="normal">文本 + 反思 Token</text>
+    <text x="1185" y="615">Generator</text>
+    <text x="1185" y="650" font-size="16" font-weight="normal">下一 Token 训练</text>
+  </g>
+  <path d="M370 632H440 M690 632H760 M1010 632H1080" stroke="#6E9D83" stroke-width="4" fill="none"/>
+  <path d="M1150 345V430H250V555" stroke="#9A83B2" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+</g>
+<text x="700" y="740" text-anchor="middle" font-size="17" font-family="Arial" fill="#60786B">推理阶段由 Generator 自己预测反思 Token；无需每次都部署独立 Critic。</text>
+</svg>

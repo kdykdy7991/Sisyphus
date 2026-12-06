@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="920" height="500" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">评测驱动的迭代闭环：先有 eval，再写指令</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">没有 baseline 就没有「变好了」的证据；用作者自己的会话测，等于用残留上下文掩盖指令漏洞</text>
+
+  <!-- 第一行 -->
+  <rect x="40" y="90" width="260" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="60" y="116" font-size="14" font-weight="700" fill="#0f172a">① 找缺口</text>
+  <text x="60" y="138" font-size="13" fill="#1e293b">不加载 Skill 裸跑真实任务</text>
+  <text x="60" y="158" font-size="13" fill="#1e293b">记录具体失败点与缺失信息</text>
+  <text x="60" y="182" font-size="12" fill="#b45309">不是先动笔写文档</text>
+
+  <rect x="330" y="90" width="260" height="110" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="350" y="116" font-size="14" font-weight="700" fill="#1e3a8a">② 建 eval 集</text>
+  <text x="350" y="138" font-size="13" fill="#1e293b">至少 3 条：basic / edge / error</text>
+  <text x="350" y="158" font-size="13" fill="#1e293b">query + files + expected_behavior</text>
+  <text x="350" y="182" font-size="12" fill="#b45309">预期必须可观察、可核对</text>
+
+  <rect x="620" y="90" width="260" height="110" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="640" y="116" font-size="14" font-weight="700" fill="#065f46">③ 建 baseline</text>
+  <text x="640" y="138" font-size="13" fill="#1e293b">不加载 Skill 跑同一套 eval</text>
+  <text x="640" y="158" font-size="13" fill="#1e293b">记录得分与失败模式</text>
+  <text x="640" y="182" font-size="12" fill="#b45309">没有 baseline 就无法量化</text>
+
+  <!-- 第二行 -->
+  <rect x="40" y="240" width="260" height="110" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="60" y="266" font-size="14" font-weight="700" fill="#5b21b6">④ Claude A 起草</text>
+  <text x="60" y="288" font-size="13" fill="#1e293b">最小指令，只补已观察到的缺口</text>
+  <text x="60" y="308" font-size="13" fill="#1e293b">删掉模型已知的解释</text>
+  <text x="60" y="332" font-size="12" fill="#5b21b6">信息架构：外置、拍平、加目录</text>
+
+  <rect x="330" y="240" width="260" height="110" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="350" y="266" font-size="14" font-weight="700" fill="#92400e">⑤ Claude B 实测</text>
+  <text x="350" y="288" font-size="13" fill="#1e293b">全新实例，跑真实任务</text>
+  <text x="350" y="308" font-size="13" fill="#1e293b">不能用作者会话</text>
+  <text x="350" y="332" font-size="12" fill="#b45309">残留上下文会「脑补」指令漏洞</text>
+
+  <rect x="620" y="240" width="260" height="110" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="640" y="266" font-size="14" font-weight="700" fill="#065f46">⑥ 对照量化</text>
+  <text x="640" y="288" font-size="13" fill="#1e293b">同一套 eval 重跑，比 baseline</text>
+  <text x="640" y="308" font-size="13" fill="#1e293b">读执行轨迹，不只看最终输出</text>
+  <text x="640" y="332" font-size="12" fill="#065f46">eval 是效果的 source of truth</text>
+
+  <!-- 箭头 -->
+  <g stroke="#94a3b8" stroke-width="1.6" fill="none">
+    <path d="M300 145 L322 145"/>
+    <path d="M590 145 L612 145"/>
+    <path d="M300 295 L322 295"/>
+    <path d="M590 295 L612 295"/>
+    <path d="M750 200 L750 220 L170 220 L170 232"/>
+    <path d="M750 350 L750 368 L170 368 L170 358" stroke-dasharray="6 4"/>
+  </g>
+  <g fill="#94a3b8">
+    <path d="M330 145 l-8 -4 l0 8 z"/>
+    <path d="M620 145 l-8 -4 l0 8 z"/>
+    <path d="M330 295 l-8 -4 l0 8 z"/>
+    <path d="M620 295 l-8 -4 l0 8 z"/>
+    <path d="M170 240 l-4 -8 l8 0 z"/>
+    <path d="M170 350 l-4 8 l8 0 z"/>
+  </g>
+  <text x="460" y="214" font-size="12" fill="#64748b" text-anchor="middle">进入编写</text>
+  <text x="460" y="384" font-size="12" fill="#64748b" text-anchor="middle">未达预期则回到 ④，带着具体观察而非「它没 work」</text>
+
+  <!-- 底部：官方内置能力 -->
+  <line x1="40" y1="400" x2="880" y2="400" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="40" y="424" font-size="14" font-weight="700" fill="#0f172a">2026-03 起 skill-creator 已内置评测能力</text>
+  <text x="40" y="446" font-size="13" fill="#1e293b">eval 编写辅助 · benchmark 模式（通过率 / 耗时 / token 用量）· 多 agent 并行评测（各自独立上下文）· comparator agent 盲评 · description 优化建议</text>
+  <text x="40" y="468" font-size="13" fill="#b45309">此前「官方无内置评测工具、只能自建」的说法已过时，引用旧材料必须标注时间。</text>
+  <text x="40" y="490" font-size="12" fill="#94a3b8">依据：Anthropic skill-creator 的 Evaluation and Iteration 指引、2026-03-03《Improving skill-creator》官方博客（经第三方翻译转述）；核验日期 2026-12-05。</text>
+</svg>

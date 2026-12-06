@@ -1,4 +1,4 @@
-{"id":"database-async-foundations","title":"支撑 Agent 的数据库与异步执行基础","type":"knowledge","category":"编程与计算机基础","date":"2026-12-02","summary":"用索引、事务条件和协程理解任务调度的性能与一致性。","tags":["数据库","异步","索引"],"related":["agent-service-operations","tool-retry-safety","q-interview-130-1"]}
+{"id":"database-async-foundations","title":"支撑 Agent 的数据库与异步执行基础","type":"knowledge","category":"编程与计算机基础","date":"2026-12-02","updatedAt":"2026-12-06T00:44:00.000Z","summary":"用索引、事务条件和协程理解任务调度的性能与一致性。","tags":["数据库","异步","索引"],"related":["backend-service","agent-service-operations","tool-retry-safety","q-interview-130-1","q-backend-database-types","q-backend-python-async"]}
 
 ## 数据模型和查询决定存储选择
 

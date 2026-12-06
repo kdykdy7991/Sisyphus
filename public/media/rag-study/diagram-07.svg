@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<rect width="1400" height="820" fill="#FFFFFF"/>
+<text x="70" y="78" font-size="40" font-family="Arial,sans-serif" font-weight="700" fill="#263746">长上下文不等于模型能均匀利用每个位置</text>
+<text x="72" y="120" font-size="20" font-family="Arial,sans-serif" fill="#667681">Lost in the Middle：相关证据位于输入中段时，模型表现可能下降</text>
+<rect x="160" y="180" width="1080" height="500" fill="#F8FAFC" stroke="#AAB8C2" stroke-width="2"/>
+<rect x="520" y="180" width="360" height="500" fill="#FCE9E8" opacity="0.8"/>
+<path d="M190 260 C300 260 360 330 460 410 S620 500 700 505 S890 470 970 410 S1120 300 1210 265" fill="none" stroke="#2C7892" stroke-width="9" stroke-linecap="round"/>
+<g stroke="#D1D9DE" stroke-width="2"><path d="M160 300H1240"/><path d="M160 420H1240"/><path d="M160 540H1240"/></g>
+<g font-family="Arial,sans-serif" font-size="20" fill="#52616A"><text x="160" y="720">上下文开始</text><text x="1150" y="720">上下文结束</text><text x="700" y="755" text-anchor="middle">相关证据在输入中的相对位置（概念示意）</text></g>
+<g font-family="Arial,sans-serif" font-size="24" font-weight="700"><text x="270" y="230" fill="#2C7892">开头：较易利用</text><text x="700" y="230" fill="#B45A51" text-anchor="middle">中段：可能出现利用困难</text><text x="1070" y="230" fill="#2C7892">末尾：较易利用</text></g>
+<text x="700" y="625" font-size="18" text-anchor="middle" font-family="Arial,sans-serif" fill="#9B4C45">阴影仅表示位置区间，不代表精确测量值</text>
+<text x="160" y="790" font-size="18" font-family="Arial,sans-serif" fill="#6B7780">说明：此图为现象示意，不是论文实验数据的复刻。具体模型、任务和提示结构需要单独评测。</text>
+</svg>

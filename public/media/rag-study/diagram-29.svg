@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<rect width="1400" height="820" fill="#F1F5F8"/>
+<text x="55" y="62" font-size="38" font-family="Arial" font-weight="bold" fill="#263849">长上下文与 RAG：各有优势，也可以组成一条链路</text>
+<rect x="60" y="125" width="390" height="500" rx="22" fill="#E4EEF5" stroke="#6E9CB8" stroke-width="3"/>
+<rect x="505" y="125" width="390" height="500" rx="22" fill="#F3EBDD" stroke="#C6A36B" stroke-width="3"/>
+<rect x="950" y="125" width="390" height="500" rx="22" fill="#E7F0E9" stroke="#78A185" stroke-width="3"/>
+<g font-family="Arial" text-anchor="middle">
+<text x="255" y="180" font-size="27" font-weight="bold" fill="#3F6F8D">长上下文</text>
+<text x="700" y="180" font-size="27" font-weight="bold" fill="#8C6B35">传统 RAG</text>
+<text x="1145" y="180" font-size="27" font-weight="bold" fill="#4F795A">组合方式</text>
+<rect x="115" y="230" width="280" height="75" rx="13" fill="#fff" stroke="#91B3C9" stroke-width="2"/><text x="255" y="275" font-size="21" font-weight="bold" fill="#3F6F8D">完整文档集合</text>
+<path d="M255 305V350" stroke="#6E9CB8" stroke-width="4"/>
+<rect x="115" y="350" width="280" height="75" rx="13" fill="#fff" stroke="#91B3C9" stroke-width="2"/><text x="255" y="395" font-size="21" font-weight="bold" fill="#3F6F8D">整体输入模型</text>
+<path d="M255 425V470" stroke="#6E9CB8" stroke-width="4"/>
+<rect x="115" y="470" width="280" height="95" rx="13" fill="#D3E4EF" stroke="#91B3C9" stroke-width="2"/><text x="255" y="510" font-size="21" font-weight="bold" fill="#3F6F8D">全局比较 / 遗漏检查</text><text x="255" y="540" font-size="16" fill="#557D96">受窗口与 Token 预算限制</text>
+<rect x="560" y="230" width="280" height="75" rx="13" fill="#fff" stroke="#D1B17E" stroke-width="2"/><text x="700" y="275" font-size="21" font-weight="bold" fill="#8C6B35">文档解析与索引</text>
+<path d="M700 305V350" stroke="#C6A36B" stroke-width="4"/>
+<rect x="560" y="350" width="280" height="75" rx="13" fill="#fff" stroke="#D1B17E" stroke-width="2"/><text x="700" y="395" font-size="21" font-weight="bold" fill="#8C6B35">检索 Top-K 证据</text>
+<path d="M700 425V470" stroke="#C6A36B" stroke-width="4"/>
+<rect x="560" y="470" width="280" height="95" rx="13" fill="#F0E1C8" stroke="#D1B17E" stroke-width="2"/><text x="700" y="510" font-size="21" font-weight="bold" fill="#8C6B35">按需注入上下文</text><text x="700" y="540" font-size="16" fill="#9B8053">承担索引同步与漏召回风险</text>
+<rect x="1005" y="230" width="280" height="75" rx="13" fill="#fff" stroke="#8DB296" stroke-width="2"/><text x="1145" y="275" font-size="21" font-weight="bold" fill="#4F795A">先检索定位</text>
+<path d="M1145 305V350" stroke="#78A185" stroke-width="4"/>
+<rect x="1005" y="350" width="280" height="75" rx="13" fill="#fff" stroke="#8DB296" stroke-width="2"/><text x="1145" y="395" font-size="21" font-weight="bold" fill="#4F795A">回取完整文档 / 大窗口</text>
+<path d="M1145 425V470" stroke="#78A185" stroke-width="4"/>
+<rect x="1005" y="470" width="280" height="95" rx="13" fill="#D8E9DC" stroke="#8DB296" stroke-width="2"/><text x="1145" y="510" font-size="21" font-weight="bold" fill="#4F795A">跨文档全局分析</text><text x="1145" y="540" font-size="16" fill="#63856B">兼顾定位效率与关系完整性</text>
+</g>
+<rect x="60" y="675" width="1280" height="90" rx="18" fill="#2C3942"/>
+<text x="700" y="714" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#F2F4F1">选型原则：不要把“先检索”与“读完整材料”当成对立选项</text>
+<text x="700" y="745" text-anchor="middle" font-size="17" font-family="Arial" fill="#C5D2D9">根据资料规模、证据粒度、上下文预算和查询目标决定是否组合</text>
+</svg>

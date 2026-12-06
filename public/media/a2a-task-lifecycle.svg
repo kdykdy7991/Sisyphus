@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">A2A 任务生命周期与互操作链路</title>
+  <desc id="desc">展示 User、A2A Client 与 A2A Server 之间通过 Agent Card 发现能力，再以 Message 或 Task 交互，并经 Artifact 交付结果；Task 可进入 input-required、auth-required 或 completed、canceled、rejected、failed 状态。</desc>
+  <defs>
+    <style>
+      .bg{fill:#fff}.title{font:700 28px sans-serif;fill:#172033}.subtitle{font:14px sans-serif;fill:#5b6475}.actor{fill:#eef4ff;stroke:#3b66b8;stroke-width:2;rx:14}.client{fill:#f0fdf4;stroke:#15803d;stroke-width:2;rx:14}.server{fill:#fff7ed;stroke:#c2410c;stroke-width:2;rx:14}.task{fill:#f8fafc;stroke:#334155;stroke-width:2;rx:12}.state{fill:#fffbeb;stroke:#b45309;stroke-width:2;rx:9}.terminal{fill:#f3f4f6;stroke:#4b5563;stroke-width:2;rx:9}.h{font:700 17px sans-serif;fill:#172033;text-anchor:middle}.txt{font:15px sans-serif;fill:#172033;text-anchor:middle}.small{font:13px sans-serif;fill:#5b6475;text-anchor:middle}.line{stroke:#64748b;stroke-width:2;fill:none;marker-end:url(#arrow)}.line-green{stroke:#15803d;stroke-width:2;fill:none;marker-end:url(#arrow-green)}.line-red{stroke:#c2410c;stroke-width:2;fill:none;marker-end:url(#arrow-red)}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#15803d"/></marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="700"/>
+  <text class="title" x="600" y="42">A2A 任务生命周期与互操作链路</text>
+  <text class="subtitle" x="600" y="66">MCP 连接工具，A2A 连接独立 Agent；Client 只看 Remote Agent 的公开契约</text>
+
+  <rect class="actor" x="55" y="120" width="180" height="90"/>
+  <text class="h" x="145" y="153">User</text>
+  <text class="small" x="145" y="178">人或自动化服务</text>
+
+  <rect class="client" x="330" y="120" width="220" height="90"/>
+  <text class="h" x="440" y="153">A2A Client</text>
+  <text class="small" x="440" y="178">代表用户发起请求</text>
+
+  <rect class="server" x="665" y="120" width="260" height="90"/>
+  <text class="h" x="795" y="153">A2A Server / Remote Agent</text>
+  <text class="small" x="795" y="178">opaque：内部记忆与工具不暴露</text>
+
+  <rect class="task" x="985" y="120" width="160" height="90"/>
+  <text class="h" x="1065" y="153">Agent Card</text>
+  <text class="small" x="1065" y="178">身份 / URL / skills / auth</text>
+
+  <path class="line" d="M235 165 L330 165"/>
+  <text class="small" x="282" y="150">goal</text>
+  <path class="line-green" d="M550 165 L665 165"/>
+  <text class="small" x="607" y="150">发现 / Message / Task</text>
+  <path class="line-red" d="M985 165 L925 165"/>
+  <text class="small" x="955" y="150">GET</text>
+
+  <rect class="task" x="330" y="265" width="220" height="74"/>
+  <text class="h" x="440" y="293">Message</text>
+  <text class="small" x="440" y="317">轻量单轮；role + parts</text>
+
+  <rect class="task" x="665" y="265" width="260" height="74"/>
+  <text class="h" x="795" y="293">Task</text>
+  <text class="small" x="795" y="317">有状态工作单元；taskId / contextId</text>
+
+  <path class="line-green" d="M440 210 L440 265"/>
+  <path class="line-green" d="M795 210 L795 265"/>
+  <text class="small" x="600" y="247">简单交互</text>
+  <text class="small" x="850" y="247">长时任务</text>
+
+  <rect class="state" x="90" y="405" width="210" height="62"/>
+  <text class="txt" x="195" y="432">input-required</text>
+  <text class="small" x="195" y="452">等待补充输入</text>
+
+  <rect class="state" x="360" y="405" width="210" height="62"/>
+  <text class="txt" x="465" y="432">auth-required</text>
+  <text class="small" x="465" y="452">等待认证授权</text>
+
+  <rect class="terminal" x="675" y="405" width="120" height="62"/>
+  <text class="txt" x="735" y="432">completed</text>
+  <text class="small" x="735" y="452">终态</text>
+
+  <rect class="terminal" x="825" y="405" width="90" height="62"/>
+  <text class="txt" x="870" y="432">canceled</text>
+  <text class="small" x="870" y="452">终态</text>
+
+  <rect class="terminal" x="945" y="405" width="90" height="62"/>
+  <text class="txt" x="990" y="432">rejected</text>
+  <text class="small" x="990" y="452">终态</text>
+
+  <rect class="terminal" x="1065" y="405" width="90" height="62"/>
+  <text class="txt" x="1110" y="432">failed</text>
+  <text class="small" x="1110" y="452">终态</text>
+
+  <path class="line" d="M745 339 L195 405"/>
+  <path class="line" d="M790 339 L465 405"/>
+  <path class="line-green" d="M825 339 L735 405"/>
+  <path class="line" d="M860 339 L870 405"/>
+  <path class="line" d="M895 339 L990 405"/>
+  <path class="line" d="M925 339 L1110 405"/>
+
+  <rect class="task" x="330" y="535" width="540" height="90"/>
+  <text class="h" x="600" y="563">Artifact：真实交付物</text>
+  <text class="small" x="600" y="588">artifactId / name / parts（text / raw / url / data）</text>
+  <text class="small" x="600" y="611">可通过 polling、SSE streaming 或 push notification 更新</text>
+
+  <path class="line-green" d="M735 467 L600 535"/>
+  <text class="small" x="690" y="505">交付结果</text>
+
+  <text class="small" x="600" y="664">终态 Task 不可重启； refinement 在同一 contextId 下创建新 Task，并用 referenceTaskIds 指向旧任务。</text>
+</svg>

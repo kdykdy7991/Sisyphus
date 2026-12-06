@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="920" height="520" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">两类 Skill 的生命周期：失效方式不同，维护策略也不同</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">两类都需要评测，但目的不同：一类判断何时变多余，一类验证是否仍忠实于真实工作流</text>
+
+  <!-- capability uplift -->
+  <rect x="40" y="80" width="420" height="320" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="60" y="108" font-size="16" font-weight="700" fill="#5b21b6">能力提升型 capability uplift</text>
+  <text x="60" y="130" font-size="13" fill="#1e293b">补模型做不到、或做不到稳定的事</text>
+  <line x1="60" y1="142" x2="440" y2="142" stroke="#ddd6fe" stroke-width="1.2"/>
+
+  <text x="60" y="166" font-size="13" font-weight="700" fill="#64748b">价值来源</text>
+  <text x="60" y="186" font-size="13" fill="#1e293b">编码了比单独提示更能产生好输出的</text>
+  <text x="60" y="204" font-size="13" fill="#1e293b">技术和模式（例：官方文档创建 Skill）</text>
+
+  <text x="60" y="232" font-size="13" font-weight="700" fill="#64748b">失效方式</text>
+  <text x="60" y="252" font-size="13" fill="#1e293b">随模型改进变得不再必要</text>
+
+  <text x="60" y="280" font-size="13" font-weight="700" fill="#64748b">退休判据</text>
+  <text x="60" y="300" font-size="13" fill="#1e293b">基础模型不加载 Skill 也能通过 eval</text>
+  <text x="60" y="318" font-size="13" fill="#5b21b6">→ 技巧已被模型默认行为吸收</text>
+
+  <text x="60" y="346" font-size="13" font-weight="700" fill="#5b21b6">维护动作</text>
+  <text x="60" y="366" font-size="13" fill="#1e293b">靠 eval 判断何时退役；退役前做 A/B 盲评</text>
+  <text x="60" y="384" font-size="13" fill="#b45309">这类 Skill 从写完那一刻就开始倒计时</text>
+
+  <!-- encoded preference -->
+  <rect x="460" y="80" width="420" height="320" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="480" y="108" font-size="16" font-weight="700" fill="#065f46">偏好编码型 encoded preference</text>
+  <text x="480" y="130" font-size="13" fill="#1e293b">模型每一步都会做，按团队流程排序</text>
+  <line x1="480" y1="142" x2="860" y2="142" stroke="#a7f3d0" stroke-width="1.2"/>
+
+  <text x="480" y="166" font-size="13" font-weight="700" fill="#64748b">价值来源</text>
+  <text x="480" y="186" font-size="13" fill="#1e293b">把团队流程固化（例：按标准审 NDA、</text>
+  <text x="480" y="204" font-size="13" fill="#1e293b">从多个 MCP 数据起草周报）</text>
+
+  <text x="480" y="232" font-size="13" font-weight="700" fill="#64748b">失效方式</text>
+  <text x="480" y="252" font-size="13" fill="#1e293b">流程变了但 Skill 没跟上</text>
+
+  <text x="480" y="280" font-size="13" font-weight="700" fill="#64748b">保真度判据</text>
+  <text x="480" y="300" font-size="13" fill="#1e293b">eval 验证它是否忠实于实际工作流</text>
+  <text x="480" y="318" font-size="13" fill="#065f46">→ 偏离即失效，与模型能力无关</text>
+
+  <text x="480" y="346" font-size="13" font-weight="700" fill="#065f46">维护动作</text>
+  <text x="480" y="366" font-size="13" fill="#1e293b">流程变更时修订而非退役；长期有效</text>
+  <text x="480" y="384" font-size="13" fill="#065f46">优先投资这一类</text>
+
+  <text x="40" y="426" font-size="14" font-weight="700" fill="#0f172a">持续测量节奏</text>
+  <text x="40" y="448" font-size="13" fill="#1e293b">换模型 → 重跑 benchmark（通过率 / 耗时 / token） · 改 Skill → 重跑同一套 eval 对照 baseline · 定期审视是否仍有增益 · 团队反馈作补充信号</text>
+  <text x="40" y="472" font-size="13" fill="#b91c1c">技能过期是 AI 时代的技术债务：没有报错、没有崩溃，只是输出质量悄悄下滑。</text>
+  <text x="40" y="498" font-size="12" fill="#94a3b8">依据：Anthropic 2026-03-03《Improving skill-creator》对两类 Skill 的定义与 eval 用途；退休阈值等补充来自第三方整理；核验日期 2026-12-05。</text>
+</svg>

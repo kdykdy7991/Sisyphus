@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="420" viewBox="0 0 1140 420" font-family="Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8Z" fill="#66788c"/>
+    </marker>
+  </defs>
+  <rect width="1140" height="420" fill="#ffffff"/>
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#26354a">重试放大：各层独立重试会相乘</text>
+  <text x="30" y="66" font-size="15" fill="#607287">数字为示意，不是实测数据。每一层都把下一层的失败当成重试理由，次数因此相乘。</text>
+
+  <rect x="30" y="150" width="140" height="60" rx="6" fill="#f4f6f8" stroke="#9fb0c2" stroke-width="1.4"/>
+  <text x="100" y="186" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">用户请求</text>
+
+  <rect x="200" y="150" width="200" height="60" rx="6" fill="#eff4f7" stroke="#33759B" stroke-width="1.4"/>
+  <text x="300" y="176" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">第 1 层</text>
+  <text x="300" y="197" font-size="13" fill="#526579" text-anchor="middle">最多 3 次尝试</text>
+
+  <rect x="450" y="150" width="200" height="60" rx="6" fill="#eff4f7" stroke="#33759B" stroke-width="1.4"/>
+  <text x="550" y="176" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">第 2 层</text>
+  <text x="550" y="197" font-size="13" fill="#526579" text-anchor="middle">最多 3 次尝试</text>
+
+  <rect x="700" y="150" width="200" height="60" rx="6" fill="#eff4f7" stroke="#33759B" stroke-width="1.4"/>
+  <text x="800" y="176" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">第 3 层</text>
+  <text x="800" y="197" font-size="13" fill="#526579" text-anchor="middle">最多 3 次尝试</text>
+
+  <rect x="950" y="150" width="160" height="60" rx="6" fill="#fce9e5" stroke="#e3a698" stroke-width="1.4"/>
+  <text x="1030" y="176" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">下游服务</text>
+  <text x="1030" y="197" font-size="13" fill="#526579" text-anchor="middle">27 次请求</text>
+
+  <rect x="30" y="250" width="340" height="80" rx="6" fill="#fff3df" stroke="#e2bb82" stroke-width="1.4"/>
+  <text x="200" y="280" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">3 层 × 3 次 = 27 次</text>
+  <text x="200" y="305" font-size="13" fill="#526579" text-anchor="middle">本库工具失败策略题的示意</text>
+
+  <rect x="400" y="250" width="340" height="80" rx="6" fill="#fff3df" stroke="#e2bb82" stroke-width="1.4"/>
+  <text x="570" y="280" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">5 层 × 3 次 = 243 倍</text>
+  <text x="570" y="305" font-size="13" fill="#526579" text-anchor="middle">AWS Builders' Library 原文示例</text>
+
+  <rect x="770" y="250" width="340" height="80" rx="6" fill="#e4f4e9" stroke="#94c6a6" stroke-width="1.4"/>
+  <text x="940" y="280" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">只在调用栈的一个点重试</text>
+  <text x="940" y="305" font-size="13" fill="#526579" text-anchor="middle">并用 token bucket 限制本地重试速率</text>
+
+  <line x1="170" y1="180" x2="200" y2="180" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="400" y1="180" x2="450" y2="180" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <text x="425" y="170" font-size="13" fill="#26354a" text-anchor="middle">×3</text>
+  <line x1="650" y1="180" x2="700" y2="180" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <text x="675" y="170" font-size="13" fill="#26354a" text-anchor="middle">×3</text>
+  <line x1="900" y1="180" x2="950" y2="180" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <text x="925" y="170" font-size="13" fill="#26354a" text-anchor="middle">×3</text>
+
+  <text x="30" y="372" font-size="13" fill="#607287">结论：重试是自私的。只在依赖看起来健康时重试，重试不再提升可用性时停止。</text>
+</svg>

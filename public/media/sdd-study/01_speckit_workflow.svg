@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650">
+<defs>
+ <marker id="wfarr" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0 0 L0 8 L10 4z" fill="#244B68"/></marker>
+ <style>
+ .h{font:700 30px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#17324D}
+ .sub{font:16px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#557086}
+ .t{font:700 18px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#17324D}
+ .s{font:14px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#35556D}
+ .opt{font:600 15px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#8B5A24}
+ </style>
+</defs>
+<rect width="1400" height="650" rx="24" fill="#F3F7FA"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="60" y="64" class="h">Spec Kit：主流程与可选质量门禁</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="60" y="98" class="sub">短流程覆盖常规功能；复杂任务按歧义和风险增加质量门禁</text>
+<rect x="60" y="145" width="1280" height="72" rx="16" fill="#E4EDF4"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="90" y="175" class="t">项目级</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="90" y="199" class="s">Constitution：建立跨 Feature 的长期原则，原则变化时更新</text>
+<path d="M700 217 V270" stroke="#244B68" stroke-width="3" marker-end="url(#wfarr)"/>
+<g>
+ <rect x="60" y="280" width="200" height="115" rx="15" fill="#D9EAF7" stroke="#4D83A8" stroke-width="2"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="160" y="326" text-anchor="middle" class="t">Specify</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="160" y="357" text-anchor="middle" class="s">What / Why</text>
+ <rect x="320" y="280" width="200" height="115" rx="15" fill="#DCEFEA" stroke="#4A9B88" stroke-width="2"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="420" y="326" text-anchor="middle" class="t">Plan</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="420" y="357" text-anchor="middle" class="s">How</text>
+ <rect x="580" y="280" width="200" height="115" rx="15" fill="#FCEBD7" stroke="#D2933B" stroke-width="2"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="680" y="326" text-anchor="middle" class="t">Tasks</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="680" y="357" text-anchor="middle" class="s">依赖有序的执行项</text>
+ <rect x="840" y="280" width="200" height="115" rx="15" fill="#EAE3F5" stroke="#8971B4" stroke-width="2"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="940" y="326" text-anchor="middle" class="t">Implement</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="940" y="357" text-anchor="middle" class="s">按任务实施</text>
+ <rect x="1100" y="280" width="240" height="115" rx="15" fill="#E3EBDD" stroke="#77935A" stroke-width="2"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1220" y="326" text-anchor="middle" class="t">Converge</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1220" y="357" text-anchor="middle" class="s">对照工件检查遗漏</text>
+ <path d="M260 338 H310 M520 338 H570 M780 338 H830 M1040 338 H1090" stroke="#244B68" stroke-width="3" marker-end="url(#wfarr)"/>
+</g>
+<g>
+ <rect x="75" y="455" width="170" height="75" rx="12" fill="#FFF2DF" stroke="#D2933B" stroke-width="2" stroke-dasharray="7 5"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="160" y="484" text-anchor="middle" class="opt">Clarify</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="160" y="508" text-anchor="middle" class="s">消除需求歧义</text>
+ <rect x="335" y="455" width="170" height="75" rx="12" fill="#FFF2DF" stroke="#D2933B" stroke-width="2" stroke-dasharray="7 5"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="420" y="484" text-anchor="middle" class="opt">Checklist</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="420" y="508" text-anchor="middle" class="s">检查需求质量</text>
+ <rect x="595" y="455" width="170" height="75" rx="12" fill="#FFF2DF" stroke="#D2933B" stroke-width="2" stroke-dasharray="7 5"/>
+ <text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="680" y="484" text-anchor="middle" class="opt">Analyze</text><text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="680" y="508" text-anchor="middle" class="s">检查工件一致性</text>
+ <path d="M160 395 V445 M420 395 V445 M680 395 V445" stroke="#D2933B" stroke-width="2" stroke-dasharray="6 5"/>
+</g>
+<path d="M1220 395 V570 H940 V405" fill="none" stroke="#77935A" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#wfarr)"/>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="1070" y="558" class="s">发现缺口：补充任务后再实施</text>
+<text font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" x="700" y="615" text-anchor="middle" class="sub">Converge 不是测试套件，也不是部署验收；质量门禁按任务风险选择</text>
+</svg>

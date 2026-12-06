@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680">
+<defs><style>
+.h{font:700 25px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#263238}
+.t{font:700 18px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#263238}
+.s{font:15px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#455A64}
+.m{font:14px 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#37474F}
+</style></defs>
+<rect width="1100" height="680" rx="22" fill="#FAFAF7"/>
+<text x="55" y="58" class="h">规范文档职责地图</text>
+<text x="55" y="88" class="s">每类事实有明确归属；入口负责索引，其他文档通过引用协作</text>
+<rect x="390" y="120" width="320" height="72" rx="12" fill="#263238"/>
+<text x="550" y="151" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">项目入口文件</text>
+<text x="550" y="176" text-anchor="middle" font-size="14" fill="#ECEFF1">CLAUDE.md / AGENTS.md / 工具约定入口</text>
+<g stroke="#78909C" stroke-width="2" fill="none">
+<path d="M550 192 V225 H160 V250 M550 225 H390 V250 M550 225 H660 V250 M550 225 H940 V250"/>
+</g>
+<g>
+<rect x="55" y="250" width="210" height="120" rx="12" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+<text x="160" y="285" text-anchor="middle" class="t">proposal.md</text>
+<text x="160" y="317" text-anchor="middle" class="s">需求与验收</text>
+<text x="160" y="344" text-anchor="middle" class="m">做什么 / 不做什么</text>
+<rect x="285" y="250" width="210" height="120" rx="12" fill="#E8F5E9" stroke="#388E3C" stroke-width="2"/>
+<text x="390" y="285" text-anchor="middle" class="t">design.md</text>
+<text x="390" y="317" text-anchor="middle" class="s">架构与方案</text>
+<text x="390" y="344" text-anchor="middle" class="m">模块如何协作</text>
+<rect x="555" y="250" width="210" height="120" rx="12" fill="#FFF3E0" stroke="#F57C00" stroke-width="2"/>
+<text x="660" y="285" text-anchor="middle" class="t">contracts/</text>
+<text x="660" y="317" text-anchor="middle" class="s">接口与数据契约</text>
+<text x="660" y="344" text-anchor="middle" class="m">双方共同遵守什么</text>
+<rect x="835" y="250" width="210" height="120" rx="12" fill="#F3E5F5" stroke="#8E24AA" stroke-width="2"/>
+<text x="940" y="285" text-anchor="middle" class="t">decisions/</text>
+<text x="940" y="317" text-anchor="middle" class="s">ADR 决策记录</text>
+<text x="940" y="344" text-anchor="middle" class="m">为什么选择当前方案</text>
+</g>
+<path d="M390 370 V430 H550 M660 370 V430 H550" fill="none" stroke="#78909C" stroke-width="2"/>
+<rect x="390" y="430" width="320" height="105" rx="12" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+<text x="550" y="468" text-anchor="middle" class="t">tasks.md</text>
+<text x="550" y="498" text-anchor="middle" class="s">任务、依赖、输入输出、验收、状态</text>
+<path d="M550 535 V572" stroke="#78909C" stroke-width="2"/>
+<rect x="250" y="572" width="600" height="66" rx="12" fill="#FFFFFF" stroke="#90A4AE" stroke-width="2"/>
+<text x="550" y="600" text-anchor="middle" class="t">src/ 与 tests/</text>
+<text x="550" y="623" text-anchor="middle" class="s">实现与验证产物；完成状态应关联实际证据</text>
+</svg>

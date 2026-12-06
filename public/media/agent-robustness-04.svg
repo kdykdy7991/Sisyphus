@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="570" viewBox="0 0 1140 570" font-family="Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8Z" fill="#66788c"/>
+    </marker>
+  </defs>
+  <rect width="1140" height="570" fill="#ffffff"/>
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#26354a">备用模型能力不足时的权限分级</text>
+  <text x="30" y="66" font-size="15" fill="#607287">切换模型不等于保持原有权限。备用模型能力下降时，Agent 的自动化权限必须随之下降。</text>
+
+  <rect x="30" y="110" width="180" height="60" rx="6" fill="#f4f6f8" stroke="#9fb0c2" stroke-width="1.4"/>
+  <text x="120" y="137" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">切换到备用模型</text>
+  <text x="120" y="159" font-size="13" fill="#526579" text-anchor="middle">已用真实任务验证过</text>
+
+  <polygon points="370,98 510,140 370,182 230,140" fill="#fffbe9" stroke="#d8c27a" stroke-width="1.4"/>
+  <text x="370" y="146" font-size="15" font-weight="700" fill="#26354a" text-anchor="middle">能力是否满足当前任务？</text>
+
+  <rect x="60" y="242" width="280" height="56" rx="6" fill="#e4f4e9" stroke="#94c6a6" stroke-width="1.4"/>
+  <text x="200" y="267" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">满足要求</text>
+  <text x="200" y="288" font-size="13" fill="#526579" text-anchor="middle">保持原有权限，继续自动执行</text>
+
+  <rect x="380" y="242" width="260" height="56" rx="6" fill="#fff3df" stroke="#e2bb82" stroke-width="1.4"/>
+  <text x="510" y="267" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">部分满足</text>
+  <text x="510" y="288" font-size="13" fill="#526579" text-anchor="middle">按任务风险降低权限</text>
+
+  <rect x="680" y="242" width="300" height="56" rx="6" fill="#fce9e5" stroke="#e3a698" stroke-width="1.4"/>
+  <text x="830" y="267" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">不满足最低标准</text>
+  <text x="830" y="288" font-size="13" fill="#526579" text-anchor="middle">保存状态、说明原因、停止自动执行</text>
+
+  <rect x="330" y="372" width="230" height="76" rx="6" fill="#e4f4e9" stroke="#94c6a6" stroke-width="1.4"/>
+  <text x="445" y="398" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">低风险任务</text>
+  <text x="445" y="419" font-size="13" fill="#526579" text-anchor="middle">只读查询</text>
+  <text x="445" y="439" font-size="13" fill="#526579" text-anchor="middle">继续自动执行</text>
+
+  <rect x="590" y="372" width="250" height="76" rx="6" fill="#fff3df" stroke="#e2bb82" stroke-width="1.4"/>
+  <text x="715" y="398" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">中风险任务</text>
+  <text x="715" y="419" font-size="13" fill="#526579" text-anchor="middle">生成结论、复杂推理</text>
+  <text x="715" y="439" font-size="13" fill="#526579" text-anchor="middle">降级为只读、草稿或人工审批</text>
+
+  <rect x="870" y="372" width="250" height="76" rx="6" fill="#fce9e5" stroke="#e3a698" stroke-width="1.4"/>
+  <text x="995" y="398" font-size="17" font-weight="700" fill="#26354a" text-anchor="middle">高风险任务</text>
+  <text x="995" y="419" font-size="13" fill="#526579" text-anchor="middle">付款、退款、删除数据</text>
+  <text x="995" y="439" font-size="13" fill="#526579" text-anchor="middle">转人工处理</text>
+
+  <rect x="30" y="480" width="1080" height="56" rx="6" fill="#f4f6f8" stroke="#c7d2de" stroke-width="1.4"/>
+  <text x="570" y="514" font-size="15" fill="#26354a" text-anchor="middle">能力判定要看函数调用、上下文长度、复杂推理、规则遵循与安全控制，不能只看接口能否返回文本。</text>
+
+  <line x1="210" y1="140" x2="230" y2="140" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <polyline points="370,182 370,215 200,215 200,242" fill="none" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <polyline points="370,182 370,215 510,215 510,242" fill="none" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <polyline points="370,182 370,215 830,215 830,242" fill="none" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <polyline points="510,298 510,335 445,335 445,372" fill="none" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <polyline points="510,298 510,335 715,335 715,372" fill="none" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+  <polyline points="510,298 510,335 995,335 995,372" fill="none" stroke="#66788c" stroke-width="1.7" marker-end="url(#arr)"/>
+</svg>

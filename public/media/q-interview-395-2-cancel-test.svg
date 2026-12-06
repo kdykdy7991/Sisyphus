@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="396" viewBox="0 0 720 396" role="img" aria-labelledby="title desc">
+  <title id="title">Router 取消竞态的测试控制顺序</title>
+  <desc id="desc">测试在结果提交前暂停 Worker，确认取消事务提交后再放行 Worker。等提交尝试完成，断言 Operation 仍为取消态，以及有效成功历史为零。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#657c90"/>
+    </marker>
+  </defs>
+  <rect width="720" height="396" fill="#f8fafc"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#18334d">
+    <text x="26" y="39" font-size="25" font-weight="700">取消竞态如何稳定复跑</text>
+    <text x="26" y="67" font-size="16" fill="#49617a">通过测试同步点控制提交顺序</text>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <rect x="28" y="87" width="198" height="37" rx="8" fill="#e1eef8"/>
+      <text x="127" y="112">测试执行器</text>
+      <rect x="262" y="87" width="198" height="37" rx="8" fill="#eaf0f5"/>
+      <text x="361" y="112">Worker</text>
+      <rect x="496" y="87" width="198" height="37" rx="8" fill="#e3f1ed"/>
+      <text x="595" y="112">Router / 存储</text>
+    </g>
+    <g stroke="#bac9d6" stroke-dasharray="5 5" fill="none">
+      <path d="M127 124V305M361 124V305M595 124V305"/>
+    </g>
+    <g stroke="#657c90" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+      <path d="M352 154H134"/>
+      <path d="M134 192H588"/>
+      <path d="M588 222H134"/>
+      <path d="M134 256H352"/>
+      <path d="M369 286H588"/>
+    </g>
+    <g text-anchor="middle" font-size="16" paint-order="stroke" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round">
+      <text x="244" y="145">到达提交前同步点</text>
+      <text x="361" y="184">发起取消</text>
+      <text x="361" y="214" fill="#16705d" font-weight="700">确认取消事务已提交</text>
+      <text x="244" y="248">放行 Worker</text>
+      <text x="479" y="278">尝试提交迟到结果</text>
+    </g>
+    <rect x="26" y="316" width="668" height="54" rx="9" fill="#fff4e4" stroke="#dcb879"/>
+    <text x="43" y="349" font-size="16" font-weight="700" fill="#774d18">提交尝试结束后断言</text>
+    <text x="240" y="349" font-size="16" font-weight="700">Operation 仍为取消态</text>
+    <path d="M422 331V355" stroke="#dcb879"/>
+    <text x="442" y="349" font-size="16" font-weight="700">有效成功历史为零</text>
+  </g>
+</svg>

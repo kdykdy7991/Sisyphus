@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="920" height="540" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif">
+  <rect width="920" height="540" fill="#ffffff"/>
+
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f172a">Skill 渐进式披露：三层加载与上下文占用</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">左侧是 Skill 目录里的三层内容，右侧是各层在上下文窗口中的实际加载范围</text>
+
+  <!-- L1 -->
+  <rect x="40" y="80" width="520" height="112" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="60" y="110" font-size="15" font-weight="700" fill="#1e3a8a">L1 元数据层：name + description</text>
+  <text x="60" y="134" font-size="13" fill="#1e293b">启动时把全部已安装 Skill 的元数据预加载进 system prompt</text>
+  <text x="60" y="156" font-size="13" fill="#1e293b">约 100 tokens / skill，是模型判断「该不该用它」的唯一依据</text>
+  <text x="60" y="178" font-size="13" fill="#b45309">始终占用上下文 → description 上限 1024 字符，必须写准</text>
+
+  <!-- L2 -->
+  <rect x="40" y="212" width="520" height="112" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="60" y="242" font-size="15" font-weight="700" fill="#92400e">L2 指令层：SKILL.md 正文</text>
+  <text x="60" y="266" font-size="13" fill="#1e293b">命中后才整篇读入上下文，建议 &lt; 5000 words（约 500 行以内）</text>
+  <text x="60" y="288" font-size="13" fill="#1e293b">正文负责「流程骨架 + 什么时候去读哪个引用文件」</text>
+  <text x="60" y="310" font-size="13" fill="#b45309">正文超长就外置：把不变的知识搬进 references/，避免稀释指令</text>
+
+  <!-- L3 -->
+  <rect x="40" y="344" width="520" height="112" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="60" y="374" font-size="15" font-weight="700" fill="#065f46">L3 资源层：scripts/ references/ assets/</text>
+  <text x="60" y="398" font-size="13" fill="#1e293b">references/ 按需读取；超过 100 行要在文件顶部加目录（TOC）</text>
+  <text x="60" y="420" font-size="13" fill="#1e293b">scripts/ 可直接执行而不读入上下文 → 占用近乎为零</text>
+  <text x="60" y="442" font-size="13" fill="#b45309">引用只保持一层深：全部从 SKILL.md 直接链接，不做链式嵌套</text>
+
+  <!-- 箭头 -->
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+    <path d="M560 136 L608 136"/>
+    <path d="M560 268 L608 268"/>
+    <path d="M560 400 L608 400"/>
+  </g>
+  <g fill="#94a3b8">
+    <path d="M608 136 l-8 -4 l0 8 z"/>
+    <path d="M608 268 l-8 -4 l0 8 z"/>
+    <path d="M608 400 l-8 -4 l0 8 z"/>
+  </g>
+
+  <!-- 右侧：进入上下文的内容 -->
+  <text x="612" y="72" font-size="13" font-weight="700" fill="#0f172a">实际进入上下文窗口的范围</text>
+
+  <rect x="612" y="80" width="268" height="112" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="628" y="112" font-size="14" font-weight="700" fill="#1e3a8a">全部 Skill 的元数据</text>
+  <text x="628" y="136" font-size="13" fill="#1e293b">N 个 skill × 约 100 tokens</text>
+  <text x="628" y="158" font-size="13" fill="#1e293b">随 skill 数量线性增长</text>
+  <text x="628" y="178" font-size="13" fill="#475569">例：50 个 skill ≈ 5K tokens</text>
+
+  <rect x="612" y="212" width="268" height="112" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="628" y="244" font-size="14" font-weight="700" fill="#92400e">仅被触发的那个 Skill 正文</text>
+  <text x="628" y="268" font-size="13" fill="#1e293b">通常只有 1 个</text>
+  <text x="628" y="290" font-size="13" fill="#1e293b">未被触发的 skill 正文：0 占用</text>
+  <text x="628" y="310" font-size="13" fill="#475569">这是「用到才展开」的核心收益</text>
+
+  <rect x="612" y="344" width="268" height="112" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="1.5"/>
+  <text x="628" y="376" font-size="14" font-weight="700" fill="#065f46">仅当前步骤需要的片段</text>
+  <text x="628" y="400" font-size="13" fill="#1e293b">只读正文点名的那一个文件</text>
+  <text x="628" y="422" font-size="13" fill="#1e293b">scripts/ 执行但不进上下文</text>
+  <text x="628" y="442" font-size="13" fill="#475569">资源总量不受上下文窗口限制</text>
+
+  <text x="40" y="486" font-size="13" fill="#334155">成本结构：常驻成本只有 L1；L2 与 L3 按需付费。未触发的 Skill 对上下文占用为 0，因此 Skill 数量可以持续增加。</text>
+  <text x="40" y="510" font-size="12" fill="#94a3b8">依据：agentskills.io 规范（name ≤64 字符、description ≤1024 字符）与 Anthropic skill-creator 最佳实践；核验日期 2026-12-05。</text>
+</svg>

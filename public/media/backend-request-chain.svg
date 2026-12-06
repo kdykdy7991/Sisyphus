@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360" role="img" aria-labelledby="title desc">
+  <title id="title">请求链路与各站职责</title>
+  <desc id="description">从客户端到网关、负载均衡、Agent 服务、推理服务、GPU 的链路，标注每站的流量单位与职责，Redis 与数据库作为状态旁路。</desc>
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#475569"/></marker>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:18px;font-weight:650}.n{font-size:13px;font-weight:600}.s{font-size:11px;fill:#475569}
+      .m{font-size:10.5px;fill:#1d4ed8}
+    </style>
+  </defs>
+  <rect width="940" height="360" fill="#f8fafc"/>
+  <text class="t h" x="470" y="32" text-anchor="middle">请求链路：每一站做什么、用什么单位计量</text>
+
+  <!-- six stations -->
+  <g>
+    <rect x="24" y="64" width="132" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text class="t n" x="90" y="88" text-anchor="middle">客户端</text>
+    <text class="t s" x="36" y="110">接收用户输入</text>
+    <text class="t s" x="36" y="128">展示普通 / 流式结果</text>
+    <text class="m" x="36" y="154">请求数 · 并发连接</text>
+
+    <rect x="176" y="64" width="132" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text class="t n" x="242" y="88" text-anchor="middle">API 网关</text>
+    <text class="t s" x="188" y="110">认证授权 · 限流</text>
+    <text class="t s" x="188" y="128">按路径选目标服务</text>
+    <text class="m" x="188" y="154">RPS · 并发连接</text>
+
+    <rect x="328" y="64" width="132" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text class="t n" x="394" y="88" text-anchor="middle">负载均衡</text>
+    <text class="t s" x="340" y="110">选健康且合适的实例</text>
+    <text class="t s" x="340" y="128">分发到 A / B / C</text>
+    <text class="m" x="340" y="154">转发 RPS · 分布均衡</text>
+
+    <rect x="480" y="64" width="132" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text class="t n" x="546" y="88" text-anchor="middle">Agent 实例</text>
+    <text class="t s" x="492" y="110">会话 · Prompt · 编排</text>
+    <text class="t s" x="492" y="128">调模型 / 工具 / 存储</text>
+    <text class="m" x="492" y="154">并发任务 · 成功任务/s</text>
+
+    <rect x="632" y="64" width="132" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text class="t n" x="698" y="88" text-anchor="middle">推理实例</text>
+    <text class="t s" x="644" y="110">加载模型</text>
+    <text class="t s" x="644" y="128">逐 Token 生成</text>
+    <text class="m" x="644" y="154">模型请求 · Token 吞吐</text>
+
+    <rect x="784" y="64" width="132" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text class="t n" x="850" y="88" text-anchor="middle">GPU 服务器</text>
+    <text class="t s" x="790" y="110">提供算力</text>
+    <text class="t s" x="790" y="128">显存 / KV Cache</text>
+    <text class="m" x="790" y="154">利用率 · 推理队列</text>
+
+    <line x1="156" y1="116" x2="172" y2="116" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="308" y1="116" x2="324" y2="116" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="460" y1="116" x2="476" y2="116" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="612" y1="116" x2="628" y2="116" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+    <line x1="764" y1="116" x2="780" y2="116" stroke="#475569" stroke-width="1.8" marker-end="url(#ar)"/>
+  </g>
+
+  <!-- state layer -->
+  <rect x="480" y="210" width="286" height="66" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <text class="t n" x="623" y="234" text-anchor="middle">状态层（旁路支撑）</text>
+  <text class="t s" x="496" y="256">Redis：缓存 / 会话 / 任务进度 / 限流 / 锁</text>
+  <text class="t s" x="496" y="272">MySQL / PostgreSQL：长期持久化</text>
+  <path d="M546 168 L546 210 M698 168 L698 210" fill="none" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+
+  <!-- amplification note -->
+  <rect x="24" y="210" width="424" height="112" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text class="t n" x="44" y="234" fill="#b45309">内部调用放大：不能只看入口 QPS</text>
+  <text class="t s" x="44" y="258">100 个用户任务 × 每任务 3 次模型调用 ≈ 推理服务 300 次模型调用</text>
+  <text class="t s" x="44" y="280">还要计入工具调用数、执行步数，以及流量在实例间是否均衡</text>
+  <text class="t s" x="44" y="304">饱和度看队列长度与 P99，通常早于 CPU/GPU 打满出现</text>
+
+  <text class="t s" x="470" y="344" text-anchor="middle">整理依据：用户提供的请求生命周期截图；计量单位参考 Google SRE 四黄金信号与 OpenAI/vLLM 推理指标。</text>
+</svg>
