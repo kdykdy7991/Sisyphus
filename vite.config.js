@@ -1,8 +1,9 @@
 import { defineConfig } from "vite";
 import { questionEditor } from "./scripts/question-editor.js";
+import { contentBundles } from "./scripts/content-bundles.js";
 
 export default defineConfig({
-  plugins: [questionEditor()],
+  plugins: [contentBundles(), questionEditor()],
   server: {
     fs: {
       deny: [

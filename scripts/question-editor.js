@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { readdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
+import { readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { Marked } from "marked";
 import { idPattern, internalDocId, isAnswerHeading, publicAsset } from "../content-links.js";
@@ -7,10 +7,9 @@ import { prepareQuestionImport, publishQuestionImport, QuestionImportError } fro
 import { deleteQuestion, QuestionDeleteError } from "./question-delete.js";
 import { editQuestionGroups, groupActions, questionGroups, QuestionGroupError } from "./question-groups.js";
 import { defaultRatingsFile, ratingsMiddleware } from "./server-ratings.js";
+import { bodyRevision, content, documentTypes } from "./content-files.js";
 
 const endpoint = "/__question-editor";
-const documentTypes = ["knowledge", "question", "record", "reference"];
-const privateDirs = new Set(["private", "inbox", "sources", "raw", "maintenance"]);
 const markdown = new Marked({ gfm: true });
 const loopback = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 const trimBlankLines = (text) => text.replace(/^(?:[ \t]*\n)+|(?:\n[ \t]*)+$/g, "");
@@ -53,31 +52,17 @@ async function readRequest(req) {
   throw new EditError(400, "编辑请求无效。");
 }
 
-async function* documents(directory) {
-  for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (entry.name.startsWith(".")) continue;
-    const path = join(directory, entry.name);
-    if (entry.isDirectory() && !privateDirs.has(entry.name)) yield* documents(path);
-    if (entry.isFile() && entry.name.endsWith(".md")) {
-      const raw = await readFile(path, "utf8");
-      const meta = JSON.parse(raw.slice(0, raw.indexOf("\n")));
-      yield { path, raw, meta };
-    }
-  }
-}
-
-async function* content(root, types) {
-  for (const type of types) {
-    const directory = join(root, "content", type);
-    if (await realpath(directory) !== directory) continue;
-    yield* documents(directory);
-  }
-}
-
-export async function questionDocuments(root, includeGroups = false) {
+export async function questionDocuments(root, includeGroups = false, params = new URLSearchParams()) {
+  const format = params.get("format");
+  const requested = new Set(params.get("ids")?.split(",") || []);
   const questions = [];
-  for await (const { raw, meta } of content(root, ["question"])) {
-    if (meta.type === "question") questions.push(raw);
+  for await (const { raw, meta, body } of content(root, ["question"])) {
+    if (meta.type !== "question") continue;
+    if (format === "index") questions.push({ ...meta, bodyRevision: bodyRevision(body) });
+    else if (format === "bodies") {
+      if (requested.delete(meta.id)) questions.push({ id: meta.id, body, bodyRevision: bodyRevision(body) });
+      if (!requested.size) break;
+    } else questions.push(raw);
   }
   return includeGroups ? { questions, ...await questionGroups(root) } : questions;
 }
@@ -289,7 +274,7 @@ export function questionEditor() {
         if (req.method !== "GET") return res.writeHead(405).end();
         try {
           const { searchParams } = new URL(req.url, "http://localhost");
-          const questions = await questionDocuments(root, searchParams.get("include") === "groups");
+          const questions = await questionDocuments(root, searchParams.get("include") === "groups", searchParams);
           res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
           res.end(JSON.stringify(questions));
         } catch (error) { next(error); }

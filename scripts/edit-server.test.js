@@ -87,6 +87,15 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
     assert.equal((await call("/__question-editor", save)).status, 200);
     assert.equal((await call("/__question-editor", save)).status, 409);
     assert.match((await call("/__question-documents")).body, /新回答/);
+    const indexPath = "/__question-documents?format=index&include=groups";
+    assert.equal((await call(indexPath, undefined, false)).status, 401);
+    const index = JSON.parse((await call(indexPath)).body);
+    assert.equal(index.questions[0].title, "新题");
+    assert.equal(index.questions[0].body, undefined);
+    const bodies = JSON.parse((await call("/__question-documents?format=bodies&ids=test,missing")).body);
+    assert.deepEqual(bodies.map(({ id }) => id), ["test"]);
+    assert.match(bodies[0].body, /新回答/);
+    assert.equal(bodies[0].bodyRevision, index.questions[0].bodyRevision);
     assert.match(await readFile(file, "utf8"), /新题/);
     assert.match(JSON.parse((await readFile(file, "utf8")).split("\n")[0]).updatedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
 

@@ -14,7 +14,6 @@ import { editQuestion, questionGroupsControl, questionGroupsDialog } from "./que
 import { ratingControl } from "./ratings.js";
 import { contentId, writeClipboard } from "./content-id.js";
 import { answerHeading, headingMarkup } from "./heading-markup.js";
-import "./reader.css";
 
 for (const [name, grammar] of Object.entries({
   python,
@@ -271,7 +270,7 @@ function mountQuestionDelete(button, dialog, id, destination) {
 
 export function renderReader(d, docs, api, directory, organize) {
   const question = d.type === "question";
-  const editable = (import.meta.env.DEV || window.questionEditing) && question;
+  const editable = window.questionEditing && question;
   const parent = docs.find((item) => item.id === d.parent);
   const { items: book = [], context, backHref, backLabel } = directory || {};
   const position = book.indexOf(d);
@@ -343,7 +342,7 @@ export function mountReader(d, api, resume, nextAfterDelete) {
     api.toggle(d.id);
     favorite.setAttribute("aria-pressed", String(api.fav(d.id)));
   };
-  if (import.meta.env.DEV || window.questionEditing) {
+  if (window.questionEditing) {
     const edit = find("[data-edit-question]");
     if (edit) mountQuestionEditor(edit, find(".question-editor"), d.id);
     const remove = find("[data-delete-question]");

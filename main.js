@@ -1,6 +1,7 @@
 import "./style.css";
+import "./reader.css";
 import { icon } from "./icons.js";
-import { renderReader, mountReader, mountProse } from "./reader.js";
+import { bundles, entries } from "virtual:study-catalog";
 import bundledTracks from "./tracks.json";
 import bundledProjects from "./projects.json";
 import { paintRatings, ratingControl, ratingLabels, readRatings, syncRatings } from "./ratings.js";
@@ -10,22 +11,46 @@ import { writeClipboard } from "./content-id.js";
 import { sortQuestions } from "./question-order.js";
 import { importQuestionsControl, mountQuestionImport } from "./question-import-ui.js";
 import { mountQuestionGroups, mountTrackEditor, trackEditorControl } from "./question-organizer-ui.js";
-const files = import.meta.glob([
-  "./content/{knowledge,question,record,reference}/**/*.md",
-  "!**/{private,inbox,sources,raw,maintenance}/**",
-], {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
-const docs = Object.entries(files)
-  .map(([path, raw]) => ({
-    ...JSON.parse(raw.split("\n")[0]),
-    body: raw.slice(raw.indexOf("\n") + 1),
-    path: path.replace(/^\.\//, ""),
-  }))
-  .sort((a, b) => b.date.localeCompare(a.date));
-const byId = (id) => docs.find((d) => d.id === archiveDocumentId(id));
+const byDate = (a, b) => b.date.localeCompare(a.date);
+const docs = [...entries].sort(byDate);
+const bundledById = new Map(entries.map((doc) => [doc.id, doc]));
+const documentsById = new Map(bundledById);
+const byId = (id) => documentsById.get(archiveDocumentId(id));
+let reader;
+
+async function readQuestionLibrary(params) {
+  const response = await fetch("/__question-documents?" + params, { cache: "no-store" });
+  if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return null;
+  return response.json();
+}
+
+async function loadBodies(items) {
+  const missing = items.filter((doc) => doc.body === undefined);
+  const grouped = Map.groupBy(missing, (doc) => doc.bundle);
+  const live = grouped.get(undefined) || [];
+  grouped.delete(undefined);
+  const loads = Array.from(grouped, async ([bundle, documents]) => {
+    const { default: bodies } = await bundles[bundle]();
+    for (const doc of documents) {
+      if (typeof bodies[doc.id] !== "string") throw new Error("正文目录已更新，请刷新页面。");
+      doc.body = bodies[doc.id];
+    }
+  });
+  for (let offset = 0; offset < live.length; offset += 32) {
+    const documents = live.slice(offset, offset + 32);
+    loads.push((async () => {
+      const ids = documents.map((doc) => doc.id).join(",");
+      const bodies = await readQuestionLibrary(new URLSearchParams({ format: "bodies", ids }));
+      const byId = new Map((bodies || []).map((doc) => [doc.id, doc]));
+      for (const doc of documents) {
+        const current = byId.get(doc.id);
+        if (current?.bodyRevision !== doc.bodyRevision) throw new Error("题目已更新，请刷新页面。");
+        doc.body = current.body;
+      }
+    })());
+  }
+  await Promise.all(loads);
+}
 const names = {
   home: "首页", knowledge: "知识文章", question: "题库", archive: archiveCategory, record: "面经",
   search: "搜索", recent: "最近更新", reference: "外部面经",
@@ -43,6 +68,7 @@ const esc = (s) =>
   );
 let noticeTimer;
 let ratingsChanged = () => {};
+let refreshSearch = () => {};
 function notice(message, tone = "info") {
   const main = document.querySelector("main");
   if (!main) return;
@@ -105,9 +131,10 @@ function withFollowups(items) {
   function append(item) {
     ordered.push(item);
     for (const id of item.followups ?? []) {
-      if (seen.has(id)) continue;
+      const followup = byId(id);
+      if (!followup || seen.has(id)) continue;
       seen.add(id);
-      append(byId(id));
+      append(followup);
     }
   }
   items.forEach(append);
@@ -330,7 +357,7 @@ function questionIndex(title, route, materials = []) {
           <h2>${esc(mode === "question" ? "全部问答" : title)}</h2>
           <div class="bank-actions">
             ${mode === "track" && groupRevision ? trackEditorControl : ""}
-            ${import.meta.env.DEV || window.questionEditing ? importQuestionsControl : ""}
+            ${window.questionEditing ? importQuestionsControl : ""}
             ${select("favorite-filter", "收藏状态", [["", "收藏状态"], ["saved", "已收藏"], ["unsaved", "未收藏"]])}
           </div>
         </div>
@@ -374,7 +401,12 @@ function matchesQuestionFilters(item, ratings, score, favorite) {
   return (!score || (ratings.get(item.id) || 0) === Number(score)) &&
     (!favorite || api.fav(item.id) === (favorite === "saved"));
 }
-function render() {
+let renderVersion = 0;
+let liveQuestionsChecked = false;
+function render({ preserve = false, loadFailed = false } = {}) {
+  const version = ++renderVersion;
+  const hash = location.hash;
+  refreshSearch = () => {};
   const [k, action] = route().split("?");
   if (k.startsWith("doc/")) {
     const id = k.slice(4);
@@ -413,7 +445,7 @@ function render() {
     history.replaceState(null, "", "#/" + next);
     return render();
   }
-  if (!k.startsWith("doc/") && legacyTrackId && legacyTrackId !== "other" && !Object.hasOwn(tracks, legacyTrackId)) {
+  if (liveQuestionsChecked && !k.startsWith("doc/") && legacyTrackId && legacyTrackId !== "other" && !Object.hasOwn(tracks, legacyTrackId)) {
     history.replaceState(null, "", "#/track/other" + (query ? "?" + query : ""));
     return render();
   }
@@ -424,11 +456,27 @@ function render() {
   const other = k === "track/other";
   const inQuestionBank = k === allQuestionsPath || track || project || other;
   const d = current();
+  const requiredBodies = d ? withFollowups([d]) : k === "record" ? [byId("ref-question-bank")].filter(Boolean) : [];
+  const needsContent = (d && !reader) || requiredBodies.some((doc) => doc.body === undefined);
+  if (needsContent && !loadFailed) {
+    const loadReader = d && !reader ? import("./reader.js").then((module) => { reader = module; }) : null;
+    const current = () => version === renderVersion && hash === location.hash;
+    Promise.all([loadReader, loadBodies(requiredBodies)]).then(() => {
+      if (current()) render({ preserve });
+    }, () => {
+      if (current()) render({ preserve, loadFailed: true });
+    });
+    if (preserve) return;
+  }
   let content;
   let sidebarConfig;
   let active = k;
   let title = d?.title || names[k];
-  if (d) {
+  if (needsContent) {
+    content = `<div class="catalog">${heading(title)}${loadFailed
+      ? '<p role="alert">内容加载失败。<button type="button" class="mode-button" data-retry-content>重试</button></p>'
+      : '<p role="status">正在加载正文…</p>'}</div>`;
+  } else if (d) {
     active = d.type === "reference" ? "record" : contentSection(d);
     const [kind, id] = (action || "").split("/");
     const requested = kind === "track" && id === "other"
@@ -464,16 +512,16 @@ function render() {
         backHref, backLabel: "返回题库", context,
       };
     }
-    const reader = renderReader(d, docs, api, sidebarConfig, d.type === "question" && Boolean(groupRevision));
+    const reading = reader.renderReader(d, docs, api, sidebarConfig, d.type === "question" && Boolean(groupRevision));
     content = sidebarConfig
-      ? `<div class="catalog bank-content with-bank-sidebar">${readerSidebar(sidebarConfig)}${reader}</div>`
-      : `<div class="spread">${reader}</div>`;
+      ? `<div class="catalog bank-content with-bank-sidebar">${readerSidebar(sidebarConfig)}${reading}</div>`
+      : `<div class="spread">${reading}</div>`;
     localStorage.setItem("ink-last-read", d.id);
   } else if (groupKind === "archive" && (k === "archive" || (k === "archive/" + groupId && Object.hasOwn(archiveProjects, groupId)))) {
     active = "archive";
     title = groupId ? archiveProjects[groupId] : archiveCategory;
     content = archiveIndex(groupId, query);
-    restoreListScroll(knowledgeListViews.get(groupId || archiveCategory));
+    if (!preserve) restoreListScroll(knowledgeListViews.get(groupId || archiveCategory));
   } else if (inQuestionBank) {
     active = "question";
     title = track?.title || project?.title || (other ? "其他技术问题" : names.question);
@@ -487,6 +535,10 @@ function render() {
       if (k === "reference") active = "record";
     }
   }
+  if (!content && !liveQuestionsChecked && (k.startsWith("doc/") || legacyTrackId || groupKind === "project"))
+    content = '<div class="catalog"><p role="status">正在同步目录…</p></div>';
+  const previousFocus = preserve ? document.activeElement : null;
+  const previousScroll = scrollY;
   document.title = isHome ? "知序" : (title || "内容详情") + " · 知序";
   document.querySelector("#app").innerHTML = `
     <header class="mast${isHome ? " home-mast" : ""}"><div class="mast-inner">
@@ -498,6 +550,12 @@ function render() {
       <span id="copy-status" class="visually-hidden" role="status"></span>
     </main>`;
   const main = document.querySelector("main");
+  if (needsContent) {
+    ratingsChanged = () => {};
+    const retry = main.querySelector("[data-retry-content]");
+    if (retry) retry.onclick = () => render({ preserve: true });
+    return;
+  }
   if (sidebarConfig) mountSidebar(main.querySelector(".reader-sidebar"), sidebarConfig);
   const knowledgeList = main.querySelector(".knowledge-articles, .archive-projects");
   if (knowledgeList) {
@@ -560,7 +618,8 @@ function render() {
     }
     const next = d.type === "question" ? sidebarConfig.items[sidebarConfig.items.indexOf(d) + 1] : null;
     const nextAfterDelete = next ? href(next.id) + (sidebarConfig.context ? "?" + sidebarConfig.context : "") : sidebarConfig?.backHref;
-    mountReader(d, api, action === "resume", nextAfterDelete);
+    reader.mountReader(d, api, action === "resume" && !preserve, nextAfterDelete);
+    reader.mountProse(main);
     mountQuestionGroups(main, d, visibleTracks, projects, groupRevision);
   } else if (inQuestionBank) {
     mountQuestionImport(main);
@@ -574,7 +633,7 @@ function render() {
         questionListViews.set(k, { hash: location.hash, scrollY });
       }
     });
-    restoreListScroll(questionListViews.get(k));
+    if (!preserve) restoreListScroll(questionListViews.get(k));
     const params = new URLSearchParams(categoryPath.split("?")[1]);
     const filters = { score: filter, favorite, sort: document.querySelector("#sort-filter") };
     for (const [name, control] of Object.entries(filters)) {
@@ -602,7 +661,7 @@ function render() {
       const requestedPage = new URLSearchParams(location.hash.split("?")[1]).get("page");
       if (requestedPage) pageParams.set("page", requestedPage);
       const { entries, offset, nav, url } = paginate(found, k, pageParams, questionPageSize);
-      if (requestedPage && url !== location.hash) history.replaceState(null, "", url);
+      if (liveQuestionsChecked && requestedPage && url !== location.hash) history.replaceState(null, "", url);
       results.innerHTML = (questionRun(entries, k !== allQuestionsPath ? k : "", offset) + nav +
         (saved.length && !offset ? `<section class="index-section"><h2>其他收藏</h2>${list(saved)}</section>` : "")) || emptyQuestions;
       paintRatings(results, ratings);
@@ -644,8 +703,32 @@ function render() {
     query.value = params.get("q") || "";
     kind.value = params.get("type") || "";
     if (kind.selectedIndex < 0) kind.selectedIndex = 0;
-    const refresh = () => {
-      document.querySelector("#search-results").innerHTML = searchResults(query.value, kind.value);
+    const results = main.querySelector("#search-results");
+    let corpus;
+    const refresh = async () => {
+      if (!query.value.trim()) {
+        results.replaceChildren();
+        return;
+      }
+      if (!corpus) {
+        if (!results.childElementCount) results.innerHTML = '<p role="status">正在加载全文搜索…</p>';
+        corpus = loadBodies(docs);
+      }
+      const requested = corpus;
+      try {
+        await requested;
+        if (main.isConnected && requested === corpus) results.innerHTML = searchResults(query.value, kind.value);
+      } catch {
+        if (!main.isConnected || requested !== corpus) return;
+        corpus = undefined;
+        if (!query.value.trim()) return;
+        results.innerHTML = '<p role="alert">搜索内容加载失败。<button type="button" class="mode-button">重试</button></p>';
+        results.querySelector("button").onclick = refresh;
+      }
+    };
+    refreshSearch = () => {
+      corpus = undefined;
+      refresh();
     };
     query.oninput = kind.onchange = () => {
       const filters = new URLSearchParams();
@@ -657,9 +740,17 @@ function render() {
     if (query.value) refresh();
     else query.focus();
   }
-  if (!inQuestionBank) {
-    mountProse(main);
-    paintRatings(main, readRatings());
+  if (!inQuestionBank) paintRatings(main, readRatings());
+  if (preserve) {
+    const focus = previousFocus?.id && document.getElementById(previousFocus.id);
+    if (focus) {
+      if (focus.type === "search") {
+        focus.value = previousFocus.value;
+        focus.setSelectionRange(previousFocus.selectionStart, previousFocus.selectionEnd);
+      }
+      focus.focus({ preventScroll: true });
+    }
+    scrollTo(0, previousScroll);
   }
 }
 function search() {
@@ -681,19 +772,19 @@ function refreshRatings() {
   return syncRatings().then((ratings) => ratingsChanged(ratings)).catch(() => {});
 }
 async function loadLiveQuestions() {
-  const response = await fetch("/__question-documents?include=groups", { cache: "no-store" });
-  if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) return;
-  const library = await response.json();
-  const updated = Array.isArray(library) ? library : library.questions;
-  if (!Array.isArray(updated)) return;
-  const liveQuestions = [];
-  for (const raw of updated) {
-    const newline = raw.indexOf("\n");
-    const meta = JSON.parse(raw.slice(0, newline));
-    if (meta.type === "question") liveQuestions.push({ ...meta, body: raw.slice(newline + 1) });
-  }
+  const library = await readQuestionLibrary("format=index&include=groups");
+  if (!Array.isArray(library?.questions) || library.questions.some((item) =>
+    item.type !== "question" || typeof item.bodyRevision !== "string")) return;
+  const liveQuestions = library.questions.map((item) => {
+    const bundled = bundledById.get(item.id);
+    return bundled?.bodyRevision === item.bodyRevision
+      ? { ...item, bundle: bundled.bundle, body: bundled.body }
+      : item;
+  });
+  for (const doc of docs) if (doc.type === "question") documentsById.delete(doc.id);
+  for (const doc of liveQuestions) documentsById.set(doc.id, doc);
   docs.splice(0, docs.length, ...docs.filter((doc) => doc.type !== "question"), ...liveQuestions);
-  docs.sort((a, b) => b.date.localeCompare(a.date));
+  docs.sort(byDate);
   if (library.tracks && library.projects && typeof library.revision === "string") {
     tracks = library.tracks;
     projects = library.projects;
@@ -703,8 +794,13 @@ async function loadLiveQuestions() {
   window.questionEditing = true;
 }
 window.addEventListener("focus", refreshRatings);
-const liveQuestionsReady = loadLiveQuestions();
-if (import.meta.env.DEV) {
-  liveQuestionsReady.catch(() => {}).then(render);
-  refreshRatings();
-} else Promise.allSettled([refreshRatings(), liveQuestionsReady]).then(render);
+render();
+refreshRatings();
+loadLiveQuestions().catch(() => {}).finally(() => {
+  liveQuestionsChecked = true;
+  const [path] = route().split("?");
+  const doc = current();
+  if (window.questionEditing && path === "search") return refreshSearch();
+  if (/^(?:track|project|question)\//.test(path) || (path.startsWith("doc/") && (!doc || doc.type === "question")) ||
+    (window.questionEditing && ["home", "recent"].includes(path))) render({ preserve: true });
+});

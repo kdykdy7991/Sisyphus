@@ -120,9 +120,10 @@ createServer(async (req, res) => {
       return;
     }
     if (url.pathname === "/__question-documents" && req.method === "GET") {
+      const params = url.searchParams;
       await sendCompressible(req, res, {
         "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store",
-      }, JSON.stringify(await questionDocuments(root, url.searchParams.get("include") === "groups")));
+      }, JSON.stringify(await questionDocuments(root, params.get("include") === "groups", params)));
       return;
     }
     if (req.method !== "GET" && req.method !== "HEAD") {
