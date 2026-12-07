@@ -52,7 +52,7 @@ async function loadBodies(items) {
   await Promise.all(loads);
 }
 const names = {
-  home: "首页", knowledge: "知识文章", question: "题库", archive: archiveCategory, record: "面经",
+  home: "首页", knowledge: "知识文章", question: "知识点", archive: archiveCategory, record: "面经",
   search: "搜索", recent: "最近更新", reference: "外部面经",
 };
 const navKeys = ["home", "question", "archive", "record"];
@@ -145,14 +145,17 @@ let visibleTracks, defaultQuestionPath, groupRevision;
 const allQuestionsPath = "question/all";
 let rateableIds, mainQuestions, otherQuestions;
 function indexQuestions() {
-  visibleTracks = Object.fromEntries(Object.entries(tracks).filter(([, track]) => !track.mergedInto));
+  visibleTracks = Object.fromEntries(Object.entries(tracks).filter(([id, track]) => id !== "other" && !track.mergedInto));
   defaultQuestionPath = "track/" + (Object.keys(visibleTracks)[0] || "other");
   const questions = docs.filter((d) => d.type === "question");
   rateableIds = new Set([...questions, ...articles].map((d) => d.id));
   mainQuestions = questions.filter((d) => !d.parent);
   const trackQuestionIds = new Set(Object.values(visibleTracks).flatMap((track) =>
     withFollowups(sequenceItems(track)).map((item) => item.id)));
-  otherQuestions = withFollowups(mainQuestions).filter((item) => !trackQuestionIds.has(item.id));
+  const explicitlyOther = tracks.other ? withFollowups(sequenceItems(tracks.other)) : [];
+  const explicitlyOtherIds = new Set(explicitlyOther.map((item) => item.id));
+  otherQuestions = withFollowups(mainQuestions).filter((item) =>
+    explicitlyOtherIds.has(item.id) || !trackQuestionIds.has(item.id));
 }
 indexQuestions();
 
@@ -307,7 +310,7 @@ function questionBankTable(doc) {
 function recordIndex() {
   const questionBankSection = questionBankTable(byId("ref-question-bank"));
   return `<div class="catalog">${heading(names.record)}
-    ${questionBankSection ? `<section class="index-section sequence-support"><h2>面试问题库</h2>${questionBankSection}</section>` : ""}
+    ${questionBankSection ? `<section class="index-section sequence-support"><h2>面试问答</h2>${questionBankSection}</section>` : ""}
     <div class="record-list">${docs.filter((d) => d.type === "record").map((d) =>
       contentRow(d, `<a class="record-entry" href="${href(d.id)}"><strong>${esc(d.title)}</strong>
         <time datetime="${esc(d.date)}">${esc(d.date)}</time></a>`)).join("")}</div>
@@ -331,16 +334,30 @@ function questionIndex(title, route, materials = []) {
   const questionResults = '<div class="question-list" id="question-results"></div>';
   const navigation = (path, label, active) =>
     `<a href="#/${esc(path)}" data-question-route="${esc(path)}"${active ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
-  const sections = mode === "project" ? projects : { ...visibleTracks, other: { title: "其他技术问题" } };
-  const sidebar = mode === "question" ? "" : `<nav class="bank-sidebar" aria-label="${mode === "project" ? "简历项目" : "技术专题"}">
-    ${Object.entries(sections).map(([id, section], index) =>
-      navigation(mode + "/" + id, isTopic ? `${index + 1}. ${section.title}` : section.title,
-        route === mode + "/" + id)).join("")}
-  </nav>`;
+  const scopeLink = (id, label) => navigation(mode + "/" + id, label, route === mode + "/" + id);
+  const topicLinks = isTopic ? Object.entries(visibleTracks).map(([id, track], index) => ({
+    section: track.section,
+    markup: scopeLink(id, `${index + 1}. ${track.title}`),
+  })) : [];
+  let sidebar = "";
+  if (isTopic) {
+    topicLinks.push({ markup: scopeLink("other", "其他技术问题") });
+    sidebar = `<nav class="bank-sidebar track-sidebar" aria-label="技术专题">
+      ${Array.from(groups(topicLinks, "section"), ([section, links]) =>
+        `<div class="track-section">
+          ${section ? `<h2>${esc(section)}</h2>` : ""}
+          <div class="track-section-links">${links.map(({ markup }) => markup).join("")}</div>
+        </div>`).join("")}
+    </nav>`;
+  } else if (mode === "project") {
+    sidebar = `<nav class="bank-sidebar" aria-label="简历项目">
+      ${Object.entries(projects).map(([id, project]) => scopeLink(id, project.title)).join("")}
+    </nav>`;
+  }
   return `<div class="catalog question-bank">
     ${heading(names.question)}
     <div class="bank-toolbar">
-      <nav class="bank-tabs" aria-label="题库浏览方式">
+      <nav class="bank-tabs" aria-label="${names.question}浏览方式">
         ${navigation(mode === "track" ? route : defaultQuestionPath, "按技术专题", mode === "track")}
         ${Object.keys(projects).length ? navigation(mode === "project" ? route : "project/" + Object.keys(projects)[0], "按简历", mode === "project") : ""}
         ${navigation(allQuestionsPath, "全部问答", mode === "question")}
@@ -451,7 +468,7 @@ function render({ preserve = false, loadFailed = false } = {}) {
   }
   const isHome = k === "home";
   const [groupKind, groupId] = k.split("/");
-  const track = groupKind === "track" && Object.hasOwn(tracks, groupId) ? tracks[groupId] : null;
+  const track = groupKind === "track" && Object.hasOwn(visibleTracks, groupId) ? visibleTracks[groupId] : null;
   const project = groupKind === "project" && Object.hasOwn(projects, groupId) ? projects[groupId] : null;
   const other = k === "track/other";
   const inQuestionBank = k === allQuestionsPath || track || project || other;
@@ -487,11 +504,13 @@ function render({ preserve = false, loadFailed = false } = {}) {
     const context = inSequence ? kind + "/" + id : "";
     if (d.type === "knowledge") {
       const project = d.archiveProject;
-      const topicPath = kind === "track" && Object.hasOwn(tracks, id) && tracks[id].related?.includes(d.id)
-        ? "track/" + id : "";
+      const topic = kind === "track" && Object.hasOwn(visibleTracks, id) ? visibleTracks[id] : null;
+      const topicPath = topic?.related?.includes(d.id) ? "track/" + id : "";
+      const items = topicPath ? topic.related.map(byId).filter((item) => item?.type === "knowledge")
+        : project ? projectArticles(project) : knowledgeCategories.get(d.category);
       sidebarConfig = {
-        item: d, items: project ? projectArticles(project) : knowledgeCategories.get(d.category),
-        title: project ? archiveProjects[project] : d.category, label: "文章目录",
+        item: d, items,
+        title: topicPath ? topic.title : project ? archiveProjects[project] : d.category, label: "文章目录",
         backHref: topicPath ? questionListViews.get(topicPath)?.hash || "#/" + topicPath
           : project ? knowledgeListViews.get(project)?.hash || archiveHref() : knowledgeSearchHref(d.category),
         backLabel: topicPath ? "返回专题" : project ? "返回项目档案" : "搜索同类文章",
@@ -509,7 +528,7 @@ function render({ preserve = false, loadFailed = false } = {}) {
       sidebarConfig = {
         item: d, items: filtered.includes(d) ? filtered : items,
         title: inSequence ? group?.title || "其他技术问题" : "全部问答", label: "题目目录",
-        backHref, backLabel: "返回题库", context,
+        backHref, backLabel: "返回" + names.question, context,
       };
     }
     const reading = reader.renderReader(d, docs, api, sidebarConfig, d.type === "question" && Boolean(groupRevision));
@@ -620,10 +639,16 @@ function render({ preserve = false, loadFailed = false } = {}) {
     const nextAfterDelete = next ? href(next.id) + (sidebarConfig.context ? "?" + sidebarConfig.context : "") : sidebarConfig?.backHref;
     reader.mountReader(d, api, action === "resume" && !preserve, nextAfterDelete);
     reader.mountProse(main);
-    mountQuestionGroups(main, d, visibleTracks, projects, groupRevision);
+    const assignableTracks = tracks.other ? { ...visibleTracks, other: tracks.other } : visibleTracks;
+    mountQuestionGroups(main, d, assignableTracks, projects, groupRevision);
   } else if (inQuestionBank) {
     mountQuestionImport(main);
     mountTrackEditor(main, visibleTracks, groupRevision, groupId);
+    const trackSidebar = main.querySelector(".track-sidebar");
+    if (trackSidebar && trackSidebar.scrollWidth > trackSidebar.clientWidth) {
+      const active = trackSidebar.querySelector("[aria-current]");
+      if (active) trackSidebar.scrollLeft += Math.max(0, active.getBoundingClientRect().right - trackSidebar.getBoundingClientRect().right);
+    }
     const filter = document.querySelector("#quality-filter");
     const favorite = document.querySelector("#favorite-filter");
     const results = document.querySelector("#question-results");

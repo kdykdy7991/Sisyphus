@@ -184,6 +184,8 @@ main { min-height: calc(100dvh - var(--mast-height)); padding: 58px var(--gutter
 .bank-sidebar a:where(:not(.reader-back)) { display: block; overflow-wrap: anywhere; }
 .bank-sidebar a:where(:not(.reader-back)):hover { background: var(--r-tint); }
 .bank-sidebar a[aria-current] { background: var(--selected); color: var(--accent); }
+.track-section + .track-section { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider); }
+.track-section h2 { margin: 0 0 4px; padding: 0 11px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .reader-back {
   display: flex; align-items: center; gap: 8px; min-height: var(--control-height);
   padding: 8px 10px; border-radius: var(--radius); color: var(--muted);
@@ -245,6 +247,10 @@ a.numbered-link { display: grid; grid-template-columns: 3ch minmax(0, 1fr); gap:
     padding-inline: 10px; white-space: nowrap; background: var(--r-tint);
   }
   nav.bank-sidebar a[aria-current] { background: var(--selected); }
+  nav.track-sidebar { gap: 12px; align-items: end; }
+  .track-section { flex: none; }
+  .track-section + .track-section { margin: 0; padding: 0 0 0 12px; border: 0; border-inline-start: 1px solid var(--divider); }
+  .track-section-links { display: flex; gap: 6px; }
   .bank-sidebar.reader-sidebar { display: block; }
   .bank-tabs { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bank-tabs a { display: grid; place-items: center; min-height: var(--control-height); padding-inline: 4px; font-size: 14px; white-space: nowrap; }

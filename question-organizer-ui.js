@@ -91,7 +91,7 @@ export function mountTrackEditor(root, tracks, revision, currentTrackId) {
       (result) => openTrack(result.id));
   };
   remove.onclick = () => {
-    if (confirm(`删除专题「${tracks[track.value].title}」？专题中的题目会保留在题库中。`))
+    if (confirm(`删除专题「${tracks[track.value].title}」？专题中的题目仍可在「全部问答」中查看。`))
       return save(track.value, { action: "track-delete" }, () => openTrack("other"));
   };
 }
@@ -115,7 +115,7 @@ export function mountQuestionGroups(root, question, tracks, projects, revision) 
     }
     if (!Object.keys(groups).length) {
       const empty = document.createElement("p");
-      empty.textContent = name === "tracks" ? "暂无专题。请先在题库中新建专题。" : "暂无简历项目。";
+      empty.textContent = name === "tracks" ? "暂无专题。请先在「知识点」中新建专题。" : "暂无简历项目。";
       fieldset.append(empty);
     }
   }

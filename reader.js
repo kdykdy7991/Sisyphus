@@ -65,10 +65,34 @@ const keyEmphasis = {
 };
 const md = new Marked({
   gfm: true,
+  hooks: {
+    processAllTokens(tokens) {
+      for (let i = 0; i < tokens.length - 2; i++) {
+        const [paragraph, space, caption] = tokens.slice(i, i + 3);
+        const image = paragraph.tokens?.[0];
+        if (paragraph.type !== "paragraph" || paragraph.tokens.length !== 1 ||
+            image?.type !== "image" || !publicAsset(image.href) || space.type !== "space" ||
+            caption.type !== "blockquote" || !/^\*\*[^*\n]+\*\*。/.test(caption.text)) continue;
+        tokens.splice(i, 3, {
+          type: "captionedFigure",
+          image,
+          tokens: caption.tokens,
+        });
+      }
+      return tokens;
+    },
+  },
   extensions: [
     mathToken("block", "displayMath", /^\$\$([\s\S]+?)\$\$(?:\n|$)/, "$$"),
     mathToken("inline", "inlineMath", /^\$(?!\$)([^$\n]+?)\$/, "$"),
     keyEmphasis,
+    {
+      name: "captionedFigure",
+      renderer({ image, tokens }) {
+        return '<figure class="r-figure">' + this.parser.parseInline([image]) +
+          "<figcaption>" + this.parser.parse(tokens) + "</figcaption></figure>";
+      },
+    },
   ],
   renderer: {
     heading({ tokens, depth }) {
@@ -156,7 +180,7 @@ const questionDeleteDialog = `<dialog class="question-editor" data-delete-dialog
   <form>
     <h2 id="question-delete-title">删除题目？</h2>
     <p data-delete-title></p>
-    <p>题目会从题库移除并存入私有归档。追问会保留，指向这道题的链接会解除。</p>
+    <p>题目将移入私有归档。追问会保留，指向这道题的链接会解除。</p>
     <p class="question-editor-status" role="status" aria-live="polite" hidden></p>
     <div class="question-editor-actions">
       <button type="button" class="mode-button" data-cancel autofocus>取消</button>
