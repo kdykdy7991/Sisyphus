@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="530" viewBox="0 0 1020 530">
+<rect width="1020" height="530" rx="18" fill="#fff"/><g font-family="Noto Sans CJK SC, sans-serif" fill="#263746">
+<text x="45" y="42" font-size="25" font-weight="bold">模型策略的成本与质量权衡</text><text x="45" y="68" font-size="15" fill="#64748b">教学假设：1000 个任务；非真实模型评测</text>
+<rect x="98" y="100" width="840" height="105" fill="#e9f5ef"/><text x="110" y="124" font-size="15" fill="#25694e">满足示例质量门槛的区域（≥94%）</text>
+<g stroke="#dce3e9" stroke-width="1"><path d="M98 100H938 M98 187.5H938 M98 275H938 M98 362.5H938 M98 450H938"/></g>
+<path d="M98 100V450H938" stroke="#526375" stroke-width="2" fill="none"/><path d="M98 205H938" stroke="#26734f" stroke-width="2" stroke-dasharray="8 6"/>
+<g font-size="14" text-anchor="end"><text x="87" y="105">100%</text><text x="87" y="192">95%</text><text x="87" y="280">90%</text><text x="87" y="367">85%</text><text x="87" y="455">80%</text></g>
+<g font-size="14" text-anchor="middle"><text x="98" y="474">0</text><text x="227.2" y="474">10</text><text x="356.5" y="474">20</text><text x="485.7" y="474">30</text><text x="614.9" y="474">40</text><text x="744.2" y="474">50</text><text x="873.4" y="474">60</text></g>
+<text x="518" y="510" font-size="16" text-anchor="middle">每 1000 个任务的总成本（元）</text><text transform="translate(30 280) rotate(-90)" font-size="16" text-anchor="middle">任务成功率</text>
+<g fill="#b66a38" stroke="white" stroke-width="2"><circle cx="227.2" cy="415" r="8"/><circle cx="434" cy="222.5" r="8"/></g>
+<g fill="#187b64" stroke="white" stroke-width="2"><circle cx="485.7" cy="187.5" r="9"/><circle cx="873.4" cy="170" r="9"/></g>
+<g font-size="16"><text x="242" y="409">全轻量 10 元 / 82%</text><text x="415" y="250" text-anchor="end">预路由 26 元 / 93%</text><path d="M419 243L434 230" stroke="#b66a38" fill="none"/><text x="500" y="170">级联 30 元 / 95%</text><text x="857" y="151" text-anchor="end">全强模型 60 元 / 96%</text></g>
+<text x="110" y="198" font-size="13" fill="#26734f">94%</text></g></svg>

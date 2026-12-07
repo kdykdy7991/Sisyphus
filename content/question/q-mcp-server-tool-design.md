@@ -1,4 +1,4 @@
-{"id":"q-mcp-server-tool-design","title":"MCP Server 的 Tool 应该怎么设计？","type":"question","category":"MCP","date":"2026-12-04","summary":"MCP Server 的 Tool 应该怎么设计？","tags":["MCP"],"related":["mcp-protocol-server-practice"],"stage":"工程实践","status":"initial","source":"用户提供的 MCP 面试问答第一批"}
+{"id":"q-mcp-server-tool-design","title":"MCP Server 的 Tool 应该怎么设计？","type":"question","category":"MCP","date":"2026-12-04","summary":"MCP Server 的 Tool 应该怎么设计？","tags":["MCP"],"related":["mcp-protocol-server-practice"],"stage":"工程实践","status":"initial","source":"用户提供的 MCP 面试问答第一批","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
 
@@ -10,7 +10,7 @@
 
 **面试回答**
 
-我会从六个方面设计 Tool。
+我会从六个方面设计模型上下文协议（MCP，Model Context Protocol）的工具接口。
 
 第一是
 description，要让模型知道工具做什么、适合什么场景、有哪些边界。第二是
@@ -36,7 +36,7 @@ Server 端落实。
   看它是否对应一个清晰的业务能力，以及模型是否需要在中间步骤作决策。确定性的机械步骤可以由
   Server 内部组合；需要模型判断或独立授权的能力则适合拆成独立 Tool。
 
-- 为什么不把所有业务 API 都暴露成 MCP Tool？
+- 为什么不把所有业务 API 都暴露成 MCP 工具？
 
   API
   数量不等于模型可用能力数量。暴露太多会增加上下文成本、工具选择干扰和权限治理复杂度。应该根据

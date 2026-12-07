@@ -1,12 +1,16 @@
-{"id":"q-mcp-transport-choice","title":"stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","tags":["MCP","工具接入"],"related":["mcp-transport-versioning","mcp-protocol-server-practice"],"stage":"技术选型","status":"initial","factStatus":"通用原理","source":"K027/K028，外部面经 10 第 132 题、12 第 155 题\nraw_result3 面经出现频次：1 份面经，1 处原问\n12_字节跳动抖音.md:17，原条目 155。\n　MCP有本地模式和远程模式，他们有一些什么区别，开发的时候如何选择？；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-mcp-transport-choice","title":"stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：stdio、SSE、Streamable HTTP 有什么区别？如何处理协议版本兼容？","tags":["MCP","工具接入"],"related":["mcp-transport-versioning","mcp-protocol-server-practice"],"stage":"技术选型","status":"initial","factStatus":"通用原理","source":"K027/K028，外部面经 10 第 132 题、12 第 155 题\nraw_result3 面经出现频次：1 份面经，1 处原问\n12_字节跳动抖音.md:17，原条目 155。\n　MCP有本地模式和远程模式，他们有一些什么区别，开发的时候如何选择？；用户提供的第十批面经审核稿","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
-stdio 通常适合由 Host 启动本地子进程，通过标准输入输出交换 MCP JSON-RPC 消息，部署简单但需要管理依赖、进程和权限。传统 HTTP+SSE 传输使用 SSE 接收服务端消息、HTTP POST 发送请求；后续 Streamable HTTP 通过统一 MCP endpoint 处理请求，响应可以是 JSON 或 SSE 流，适合远程共享服务、统一认证和独立部署。
+标准输入输出（stdio，standard input/output）通常适合由 Host 启动本地子进程，通过标准输入输出交换以 JSON 表达的远程过程调用消息（JSON-RPC），部署简单但需要管理依赖、进程和权限。传统 HTTP+SSE 传输使用服务器发送事件（SSE，Server-Sent Events）接收服务端消息、HTTP POST 发送请求；后续 Streamable HTTP 通过模型上下文协议（MCP，Model Context Protocol）的统一端点 处理请求，响应可以是 JSON 或 SSE 流，适合远程共享服务、统一认证和独立部署。
 
-选择不是看 SSE 是否更快，而是看部署拓扑、身份管理、并发、生命周期和协议兼容。还要区分 2025 年的初始化握手与 2026 年 7 月 28 日新版无状态核心，不能只判断 SDK 版本号相同就认为兼容。通过版本协商、实际能力检测和契约测试确认，再在适配层统一调用。
+选择不是看 SSE 是否更快，而是看部署拓扑、身份管理、并发、生命周期和协议兼容。还要区分 2025 年的初始化握手与 2026 年 7 月 28 日新版无状态核心，不能只判断软件开发工具包（SDK，Software Development Kit）的版本号相同就认为兼容。通过版本协商、实际能力检测和契约测试确认，再在适配层统一调用。
 
 ## 深入理解
 ![三种传输方式对比](/media/batch10-mcp-transport.svg)
+
+> **本地与远程 MCP 的传输方式**。前两行分别展示本地进程的标准输入输出、旧版远程传输的独立事件流与 POST。最后一行是 Streamable HTTP 的统一端点，仍可用 SSE 作为响应格式。
+>
+> 原创对照图，参考 [MCP 官方传输规范](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)。
 
 | 方式 | 通信机制 | 适用情形 | 注意事项 |
 |---|---|---|---|
@@ -31,6 +35,11 @@ SSE 是服务端向客户端推送事件的 HTTP 流式机制；Streamable HTTP 
 
 ### 3.3 兼容流程
 ![接入兼容测试流程](/media/batch10-mcp-compat.svg)
+
+> **MCP 接入的兼容性检查**。沿上方流程先识别传输和协议版本，再验证所需能力及调用契约。下方两条分支分别处理认证失败和能力缺失。
+>
+> 原创流程图，参考 [MCP 官方 Streamable HTTP 向后兼容说明](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#backward-compatibility)。
+
 先识别 endpoint/transport，使用支持双方协议修订的 SDK，执行对应协商/探测；检验工具发现、分页、输入 schema 和结果类型，测试通知/订阅、取消和错误语义是否符合需要。认证失败应直接处理，不应自动降级为旧版绕过认证。无共同版本或必需能力缺失时拒绝接入或通过受控适配服务转换。做 contract tests：真实只读工具、失败请求、异常 schema、并发和断连。
 
 ## 项目实践

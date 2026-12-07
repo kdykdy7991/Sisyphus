@@ -1,8 +1,8 @@
-{"id":"q-alignment-why-grpo","title":"DeepSeek R1 为什么采用 GRPO？","type":"question","category":"训练与微调","date":"2026-12-06","summary":"组内相对奖励如何替代可训练价值模型，以及采样成本与奖励边界。","tags":["GRPO","DeepSeek-R1","强化学习"],"related":["llm-finetuning-and-alignment","q-llm-sft-preference-learning"],"source":"大模型微调与推理优化专题包_20261206.zip · 模型微调与推理优化面试问答.md · Q4","stage":"核心原理"}
+{"id":"q-alignment-why-grpo","title":"DeepSeek R1 为什么采用组相对策略优化（GRPO）？","type":"question","category":"训练与微调","date":"2026-12-06","summary":"组内相对奖励如何替代可训练价值模型，以及采样成本与奖励边界。","tags":["GRPO","DeepSeek-R1","强化学习"],"related":["k-jev-model-finetuning","q-llm-sft-preference-learning"],"source":"大模型微调与推理优化专题包_20261206.zip · 模型微调与推理优化面试问答.md · Q4","stage":"核心原理","updatedAt":"2026-12-07T06:18:21.542Z"}
 
 ## 参考回答
 
-GRPO 根据同一问题下多个回答的相对奖励计算优势，不需要额外训练 PPO 中的 Critic/Value Model，减少了强化学习训练中的模型和显存开销，适合结合可验证奖励优化推理能力。
+组相对策略优化（GRPO）根据同一问题下多个回答的相对奖励计算优势，不需要额外训练 近端策略优化（PPO）中的价值模型（Critic），减少了强化学习训练中的模型和显存开销，适合结合可验证奖励优化推理能力。
 
 ### 实现层理解
 
@@ -18,4 +18,4 @@ GRPO 根据同一问题下多个回答的相对奖励计算优势，不需要额
 
 ### 关联专题资料
 
-- [模型微调与偏好对齐](#/doc/llm-finetuning-and-alignment)
+- [大模型微调技术](#/doc/k-jev-model-finetuning)

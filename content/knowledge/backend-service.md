@@ -1,4 +1,4 @@
-{"id": "backend-service", "title": "后端与服务化：大模型服务的生命周期、关键指标与工程基础", "type": "knowledge", "category": "模型推理与部署", "date": "2026-12-06", "updatedAt": "2026-12-06T00:40:00.000Z", "summary": "用两条主线建立后端地图：程序如何打包成镜像、实例、Service 与分布式系统；用户请求如何经过网关、负载均衡、Agent/推理服务与存储。再讲清四黄金信号、数据库与索引、Python 异步机制及对应面试题。", "tags": ["后端与服务化", "Docker", "Kubernetes", "SRE指标", "MySQL索引", "asyncio"], "related": ["agent-service-operations", "database-async-foundations", "q-backend-stress-test", "q-backend-idempotency", "q-backend-database-types", "q-backend-python-async", "q-database-index-coverage"], "source": "用户提供的《后端与服务化【按需深入】》章节截图（11 张，2026 年 9 月整理稿）；补充 Google SRE Book 第 6 章、Docker/Kubernetes 官方文档、MySQL 8.4 Reference Manual、Python 3.15 asyncio 官方文档；核验日期 2026-12-06", "factStatus": "机制与概念来自官方文档；整理稿中的面试问法与学习路径按原文保留；具体产品行为与版本差异以官网为准；未引用个人项目实现"}
+{"id": "backend-service", "title": "后端与服务化：大模型服务的生命周期、关键指标与工程基础", "type": "knowledge", "category": "模型推理与部署", "date": "2026-12-06", "updatedAt": "2026-12-07T06:15:55.278Z", "summary": "用两条主线建立后端地图：程序如何打包成镜像、实例、Service 与分布式系统；用户请求如何经过网关、负载均衡、Agent/推理服务与存储。再讲清四黄金信号、数据库与索引、Python 异步机制及对应面试题。", "tags": ["后端与服务化", "Docker", "Kubernetes", "SRE指标", "MySQL索引", "asyncio"], "related": ["agent-runtime-loop", "database-async-foundations", "q-backend-stress-test", "q-backend-idempotency", "q-backend-database-types", "q-backend-python-async", "q-database-index-coverage"], "source": "用户提供的《后端与服务化【按需深入】》章节截图（11 张，2026 年 9 月整理稿）；补充 Google SRE Book 第 6 章、Docker/Kubernetes 官方文档、MySQL 8.4 Reference Manual、Python 3.15 asyncio 官方文档；核验日期 2026-12-06", "factStatus": "机制与概念来自官方文档；整理稿中的面试问法与学习路径按原文保留；具体产品行为与版本差异以官网为准；未引用个人项目实现"}
 
 ## 导读
 
@@ -118,7 +118,7 @@ Kubernetes 还负责：
 - 实例或服务器故障后重新创建实例；
 - 发布新版本时滚动替换实例。
 
-由此，程序不再固定绑定某台具体服务器，但仍依赖某类硬件。例如推理实例可能要求特定 GPU 和足够显存，调度时需要满足这些约束。这与站内已有的 [Agent 服务化：异步任务、容量和故障定位](#/doc/agent-service-operations) 中「镜像是交付工件、容器是运行实例、GPU 由宿主驱动与设备分配决定」的表述一致。
+由此，程序不再固定绑定某台具体服务器，但仍依赖某类硬件。例如推理实例可能要求特定 GPU 和足够显存，调度时需要满足这些约束。
 
 ### 2.5 集群与分布式系统
 

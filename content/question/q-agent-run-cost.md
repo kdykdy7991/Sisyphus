@@ -1,4 +1,4 @@
-{"id":"q-agent-run-cost","title":"如何计算 Agent 单任务成本，并实施运行时预算控制？","type":"question","category":"模型推理与部署","date":"2026-12-02","summary":"第十一批面经整理：如何计算 Agent 单任务成本，并实施运行时预算控制？","tags":[],"related":["agent-service-operations"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q196；K202、K227–K232、K282；用户提供的第十一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03T07:45:01.000Z"}
+{"id":"q-agent-run-cost","title":"如何计算 Agent 单任务成本，并实施运行时预算控制？","type":"question","category":"模型推理与部署","date":"2026-12-02","summary":"第十一批面经整理：如何计算 Agent 单任务成本，并实施运行时预算控制？","tags":[],"related":["agent-resource-governance-guide"],"stage":"工程实践","source":"本地面试问答与技术知识原稿 Q196；K202、K227–K232、K282；用户提供的第十一批面经审核稿","status":"initial","factStatus":"通用原理","updatedAt":"2026-12-03T07:45:01.000Z"}
 
 ## 参考回答
 我会按 Task 归集、按 Operation 和模型调用细分成本，把未缓存输入、缓存输入、输出及供应商定义的其他计费项分开统计，并计入压缩、工具调用、重试和子 Agent 的成本。评价指标是满足质量要求的成功任务成本，而不是某一轮的 token 单价。

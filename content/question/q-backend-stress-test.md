@@ -1,4 +1,4 @@
-{"id": "q-backend-stress-test", "title": "如何对 Agent 系统进行压力测试，以及要关注哪些性能指标？", "type": "question", "category": "模型推理与部署", "date": "2026-12-06", "updatedAt": "2026-12-06T00:42:00.000Z", "summary": "用 SLO 和四黄金信号组织压测，结合 TTFT/TPS/TPOT、任务成功率与单任务成本找到最大稳定容量。", "tags": ["压力测试", "SRE指标", "性能", "Agent系统"], "related": ["backend-service", "agent-service-operations", "q-agent-scaling-bottleneck"], "stage": "实验评测", "status": "initial", "source": "用户提供《后端与服务化》章节截图 6.6–7.1 面试真题（2026-07 宇树科技二面）；补充 Google SRE Book 第 6 章、整理稿参考答案；核验日期 2026-12-06", "factStatus": "指标框架来自 Google SRE 官方定义；Agent 特有落点来自整理稿与官方文档；SLO 数值为示例，不是标准"}
+{"id": "q-backend-stress-test", "title": "如何对 Agent 系统进行压力测试，以及要关注哪些性能指标？", "type": "question", "category": "模型推理与部署", "date": "2026-12-06", "updatedAt": "2026-12-07T06:15:55.278Z", "summary": "用 SLO 和四黄金信号组织压测，结合 TTFT/TPS/TPOT、任务成功率与单任务成本找到最大稳定容量。", "tags": ["压力测试", "SRE指标", "性能", "Agent系统"], "related": ["backend-service", "q-agent-scaling-bottleneck"], "stage": "实验评测", "status": "initial", "source": "用户提供《后端与服务化》章节截图 6.6–7.1 面试真题（2026-07 宇树科技二面）；补充 Google SRE Book 第 6 章、整理稿参考答案；核验日期 2026-12-06", "factStatus": "指标框架来自 Google SRE 官方定义；Agent 特有落点来自整理稿与官方文档；SLO 数值为示例，不是标准"}
 
 ## 参考回答
 
@@ -74,7 +74,7 @@ SLO 数值（如 P95 延迟阈值）必须按业务自定。Google Cloud AI/ML �
 
 ## 项目实践与事实边界
 
-通用机制题，原始问法来自宇树科技二面。若被追问项目压测结果，只引用既有项目档案中已记录的 Trace 与配置；未记录的 TTFT/P99 实测值不能估算冒充。站内 Agent 平台的部署与压测记录见 [agent-service-operations](#/doc/agent-service-operations)，其原稿配置未从实际部署核实，不作为实测事实。
+通用机制题，原始问法来自宇树科技二面。若被追问项目压测结果，只引用既有项目档案中已记录的 Trace 与配置；未记录的 TTFT/P99 实测值不能估算冒充。通用部署链路和监控口径见 [后端与服务化](#/doc/backend-service)。
 
 ## 可能追问
 
@@ -98,6 +98,6 @@ Agent 上线后同样是在线服务，用户关心等待多久（延迟）、�
 
 - [Google SRE Book — Monitoring Distributed Systems（第 6 章）](https://sre.google/sre-book/monitoring-distributed-systems/)
 - [Google Cloud — AI/ML 视角：可靠性（四黄金信号与 SLO 示例）](https://cloud.google.com/architecture/framework/perspectives/ai-ml/reliability)
-- [Agent 服务化：异步任务、容量和故障定位](#/doc/agent-service-operations)
+- [后端与服务化](#/doc/backend-service)
 
 > 公开资料核查日期：2026-12-06。原始问法与答题思路来自用户提供的整理稿，本条补全了官方指标定义、放大效应与错误口径。

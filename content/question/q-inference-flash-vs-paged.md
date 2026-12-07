@@ -1,8 +1,8 @@
-{"id":"q-inference-flash-vs-paged","title":"FlashAttention 和 PagedAttention 有什么区别？","type":"question","category":"模型推理与部署","date":"2026-12-06","summary":"按 Attention 的 IO、物理 KV block 和请求调度区分三类优化。","tags":["FlashAttention","PagedAttention","KV Cache"],"related":["llm-compression-and-inference-optimization","q-cache","q-interview-138"],"source":"大模型微调与推理优化专题包_20261206.zip · 模型微调与推理优化面试问答.md · Q6","stage":"技术对比"}
+{"id":"q-inference-flash-vs-paged","title":"FlashAttention 和 PagedAttention 有什么区别？","type":"question","category":"模型推理与部署","date":"2026-12-06","summary":"按 Attention 的 IO、物理 KV block 和请求调度区分三类优化。","tags":["FlashAttention","PagedAttention","KV Cache"],"related":["cache","q-cache","q-interview-138"],"source":"大模型微调与推理优化专题包_20261206.zip · 模型微调与推理优化面试问答.md · Q6","stage":"技术对比","updatedAt":"2026-12-07T06:18:21.542Z"}
 
 ## 参考回答
 
-FlashAttention 优化 Attention 计算过程中的显存读写，通过分块计算减少 HBM 与片上存储之间的数据传输；PagedAttention 优化 KV Cache 的分页存储与管理，降低显存碎片和预留浪费。前者关注计算 IO，后者关注缓存资源管理。
+FlashAttention 优化 Attention 计算过程中的显存读写，通过分块计算减少高带宽显存（HBM）与片上存储之间的数据传输；PagedAttention 优化键值缓存（KV Cache） 的分页存储与管理，降低显存碎片和预留浪费。前者关注计算 IO，后者关注缓存资源管理。
 
 ### 实现层理解
 
@@ -18,4 +18,4 @@ FlashAttention 通过 Tiling 等方式避免将大规模中间 Attention 矩阵�
 
 ### 关联专题资料
 
-- [模型压缩与推理优化](#/doc/llm-compression-and-inference-optimization)
+- [KV Cache 与前缀复用](#/doc/cache)

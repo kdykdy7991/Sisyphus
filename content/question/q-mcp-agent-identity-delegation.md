@@ -1,4 +1,4 @@
-{"id":"q-mcp-agent-identity-delegation","title":"MCP 为什么需要 Agent 身份和权限委托？","type":"question","category":"MCP","date":"2026-12-04","summary":"MCP 为什么需要 Agent 身份和权限委托？","tags":["MCP"],"related":["mcp-evolution-and-alternatives"],"stage":"核心原理","status":"initial","source":"用户提供的 MCP 面试问答第二批"}
+{"id":"q-mcp-agent-identity-delegation","title":"MCP 为什么需要 Agent 身份和权限委托？","type":"question","category":"MCP","date":"2026-12-04","summary":"MCP 为什么需要 Agent 身份和权限委托？","tags":["MCP"],"related":["mcp-evolution-and-alternatives"],"stage":"核心原理","status":"initial","source":"用户提供的 MCP 面试问答第二批","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
 
@@ -9,13 +9,13 @@ Agent
 时，单纯依赖用户登录授权就不够了。系统需要知道当前执行主体是谁、代表谁执行、被委托了哪些权限，以及权限何时失效。
 
 合理方向是使用 Agent
-自身身份、短期且受众受限的凭据、最小权限委托和完整审计链。需要注意，MCP
+自身身份、短期且受众受限的凭据、最小权限委托和完整审计链。需要注意，模型上下文协议（MCP，Model Context Protocol）
 官方在 2026 年路线图中仍将 Agent
 身份和委托作为重点推进方向，不能把未来目标说成已经全部标准化。
 
 专题资料：[MCP 的技术演进与替代调用方式](#/doc/mcp-evolution-and-alternatives)
 
-## 本批面试复习方法
+## 面试复习方法
 
 建议按三道主问题练习：
 

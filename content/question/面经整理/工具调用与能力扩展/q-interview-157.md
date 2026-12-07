@@ -1,14 +1,18 @@
-{"id":"q-interview-157","title":"MCP 与 A2A 的区别是什么？如何选择？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","updatedAt":"2026-12-05T03:53:15.116Z","summary":"第十批面经整理；补入 A2A 核心概念、Agent Card、Task 生命周期、异步交互与 MCP / A2A 选型。","tags":["工具调用","MCP","A2A","任务契约"],"related":["agent-protocol-interoperability","mcp-integration-design","q-interview-072","agent-architecture-selection"],"stage":"技术对比","status":"initial","source":"本地原稿 K052–K060；Q018、Q024；用户提供的第十批面经审核稿与第 9 章 A2A 截图；A2A Protocol 最新官方文档；Multi-Agent与A2A专题资料包_20261205.zip","factStatus":"通用原理；协议字段以官方最新文档为准；项目实践为验证方案"}
+{"id":"q-interview-157","title":"MCP 与 A2A 的区别是什么？如何选择？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","updatedAt":"2026-12-07T07:36:27.552Z","summary":"第十批面经整理；补入 A2A 核心概念、Agent Card、Task 生命周期、异步交互与 MCP / A2A 选型。","tags":["工具调用","MCP","A2A","任务契约"],"related":["agent-protocol-interoperability","mcp-integration-design","q-interview-072","agent-architecture-selection"],"stage":"技术对比","status":"initial","source":"本地原稿 K052–K060；Q018、Q024；用户提供的第十批面经审核稿与第 9 章 A2A 截图；A2A Protocol 最新官方文档；Multi-Agent与A2A专题资料包_20261205.zip","factStatus":"通用原理；协议字段以官方最新文档为准；项目实践为验证方案"}
 
 ## 参考回答
 
-MCP 和 A2A 不是竞争替代关系。MCP 更关注 AI 应用如何标准化地连接工具、数据和 Prompt；A2A 更关注独立 Agent 之间如何发现彼此、委派任务、跟踪执行并交换结果。比如一个研究 Agent 可以通过 MCP 调用搜索工具，也可以通过 A2A 把专业财务分析委派给另一个 Agent。一个负责连接工具，一个负责跨 Agent 协作。
+模型上下文协议（MCP，Model Context Protocol）和 Agent 互操作协议（A2A，Agent2Agent）可以组合使用。MCP 更关注 AI 应用如何标准化地连接工具、数据和 Prompt；A2A 更关注独立 Agent 之间如何发现彼此、委派任务、跟踪执行并交换结果。比如一个研究 Agent 可以通过 MCP 调用搜索工具，也可以通过 A2A 把专业财务分析委派给另一个 Agent。一个负责连接工具，一个负责跨 Agent 协作。
 
 例如查询某台设备的告警，通过 MCP 工具暴露即可；如果另一个团队已经有能独立调查设备故障、长期运行、请求补充信息并返回报告的 Agent，可以考虑 A2A 的任务、消息和 artifact 契约。两者可以组合，也可以使用普通 HTTP API，不应为了协议而增加不必要的 Agent 和开销。
 
 ## 深入理解
 
 ![工具调用与任务委派](/media/batch10-mcp-a2a.svg)
+
+> **调用工具与委派任务**。左侧 Agent 通过 MCP 请求一个明确能力并获得证据，或通过 A2A 委派一个目标，跟踪远端 Agent 的执行状态和交付产物。
+>
+> 原创对照图，参考 [A2A 官方的 MCP 对比](https://a2a-protocol.org/latest/topics/a2a-and-mcp/)。
 
 | 维度 | MCP | A2A |
 |---|---|---|
@@ -29,7 +33,9 @@ A2A 的目标是让不同厂商、框架或运行环境中的 Agent 能互操作
 
 ![A2A 核心参与者](/media/a2a-actors-official.png)
 
-图来源：A2A Protocol 官方文档，Core Concepts：https://a2a-protocol.org/latest/topics/key-concepts/
+> **A2A 的核心参与者**。从左到右，用户提出目标，客户端代表用户发起通信，远端 Agent 接收请求并返回状态或结果。右侧连线展示多个远端 Agent 可参与协作。
+>
+> 据 [A2A 官方原图与参与者说明](https://a2a-protocol.org/latest/topics/key-concepts/#core-actors-in-a2a-interactions) 整理。
 
 ### 3.2 Agent Card 与发现
 
@@ -41,7 +47,7 @@ Agent Card 是 JSON 文档，相当于 Agent 的数字名片。关键字段包�
 - 认证：`schemes`，例如 Bearer、OAuth2；
 - 技能：`AgentSkill`，包括 `id`、`name`、`description`、`inputModes`、`outputModes`、`examples`。
 
-常见发现方式三种：well-known URI `/.well-known/agent-card.json`、curated registry、直接配置 / 私有发现。敏感 Agent Card 要加认证和授权，可用 authenticated extended card、mTLS、网络限制或 OAuth 2.0。不要把静态密钥写进 Agent Card。
+常见发现方式三种：well-known URI `/.well-known/agent-card.json`、curated registry、直接配置 / 私有发现。敏感 Agent Card 要加认证和授权，可用 authenticated extended card、双向 TLS（mTLS，mutual TLS）、网络限制或 OAuth 2.0。不要把静态密钥写进 Agent Card。
 
 ### 3.3 Message、Task 与任务生命周期
 
@@ -54,11 +60,13 @@ Task 是有状态工作单元。轻量交互可直接返回 Message；长任务�
 
 `contextId` 用于把多个 Task 和 Message 放进同一上下文；`taskId` 指向具体任务。Task 到达终态后不可重启，后续 refinement 要在同一 `contextId` 下创建新 Task，并通过 `referenceTaskIds` 指向旧任务。
 
-Artifact 是实际交付物，含 `artifactId`、`name` 和 `parts`。可通过 polling、SSE streaming 或 push notification 获取增量结果和状态。
+Artifact 是实际交付物，含 `artifactId`、`name` 和 `parts`。可通过 轮询（polling）、服务器发送事件（SSE，Server-Sent Events）或推送通知（push notification） 获取增量结果和状态。
 
 ![A2A 任务生命周期](/media/a2a-task-lifecycle.svg)
 
-图：依据 A2A 官方文档 Core Concepts、Agent Discovery、Life of a Task 整理绘制。
+> **A2A 的任务生命周期**。根据交互复杂度，可以返回即时消息，也可以创建有状态的任务。沿任务分支往下看，任务可等待输入或授权，并进入完成、取消、拒绝或失败等终态。
+>
+> 原创流程图，参考 [A2A 官方任务生命周期说明](https://a2a-protocol.org/latest/topics/life-of-a-task/)。
 
 ### 3.4 具体契约
 

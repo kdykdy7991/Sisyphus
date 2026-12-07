@@ -1,4 +1,4 @@
-{"id":"q-receiver-action-boundary","title":"领域决策模型给出处置建议后，为什么还需要独立执行规则？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：领域决策模型给出处置建议后，为什么还需要独立执行规则？","tags":["Agent","工具调用"],"related":["calibration","q-threshold","q-interview-143","tool-retry-safety"],"stage":"架构质疑","status":"initial","source":"技术知识库 K239/K292/K294，设计推演；用户提供的第十批面经审核稿","factStatus":"设计推演","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-receiver-action-boundary","title":"领域决策模型给出处置建议后，为什么还需要独立执行规则？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：领域决策模型给出处置建议后，为什么还需要独立执行规则？","tags":["Agent","工具调用"],"related":["k-jev-decision-model","q-threshold","q-interview-143","tool-retry-safety"],"stage":"架构质疑","status":"initial","source":"技术知识库 K239/K292/K294，设计推演；用户提供的第十批面经审核稿","factStatus":"设计推演","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 在接收机运维项目中，模型的目标是根据多源运行状态在候选处置策略中选择更合适的下一步，而不是直接执行设备操作。准确率高只意味着测试分布上的决策质量较好，不代表每次输出都正确，更不代表具备操作权限。

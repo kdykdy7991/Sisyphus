@@ -1,4 +1,4 @@
-{"id":"tool-retry-safety","title":"Agent 工具调用的重试、幂等与崩溃恢复","type":"knowledge","category":"工具调用与能力扩展","date":"2026-12-01","updatedAt":"2026-12-05T03:52:18.000Z","summary":"九章讲解重试的三个前提、错误与副作用判断、幂等键落地、事务边界与跨系统收敛、Worker 恢复验证及局限权衡。","tags":["工具执行","幂等","崩溃恢复","重试预算"],"related":["tool-call-lifecycle","q-tool-failure-policy","q-tool-write-timeout","q-agent-task-recovery","agent-robustness-design","agent-runtime-loop","agent-service-operations"],"source":"本地技术知识库 K072–K075、K233；外部面经 26 第 9 题；AWS Builders' Library 两篇文章；本批按五层结构重写并补充配图","factStatus":"通用原理；幂等实现细节引自 AWS Builders' Library；工单写入为教学示例；RFC 9110 幂等方法定义未逐字核对"}
+{"id":"tool-retry-safety","title":"Agent 工具调用的重试、幂等与崩溃恢复","type":"knowledge","category":"工具调用与能力扩展","date":"2026-12-01","updatedAt":"2026-12-07T06:15:55.278Z","summary":"九章讲解重试的三个前提、错误与副作用判断、幂等键落地、事务边界与跨系统收敛、Worker 恢复验证及局限权衡。","tags":["工具执行","幂等","崩溃恢复","重试预算"],"related":["tool-call-lifecycle","q-tool-failure-policy","q-tool-write-timeout","q-agent-task-recovery","agent-robustness-design","agent-runtime-loop"],"source":"本地技术知识库 K072–K075、K233；外部面经 26 第 9 题；AWS Builders' Library 两篇文章；本批按五层结构重写并补充配图","factStatus":"通用原理；幂等实现细节引自 AWS Builders' Library；工单写入为教学示例；RFC 9110 幂等方法定义未逐字核对"}
 
 ## 导读
 
@@ -214,7 +214,7 @@ Outbox 只保证本地状态与待发送事件一致。外部「恰好一次效�
 | 任务恢复 | [Worker 在报告生成后、回传业务系统前崩溃，如何恢复任务？](#/doc/q-agent-task-recovery) | 三个层次与「恢复以已提交事实为准」；该题给项目级恢复时序 |
 | 故障分类与优雅降级 | [Agent 健壮性设计：故障识别、恢复与优雅降级](#/doc/agent-robustness-design) | 重试放在故障分类之后；熔断、降级与备用模型在那一边 |
 | 运行时边界 | [Agent Runtime：从执行循环到有限恢复](#/doc/agent-runtime-loop) | 写入结果未知时的恢复契约 |
-| 服务化与故障定位 | [Agent 服务化：异步任务、容量和故障定位](#/doc/agent-service-operations) | 领取、租约与终态提交；本文只讲单次调用与副作用收敛 |
+| 服务化与故障定位 | [Agent 执行循环与恢复](#/doc/agent-runtime-loop) | 任务进度、超时与有限恢复 |
 | 工具调用生命周期 | [Function Calling：从模型请求到工具结果回填](#/doc/tool-call-lifecycle) | 重试与幂等在生命周期中的位置 |
 
 ## 第九章 面试追问

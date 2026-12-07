@@ -1,4 +1,4 @@
-{"id":"receiver-decision-scoring-walkthrough","title":"从设备状态到诊断建议：走通一次候选决策","type":"knowledge","category":"领域决策模型","date":"2026-12-02","summary":"用同一教学事件串起时点数据、动态候选、评分、损失、校准与拒判。","tags":["候选决策","Softmax","概率校准"],"related":["receiver-decision-dataset","receiver-decision-eval","calibration","q-typed-decision-model-boundary"]}
+{"id":"receiver-decision-scoring-walkthrough","title":"从设备状态到诊断建议：走通一次候选决策","type":"knowledge","category":"领域决策模型","date":"2026-12-02","summary":"用同一教学事件串起时点数据、动态候选、评分、损失、校准与拒判。","tags":["候选决策","Softmax","概率校准"],"related":["k-jev-model-finetuning","archive-receiver-decision","k-jev-decision-model","q-typed-decision-model-boundary"],"updatedAt":"2026-12-07T06:07:48.037Z"}
 
 ## 先约定在什么时间做哪个决定
 
@@ -14,7 +14,7 @@
 
 ## 训练用的标签怎样取得
 
-若经复核网络是本案例唯一标注根因，交叉熵为 $-\ln 0.665\approx0.408$。用候选位置对齐标签，测试排列候选后语义结论是否稳定，防止模型靠位置猜答案。只有下一步行动的人工结果时，不可机械地把实际执行动作当最佳策略；要区分当时可见状态、处置权限与事后改善。数据按事件和时间切分，避免同一次故障的相似日志跨到终测。详见[时点快照与标注](#/doc/receiver-decision-dataset)。
+若经复核网络是本案例唯一标注根因，交叉熵为 $-\ln 0.665\approx0.408$。用候选位置对齐标签，测试排列候选后语义结论是否稳定，防止模型靠位置猜答案。只有下一步行动的人工结果时，不可机械地把实际执行动作当最佳策略；要区分当时可见状态、处置权限与事后改善。数据按事件和时间切分，避免同一次故障的相似日志跨到终测。详见[接收机项目的数据集构建](#/doc/archive-receiver-decision)。
 
 ## 0.665 不等于有 66.5% 的业务把握
 

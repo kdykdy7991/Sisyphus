@@ -1,16 +1,11 @@
-{"id":"mcp-protocol-server-practice","title":"MCP：协议原理与 Server 工程实践","type":"knowledge","category":"MCP","date":"2026-12-04","summary":"MCP 的架构、Function Calling、传输与 Server 工程实践。","tags":["MCP"],"related":["mcp-evolution-and-alternatives","q-mcp-role","q-mcp-vs-function-calling","q-mcp-tool-refresh","q-mcp-local-vs-remote","q-mcp-transport-choice","q-mcp-server-tool-design","q-agent-mcp-credential-scope"]}
-> 面试复习专题｜第一批  
-> 范围：MCP 的定位与架构、Function Calling 对比、本地与远程
-> Server、传输协议、Tool 设计原则。  
-> 整理依据：前辈提供的 MCP 6.0～6.4
-> 截图；涉及协议版本和规范细节的内容，按截至 2026-12-04 的 MCP
-> 官方规范补充校正。
+{"id":"mcp-protocol-server-practice","title":"MCP：协议原理与 Server 工程实践","type":"knowledge","category":"MCP","date":"2026-12-04","summary":"MCP 的架构、Function Calling、传输与 Server 工程实践。","tags":["MCP"],"related":["mcp-evolution-and-alternatives","q-mcp-role","q-mcp-vs-function-calling","q-mcp-tool-refresh","q-mcp-local-vs-remote","q-mcp-transport-choice","q-mcp-server-tool-design","q-agent-mcp-credential-scope"],"updatedAt":"2026-12-07T07:36:27.552Z"}
+## 导读
+
+本文介绍模型上下文协议（MCP，Model Context Protocol）的架构、模型函数调用（Function Calling）、服务端部署、传输协议与工具接口设计。协议版本以文末官方资料为准。
 
 ## 一、先建立整体认知：MCP 解决什么问题
 
-MCP（Model Context
-Protocol，模型上下文协议）是一个开放的标准化协议，用来连接 LLM
-应用与外部数据源、工具和上下文能力。
+MCP 是一个开放的标准化协议，用来连接大语言模型（LLM，Large Language Model）应用与外部数据源、工具和上下文能力。
 
 它要解决的核心问题不是“让模型学会调用函数”，而是**让不同 AI
 应用能够以统一方式发现、理解并调用外部能力**。
@@ -44,7 +39,7 @@ Host、Client、Server 和外围平台的实现。
 
 ## 二、Host、Client、Server 如何协作
 
-MCP 采用 Host–Client–Server 架构。
+MCP 采用宿主（Host）、客户端（Client）和服务端（Server）的分层架构。客户端与服务端按 JSON-RPC 2.0 交换消息，即用 JSON 表达远程过程调用（RPC，Remote Procedure Call）的请求、响应和通知。
 
 | 组件   | 所在位置       | 核心职责                                                               |
 |--------|----------------|------------------------------------------------------------------------|
@@ -57,7 +52,9 @@ MCP 采用 Host–Client–Server 架构。
 
 ![MCP Host–Client–Server 架构](/media/mcp-host-client-server.svg)
 
-MCP Host–Client–Server 架构
+> **MCP 宿主、客户端与服务端**。左侧宿主创建并管理多个客户端。图中 A、B 两条连线各自对应一个服务端。模型的调用意图先交给宿主，再由对应的客户端发送协议请求。
+>
+> 原创架构图，参考 [MCP 官方架构概览](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture#participants)。
 
 ### 一次典型工具调用的过程
 
@@ -147,16 +144,16 @@ Function Calling”。更准确的说法是：**Function Calling
 | 资源位置   | 便于访问本机文件、开发环境和本地资源                   | 便于集中访问共享业务系统和远程资源                 |
 | 延迟与资源 | 通常省去网络往返，但会占用本机 CPU、内存等资源         | 有网络延迟，但计算和业务资源可放在服务端           |
 | 扩展与复用 | 受本机环境、安装和进程管理影响                         | 更容易被多个 Host 复用，也更适合集中部署和横向扩展 |
-| 身份与安全 | 需要管理本地进程权限、环境变量、文件访问范围和执行隔离 | 通常需要 TLS、身份认证、授权、网络边界和审计       |
+| 身份与安全 | 需要管理本地进程权限、环境变量、文件访问范围和执行隔离 | 通常需要传输层安全协议（TLS，Transport Layer Security）、身份认证、授权、网络边界和审计       |
 
 ### 选择原则
 
 **适合本地 Server 的场景：**
 
-- IDE、桌面 Agent 需要访问本地文件或开发环境；
+- 集成开发环境（IDE，Integrated Development Environment）、桌面 Agent 需要访问本地文件或开发环境；
 - 工具只服务于当前用户或当前机器；
 - 希望避免将本地数据通过网络传出；
-- 工具依赖本地 CLI、SDK 或设备环境。
+- 工具依赖本地命令行接口（CLI，Command-Line Interface）、软件开发工具包（SDK，Software Development Kit）或设备环境。
 
 **适合远程 Server 的场景：**
 
@@ -170,13 +167,11 @@ Function Calling”。更准确的说法是：**Function Calling
 1.  **本地不等于没有安全机制。**
     本地进程可能继承用户权限，访问本机文件或执行命令；仍需最小权限、进程隔离、环境变量和凭据治理。
 2.  **远程不等于天然安全，也不意味着一定使用 OAuth。** MCP 的 HTTP
-    授权规范提供了 OAuth
-    相关机制，但具体部署仍需正确配置认证、授权、TLS、网络访问控制和审计。
+    授权规范提供了 OAuth 2.0（基于访问令牌的授权框架）相关机制，但具体部署仍需正确配置认证、授权、TLS、网络访问控制和审计。
 
 ## 五、MCP 传输协议：stdio、SSE 与 Streamable HTTP
 
-这一节需要特别注意版本。前辈材料中的方向基本抓住了 Streamable HTTP
-的演进，但把 2025 年的更新和 2026 年的新协议行为混在了一起。
+标准输入输出（stdio，standard input/output）用于进程间通信。服务器发送事件（SSE，Server-Sent Events）用于通过 HTTP 传送事件流。下面按协议修订分别说明它们与 Streamable HTTP 的关系。
 
 ### 1. stdio：本地进程通信
 
@@ -236,7 +231,9 @@ Endpoint：
 
 ![MCP 传输与协议演进](/media/mcp-transport-evolution.svg)
 
-MCP 传输与协议演进
+> **MCP 传输与协议演进**。上半部分对比三种传输方式，下方时间线单独说明协议生命周期。2026-07-28 版移除了协议级会话和独立的 GET 事件流，仍可在请求响应或订阅响应中使用 SSE。
+>
+> 原创对照图，参考 [MCP 官方 Streamable HTTP 规范](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)和[版本发布说明](https://blog.modelcontextprotocol.io/posts/2026-07-28/#no-handshake-or-sessions)。
 
 ### 传输与版本对照
 
@@ -263,8 +260,7 @@ SDK 升级了，就假设线上通信自动变成新协议；还要确认 SDK
 
 ## 六、MCP Server Tool 设计原则
 
-前辈材料中最值得保留的是这六个维度：**description、inputSchema、outputSchema、error
-handling、annotations、粒度与安全。**
+工具设计要明确用途描述（description）、输入结构（inputSchema）、输出结构（outputSchema）、错误处理（error handling）、行为注解（annotations），以及工具粒度与安全边界。
 
 可以把它理解为：Tool
 不只是写一个函数，还要让模型能找到它、正确传参、理解结果、处理失败，并让

@@ -1,4 +1,4 @@
-{"id":"q-mcp-local-vs-remote","title":"本地 MCP Server 和远程 MCP Server 有什么区别？如何选择？","type":"question","category":"MCP","date":"2026-12-04","summary":"本地 MCP Server 和远程 MCP Server 有什么区别？如何选择？","tags":["MCP"],"related":["mcp-protocol-server-practice"],"stage":"技术选型","status":"initial","source":"用户提供的 MCP 面试问答第一批"}
+{"id":"q-mcp-local-vs-remote","title":"本地 MCP Server 和远程 MCP Server 有什么区别？如何选择？","type":"question","category":"MCP","date":"2026-12-04","summary":"本地 MCP Server 和远程 MCP Server 有什么区别？如何选择？","tags":["MCP"],"related":["mcp-protocol-server-practice"],"stage":"技术选型","status":"initial","source":"用户提供的 MCP 面试问答第一批","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
 
@@ -10,7 +10,7 @@
 
 **面试回答**
 
-本地 MCP Server 通常由 Host 在本机启动子进程，通过 stdio
+本地服务端实现模型上下文协议（MCP，Model Context Protocol），通常由宿主（Host）在本机启动子进程，通过标准输入输出（stdio）
 进行通信，适合访问本地文件、开发环境和本机工具。它不需要 HTTP
 网络往返，部署简单，但会占用本机资源，也需要处理进程权限、凭据和执行隔离。
 
@@ -29,10 +29,10 @@
 
   不能这么说。它可能继承当前用户的操作系统权限，访问本地文件和命令。仍需限制可访问目录、命令范围、环境变量和进程权限。
 
-- 远程 Server 一定要 OAuth 吗？
+- 远程服务端一定要使用 OAuth 2.0（基于访问令牌的授权框架）吗？
 
   不一定。MCP 的 HTTP 授权规范提供 OAuth
   相关机制，但具体使用取决于服务的安全模型。生产部署仍需做好
-  TLS、认证、授权、网络访问控制和审计。
+  传输层安全协议（TLS，Transport Layer Security）、认证、授权、网络访问控制和审计。
 
 专题资料：[MCP：协议原理与 Server 工程实践](#/doc/mcp-protocol-server-practice)

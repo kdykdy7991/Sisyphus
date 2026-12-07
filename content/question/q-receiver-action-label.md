@@ -1,4 +1,4 @@
-{"id":"q-receiver-action-label","title":"如何从历史操作日志、故障工单和恢复证据中构建可信的处置策略监督标签？如何处理偶然恢复、混杂因素、多个可行策略与不确定标签？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"区分历史操作、因果证据与专家可接受动作。","tags":["接收机","领域决策"],"related":["receiver-decision-dataset","q-receiver-action-boundary"],"stage":"实验评测","status":"needs-research","source":"原问答 Q094/Q095，技术知识库 K174/K294","factStatus":"设计推演","updatedAt":"2026-12-03T08:38:03.000Z"}
+{"id":"q-receiver-action-label","title":"如何从历史操作日志、故障工单和恢复证据中构建可信的处置策略监督标签？如何处理偶然恢复、混杂因素、多个可行策略与不确定标签？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"区分历史操作、因果证据与专家可接受动作。","tags":["接收机","领域决策"],"related":["k-jev-model-finetuning","q-receiver-action-boundary"],"stage":"实验评测","status":"needs-research","source":"原问答 Q094/Q095，技术知识库 K174/K294","factStatus":"设计推演","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 参考回答
 

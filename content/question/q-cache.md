@@ -1,13 +1,21 @@
-{"id":"q-cache","title":"KV Cache 与 Prefix Cache 的工作原理是什么？为什么只缓存 K 和 V？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"第十一批面经整理：KV Cache 与 Prefix Cache 的工作原理是什么？为什么只缓存 K 和 V？","tags":["KV Cache","Prefix Cache","TTFT"],"related":["cache","q-ctx-prefix-fold","q-agent-scaling-bottleneck"],"stage":"核心原理","status":"initial","source":"既有题 q-cache；阶段二 POC 文章 D-INFER-01/02；用户提供的第十一批面经审核稿","factStatus":"通用原理","updatedAt":"2026-12-03T07:45:01.000Z"}
+{"id":"q-cache","title":"KV Cache 与 Prefix Cache 的工作原理是什么？为什么只缓存 K 和 V？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"第十一批面经整理：KV Cache 与 Prefix Cache 的工作原理是什么？为什么只缓存 K 和 V？","tags":["KV Cache","Prefix Cache","TTFT"],"related":["cache","q-ctx-prefix-fold","q-agent-scaling-bottleneck"],"stage":"核心原理","status":"initial","source":"既有题 q-cache；阶段二 POC 文章 D-INFER-01/02；用户提供的第十一批面经审核稿","factStatus":"通用原理","updatedAt":"2026-12-07T02:29:43.237Z"}
 
 ## 参考回答
-KV Cache 缓存自回归模型每个 attention 层历史 token 的 Key 和 Value。在因果注意力下，追加新 token 不会改变历史位置的 K、V；新 token 只需要生成自己的 Q、K、V，并用当前 Q 查询所有历史 K、V。因此不需要重复计算历史 token 的各层投影，也不需要保存历史 Q 来服务未来 token。普通 KV Cache 主要减少逐步 decode 的重复计算；Prefill 会建立初始缓存。
+键值缓存（KV Cache）保存自回归模型每个注意力层里历史 Token 的键（Key，K）和值（Value，V）。在因果注意力下，追加新 token 不会改变历史位置的 K、V；新 token 只需要生成自己的 Q、K、V，并用当前 Q 查询所有历史 K、V。因此不需要重复计算历史 token 的各层投影，也不需要保存历史 Q 来服务未来 token。普通 KV Cache 主要减少逐步 decode 的重复计算；Prefill 会建立初始缓存。
 
-Prefix Cache 则让具有相同 token 前缀的不同请求复用已计算的 KV 块，主要减少后续请求的 prefill。它不是对输出答案的缓存，也不能消除 decode 成本或所有 TTFT。
+Prefix Cache 则让具有相同 token 前缀的不同请求复用已计算的 KV 块，主要减少后续请求的 prefill。它不是对输出答案的缓存，解码成本仍然存在，首 Token 延迟（TTFT）还可能包括排队和其余输入的预填充。
 
 ## 深入理解
 ### 3.1 为什么缓存 K、V 而不是 Q
-在一个 attention head 中，隐藏向量 h_t 经投影得到 q_t=h_t W_Q、k_t=h_t W_K、v_t=h_t W_V。
+在单个注意力头中，隐藏向量 $h_t$ 分别投影为查询、键和值。
+
+$$
+\begin{aligned}
+q_t &= h_t W_Q \\
+k_t &= h_t W_K \\
+v_t &= h_t W_V
+\end{aligned}
+$$
 
 $$o_t=\mathrm{softmax}(q_t K_{1:t}^{\top}/\sqrt{d_h}) V_{1:t}$$
 
@@ -35,7 +43,13 @@ cache.K, cache.V = K, V
 
 $$M=2\,L\,H_{KV}\,d_h\,T\,s$$
 
-例：32 层、8 KV heads、head dim=128、FP16 每值 2 字节，单 token 占 131072 字节（128 KiB），32k token 占 4 GiB，FP8 的数据载荷约 2 GiB。实际有 scales、块尾浪费、工作区和共享等因素。FP8 不保证 TTFT 或 TPOT 变快，需核验量化 attention kernel 与精度。
+例：32 层、8 KV heads、head dim=128、FP16 每值 2 字节，单个 Token 的数据载荷可代入上式计算。
+
+$$
+2\times 32\times 8\times 128\times 2\ \mathrm{B}=128\ \mathrm{KiB}
+$$
+
+32k Token 占 4 GiB，改用 FP8 后的数据载荷约为 2 GiB。实际有 scales、块尾浪费、工作区和共享等因素。FP8 不保证 TTFT 或 TPOT 变快，需核验量化 attention kernel 与精度。
 
 缓存命中仍可能慢，因为请求排队、剩余后缀 prefill、attention 仍读取前缀 K/V、网络和 tokenizer、首 token 计算等没有消失。即便几乎全命中，某些引擎仍需计算最后 token 以得到 logits。比较实际 cached tokens/eligible input tokens、冷暖 TTFT、排队时间及总任务成本，不用单一命中率判断。
 

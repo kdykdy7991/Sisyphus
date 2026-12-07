@@ -106,8 +106,15 @@ async function checkSequences(file, reservedId) {
   assert(isObject(groups), file + " 必须为 JSON 对象");
   for (const [id, group] of Object.entries(groups)) {
     const field = file + " " + id;
-    assert(idPattern.test(id) && id !== reservedId, field + " ID 无效或保留");
+    assert(idPattern.test(id), field + " ID 无效");
     assert(isObject(group) && nonempty(group.title), field + " 缺少 title");
+    if (Object.hasOwn(group, "section"))
+      assert(file === "tracks.json" && id !== reservedId && !group.mergedInto &&
+        nonempty(group.section) && group.section === group.section.trim() && !/[\r\n]/.test(group.section),
+        field + " 分组名称须为非空单行文本");
+    if (id === reservedId) {
+      assert(group.title === "其他技术问题" && !Object.hasOwn(group, "mergedInto"), field + " 保留专题定义无效");
+    }
     idList(group.questions, field + " questions");
     for (const q of group.questions)
       assert(docs.get(q)?.type === "question", field + " 引用了不存在的题目或非题目 " + q);

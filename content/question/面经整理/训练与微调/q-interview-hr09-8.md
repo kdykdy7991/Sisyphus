@@ -1,4 +1,4 @@
-{"id":"q-interview-hr09-8","title":"项目是否采用 RLHF 或 DPO？实际使用的方法与这些方法有何区别？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"如实说明项目用的是监督训练加概率校准与拒判，并从数据、采样、奖励模型和是否改策略参数四点上对比 RLHF 与 DPO。","tags":["微调","偏好与强化学习","RLHF","DPO"],"related":["q-llm-sft-preference-learning","q-interview-310-2","archive-receiver-decision","llm-training-decision","calibration"],"stage":"个人项目","status":"verified","factStatus":"通用原理与公式依据 InstructGPT 与 DPO 论文核查；项目数据引自项目档案并已标注口径差异","updatedAt":"2026-12-05T18:42:00.000Z","parent":"q-interview-143"}
+{"id":"q-interview-hr09-8","title":"项目是否采用 RLHF 或 DPO？实际使用的方法与这些方法有何区别？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"如实说明项目用的是监督训练加概率校准与拒判，并从数据、采样、奖励模型和是否改策略参数四点上对比 RLHF 与 DPO。","tags":["微调","偏好与强化学习","RLHF","DPO"],"related":["q-llm-sft-preference-learning","q-interview-310-2","archive-receiver-decision","k-jev-model-finetuning","k-jev-decision-model"],"stage":"个人项目","status":"verified","factStatus":"通用原理与公式依据 InstructGPT 与 DPO 论文核查；项目数据引自项目档案并已标注口径差异","updatedAt":"2026-12-05T18:42:00.000Z","parent":"q-interview-143"}
 
 ## 题目信息
 

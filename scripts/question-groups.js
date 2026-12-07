@@ -65,7 +65,7 @@ export async function editQuestionGroups(root, input) {
     updateMembership(tracks, selectedTracks, id);
     updateMembership(projects, selectedProjects, id);
   } else {
-    if (action !== "track-create" && (!Object.hasOwn(tracks, id) || tracks[id].mergedInto))
+    if (action !== "track-create" && (id === "other" || !Object.hasOwn(tracks, id) || tracks[id].mergedInto))
       throw new QuestionGroupError(404, "找不到这个专题。");
     if (action === "track-delete") {
       delete tracks[id];

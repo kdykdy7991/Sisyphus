@@ -1,4 +1,4 @@
-{"id":"agent-security-guide","title":"Agent 安全设计与 Sandbox","type":"knowledge","category":"Agent安全设计","date":"2026-12-04","updatedAt":"2026-12-04T09:28:39.228Z","summary":"六章讲解工具授权、独立安全审查、Sandbox、敏感信息保护和 Harness 实践，收录 12 道问答。","tags":["Agent安全设计","Agent Harness"],"related":[],"source":"用户提供的《Agent 安全专题-完整版》","factStatus":"正文沿用上传整理稿；配套代码与运行记录为原包教学资料"}
+{"id":"agent-security-guide","title":"Agent 安全设计与 Sandbox","type":"knowledge","category":"Agent 安全设计","date":"2026-12-04","updatedAt":"2026-12-04T09:28:39.228Z","summary":"六章讲解工具授权、独立安全审查、Sandbox、敏感信息保护和 Harness 实践，收录 12 道问答。","tags":["Agent 安全设计","Agent Harness"],"related":[],"source":"用户提供的《Agent 安全专题-完整版》","factStatus":"正文沿用上传整理稿；配套代码与运行记录为原包教学资料"}
 
 ## 导读
 

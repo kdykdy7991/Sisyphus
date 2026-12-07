@@ -1,4 +1,4 @@
-{"id":"q-llm-inference-sizing","title":"如何估算一个 LLM 的显存需求、上下文容量与实际推理性能？","type":"question","category":"模型推理与部署","date":"2026-12-02","summary":"第十一批面经整理：如何估算一个 LLM 的显存需求、上下文容量与实际推理性能？","tags":[],"related":["llm-inference-budget","agent-service-operations"],"stage":"性能影响","status":"initial","source":"本地技术与面试问答原稿 Q082–Q084、Q096–Q098、Q152、Q202；K153、K154、K158–K160、K178–K182；用户提供的第十一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:45:01.000Z"}
+{"id":"q-llm-inference-sizing","title":"如何估算一个 LLM 的显存需求、上下文容量与实际推理性能？","type":"question","category":"模型推理与部署","date":"2026-12-02","summary":"第十一批面经整理：如何估算一个 LLM 的显存需求、上下文容量与实际推理性能？","tags":[],"related":["backend-service"],"stage":"性能影响","status":"initial","source":"本地技术与面试问答原稿 Q082–Q084、Q096–Q098、Q152、Q202；K153、K154、K158–K160、K178–K182；用户提供的第十一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:45:01.000Z"}
 
 ## 参考回答
 我把内存需求分为模型常驻权重、KV Cache、激活与临时 workspace、CUDA Graph 或引擎缓冲以及安全余量。权重粗估为参数量×位宽/8，普通 attention 的 KV Cache 由层数、KV heads、head dim、缓存长度和精度决定，并发独立序列需要累加。然后核查 checkpoint 的实际量化格式、架构、硬件支持和引擎分配策略。装得下只是第一步，必须在目标上下文长度和真实并发下测试是否 OOM、抢占、延迟和吞吐是否满足 SLA。CPU 推理则还要考虑系统 RAM、内存带宽、线程和后端支持。

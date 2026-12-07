@@ -1,4 +1,4 @@
-{"id":"agent-resource-governance-guide","title":"Agent 资源治理与成本控制","type":"knowledge","category":"Agent资源治理","date":"2026-12-04","updatedAt":"2026-12-04T09:28:39.228Z","summary":"五章讲解 Usage 计量、成本核算、限流、配额、执行预算及项目实践，收录 8 道问答。","tags":["Agent资源治理","Agent Harness"],"related":[],"source":"用户提供的《Agent 资源治理专题-完整版》","factStatus":"正文沿用上传整理稿；配套代码与运行记录为原包教学资料"}
+{"id":"agent-resource-governance-guide","title":"Agent 资源治理与成本控制","type":"knowledge","category":"Agent 资源治理","date":"2026-12-04","updatedAt":"2026-12-04T09:28:39.228Z","summary":"五章讲解 Usage 计量、成本核算、限流、配额、执行预算及项目实践，收录 8 道问答。","tags":["Agent 资源治理","Agent Harness"],"related":[],"source":"用户提供的《Agent 资源治理专题-完整版》","factStatus":"正文沿用上传整理稿；配套代码与运行记录为原包教学资料"}
 
 ## 导读
 

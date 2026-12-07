@@ -1,15 +1,19 @@
-{"id":"q-mcp-tool-refresh","title":"MCP 工具如何发现、注册、路由及刷新？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：MCP 工具如何发现、注册、路由及刷新？","tags":["MCP","工具接入"],"related":["mcp-tool-discovery","tool-injection","q-ctx-prefix-fold","mcp-protocol-server-practice"],"stage":"工程实践","status":"initial","factStatus":"通用原理","source":"原问答 Q019、K029/K030；MCP Tools 规范；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-mcp-tool-refresh","title":"MCP 工具如何发现、注册、路由及刷新？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：MCP 工具如何发现、注册、路由及刷新？","tags":["MCP","工具接入"],"related":["mcp-tool-discovery","tool-injection","q-ctx-prefix-fold","mcp-protocol-server-practice"],"stage":"工程实践","status":"initial","factStatus":"通用原理","source":"原问答 Q019、K029/K030；MCP Tools 规范；用户提供的第十批面经审核稿","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
-服务端工具定义变化后，客户端需要重新发现并更新自己的工具目录，模型不会因为服务端新增工具就立即知道。Host 还需要将更新后的工具按权限和任务策略转换为模型 API 可接受的定义，只有后续使用新定义的推理请求才能看到变化。
+模型上下文协议（MCP，Model Context Protocol）的服务端工具定义变化后，客户端需要重新发现并更新自己的工具目录，模型不会因为服务端新增工具就立即知道。Host 还需要将更新后的工具按权限和任务策略转换为模型 API 可接受的定义，只有后续使用新定义的推理请求才能看到变化。
 
-我会把发现、审核发布、Run 快照和实际执行分开。对外名称使用稳定且唯一的映射，绑定 Server、原始工具名和 Revision。当前 Run 保留已冻结配置，不随全局目录无条件变更；如果工具被撤权或删除，应阻止调用或按明确策略终止，不能为了兼容偷偷切换到另一版本。Router V1 不采用 Run 中任意动态接入 MCP 的方式。
+我会把发现、审核发布、运行（Run）快照和实际执行分开。对外名称使用稳定且唯一的映射，绑定 Server、原始工具名和目录修订版本（Revision）。当前运行保留已冻结配置，不随全局目录无条件变更；如果工具被撤权或删除，应阻止调用或按明确策略终止，不能为了兼容偷偷切换到另一版本。Router V1 不采用 Run 中任意动态接入 MCP 的方式。
 
 ## 深入理解
 ![目录版本与运行快照](/media/batch10-mcp-refresh.svg)
 
+> **工具目录刷新到模型可见的过程**。从左到右依次是服务端变更、客户端发现、宿主审核发布和下次模型请求载入工具定义。图下方的存量运行仍按冻结配置执行，实际调用前继续检查撤权。
+>
+> 原创流程图，协议通知部分参考 [MCP 官方工具目录变更说明](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture#subscribing-to-changes)。
+
 ### 3.1 发现与刷新协议
-2025-11-25 及相关历史版本：Client 通过 `tools/list` 查询；若 Server 声明 `tools.listChanged` 能力，可发送 `notifications/tools/list_changed`，Client 接收后重新查询。不是所有服务都支持通知。2026-07-28 版引入 `subscriptions/listen`，客户端通过相应过滤器订阅工具列表变化，收到事件后刷新；不应把旧连接上的主动通知机制当成新版默认行为。无订阅支持时可在注册、显式刷新或适当 TTL 后重新查询，按服务能力和版本处理。缓存列表时应考虑权限身份和版本，避免共享越权结果。
+2025-11-25 及相关历史版本：Client 通过 `tools/list` 查询；若 Server 声明 `tools.listChanged` 能力，可发送 `notifications/tools/list_changed`，Client 接收后重新查询。不是所有服务都支持通知。2026-07-28 版引入 `subscriptions/listen`，客户端通过相应过滤器订阅工具列表变化，收到事件后刷新；不应把旧连接上的主动通知机制当成新版默认行为。无订阅支持时可在注册、显式刷新或目录缓存有效期（TTL，Time to Live）届满后重新查询，按服务能力和版本处理。缓存列表时应考虑权限身份和版本，避免共享越权结果。
 
 ### 3.2 目录结构与路由
 ```json
@@ -34,6 +38,10 @@ def resolve_tool(run, name):
 若远程 Server 原地替换 schema，平台冻结旧定义并不能冻结远端代码；需要版本化部署、能力探测、兼容检查，或让当前调用明确失败并要求新 Run。对于被删除的工具，不能继续使用缓存定义绕过实时限制。
 
 ![新目录与存量 Run 的可见性](/media/batch10-mcp-revisions.svg)
+
+> **工具版本发布与运行快照**。目录发布第 13 版后，已有运行 A 仍引用第 12 版，新运行 B 选择第 13 版。旧快照能保留配置引用，但远端原地替换后仍需确认旧实现是否可用。
+>
+> 原创示意，展示题中平台的目录发布与运行快照。
 
 ### 3.3 何时模型能看到变化
 Server 变化 → Client 重新发现 → 新 Revision 审核发布 → 新 Run/允许刷新边界 → 下次模型请求注入新 tools。已有模型请求无法被后台改写。目录更新与执行过程可通过事件 ID、schema hash 和 Revision 关联审计。

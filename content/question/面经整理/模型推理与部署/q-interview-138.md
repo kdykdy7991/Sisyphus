@@ -1,7 +1,7 @@
-{"id":"q-interview-138","title":"常见推理引擎如何选型？vLLM 的核心加速机制是什么？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"第十一批面经整理：常见推理引擎如何选型？vLLM 的核心加速机制是什么？","tags":["模型推理与部署"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03T07:45:01.000Z","source":"用户提供的第十一批面经审核稿"}
+{"id":"q-interview-138","title":"常见推理引擎如何选型？vLLM 的核心加速机制是什么？","type":"question","category":"模型推理与部署","date":"2026-12-01","summary":"第十一批面经整理：常见推理引擎如何选型？vLLM 的核心加速机制是什么？","tags":["模型推理与部署"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-07T02:23:21.501Z","source":"用户提供的第十一批面经审核稿"}
 
 ## 参考回答
-模型框架负责描述模型和运行算子，推理服务还需要管理请求队列、动态 batching、显存、模型版本、流式输出与可观测性。vLLM 适合多用户自回归 LLM 服务，通过 KV 分块管理减少预分配浪费，continuous batching 让新请求在迭代边界加入，不必等整批任务结束；chunked prefill 把长输入拆成若干调度块，与 decode 一起安排，减少长输入对正在生成请求的阻塞。Prefix Cache 则复用共享输入前缀。CUDA Graph、优化内核和推测解码分别减少 launch 开销、优化计算/访存、降低串行生成轮数。
+模型框架负责描述模型和运行算子，推理服务还需要管理请求队列、动态 batching、显存、模型版本、流式输出与可观测性。vLLM 适合多用户自回归大语言模型（LLM）服务，通过分块管理键值缓存（KV Cache）减少预分配浪费，连续批处理（Continuous Batching） 让新请求在迭代边界加入，不必等整批任务结束；分块预填充（Chunked Prefill）把长输入拆成若干调度块，与解码（Decode）一起安排，减少长输入对正在生成请求的阻塞。Prefix Cache 则复用共享输入前缀。CUDA Graph、优化内核和推测解码分别减少 launch 开销、优化计算/访存、降低串行生成轮数。
 
 我的项目选择 vLLM 是为了内网单 GPU 提供统一模型服务、工具调用、长上下文与并发任务支持。工程优化是围绕实际模型和硬件做量化、缓存、调度配置及压测，而不是宣称自己实现了 PagedAttention。
 

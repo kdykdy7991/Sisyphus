@@ -1,4 +1,4 @@
-{"id":"q-agent-router-runtime-roles","title":"在异步 Agent 服务中，Router、Worker、Agent Runtime 和 Agent Loop 的职责如何划分？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用请求生命周期区分入口分发、任务调度和执行决策。","tags":[],"related":["agent-runtime-loop","agent-service-operations"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q118、Q145、Q147；K193、K219、K223、K237；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:04:14.000Z"}
+{"id":"q-agent-router-runtime-roles","title":"在异步 Agent 服务中，Router、Worker、Agent Runtime 和 Agent Loop 的职责如何划分？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"用请求生命周期区分入口分发、任务调度和执行决策。","tags":[],"related":["agent-runtime-loop"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q118、Q145、Q147；K193、K219、K223、K237；用户提供的第一批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T08:04:14.000Z"}
 
 ## 参考回答
 

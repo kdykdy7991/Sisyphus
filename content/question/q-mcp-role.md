@@ -1,12 +1,16 @@
-{"id":"q-mcp-role","title":"MCP 解决什么问题？Host、Client、Server 如何协作？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：MCP 解决什么问题？Host、Client、Server 如何协作？","tags":["MCP","工具接入"],"related":["mcp-tool-discovery","tool-call-lifecycle","mcp-protocol-server-practice","mcp-evolution-and-alternatives"],"stage":"基础定义","status":"initial","factStatus":"通用原理","source":"原问答 Q018，K025/K026；用户提供的第十批面经审核稿","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-mcp-role","title":"MCP 解决什么问题？Host、Client、Server 如何协作？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：MCP 解决什么问题？Host、Client、Server 如何协作？","tags":["MCP","工具接入"],"related":["mcp-tool-discovery","tool-call-lifecycle","mcp-protocol-server-practice","mcp-evolution-and-alternatives"],"stage":"基础定义","status":"initial","factStatus":"通用原理","source":"原问答 Q018，K025/K026；用户提供的第十批面经审核稿","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
-MCP 是标准化 AI 应用与外部能力交互的协议，避免每个 Agent 为每种服务重复实现一套私有适配。Host 是承载模型和交互流程的应用，管理权限、上下文及 Client；Client 负责与特定 MCP Server 进行协议通信；Server 暴露工具、资源、提示等能力并连接底层业务服务。模型不需要理解 MCP 的传输细节，也不会直接连接 MCP Server。
+模型上下文协议（MCP，Model Context Protocol）是标准化 AI 应用与外部能力交互的协议，避免每个 Agent 为每种服务重复实现一套私有适配。宿主（Host）承载模型和交互流程，管理权限、上下文及客户端（Client）；Client 负责与特定 MCP Server 进行协议通信；服务端（Server）暴露工具、资源、提示等能力并连接底层业务服务。模型不需要理解 MCP 的传输细节，也不会直接连接 MCP Server。
 
 在我的平台里，先由运行时连接已注册的 MCP 服务并获取工具定义，将被允许的工具转换成模型 API 的 Function Calling schema。模型输出结构化工具调用后，Harness 将名称映射到实际 Server 和工具，做参数校验、凭据注入，再通过 Client 发起 tools/call。结果被转成模型对应的工具结果消息，进入下一轮推理，直到完成或触发停止条件。
 
 ## 深入理解
 ![Host、Client、Server 与模型的调用时序](/media/batch10-mcp-sequence.svg)
+
+> **模型调用与 MCP 请求的对应关系**。顺着返回路径看，MCP 客户端用请求 ID 42 对应服务端结果，宿主再用模型调用 ID `c17` 把结果交给模型。两套 ID 分别在各自的协议里关联请求和结果。
+>
+> 原创时序图，参考 [MCP 官方工具执行示例](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture#understanding-the-tool-execution-request)。
 
 ### 3.1 一次完整交互（以 2025-11-25 规范为例）
 客户端先完成 `initialize` 协商并发送 `notifications/initialized`；再调用 `tools/list` 获取工具清单（支持分页时继续取 nextCursor）。新版 2026-07-28 改为无状态核心，版本与客户端信息随请求传递，不能一概套用旧握手；具体差异见 [q-mcp-transport-choice](#/doc/q-mcp-transport-choice)。
@@ -54,8 +58,7 @@ Host 映射成模型接口的工具定义，名称可能改为 `tickets__query_a
 
 **面试回答**
 
-MCP 是一个标准化协议，主要解决 LLM
-应用接入外部工具和数据时，各家应用需要重复开发适配、工具描述和调用方式不统一的问题。它定义了
+MCP 是一个标准化协议，主要解决大语言模型（LLM，Large Language Model）应用接入外部工具和数据时，各家应用需要重复开发适配、工具描述和调用方式不统一的问题。它定义了
 Host、Client、Server
 的协作方式，以及工具、资源、提示模板等能力的发现和调用协议。
 
@@ -96,12 +99,6 @@ MCP 的价值是统一接入和复用，不负责模型推理、Agent
   不会。协议提供标准化通信机制，但身份认证、权限校验、输入输出治理、执行隔离和用户确认仍需具体实现。
 
 专题资料：[MCP：协议原理与 Server 工程实践](#/doc/mcp-protocol-server-practice)
-
-### MCP 面试问答｜第一批：协议原理与 Server 工程实践
-
-> 本批覆盖 MCP 6.0～6.4：协议定位、架构、Function Calling、本地/远程
-> Server、传输协议、Tool 设计。  
-> 每道题包含口述回答、实现展开和可能追问，避免只背概念。
 
 ### 补充回答：谈一谈你对 MCP 的理解？MCP 是为了解决什么问题提出的？
 
@@ -170,9 +167,3 @@ Mode 让模型生成程序化流程，再由受控环境执行；Agent Skills
   的价值就更明显。
 
 专题资料：[MCP 的技术演进与替代调用方式](#/doc/mcp-evolution-and-alternatives)
-
-### MCP 面试问答｜第二批：技术演进与替代调用方式
-
-> 本批以截图中前辈整理的三道真实面试题为主线。  
-> 每道题先给出可直接口述的回答，再展开技术原理和追问。  
-> 回答采用“概念 → 局限性 → 替代/互补方案 → 发展趋势”的组织方式。

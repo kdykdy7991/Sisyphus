@@ -1,4 +1,4 @@
-{"id":"agent-robustness-design","title":"Agent 健壮性设计：故障识别、恢复与优雅降级","type":"knowledge","category":"Agent 工程","date":"2026-12-05","updatedAt":"2026-12-05T03:52:18.000Z","summary":"八章讲解 Agent 故障分类、工具调用失败与模型服务失败的处理链路、实现机制、局限权衡与面试追问。","tags":["Agent 健壮性","故障恢复","熔断","优雅降级","备用模型"],"related":["tool-retry-safety","agent-runtime-loop","agent-service-operations","agent-resource-governance-guide","q-tool-failure-policy","q-agent-model-service-failure","q-agent-model-quality-degradation","q-agent-fallback-permission-tiering","q-tool-write-timeout","q-agent-task-recovery","q-agent-loop-stop","q-agent-router-model-compat","q-tool-call-eval"],"source":"用户提供的第 12 章《Agent 健壮性设计》截图；补充 Azure Architecture Center、AWS Builders' Library、Resilience4j 文档与 τ-bench 论文","factStatus":"故障分类与处理流程来自用户提供的第 12 章整理稿；外部机制与参数已标注来源；案例为教学示例，非个人项目实测"}
+{"id":"agent-robustness-design","title":"Agent 健壮性设计：故障识别、恢复与优雅降级","type":"knowledge","category":"Agent 工程","date":"2026-12-05","updatedAt":"2026-12-07T06:15:55.278Z","summary":"八章讲解 Agent 故障分类、工具调用失败与模型服务失败的处理链路、实现机制、局限权衡与面试追问。","tags":["Agent 健壮性","故障恢复","熔断","优雅降级","备用模型"],"related":["tool-retry-safety","agent-runtime-loop","backend-service","agent-resource-governance-guide","q-tool-failure-policy","q-agent-model-service-failure","q-agent-model-quality-degradation","q-agent-fallback-permission-tiering","q-tool-write-timeout","q-agent-task-recovery","q-agent-loop-stop","q-agent-router-model-compat","q-tool-call-eval"],"source":"用户提供的第 12 章《Agent 健壮性设计》截图；补充 Azure Architecture Center、AWS Builders' Library、Resilience4j 文档与 τ-bench 论文","factStatus":"故障分类与处理流程来自用户提供的第 12 章整理稿；外部机制与参数已标注来源；案例为教学示例，非个人项目实测"}
 
 ## 导读
 
@@ -399,7 +399,7 @@ AWS 给出的两条缓解手段：
 |---|---|---|
 | 重试、幂等与崩溃恢复 | [Agent 工具调用的重试、幂等与崩溃恢复](#/doc/tool-retry-safety) | 故障分类与降级阶梯；重试放在分类之后 |
 | 运行时与恢复边界 | [Agent Runtime：从执行循环到有限恢复](#/doc/agent-runtime-loop) | 依赖不可用时的隔离与降级层次 |
-| 服务化与故障定位 | [Agent 服务化：异步任务、容量和故障定位](#/doc/agent-service-operations) | 单次调用级的故障处理链路 |
+| 服务化与故障定位 | [后端与服务化](#/doc/backend-service) | 请求链路、关键指标与瓶颈定位 |
 | 资源治理与预算 | [Agent 资源治理与成本控制](#/doc/agent-resource-governance-guide) | 预算作为重试与切换的硬约束 |
 | 工具失败策略 | [外部工具调用失败后，如何决定重试、熔断或降级？](#/doc/q-tool-failure-policy) | 面试口述答案与错误策略矩阵 |
 | 模型服务故障 | [LLM 接口超时、429 限流或流式响应中断时，Agent Runtime 如何可靠恢复任务？](#/doc/q-agent-model-service-failure) | 业务有效性验证与备用模型权限收缩 |

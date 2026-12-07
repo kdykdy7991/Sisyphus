@@ -1,11 +1,11 @@
-{"id":"q-mcp-limitations","title":"MCP 有哪些局限性？","type":"question","category":"MCP","date":"2026-12-04","summary":"MCP 有哪些局限性？","tags":["MCP"],"related":["mcp-evolution-and-alternatives"],"stage":"异常与边界","status":"initial","source":"用户提供的 MCP 面试问答第二批"}
+{"id":"q-mcp-limitations","title":"MCP 有哪些局限性？","type":"question","category":"MCP","date":"2026-12-04","summary":"MCP 有哪些局限性？","tags":["MCP"],"related":["mcp-evolution-and-alternatives"],"stage":"异常与边界","status":"initial","source":"用户提供的 MCP 面试问答第二批","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
 
 **考察重点**
 
 - 能否讲出实际工程问题，而不是只说“有 Token 开销”；
-- 是否知道 MCP 的边界，不把 Agent Runtime 的问题归咎于协议；
+- 是否知道模型上下文协议（MCP，Model Context Protocol）的边界，不把 Agent Runtime 的问题归咎于协议；
 - 能否把问题与 Tool Search、Code Mode、Skills 等方案对应起来。
 
 **面试回答（建议口述）**
@@ -13,7 +13,7 @@
 我认为 MCP 的局限性主要有三个方面。
 
 第一是接入和维护成本。MCP 统一了协议，但 Server
-仍然需要部署、配置、认证、权限管理和版本维护。如果任务本身通过现有 CLI
+仍然需要部署、配置、认证、权限管理和版本维护。如果任务本身通过现有命令行接口（CLI，Command-Line Interface）
 或脚本就能完成，再额外包装一层 MCP，可能是不必要的工程成本。
 
 第二是工具规模扩大后的上下文和调用效率问题。传统方式可能把大量工具定义一次性提供给模型，增加

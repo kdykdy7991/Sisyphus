@@ -1,4 +1,4 @@
-{"id":"q-mcp-vs-function-calling","title":"MCP 和 Function Calling 有什么区别？二者是否互相替代？","type":"question","category":"MCP","date":"2026-12-04","summary":"MCP 和 Function Calling 有什么区别？二者是否互相替代？","tags":["MCP"],"related":["mcp-protocol-server-practice"],"stage":"技术对比","status":"initial","source":"用户提供的 MCP 面试问答第一批"}
+{"id":"q-mcp-vs-function-calling","title":"MCP 和 Function Calling 有什么区别？二者是否互相替代？","type":"question","category":"MCP","date":"2026-12-04","summary":"MCP 和 Function Calling 有什么区别？二者是否互相替代？","tags":["MCP"],"related":["mcp-protocol-server-practice"],"stage":"技术对比","status":"initial","source":"用户提供的 MCP 面试问答第一批","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
 
@@ -10,10 +10,9 @@
 
 **面试回答**
 
-Function Calling
-解决的是模型如何表达工具调用意图：模型根据提供的工具定义，输出工具名称和参数，但真正执行函数仍然需要应用完成。
+函数调用（Function Calling）解决的是模型如何表达工具调用意图：模型根据提供的工具定义，输出工具名称和参数，但真正执行函数仍然需要应用完成。
 
-MCP 解决的是 AI
+模型上下文协议（MCP，Model Context Protocol）解决的是 AI
 应用如何以统一协议发现、连接和调用外部能力。它不仅定义工具调用，还涉及工具发现、资源、提示模板、传输和协议能力等。
 
 二者不是同一层的技术，也不互相替代。实际应用中，Host 可以把 MCP Server

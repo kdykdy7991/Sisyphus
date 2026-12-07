@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="780" viewBox="0 0 1260 780"><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#64748b"/></marker></defs>
+<rect x="0" y="0" width="1260" height="780" rx="18" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="44" y="52" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#243344" font-weight="700" text-anchor="start">异步人工审批：暂停、释放、恢复</text>
+<text x="44" y="84" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" fill="#526275" font-weight="400" text-anchor="start">关键操作只有在有效审批后才能执行；业务状态与运行时恢复点分别持久化</text>
+<rect x="29" y="119" width="252" height="48" rx="6" fill="#e9eef4" stroke="none" stroke-width="1.5"/>
+<text x="155" y="149" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="17" fill="#243344" font-weight="700" text-anchor="middle">Agent / Worker</text>
+<path d="M155 169 V720" fill="none" stroke="#aab5c1" stroke-width="2.4" stroke-dasharray="7 5"/>
+<rect x="339" y="119" width="252" height="48" rx="6" fill="#e9eef4" stroke="none" stroke-width="1.5"/>
+<text x="465" y="149" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="17" fill="#243344" font-weight="700" text-anchor="middle">Runtime / 工单服务</text>
+<path d="M465 169 V720" fill="none" stroke="#aab5c1" stroke-width="2.4" stroke-dasharray="7 5"/>
+<rect x="654" y="119" width="252" height="48" rx="6" fill="#e9eef4" stroke="none" stroke-width="1.5"/>
+<text x="780" y="149" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="17" fill="#243344" font-weight="700" text-anchor="middle">人工审批者</text>
+<path d="M780 169 V720" fill="none" stroke="#aab5c1" stroke-width="2.4" stroke-dasharray="7 5"/>
+<rect x="974" y="119" width="252" height="48" rx="6" fill="#e9eef4" stroke="none" stroke-width="1.5"/>
+<text x="1100" y="149" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="17" fill="#243344" font-weight="700" text-anchor="middle">外部邮件系统</text>
+<path d="M1100 169 V720" fill="none" stroke="#aab5c1" stroke-width="2.4" stroke-dasharray="7 5"/>
+<path d="M155 205 H465" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="310.0" y="195" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="400" text-anchor="middle">提交草稿、操作及版本</text>
+<rect x="328" y="224" width="274" height="54" rx="10" fill="#e5f0fa" stroke="none" stroke-width="1.5"/>
+<text x="465" y="245" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="700" text-anchor="middle">保存 checkpoint</text>
+<text x="465" y="266" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="400" text-anchor="middle">状态：WaitingHuman</text>
+<path d="M465 310 H780" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="622.5" y="300" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="400" text-anchor="middle">创建审批工单</text>
+<path d="M465 356 H155" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="310.0" y="346" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="400" text-anchor="middle">暂停任务，释放 Worker</text>
+<rect x="32" y="378" width="1175" height="83" rx="6" fill="#fff3df" stroke="none" stroke-width="1.5"/>
+<text x="620" y="408" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#8b5419" font-weight="700" text-anchor="middle">异步等待：无需保持原会话或 Worker 在线</text>
+<text x="620" y="438" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" fill="#8b5419" font-weight="400" text-anchor="middle">审批拒绝、过期或内容变化 → 不执行，重新确认或取消</text>
+<path d="M780 498 H465" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="622.5" y="488" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="400" text-anchor="middle">批准指定操作版本</text>
+<rect x="328" y="514" width="274" height="42" rx="10" fill="#e5f2e9" stroke="none" stroke-width="1.5"/>
+<text x="465" y="541" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="700" text-anchor="middle">核验权限 / 版本 / 状态</text>
+<path d="M465 585 H155" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="310.0" y="575" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="400" text-anchor="middle">调度恢复（可换 Worker）</text>
+<path d="M155 636 H1100" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="627.5" y="626" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="400" text-anchor="middle">携带稳定操作 ID 执行已批准版本</text>
+<path d="M1100 681 H155" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="627.5" y="671" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="400" text-anchor="middle">返回回执 / 可查询状态</text>
+<path d="M155 725 H465" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="310.0" y="715" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#243344" font-weight="400" text-anchor="middle">写入证据，进入验收</text>
+<text x="630" y="763" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#526275" font-weight="400" text-anchor="middle">本文参考流程；恢复不代表可以无条件重放外部副作用。</text>
+</svg>

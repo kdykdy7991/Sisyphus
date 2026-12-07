@@ -1,4 +1,4 @@
-{"id":"agent-assessment-00","type":"knowledge","title":"Agent 评测：原理、方法与工程实践","category":"Agent测评","date":"2026-12-04","updatedAt":"2026-12-04T07:58:54.028Z","summary":"完整收录八章正文、18 道面试题、62 张配图、参考资料和教学示例。","tags":["Agent 评测"],"related":[],"source":"用户提供的《Agent 评测专题-完整版（第1–8章）》"}
+{"id":"agent-assessment-00","type":"knowledge","title":"Agent 评测：原理、方法与工程实践","category":"Agent 评测","date":"2026-12-04","updatedAt":"2026-12-04T07:58:54.028Z","summary":"完整收录八章正文、18 道面试题、62 张配图、参考资料和教学示例。","tags":["Agent 评测"],"related":[],"source":"用户提供的《Agent 评测专题-完整版（第1–8章）》"}
 
 ## 导读
 

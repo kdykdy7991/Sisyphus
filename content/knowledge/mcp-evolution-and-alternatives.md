@@ -1,8 +1,7 @@
-{"id":"mcp-evolution-and-alternatives","title":"MCP 的技术演进与替代调用方式","type":"knowledge","category":"MCP","date":"2026-12-04","summary":"Tool Search、Code Mode、Agent Skills 与 MCP 的技术演进。","tags":["MCP"],"related":["mcp-protocol-server-practice","q-mcp-role","q-mcp-limitations","q-mcp-alternative-invocation","q-mcp-tool-search-vs-discover","q-mcp-code-mode-tradeoffs","q-mcp-tasks-lifecycle","q-mcp-agent-identity-delegation"]}
-> 面试复习专题｜第二批  
-> 对应前辈资料：6.5～6.5.5  
-> 本篇围绕 Tool Search、Code Mode、Agent Skills，以及 MCP
-> 在长任务、渐进式发现和身份权限方面的演进展开。
+{"id":"mcp-evolution-and-alternatives","title":"MCP 的技术演进与替代调用方式","type":"knowledge","category":"MCP","date":"2026-12-04","summary":"Tool Search、Code Mode、Agent Skills 与 MCP 的技术演进。","tags":["MCP"],"related":["mcp-protocol-server-practice","q-mcp-role","q-mcp-limitations","q-mcp-alternative-invocation","q-mcp-tool-search-vs-discover","q-mcp-code-mode-tradeoffs","q-mcp-tasks-lifecycle","q-mcp-agent-identity-delegation"],"updatedAt":"2026-12-07T07:36:27.552Z"}
+## 导读
+
+本文介绍模型上下文协议（MCP，Model Context Protocol）的演进，以及工具搜索（Tool Search）、程序化工具调用（Code Mode）和任务技能（Agent Skills）如何配合。
 
 ## 一、为什么 MCP 还需要继续演进
 
@@ -27,14 +26,15 @@ Agent 的整体运行方式。
 
 ![MCP 与周边 Agent 能力的分层关系](/media/mcp-agent-capability-map.svg)
 
-MCP 与周边 Agent
-能力的分层关系
+> **MCP 与周边 Agent 能力的分工**。从图中部看，工具搜索负责找到能力，Code Mode 负责把多步调用组织成程序，运行时管理执行。上方的 Skills 提供任务方法，下方的 MCP 提供标准化的外部能力接入。
+>
+> 原创分层图，参考 [MCP 官方架构概览](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)和 [Agent Skills 规范](https://agentskills.io/specification)。
 
 ## 二、Tool Search：按需发现工具
 
 ### 2.1 要解决的问题
 
-假设一个企业 Agent 接入了 GitHub、邮件、日历、CRM、工单、数据库等多个
+假设一个企业 Agent 接入了 GitHub、邮件、日历、客户关系管理系统（CRM，Customer Relationship Management）、工单、数据库等多个
 MCP Server，总计有 100 个工具。
 
 用户只是要求“查一下某封邮件”，但如果 Host 每次都把 100
@@ -96,7 +96,7 @@ flowchart LR
 - 可以把搜索、权限过滤、目录索引等能力集中管理；
 - 具体行为取决于模型平台和 MCP Connector 的实现。
 
-例如 Anthropic 的 Tool Search 支持 Regex 和 BM25 两种搜索方式，并使用
+例如 Anthropic 的 Tool Search 支持正则表达式（Regex）和基于词频等信号的关键词相关性排序（BM25），并使用
 `defer_loading` 延迟加载工具定义。官方文档说明，工具搜索可以由 Anthropic
 服务端执行，也可以由开发者实现自定义客户端搜索。它是模型平台的工具上下文管理能力，不是
 MCP 核心协议规定的唯一实现方式。
@@ -110,6 +110,12 @@ MCP 核心协议规定的唯一实现方式。
 | 兼容性   | 可保留原有 MCP Server 和 `tools/call`  | 需要维护目录、索引和缓存             |
 | 延迟     | 适合工具规模大、工具不常同时使用的场景 | 多一次搜索过程，可能增加首轮延迟     |
 | 权限     | 可以在搜索阶段过滤不可见工具           | 调用阶段仍必须由 Server 再次校验权限 |
+
+![全量加载工具定义与按需工具搜索的上下文占用](/media/mcp/anthropic-tool-search-context.png)
+
+> **全量加载与工具搜索的上下文开销**。条形图的白色部分表示剩余上下文。Anthropic 的 20 万 Token 示例中，全量加载后剩余 122,800，改用工具搜索后剩余 191,300。原图下半部分同时计入了搜索入口和发现的工具定义，两组数值对应这一次设置。
+>
+> 据 [Anthropic 原图图注及 Tool Search 小节](https://www.anthropic.com/research/advanced-tool-use#tool-search-tool) 整理。原图用于本地预览。
 
 ### 2.5 Tool Search 与 MCP `server/discover` 不是一回事
 
@@ -436,7 +442,7 @@ Skill 只是告诉 Agent
 
 ## 五、MCP 2026 年的演进：长任务、渐进发现、身份委托
 
-前辈资料给出的三个方向值得保留，但需要区分已经进入协议的能力、正在推进的路线图，以及具体产品的实现。
+下面区分已进入规范的能力、仍在推进的路线图，以及厂商实现。
 
 ### 5.1 长任务：从一次请求到可持续任务
 
@@ -569,8 +575,7 @@ Agent，但不应把“删除工单”权限一并交出去。
 
 MCP 2026-07-28 还强化了 HTTP
 授权安全，例如授权服务器签发者校验、客户端凭据与签发方绑定，以及逐步从
-Dynamic Client Registration 转向 Client ID Metadata
-Documents（CIMD）。这些是当前规范已经推进的安全改进，不应与更远期的
+动态客户端注册（DCR，Dynamic Client Registration）转向客户端标识元数据文档（CIMD，Client ID Metadata Documents）。这些是当前规范已经推进的安全改进，不应与更远期的
 Agent 身份委托能力混为一谈。
 
 ## 六、这些技术到底是什么关系？如何组合？

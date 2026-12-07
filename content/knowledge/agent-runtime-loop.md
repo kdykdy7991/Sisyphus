@@ -1,4 +1,4 @@
-{"id":"agent-runtime-loop","title":"Agent Runtime：从执行循环到有限恢复","type":"knowledge","category":"Agent 工程","date":"2026-12-02","summary":"用运行时状态、执行契约和退出条件理解 ReAct 与 Harness。","tags":["ReAct","Harness","状态机"],"related":["context","tool-call-lifecycle","tool-retry-safety","agent-architecture-selection"]}
+{"id":"agent-runtime-loop","title":"Agent Runtime：从执行循环到有限恢复","type":"knowledge","category":"Agent 工程","date":"2026-12-02","summary":"用运行时状态、执行契约和退出条件理解 ReAct 与 Harness。","tags":["ReAct","Harness","状态机"],"related":["context","tool-call-lifecycle","tool-retry-safety","agent-architecture-selection"],"updatedAt":"2026-12-07T06:15:55.278Z"}
 
 ## 运行时怎么把一轮推理变成任务
 
@@ -17,7 +17,7 @@
 
 保存任务目标、已验收步骤、待执行意图、证据引用和版本。恢复时先对账再继续，不能把日志重放当成重做写操作。模型重新推理可能选择不同路径。排查用带 trace ID 的状态迁移和耗时，配合重复动作、缺失字段、依赖超时、任务取消四条回归用例。
 
-选型与运行边界可继续阅读[架构选型](#/doc/agent-architecture-selection)、[服务化设计](#/doc/agent-service-operations)、[沙箱与权限](#/doc/agent-sandbox-review)和[框架对照](#/doc/agent-framework-evaluation)。长任务协作见[规范驱动的 Agent 工程](#/doc/spec-driven-agent-work)。
+选型与运行边界可继续阅读[架构选型](#/doc/agent-architecture-selection)、[后端与服务化](#/doc/backend-service)、[沙箱与权限](#/doc/agent-sandbox-review)和[框架对照](#/doc/agent-framework-evaluation)。长任务协作见[规范驱动的 Agent 工程](#/doc/spec-driven-agent-work)。
 
 ## 来源与边界
 

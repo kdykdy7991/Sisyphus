@@ -23,6 +23,7 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
     await writeFile(join(root, "tracks.json"), JSON.stringify({
       legacy: { title: "旧专题", questions: ["test"], mergedInto: "tools" },
       tools: { title: "工具", questions: ["test"] },
+      other: { title: "其他技术问题", questions: [] },
     }));
     await writeFile(join(root, "projects.json"), JSON.stringify({
       first: { title: "项目一", questions: ["test"] },
@@ -119,18 +120,20 @@ test("远程编辑需要认证，保存后更新内容并拒绝过期修改", as
     assert.equal((await organize({ action: "track-rename", id: topic, title: "新名称" }, view.revision)).status, 200);
     view = await library();
     assert.equal(view.tracks[topic].title, "新名称");
-    const membership = { action: "question-groups", id: "test", tracks: [topic, "tools"], projects: ["first", "second"] };
+    const membership = { action: "question-groups", id: "test", tracks: [topic, "tools", "other"], projects: ["first", "second"] };
     assert.equal((await organize({ ...membership, tracks: ["legacy"] }, view.revision)).status, 400);
     assert.equal((await organize({ ...membership, id: "article" }, view.revision)).status, 404);
     assert.equal((await organize(membership, view.revision)).status, 200);
     view = await library();
-    for (const id of [topic, "tools"]) assert.deepEqual(view.tracks[id].questions, ["test"]);
+    for (const id of [topic, "tools", "other"]) assert.deepEqual(view.tracks[id].questions, ["test"]);
     for (const id of ["first", "second"]) assert.deepEqual(view.projects[id].questions, ["test"]);
     assert.equal((await organize({ ...membership, tracks: [topic], projects: ["second"] }, view.revision)).status, 200);
     view = await library();
     assert.deepEqual(view.tracks.tools.questions, []);
     assert.deepEqual(view.tracks.legacy.questions, []);
+    assert.deepEqual(view.tracks.other.questions, []);
     assert.deepEqual(view.projects.first.questions, []);
+    assert.equal((await organize({ action: "track-delete", id: "other" }, view.revision)).status, 404);
     assert.equal((await organize({ action: "track-delete", id: "tools" }, view.revision)).status, 200);
     view = await library();
     assert.equal(view.tracks.tools, undefined);

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730"><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#64748b"/></marker></defs>
+<rect x="0" y="0" width="1200" height="730" rx="18" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<text x="44" y="52" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="29" fill="#243344" font-weight="700" text-anchor="start">把任务事实与模型上下文分开</text>
+<text x="44" y="84" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" fill="#526275" font-weight="400" text-anchor="start">职责可以逻辑分层，不要求每一层独立部署或使用不同数据库。</text>
+<rect x="50" y="121" width="1100" height="106" rx="8" fill="#e4ebf7" stroke="#9eafd1" stroke-width="1.5"/>
+<text x="72" y="152" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" fill="#254b7b" font-weight="700" text-anchor="start">业务任务层 / Ticket</text>
+<text x="72" y="184" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#243344" font-weight="400" text-anchor="start">目标、规格、负责人、依赖、验收条件、业务状态</text>
+<text x="72" y="209" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#526275" font-weight="400" text-anchor="start">权威来源：工作是否交付？</text>
+<rect x="50" y="280" width="1100" height="122" rx="8" fill="#e1f0eb" stroke="#8eb7aa" stroke-width="1.5"/>
+<text x="72" y="312" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="22" fill="#286653" font-weight="700" text-anchor="start">执行层 / Run 与 Runtime</text>
+<text x="72" y="344" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#243344" font-weight="400" text-anchor="start">执行代次、租约、检查点、工具记录、失败与恢复信息</text>
+<text x="72" y="374" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#526275" font-weight="400" text-anchor="start">权威来源：本次执行发生了什么，如何继续？</text>
+<path d="M345 227 V280" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="355" y="259" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#526275" font-weight="400" text-anchor="start">派工 / 恢复</text>
+<path d="M890 280 V227" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="902" y="259" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#526275" font-weight="400" text-anchor="start">回写与验收</text>
+<rect x="50" y="463" width="515" height="145" rx="8" fill="#f7edda" stroke="#c9a771" stroke-width="1.5"/>
+<text x="72" y="496" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" fill="#875b22" font-weight="700" text-anchor="start">上下文层 / Context</text>
+<text x="72" y="530" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="17" fill="#243344" font-weight="400" text-anchor="start">当前消息、规则、摘要、相关证据</text>
+<text x="72" y="561" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" fill="#526275" font-weight="400" text-anchor="start">按 ticket_id 和 run_id 按需组装</text>
+<rect x="635" y="463" width="515" height="145" rx="8" fill="#ece9f3" stroke="#b3a8ca" stroke-width="1.5"/>
+<text x="657" y="496" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="21" fill="#64518a" font-weight="700" text-anchor="start">产物层 / Artifacts</text>
+<text x="657" y="530" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="17" fill="#243344" font-weight="400" text-anchor="start">报告、日志、代码 diff、测试结果</text>
+<text x="657" y="561" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" fill="#526275" font-weight="400" text-anchor="start">持久化存储，使用受控引用</text>
+<path d="M307 402 V463" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M892 402 V463" fill="none" stroke="#64748b" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M635 589 H565" fill="none" stroke="#64748b" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="600" y="644" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" fill="#526275" font-weight="400" text-anchor="middle">上下文读取产物引用；执行证据支撑验收，不以模型自述替代真实结果。</text>
+<text x="600" y="687" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="18" fill="#243344" font-weight="700" text-anchor="middle">本文参考架构 · Ticket ≠ Session ≠ Checkpoint</text>
+</svg>

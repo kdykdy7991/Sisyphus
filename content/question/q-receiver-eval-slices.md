@@ -1,4 +1,4 @@
-{"id":"q-receiver-eval-slices","title":"如何对领域决策模型进行分场景评测？总体准确率上升而罕见高风险故障表现下降时，如何判断是否满足使用条件？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"按故障类型和动作风险看误差，在固定覆盖率下比较。","tags":["接收机","领域决策"],"related":["receiver-decision-eval","calibration","q-threshold"],"stage":"实验评测","status":"needs-research","source":"技术知识库 K174/K296，原问答 Q085 延伸","factStatus":"设计推演","parent":"q-receiver-baselines","updatedAt":"2026-12-03T08:38:03.000Z"}
+{"id":"q-receiver-eval-slices","title":"如何对领域决策模型进行分场景评测？总体准确率上升而罕见高风险故障表现下降时，如何判断是否满足使用条件？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"按故障类型和动作风险看误差，在固定覆盖率下比较。","tags":["接收机","领域决策"],"related":["archive-receiver-decision","k-jev-decision-model","q-threshold"],"stage":"实验评测","status":"needs-research","source":"技术知识库 K174/K296，原问答 Q085 延伸","factStatus":"设计推演","parent":"q-receiver-baselines","updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 参考回答
 

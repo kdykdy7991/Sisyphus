@@ -1,10 +1,10 @@
-{"id":"q-mcp-alternative-invocation","title":"有没有了解过替代传统 MCP 调用形式的方案？","type":"question","category":"MCP","date":"2026-12-04","summary":"有没有了解过替代传统 MCP 调用形式的方案？","tags":["MCP"],"related":["mcp-evolution-and-alternatives"],"stage":"技术对比","status":"initial","source":"用户提供的 MCP 面试问答第二批"}
+{"id":"q-mcp-alternative-invocation","title":"有没有了解过替代传统 MCP 调用形式的方案？","type":"question","category":"MCP","date":"2026-12-04","summary":"有没有了解过替代传统 MCP 调用形式的方案？","tags":["MCP"],"related":["mcp-evolution-and-alternatives"],"stage":"技术对比","status":"initial","source":"用户提供的 MCP 面试问答第二批","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
 
 **考察重点**
 
-- 是否了解 MCP 之外的 Agent 工程实践；
+- 是否了解模型上下文协议（MCP，Model Context Protocol）之外的 Agent 工程实践；
 - 能否区分替代工具调用方式与替代 MCP 协议；
 - 是否能够根据场景选择，而不是简单认为某项技术全面更好。
 
@@ -26,7 +26,7 @@ MCP。
 第三类是 Agent
 Skills。它把任务操作方法、脚本、参考资料和模板封装在一起，Agent
 根据任务按需加载。比如生成月报时，Skill 规定统计口径和报告格式，Agent
-再通过已有 MCP 工具或 CLI 获取业务数据。
+再通过已有 MCP 工具或命令行接口（CLI，Command-Line Interface）获取业务数据。
 
 我的理解是，Tool Search 解决工具发现，Code Mode 解决程序化执行，Skills
 解决任务方法复用，MCP
@@ -60,7 +60,7 @@ Skills。它把任务操作方法、脚本、参考资料和模板封装在一�
 
 - Skills 为什么不能完全替代 MCP？
 
-  Skill 只是任务指导和资源封装。如果没有已有 CLI、SDK、API 或 MCP Server
+  Skill 只是任务指导和资源封装。如果没有已有命令行工具、软件开发工具包（SDK，Software Development Kit）、API 或 MCP Server
   提供数据访问能力，Skill 本身不能获取业务数据，也不能自动获得权限。
 
 - 什么场景只用 Skill，不需要 MCP？

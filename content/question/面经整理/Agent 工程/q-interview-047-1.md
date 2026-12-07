@@ -1,4 +1,4 @@
-{"id":"q-interview-047-1","title":"如果把自动修复 Agent 改成云端服务并支持 500 人并发，你会如何设计系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"从 500 人并发的定义澄清出发，讲清异步任务架构、容量演算、租约与状态裁定、背压与多租户隔离、推理池与工具池治理，以及压测验收方法；区分现有单机项目事实与云端扩展设计。","tags":["Agent","并发","系统设计","多租户","容量规划"],"related":["q-agent-scaling-bottleneck","q-agent-task-recovery","q-interview-006","q-interview-002","archive-satellite-agent","archive-local-vllm","agent-service-operations","llm-inference-budget"],"stage":"实现机制","status":"initial","source":"用户提供的第三批面经审核稿；项目事实取自本地项目档案与既有问答，云端方案为设计推演","factStatus":"项目现状为已有事实；容量演算与云端扩展为设计推演，非实测","updatedAt":"2026-12-03T14:11:00.000Z"}
+{"id":"q-interview-047-1","title":"如果把自动修复 Agent 改成云端服务并支持 500 人并发，你会如何设计系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"从 500 人并发的定义澄清出发，讲清异步任务架构、容量演算、租约与状态裁定、背压与多租户隔离、推理池与工具池治理，以及压测验收方法；区分现有单机项目事实与云端扩展设计。","tags":["Agent","并发","系统设计","多租户","容量规划"],"related":["q-agent-scaling-bottleneck","q-agent-task-recovery","q-interview-006","q-interview-002","archive-satellite-agent","archive-local-vllm","backend-service","cache"],"stage":"实现机制","status":"initial","source":"用户提供的第三批面经审核稿；项目事实取自本地项目档案与既有问答，云端方案为设计推演","factStatus":"项目现状为已有事实；容量演算与云端扩展为设计推演，非实测","updatedAt":"2026-12-07T06:18:21.542Z"}
 
 ## 参考回答
 
@@ -155,7 +155,7 @@ WHERE id = :op_id
 
 推理服务利用 continuous batching 提高吞吐，但并发受 `max_num_seqs` 和 KV Cache 双重限制。项目单卡 vLLM 的实际配置是 `max_num_seqs=4`、`max_num_batched_tokens=8192`、chunked prefill、FP8 KV Cache；生成模型权重 22.13 GiB，KV 可用约 12.87 GiB。这些数字说明为什么"增加 Worker"不能等价于"增加并发生成"：Worker 提交得更快，只会让推理队列更长。
 
-长上下文请求要单独队列或限制 token 预算，避免少数超长输入挤占 KV Cache、造成抢占和重算，进而恶化其他请求的 TTFT。路由可以考虑模型能力、请求长度、队列负载与缓存亲和性，但缓存亲和不能越过访问隔离。配置与实测口径见 [archive-local-vllm](#/doc/archive-local-vllm) 与 [llm-inference-budget](#/doc/llm-inference-budget)。
+长上下文请求要单独队列或限制 token 预算，避免少数超长输入挤占 KV Cache、造成抢占和重算，进而恶化其他请求的 TTFT。路由可以考虑模型能力、请求长度、队列负载与缓存亲和性，但缓存亲和不能越过访问隔离。配置与实测口径见[本地推理项目档案](#/doc/archive-local-vllm)，缓存行为见[KV Cache 与前缀复用](#/doc/cache)。
 
 工具池的治理思路类似：按工具类型设置连接池与超时，代码执行类工具每任务隔离工作区，只读研判工具仍要检查业务数据权限。工具侧的可观测性不该只记录成功率，还要记录证据正确性与可用报告率。
 
@@ -189,7 +189,7 @@ WHERE id = :op_id
 
 压测至少覆盖四类场景：稳定负载、500 人同时提交的突发负载、长短任务混合负载、故障注入（Worker 崩溃、模型超时、工具挂起、取消竞态）。逐步提高到达率直到 SLA 或资源瓶颈出现，再把安全容量设在拐点之前。
 
-一个常见误判是"GPU 利用率 100% 就到极限"：还要看 SM、显存带宽、实际 token/s 与有效请求数。反过来，增加 Worker 若导致 goodput 不变而模型队列增长，就应限制提交并优先扩推理容量。完整的瓶颈排查见 [q-agent-scaling-bottleneck](#/doc/q-agent-scaling-bottleneck)，可观测性设计见 [agent-service-operations](#/doc/agent-service-operations)。
+一个常见误判是"GPU 利用率 100% 就到极限"：还要看 SM、显存带宽、实际 token/s 与有效请求数。反过来，增加 Worker 若导致 goodput 不变而模型队列增长，就应限制提交并优先扩推理容量。完整的瓶颈排查见 [q-agent-scaling-bottleneck](#/doc/q-agent-scaling-bottleneck)，可观测性设计见 [后端与服务化](#/doc/backend-service)。
 
 ## 追问
 

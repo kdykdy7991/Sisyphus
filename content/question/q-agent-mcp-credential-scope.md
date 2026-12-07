@@ -1,13 +1,17 @@
-{"id":"q-agent-mcp-credential-scope","title":"Agent 平台如何实现 MCP 工具授权与凭据治理？","type":"question","category":"工具调用与能力扩展","date":"2026-12-02","summary":"第十批面经整理：Agent 平台如何实现 MCP 工具授权与凭据治理？","tags":[],"related":["mcp-integration-design","agent-sandbox-review","mcp-protocol-server-practice"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q121；K029、K083、K088、K297；用户提供的第十批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-agent-mcp-credential-scope","title":"Agent 平台如何实现 MCP 工具授权与凭据治理？","type":"question","category":"工具调用与能力扩展","date":"2026-12-02","summary":"第十批面经整理：Agent 平台如何实现 MCP 工具授权与凭据治理？","tags":[],"related":["mcp-integration-design","agent-sandbox-review","mcp-protocol-server-practice"],"stage":"工程实践","status":"initial","source":"本地技术与面试问答原稿 Q121；K029、K083、K088、K297；用户提供的第十批面经审核稿","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-07T07:36:27.552Z"}
 
 ## 参考回答
-我的设计是把 MCP 连接认证和工具业务参数认证分开。连接认证由平台统一管理，凭据加密存储；业务系统访问所需的敏感参数由调用方按请求提供，运行时按照 Server、Tool 和参数名的绑定规则注入，不将真实凭据传给模型。
+我的设计是把模型上下文协议（MCP，Model Context Protocol）的连接认证和工具业务参数认证分开。连接认证由平台统一管理，凭据加密存储；业务系统访问所需的敏感参数由调用方按请求提供，运行时按照 Server、Tool 和参数名的绑定规则注入，不将真实凭据传给模型。
 
-任务受理时根据 API Key 确定可使用的模型、Skill、MCP 和工具集合，Run 固化工具版本和授权配置；工具执行前再次校验实时权限、参数和业务限制。模型只看到被授权的工具描述及非敏感参数，实际请求由执行器构造。这样既可以复用 MCP 连接，又避免模型接触 token、不同任务串用凭据，以及通过伪造参数绕过授权。Run 快照保证配置可审计，但不是撤权后的通行证。
+任务受理时根据 API 密钥（API Key）确定可使用的模型、Skill、MCP 和工具集合，Run 固化工具版本和授权配置；工具执行前再次校验实时权限、参数和业务限制。模型只看到被授权的工具描述及非敏感参数，实际请求由执行器构造。这样既可以复用 MCP 连接，又避免模型接触 token、不同任务串用凭据，以及通过伪造参数绕过授权。Run 快照保证配置可审计，但不是撤权后的通行证。
 
 ## 深入理解
 ### 3.1 两层身份的边界
 ![两层认证与信任边界](/media/batch10-credential-layers.svg)
+
+> **工具执行中的凭据隔离**。最上方链路中，模型只接收公开参数定义。执行器在调用时校验权限并注入凭据，再向服务端发送完整请求。下方区分平台调用许可、连接凭据和随业务请求注入的凭据。
+>
+> 原创示意，协议授权参考 [MCP 官方授权规范](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)。
 
 | 类型 | 示例 | 生命周期 | 模型可见性 |
 |---|---|---|---|
@@ -119,7 +123,7 @@ Tool 时使用什么业务身份”分开治理。
 
 专题资料：[MCP：协议原理与 Server 工程实践](#/doc/mcp-protocol-server-practice)
 
-## 本批复习优先级
+## 复习优先级
 
 建议按以下顺序掌握：
 

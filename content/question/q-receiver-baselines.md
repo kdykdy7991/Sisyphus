@@ -1,4 +1,4 @@
-{"id":"q-receiver-baselines","title":"如何为接收机领域决策模型设计规则、LightGBM、通用 LLM、原版及领域微调模型的公平对照实验？如何控制候选、输入证据、数据划分、资源与指标口径？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"固定证据、候选集与测试事件，区分架构收益、领域训练和输入增益。","tags":["接收机","领域决策"],"related":["receiver-decision-eval","q-interview-143"],"stage":"技术选型","status":"needs-research","source":"原问答 Q085/Q095，技术知识库 K174/K296","factStatus":"设计推演","followups":["q-receiver-eval-slices"],"updatedAt":"2026-12-03T08:38:03.000Z"}
+{"id":"q-receiver-baselines","title":"如何为接收机领域决策模型设计规则、LightGBM、通用 LLM、原版及领域微调模型的公平对照实验？如何控制候选、输入证据、数据划分、资源与指标口径？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"固定证据、候选集与测试事件，区分架构收益、领域训练和输入增益。","tags":["接收机","领域决策"],"related":["archive-receiver-decision","q-interview-143"],"stage":"技术选型","status":"needs-research","source":"原问答 Q085/Q095，技术知识库 K174/K296","factStatus":"设计推演","followups":["q-receiver-eval-slices"],"updatedAt":"2026-12-03T08:38:03.000Z"}
 
 ## 参考回答
 

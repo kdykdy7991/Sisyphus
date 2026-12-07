@@ -1,4 +1,435 @@
 {
+  "interview-programming": {
+    "title": "编程与计算机基础",
+    "section": "基础知识与模型原理",
+    "questions": [
+      "q-agent-queue-claim-and-commit",
+      "q-database-index-coverage",
+      "q-agent-platform-build-or-extend",
+      "q-interview-016",
+      "q-interview-093",
+      "q-interview-021-3",
+      "q-interview-388",
+      "q-interview-exam26-5",
+      "q-interview-383",
+      "q-interview-398-2",
+      "q-interview-396",
+      "q-interview-exam26-14",
+      "q-interview-exam26-4"
+    ],
+    "related": [
+      "database-async-foundations"
+    ]
+  },
+  "llm-principles": {
+    "title": "大语言模型原理",
+    "section": "基础知识与模型原理",
+    "questions": [
+      "q-llm-attention",
+      "q-llm-bert-gpt",
+      "q-llm-function-calling",
+      "q-llm-position-mask",
+      "q-llm-ppo-dpo-grpo",
+      "q-llm-tokenizer-embedding",
+      "q-llm-training-stages",
+      "q-llm-transformer-rnn",
+      "q-llm-distillation",
+      "q-llm-finetuning-choice",
+      "q-llm-lora-mechanism",
+      "q-llm-pruning",
+      "q-llm-ptq-qat",
+      "q-llm-qlora-mechanism",
+      "q-llm-quantization-mechanism",
+      "q-llm-training-memory-budget",
+      "q-llm-cpu-llama",
+      "q-llm-distributed-serving",
+      "q-llm-flash-paged-attention",
+      "q-llm-inference-benchmark",
+      "q-llm-inference-memory",
+      "q-llm-kv-cache",
+      "q-llm-kv-heads-memory",
+      "q-llm-prefill-decode",
+      "q-llm-prefix-cache",
+      "q-llm-sampling",
+      "q-llm-speculative-decoding",
+      "q-llm-vllm-scheduler",
+      "q-llm-agent-model-eval",
+      "q-llm-agent-task-cost",
+      "q-llm-model-api-compatibility",
+      "q-llm-model-fallback",
+      "q-llm-model-family",
+      "q-llm-model-selection",
+      "q-llm-multi-model-routing"
+    ],
+    "related": [
+      "k-llm-architecture-training",
+      "k-llm-finetuning-compression",
+      "k-llm-inference-deployment",
+      "k-llm-model-selection"
+    ]
+  },
+  "jev-decision-model": {
+    "title": "Jev 与领域决策模型",
+    "section": "基础知识与模型原理",
+    "description": "从 Jev 和 Kev 的局部语义判断，到领域微调、校准、拒判与评测。",
+    "questions": [
+      "q-jev-system-one",
+      "q-kev-pointer-head",
+      "q-kev-parallel-decision",
+      "q-jev-rlcd",
+      "q-decision-calibration",
+      "q-decision-abstention",
+      "q-jev-agent-architecture",
+      "q-jev-when-finetune",
+      "q-jev-finetune-dataset",
+      "q-jev-lora-mechanism",
+      "q-jev-qlora-peft",
+      "q-jev-lora-hyperparameters",
+      "q-jev-finetune-workflow",
+      "q-jev-finetune-evaluation",
+      "q-jev-posttraining-methods",
+      "q-jev-deepseek-r1-training",
+      "q-jev-domain-project"
+    ],
+    "related": [
+      "k-jev-decision-model",
+      "k-jev-model-finetuning"
+    ]
+  },
+  "interview-context": {
+    "title": "Prompt 与上下文工程",
+    "section": "信息获取与上下文管理",
+    "questions": [
+      "q-context",
+      "q-ctx-assembly",
+      "q-ctx-tool-bloat",
+      "q-ctx-handoff",
+      "q-interview-134",
+      "q-cache",
+      "q-ctx-prefix-fold",
+      "q-prompt-compression-cache",
+      "q-ctx-eval",
+      "q-prompt-task-contract",
+      "q-import-83d52a1ccb54808c",
+      "q-interview-093",
+      "q-interview-111",
+      "q-interview-121-1",
+      "q-interview-141",
+      "q-alert-agent-sampling-config",
+      "q-agent-workflow-boundary",
+      "q-agent-sandbox-permission-layers",
+      "q-interview-061",
+      "q-agent-router-model-compat",
+      "q-agent-sdd-deliverable"
+    ],
+    "related": [
+      "cache",
+      "context",
+      "ctx-compaction",
+      "ctx-memory",
+      "record-context",
+      "ref-ctx",
+      "prompt-sampling-reliability",
+      "agent-state-memory"
+    ]
+  },
+  "interview-rag": {
+    "title": "RAG 专题",
+    "section": "信息获取与上下文管理",
+    "questions": [
+      "q-rag-evidence-integrity",
+      "q-rag-retrieval-selection",
+      "q-coding-agent-context-selection",
+      "q-interview-082",
+      "q-rag-enterprise-pipeline",
+      "q-rag-lost-in-the-middle",
+      "q-rag-agentic-vs-traditional",
+      "q-interview-113-2",
+      "q-rag-agentic-runtime-design",
+      "q-rag-chunk-strategy",
+      "q-interview-081",
+      "q-interview-035",
+      "q-rag-rerank",
+      "q-rag-document-layout-ingest",
+      "q-interview-094",
+      "q-interview-007",
+      "q-interview-020",
+      "q-interview-054",
+      "q-rag-evidence-assembly",
+      "q-interview-006",
+      "q-interview-002",
+      "q-interview-021-3",
+      "q-interview-121-1",
+      "q-agent-workflow-boundary"
+    ],
+    "related": [
+      "rag-foundations",
+      "rag-retrieval-methods",
+      "rag-end-to-end",
+      "rag-long-context-selection",
+      "rag-agentic-and-graph",
+      "rag-evaluation-diagnostics",
+      "rag-self-reflective-retrieval",
+      "rag-knowledge-base-security",
+      "rag-retrieval-architecture"
+    ]
+  },
+  "agent-memory": {
+    "title": "Agent 记忆机制（Memory）",
+    "section": "信息获取与上下文管理",
+    "questions": [
+      "q-interview-134",
+      "q-agent-multi-turn-state-management",
+      "q-agent-sliding-window-summary-compaction"
+    ],
+    "related": [
+      "agent-state-memory"
+    ]
+  },
+  "interview-tools": {
+    "title": "工具调用与能力扩展",
+    "section": "行动与能力扩展",
+    "questions": [
+      "q-function-calling-training",
+      "q-agent-premature-termination",
+      "q-agent-tool-calling-optimization",
+      "q-ctx-prefix-fold",
+      "q-react-loop-execution",
+      "q-tool-failure-policy",
+      "q-agent-task-recovery",
+      "q-tool-call-eval",
+      "q-interview-002",
+      "q-interview-021-3",
+      "q-agent-skill-boundaries",
+      "q-interview-072",
+      "q-interview-309-3",
+      "q-agent-router-model-compat",
+      "q-interview-081",
+      "q-interview-030-1",
+      "q-ctx-tool-bloat",
+      "q-agent-event-replay-run-config",
+      "q-agent-sdd-deliverable",
+      "q-tool-write-timeout"
+    ],
+    "related": [
+      "tool-injection",
+      "tool-call-lifecycle",
+      "tool-retry-safety"
+    ]
+  },
+  "mcp-protocol": {
+    "title": "MCP",
+    "section": "行动与能力扩展",
+    "questions": [
+      "q-mcp-role",
+      "q-mcp-vs-function-calling",
+      "q-mcp-tool-refresh",
+      "q-mcp-local-vs-remote",
+      "q-mcp-transport-choice",
+      "q-mcp-server-tool-design",
+      "q-agent-mcp-credential-scope",
+      "q-mcp-limitations",
+      "q-mcp-alternative-invocation",
+      "q-mcp-tool-search-vs-discover",
+      "q-mcp-code-mode-tradeoffs",
+      "q-mcp-tasks-lifecycle",
+      "q-mcp-agent-identity-delegation",
+      "q-interview-157"
+    ],
+    "related": [
+      "mcp-protocol-server-practice",
+      "mcp-evolution-and-alternatives"
+    ]
+  },
+  "agent-skill": {
+    "title": "Agent Skill",
+    "section": "行动与能力扩展",
+    "description": "从 Skill 的定位与边界、三层渐进式披露机制，讲到 description 触发、自由度控制、引用组织、评测迭代、模型分级、生命周期与权限边界，并解析官方 code-review 插件案例。",
+    "hint": "先读专题资料建立整体认知，再按“触发 → 结构 → 输出质量 → 评测 → 成本 → 生命周期 → 边界”的顺序过题；项目题只引用既有项目档案，未记录的细节不要编造。",
+    "questions": [
+      "q-agent-skill-boundaries",
+      "q-agent-skill-description-trigger",
+      "q-agent-skill-progressive-disclosure",
+      "q-agent-skill-eval-loop",
+      "q-agent-skill-cost-model-tiering",
+      "q-agent-skill-lifecycle",
+      "q-agent-skill-project-practice"
+    ],
+    "related": [
+      "agent-skill"
+    ]
+  },
+  "computer-use": {
+    "title": "Computer Use",
+    "section": "行动与能力扩展",
+    "description": "从界面观测与四步闭环出发，讲清模型与 Harness 的分工、本地与云端两种方案、成本与评测，以及从 Demo 到产品的难点。",
+    "hint": "先读专题资料建立闭环认知，再按「机制 → 观测 → 评测」顺序过题；原题是字节秋招一面，答题重心在职责分工而非模型跑分。",
+    "questions": [
+      "q-computer-use-local-cloud",
+      "q-computer-use-observation",
+      "q-computer-use-eval-budget"
+    ],
+    "related": [
+      "computer-use",
+      "agent-ui-operation"
+    ]
+  },
+  "agent-multi-agent-architecture": {
+    "title": "Agent 与 Multi-Agent 架构",
+    "section": "系统架构与开发",
+    "description": "从五类架构、通信与状态、架构设计案例到跨 Agent 协议，准备 Multi-Agent 架构相关面试问题。",
+    "hint": "先读架构选型资料，再按五类架构、系统设计题、动态网页案例、A2A 协议的顺序复习。",
+    "questions": [
+      "q-multi-agent-architecture-patterns",
+      "q-interview-072",
+      "q-interview-086",
+      "q-interview-157"
+    ],
+    "related": [
+      "agent-architecture-selection",
+      "agent-protocol-interoperability"
+    ]
+  },
+  "spec-driven-agent-work": {
+    "title": "SDD 规范驱动开发",
+    "section": "系统架构与开发",
+    "questions": [
+      "q-interview-077",
+      "q-interview-078",
+      "q-interview-079",
+      "q-sdd-speckit-artifacts",
+      "q-sdd-workflow-tailoring",
+      "q-sdd-spec-drift"
+    ],
+    "related": [
+      "spec-driven-agent-work",
+      "spec-kit-engineering-practice"
+    ]
+  },
+  "agent-assessment": {
+    "title": "Agent 评测",
+    "section": "生产级工程建设",
+    "questions": [],
+    "related": [
+      "agent-assessment-00"
+    ]
+  },
+  "backend-service": {
+    "title": "后端与服务化",
+    "section": "生产级工程建设",
+    "description": "从部署线与请求线建立后端地图，按四黄金信号、数据库与索引、Python 异步展开，覆盖宇树压测题与字节后端真题。",
+    "hint": "先读专题资料建立地图，再按「压测指标 → 幂等 → 数据库与索引 → 异步机制」顺序过题；原文定位为按需深入，不按系统后端课程展开。",
+    "questions": [
+      "q-backend-stress-test",
+      "q-backend-idempotency",
+      "q-backend-database-types",
+      "q-backend-python-async"
+    ],
+    "related": [
+      "backend-service"
+    ]
+  },
+  "track-79b6c42c-cbfd-4b66-8823-b94a3dfae5cd": {
+    "title": "Agent 安全设计",
+    "section": "生产级工程建设",
+    "questions": [],
+    "related": [
+      "agent-security-guide"
+    ]
+  },
+  "agent-robustness": {
+    "title": "Agent 健壮性设计",
+    "section": "生产级工程建设",
+    "description": "从故障分类出发，按「识别 → 局部恢复 → 故障隔离 → 优雅降级 → 验证」准备一组可连续追问的问题，覆盖外部工具与模型服务两类故障。",
+    "hint": "先读专题资料建立四类故障的判据，再按顺序过题；工具侧与模型侧各走一遍，最后回到跨层恢复与验证。",
+    "questions": [
+      "q-tool-failure-policy",
+      "q-tool-write-timeout",
+      "q-agent-model-service-failure",
+      "q-agent-model-quality-degradation",
+      "q-agent-fallback-permission-tiering",
+      "q-agent-task-recovery",
+      "q-agent-loop-stop",
+      "q-agent-router-model-compat",
+      "q-tool-call-eval"
+    ],
+    "related": [
+      "agent-robustness-design",
+      "tool-retry-safety"
+    ]
+  },
+  "agent-resource-governance": {
+    "title": "Agent 资源治理",
+    "section": "生产级工程建设",
+    "questions": [],
+    "related": [
+      "agent-resource-governance-guide"
+    ]
+  },
+  "paper-reading": {
+    "title": "经典文章阅读解析",
+    "section": "拓展阅读与面试准备",
+    "description": "选读研究论文和工程文章，梳理研究证据、架构权衡与可用于面试复习的结论。",
+    "hint": "先读对应文章，再按关联题目复习。核对实验口径，并区分原作者观点与延伸分析。",
+    "questions": [
+      "q-paper-agents-md",
+      "q-paper-attention-residuals",
+      "q-paper-attention-residuals-followup"
+    ],
+    "related": [
+      "paper-reading",
+      "paper-attention-residuals",
+      "paper-agent-ticketing",
+      "agent-skill"
+    ]
+  },
+  "hands-on-algorithms": {
+    "title": "手撕算法",
+    "section": "拓展阅读与面试准备",
+    "questions": [
+      "q-interview-382",
+      "q-interview-exam14-1",
+      "q-interview-104",
+      "q-interview-exam14-2",
+      "q-interview-exam09-1",
+      "q-interview-365",
+      "q-interview-exam17",
+      "q-interview-exam26-2",
+      "q-interview-217",
+      "q-interview-160",
+      "q-interview-exam26-13",
+      "q-interview-267",
+      "q-interview-exam13",
+      "q-interview-exam09",
+      "q-interview-exam09-2",
+      "q-interview-exam03"
+    ]
+  },
+  "interview-prediction": {
+    "title": "面试真题预测（从简历反推）",
+    "section": "拓展阅读与面试准备",
+    "description": "站在面试官角度，根据简历原话反向预测问题：必考（项目介绍/职责/架构/成果）、高频（每项技术与量化数字的追问）、重点深挖（上下文压缩、Jev 决策模型等核心技术）。",
+    "hint": "先读使用说明建立三类框架，再按必考→高频→深挖顺序过题；每题都从简历一句话出发，技术细节沿关联题目深入，不在本题重复。",
+    "questions": [
+      "q-pred-project-intro",
+      "q-pred-role-boundary",
+      "q-pred-project-outcome",
+      "q-pred-eval-numbers",
+      "q-pred-task-completion",
+      "q-pred-token-reduction",
+      "q-pred-dual-recall",
+      "q-pred-context-compress",
+      "q-pred-jev-model",
+      "q-pred-jev-calibration"
+    ],
+    "related": [
+      "archive-satellite-agent",
+      "archive-receiver-decision",
+      "archive-rag-system",
+      "q-interview-002",
+      "q-interview-272"
+    ]
+  },
   "agent-context": {
     "title": "Agent 上下文管理与压缩",
     "description": "从简历项目出发，按“背景 → 原理 → 机制 → 权衡 → 边界 → 评测 → 答辩”的顺序准备一组可连续追问的问题。",
@@ -39,40 +470,8 @@
   },
   "decision-model-eval": {
     "title": "领域决策模型的数据与评测",
-    "questions": [
-      "q-interview-139",
-      "q-receiver-baselines",
-      "q-threshold"
-    ],
-    "related": [
-      "receiver-decision-dataset",
-      "receiver-decision-eval",
-      "calibration"
-    ],
-    "mergedInto": "interview-decision"
-  },
-  "mcp-protocol": {
-    "title": "MCP",
-    "questions": [
-      "q-mcp-role",
-      "q-mcp-vs-function-calling",
-      "q-mcp-tool-refresh",
-      "q-mcp-local-vs-remote",
-      "q-mcp-transport-choice",
-      "q-mcp-server-tool-design",
-      "q-agent-mcp-credential-scope",
-      "q-mcp-limitations",
-      "q-mcp-alternative-invocation",
-      "q-mcp-tool-search-vs-discover",
-      "q-mcp-code-mode-tradeoffs",
-      "q-mcp-tasks-lifecycle",
-      "q-mcp-agent-identity-delegation",
-      "q-interview-157"
-    ],
-    "related": [
-      "mcp-protocol-server-practice",
-      "mcp-evolution-and-alternatives"
-    ]
+    "questions": [],
+    "mergedInto": "jev-decision-model"
   },
   "mcp-tools": {
     "title": "Agent 工具调用与失败恢复",
@@ -92,388 +491,18 @@
     ],
     "mergedInto": "interview-tools"
   },
-  "interview-agent": {
-    "title": "Agent 工程",
-    "questions": [
-      "q-agent-loop-scheduling",
-      "q-agent-router-model-compat",
-      "q-coding-agent-context-selection",
-      "q-agent-skill-boundaries",
-      "q-agent-loop-stop",
-      "q-computer-use-observation",
-      "q-react-loop-execution",
-      "q-agent-clarification-flow",
-      "q-agent-model-service-failure",
-      "q-agent-sandbox-permission-layers",
-      "q-agent-workflow-boundary",
-      "q-agent-platform-build-or-extend",
-      "q-agent-sdd-deliverable",
-      "q-agent-router-runtime-roles",
-      "q-agent-event-replay-run-config",
-      "q-computer-use-eval-budget",
-      "q-agent-controlled-learning-loop",
-      "q-pi-session-recovery-compaction",
-      "q-claude-code-runtime-user-boundaries",
-      "q-agent-harness-research-comparison",
-      "q-interview-002",
-      "q-interview-006",
-      "q-interview-008-1",
-      "q-interview-011-1",
-      "q-interview-021-3",
-      "q-interview-030-1",
-      "q-interview-033",
-      "q-interview-043-1",
-      "q-interview-047-1",
-      "q-interview-054",
-      "q-interview-061",
-      "q-interview-072",
-      "q-multi-agent-architecture-patterns",
-      "q-interview-086",
-      "q-interview-093",
-      "q-interview-111",
-      "q-interview-133-1",
-      "q-interview-134",
-      "q-interview-186",
-      "q-interview-189",
-      "q-interview-202",
-      "q-interview-214",
-      "q-interview-232",
-      "q-interview-233-1",
-      "q-interview-300-2",
-      "q-interview-309-3",
-      "q-interview-334",
-      "q-interview-347"
-    ],
-    "related": [
-      "agent-runtime-loop",
-      "agent-architecture-selection",
-      "agent-framework-evaluation",
-      "agent-sandbox-review",
-      "agent-ui-operation"
-    ]
-  },
-  "spec-driven-agent-work": {
-    "title": "SDD规范驱动开发专题",
-    "questions": [
-      "q-interview-077",
-      "q-interview-078",
-      "q-interview-079",
-      "q-sdd-speckit-artifacts",
-      "q-sdd-workflow-tailoring",
-      "q-sdd-spec-drift"
-    ],
-    "related": [
-      "spec-driven-agent-work",
-      "spec-kit-engineering-practice"
-    ]
-  },
-  "agent-multi-agent-architecture": {
-    "title": "Agent_Multi-Agent架构",
-    "description": "从五类架构、通信与状态、架构设计案例到跨 Agent 协议，准备 Multi-Agent 架构相关面试问题。",
-    "hint": "先读架构选型资料，再按五类架构、系统设计题、动态网页案例、A2A 协议的顺序复习。",
-    "questions": [
-      "q-multi-agent-architecture-patterns",
-      "q-interview-072",
-      "q-interview-086",
-      "q-interview-157"
-    ],
-    "related": [
-      "agent-architecture-selection",
-      "agent-protocol-interoperability"
-    ]
-  },
-  "interview-context": {
-    "title": "Prompt 与上下文工程",
-    "questions": [
-      "q-context",
-      "q-ctx-assembly",
-      "q-ctx-tool-bloat",
-      "q-ctx-handoff",
-      "q-interview-134",
-      "q-cache",
-      "q-ctx-prefix-fold",
-      "q-prompt-compression-cache",
-      "q-ctx-eval",
-      "q-prompt-task-contract",
-      "q-import-83d52a1ccb54808c",
-      "q-interview-093",
-      "q-interview-111",
-      "q-interview-121-1",
-      "q-interview-141",
-      "q-alert-agent-sampling-config",
-      "q-agent-workflow-boundary",
-      "q-agent-sandbox-permission-layers",
-      "q-interview-061",
-      "q-agent-router-model-compat",
-      "q-agent-sdd-deliverable"
-    ],
-    "related": [
-      "cache",
-      "context",
-      "ctx-compaction",
-      "ctx-memory",
-      "record-context",
-      "ref-ctx",
-      "prompt-sampling-reliability",
-      "agent-state-memory"
-    ]
-  },
-  "agent-memory": {
-    "title": "Agent 记忆机制（Memory）",
-    "questions": [
-      "q-interview-134",
-      "q-agent-multi-turn-state-management",
-      "q-agent-sliding-window-summary-compaction"
-    ],
-    "related": [
-      "agent-state-memory"
-    ]
-  },
-  "interview-tools": {
-    "title": "工具调用与能力扩展",
-    "questions": [
-      "q-function-calling-training",
-      "q-agent-premature-termination",
-      "q-agent-tool-calling-optimization",
-      "q-ctx-prefix-fold",
-      "q-react-loop-execution",
-      "q-tool-failure-policy",
-      "q-agent-task-recovery",
-      "q-tool-call-eval",
-      "q-interview-002",
-      "q-interview-021-3",
-      "q-agent-skill-boundaries",
-      "q-interview-072",
-      "q-interview-309-3",
-      "q-agent-router-model-compat",
-      "q-interview-081",
-      "q-interview-030-1",
-      "q-ctx-tool-bloat",
-      "q-agent-event-replay-run-config",
-      "q-agent-sdd-deliverable",
-      "q-tool-write-timeout"
-    ],
-    "related": [
-      "tool-injection",
-      "tool-call-lifecycle",
-      "tool-retry-safety"
-    ]
-  },
-  "interview-rag": {
-    "title": "RAG 专题",
-    "questions": [
-      "q-rag-evidence-integrity",
-      "q-rag-retrieval-selection",
-      "q-coding-agent-context-selection",
-      "q-interview-082",
-      "q-rag-enterprise-pipeline",
-      "q-rag-lost-in-the-middle",
-      "q-rag-agentic-vs-traditional",
-      "q-interview-113-2",
-      "q-rag-agentic-runtime-design",
-      "q-rag-chunk-strategy",
-      "q-interview-081",
-      "q-interview-035",
-      "q-rag-rerank",
-      "q-rag-document-layout-ingest",
-      "q-interview-094",
-      "q-interview-007",
-      "q-interview-020",
-      "q-interview-054",
-      "q-rag-evidence-assembly",
-      "q-interview-006",
-      "q-interview-002",
-      "q-interview-021-3",
-      "q-interview-121-1",
-      "q-agent-workflow-boundary"
-    ],
-    "related": [
-      "rag-foundations",
-      "rag-retrieval-methods",
-      "rag-end-to-end",
-      "rag-long-context-selection",
-      "rag-agentic-and-graph",
-      "rag-evaluation-diagnostics",
-      "rag-self-reflective-retrieval",
-      "rag-knowledge-base-security",
-      "rag-retrieval-architecture"
-    ]
-  },
-  "interview-inference": {
-    "title": "模型推理与部署",
-    "questions": [
-      "q-agent-run-cost",
-      "q-llm-inference-sizing",
-      "q-agent-scaling-bottleneck",
-      "q-interview-233-1",
-      "q-interview-121-1",
-      "q-interview-309-3",
-      "q-interview-091",
-      "q-interview-083",
-      "q-cache",
-      "q-interview-171",
-      "q-interview-061",
-      "q-interview-021-3",
-      "q-interview-062",
-      "q-interview-138",
-      "q-ctx-prefix-fold",
-      "q-interview-047-1",
-      "q-agent-task-recovery",
-      "q-interview-093",
-      "q-agent-router-model-compat",
-      "q-interview-234",
-      "q-agent-workflow-boundary",
-      "q-interview-334",
-      "q-rag-document-layout-ingest"
-    ],
-    "related": [
-      "llm-inference-budget",
-      "transformer-attention-basics",
-      "agent-service-operations"
-    ]
-  },
-  "interview-training": {
-    "title": "训练与微调",
-    "questions": [
-      "q-llm-training-vram-estimate",
-      "q-llm-sft-adapter-selection",
-      "q-llm-sft-preference-learning",
-      "q-interview-139",
-      "q-interview-054",
-      "q-interview-143",
-      "q-agent-eval-sampling",
-      "q-interview-103",
-      "q-interview-121-1",
-      "q-interview-hr09-11"
-    ],
-    "related": [
-      "llm-training-decision"
-    ]
-  },
-  "llm-finetuning-inference-optimization": {
-    "title": "微调与推理优化",
-    "questions": [
-      "q-interview-hr09-11",
-      "q-llm-sft-adapter-selection",
-      "q-llm-sft-preference-learning",
-      "q-alignment-why-grpo",
-      "q-cache",
-      "q-inference-flash-vs-paged",
-      "q-interview-171",
-      "q-inference-ttft-tpot",
-      "q-interview-138"
-    ],
-    "related": [
-      "llm-finetuning-and-alignment",
-      "llm-compression-and-inference-optimization"
-    ]
-  },
   "interview-decision": {
     "title": "领域决策模型",
-    "questions": [
-      "q-interview-139",
-      "q-receiver-baselines",
-      "q-threshold",
-      "q-typed-decision-model-boundary",
-      "q-interview-054",
-      "q-interview-062",
-      "q-agent-eval-sampling"
-    ],
-    "related": [
-      "receiver-decision-dataset",
-      "receiver-decision-eval",
-      "calibration"
-    ]
-  },
-  "interview-evaluation": {
-    "title": "评测与可观测性",
-    "questions": [
-      "q-agent-evidence-handoff",
-      "q-agent-eval-sampling",
-      "q-agent-eval-judge",
-      "q-agent-eval-repeated-runs",
-      "q-agent-eval-gate",
-      "q-agent-quality-without-gold",
-      "q-interview-065",
-      "q-interview-350-4",
-      "q-interview-202",
-      "q-interview-159",
-      "q-tool-call-eval",
-      "q-agent-scaling-bottleneck"
-    ],
-    "related": [
-      "agent-eval-lifecycle",
-      "agent-eval-dataset-judge",
-      "agent-service-operations"
-    ]
-  },
-  "agent-assessment": {
-    "title": "Agent测评",
     "questions": [],
-    "related": [
-      "agent-assessment-00"
-    ]
+    "mergedInto": "jev-decision-model"
   },
   "interview-testing": {
     "title": "软件测试与质量工程",
-    "questions": [
-      "q-interview-033",
-      "q-interview-391",
-      "q-agent-scaling-bottleneck",
-      "q-interview-exam26-11",
-      "q-interview-385",
-      "q-interview-386",
-      "q-interview-390",
-      "q-interview-393",
-      "q-agent-sdd-deliverable",
-      "q-interview-129"
-    ]
+    "questions": [],
+    "mergedInto": "other"
   },
-  "interview-programming": {
-    "title": "编程与计算机基础",
-    "questions": [
-      "q-agent-queue-claim-and-commit",
-      "q-database-index-coverage",
-      "q-agent-platform-build-or-extend",
-      "q-interview-016",
-      "q-interview-093",
-      "q-interview-021-3",
-      "q-interview-388",
-      "q-interview-exam26-5",
-      "q-interview-383",
-      "q-interview-398-2",
-      "q-interview-396",
-      "q-interview-exam26-14",
-      "q-interview-exam26-4"
-    ],
-    "related": [
-      "database-async-foundations",
-      "spec-driven-agent-work"
-    ]
-  },
-  "hands-on-algorithms": {
-    "title": "手撕算法",
-    "questions": [
-      "q-interview-382",
-      "q-interview-exam14-1",
-      "q-interview-104",
-      "q-interview-exam14-2",
-      "q-interview-exam09-1",
-      "q-interview-365",
-      "q-interview-exam17",
-      "q-interview-exam26-2",
-      "q-interview-217",
-      "q-interview-160",
-      "q-interview-exam26-13",
-      "q-interview-267",
-      "q-interview-exam13",
-      "q-interview-exam09",
-      "q-interview-exam09-2",
-      "q-interview-exam03"
-    ]
-  },
-  "interview-career": {
-    "title": "求职与项目经历",
+  "other": {
+    "title": "其他技术问题",
     "questions": [
       "q-interview-001",
       "q-interview-012",
@@ -562,125 +591,21 @@
       "q-interview-hr17-5",
       "q-interview-hr17-6",
       "q-interview-hr17-7",
-      "q-interview-intro19"
+      "q-interview-intro19",
+      "q-interview-033",
+      "q-interview-391",
+      "q-agent-scaling-bottleneck",
+      "q-interview-exam26-11",
+      "q-interview-385",
+      "q-interview-386",
+      "q-interview-390",
+      "q-interview-393",
+      "q-agent-sdd-deliverable"
     ]
   },
-  "track-79b6c42c-cbfd-4b66-8823-b94a3dfae5cd": {
-    "title": "Agent安全设计",
+  "interview-career": {
+    "title": "求职与项目经历",
     "questions": [],
-    "related": [
-      "agent-security-guide"
-    ]
-  },
-  "agent-resource-governance": {
-    "title": "Agent资源治理",
-    "questions": [],
-    "related": [
-      "agent-resource-governance-guide"
-    ]
-  },
-  "agent-robustness": {
-    "title": "Agent 健壮性设计",
-    "description": "从故障分类出发，按「识别 → 局部恢复 → 故障隔离 → 优雅降级 → 验证」准备一组可连续追问的问题，覆盖外部工具与模型服务两类故障。",
-    "hint": "先读专题资料建立四类故障的判据，再按顺序过题；工具侧与模型侧各走一遍，最后回到跨层恢复与验证。",
-    "questions": [
-      "q-tool-failure-policy",
-      "q-tool-write-timeout",
-      "q-agent-model-service-failure",
-      "q-agent-model-quality-degradation",
-      "q-agent-fallback-permission-tiering",
-      "q-agent-task-recovery",
-      "q-agent-loop-stop",
-      "q-agent-router-model-compat",
-      "q-tool-call-eval"
-    ],
-    "related": [
-      "agent-robustness-design",
-      "tool-retry-safety"
-    ]
-  },
-  "paper-reading": {
-    "title": "经典论文阅读解析",
-    "description": "从论文到面试答案：首批解析 AGENTS.md 是否有用与 Kimi Attention Residuals，讲清研究问题、方法、核心发现与可迁移的面试结论。",
-    "hint": "先读专题资料建立两篇论文的整体认知，再逐题练习；数字口径务求准确，趋势判断要标明是个人观点。",
-    "questions": [
-      "q-paper-agents-md",
-      "q-paper-attention-residuals",
-      "q-paper-attention-residuals-followup"
-    ],
-    "related": [
-      "paper-reading",
-      "paper-attention-residuals",
-      "agent-skill"
-    ]
-  },
-  "interview-prediction": {
-    "title": "面试真题预测（从简历反推）",
-    "description": "站在面试官角度，根据简历原话反向预测问题：必考（项目介绍/职责/架构/成果）、高频（每项技术与量化数字的追问）、重点深挖（上下文压缩、Jev 决策模型等核心技术）。",
-    "hint": "先读使用说明建立三类框架，再按必考→高频→深挖顺序过题；每题都从简历一句话出发，技术细节沿关联题目深入，不在本题重复。",
-    "questions": [
-      "q-pred-project-intro",
-      "q-pred-role-boundary",
-      "q-pred-project-outcome",
-      "q-pred-eval-numbers",
-      "q-pred-task-completion",
-      "q-pred-token-reduction",
-      "q-pred-dual-recall",
-      "q-pred-context-compress",
-      "q-pred-jev-model",
-      "q-pred-jev-calibration"
-    ],
-    "related": [
-      "archive-satellite-agent",
-      "archive-receiver-decision",
-      "archive-rag-system",
-      "q-interview-002",
-      "q-interview-272"
-    ]
-  },
-  "backend-service": {
-    "title": "后端与服务化",
-    "description": "从部署线与请求线建立后端地图，按四黄金信号、数据库与索引、Python 异步展开，覆盖宇树压测题与字节后端真题。",
-    "hint": "先读专题资料建立地图，再按「压测指标 → 幂等 → 数据库与索引 → 异步机制」顺序过题；原文定位为按需深入，不按系统后端课程展开。",
-    "questions": [
-      "q-backend-stress-test",
-      "q-backend-idempotency",
-      "q-backend-database-types",
-      "q-backend-python-async"
-    ],
-    "related": [
-      "backend-service"
-    ]
-  },
-  "computer-use": {
-    "title": "Computer Use",
-    "description": "从界面观测与四步闭环出发，讲清模型与 Harness 的分工、本地与云端两种方案、成本与评测，以及从 Demo 到产品的难点。",
-    "hint": "先读专题资料建立闭环认知，再按「机制 → 观测 → 评测」顺序过题；原题是字节秋招一面，答题重心在职责分工而非模型跑分。",
-    "questions": [
-      "q-computer-use-local-cloud",
-      "q-computer-use-observation",
-      "q-computer-use-eval-budget"
-    ],
-    "related": [
-      "computer-use",
-      "agent-ui-operation"
-    ]
-  },
-  "agent-skill": {
-    "title": "Agent Skill",
-    "description": "从 Skill 的定位与边界、三层渐进式披露机制，讲到 description 触发、自由度控制、引用组织、评测迭代、模型分级、生命周期与权限边界，并解析官方 code-review 插件案例。",
-    "hint": "先读专题资料建立整体认知，再按“触发 → 结构 → 输出质量 → 评测 → 成本 → 生命周期 → 边界”的顺序过题；项目题只引用既有项目档案，未记录的细节不要编造。",
-    "questions": [
-      "q-agent-skill-boundaries",
-      "q-agent-skill-description-trigger",
-      "q-agent-skill-progressive-disclosure",
-      "q-agent-skill-eval-loop",
-      "q-agent-skill-cost-model-tiering",
-      "q-agent-skill-lifecycle",
-      "q-agent-skill-project-practice"
-    ],
-    "related": [
-      "agent-skill"
-    ]
+    "mergedInto": "other"
   }
 }

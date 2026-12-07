@@ -1,4 +1,4 @@
-{"id": "record-station", "title": "地面站智能运维 · 技术一面（模拟）", "type": "record", "category": "技术一面", "date": "2026-11-29", "summary": "模拟个人面试复盘，聚焦领域模型拒判阈值与人工复核成本。", "tags": ["模拟", "复盘", "模型拒判"], "related": ["q-threshold", "calibration"], "company": "示例科技", "role": "AI 平台工程师", "round": "技术一面", "result": "待定", "simulated": true}
+{"id": "record-station", "title": "地面站智能运维 · 技术一面（模拟）", "type": "record", "category": "技术一面", "date": "2026-11-29", "summary": "模拟个人面试复盘，聚焦领域模型拒判阈值与人工复核成本。", "tags": ["模拟", "复盘", "模型拒判"], "related": ["q-threshold", "k-jev-decision-model"], "company": "示例科技", "role": "AI 平台工程师", "round": "技术一面", "result": "待定", "simulated": true}
 
 ## 原始记录（模拟）
 
