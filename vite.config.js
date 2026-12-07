@@ -13,6 +13,9 @@ export default defineConfig({
         "**/{.git,.agents,.codex,.aws,private,inbox,sources,raw,maintenance}/**",
       ],
     },
+    watch: {
+      ignored: ["**/{.git,.agents,.codex,.aws,private,inbox,sources,raw,maintenance}/**"],
+    },
   },
   build: { chunkSizeWarningLimit: 1500 },
 });

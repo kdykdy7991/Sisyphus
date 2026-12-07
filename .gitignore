@@ -26,3 +26,17 @@ zhixu-project-archives*.zip
 
 # 本地 CodeBuddy 工具配置
 .codebuddy/
+
+# 本机临时演练资料与未采用的素材
+maintenance/tmp-cu/
+maintenance/tmp-img/
+maintenance/tmp-lora/
+maintenance/tmp-rlhf/
+brand-token.svg
+public/media/computer-use-trajectory-start.png
+public/media/multi-agent-architecture-selection.svg
+public/media/multi-agent-centralized-official.png
+public/media/multi-agent-decentralized-official.png
+public/media/multi-agent-hybrid-official.png
+public/media/multi-agent-independent-official.png
+public/media/multi-agent-sas-official.png
