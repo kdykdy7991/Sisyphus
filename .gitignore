@@ -10,6 +10,10 @@ private/
 !/private/shared-ratings.json
 inbox/
 handoff/
+
+# 第三方学习资料原件：受版权保护的图书与公开指南，只作本地研读，不入库
+学习资料/
+
 *.local
 .DS_Store
 

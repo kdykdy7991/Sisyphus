@@ -6,7 +6,7 @@ import { idPattern, internalDocId, isAnswerHeading, publicAsset } from "../conte
 import { archiveCategory, archiveProjects, archiveAliases } from "../project-archives.js";
 import { questionStages } from "./question-stages.js";
 
-const privateDirs = new Set(["private", "inbox", "sources", "raw", "maintenance"]);
+const privateDirs = new Set(["private", "inbox", "sources", "raw", "maintenance", "学习资料"]);
 const types = ["knowledge", "question", "record", "reference"];
 const statuses = ["initial", "needs-research", "verified"];
 const docs = new Map();
