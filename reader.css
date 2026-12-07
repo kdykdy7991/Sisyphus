@@ -3,7 +3,7 @@
 .r-paper { max-width: var(--reading-width); }
 .r-head {
   display: grid; gap: 8px;
-  margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--divider);
+  margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid transparent;
 }
 .r-head h1 {
   margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.32; overflow-wrap: anywhere;
@@ -20,7 +20,7 @@
 }
 .icon-button:hover { background: var(--hover); color: var(--ink); }
 .icon-button:active { background: var(--pressed); }
-.icon-button[aria-pressed="true"] { color: var(--accent); background: var(--selected); }
+.icon-button[aria-pressed="true"] { background: var(--selected); color: var(--accent); }
 .icon-button[aria-pressed="true"] svg { fill: currentColor; }
 .r-toc { max-width: var(--reading-width); margin-bottom: 16px; }
 .toc-links { display: grid; }
@@ -28,11 +28,10 @@
   background: none; border: 0; text-align: left; color: var(--muted);
   font: 15px/1.55 var(--sans); padding: 6px 8px; overflow-wrap: anywhere; border-radius: var(--radius-small);
 }
-.r-toc button:hover { background: var(--hover); color: var(--accent); }
-.r-toc button[aria-current] { color: var(--accent); background: var(--selected); font-weight: 650; }
+.r-toc button:not([aria-current]):hover { background: var(--hover); color: var(--ink); }
 .r-prose { font: 16px/1.75 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
 .r-paper > :is(article.r-prose, .answer-text) {
-  padding: clamp(12px, 2.5vw, 16px); background: #fcfcfc;
+  padding: clamp(12px, 2.5vw, 16px); background: var(--surface);
   border: 1px solid #e2e2e2; border-radius: var(--radius);
 }
 .r-prose > :first-child { margin-top: 0; }
@@ -57,6 +56,7 @@
 .r-prose strong { font-weight: 700; color: var(--accent); }
 .r-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .r-prose hr { border: 0; border-top: 1px solid var(--divider); margin: 30px 0; }
+.r-prose hr { height: 5px; background: var(--drawn-rule) center / 100% 100% no-repeat; opacity: .7; }
 .r-prose blockquote {
   margin: 23px 0; padding: 17px 20px;
   background: var(--quote); color: var(--body); border-radius: var(--radius);
@@ -195,23 +195,21 @@
 .question-editor {
   width: min(660px, calc(100% - 2 * var(--gutter)));
   max-height: calc(100dvh - 2 * var(--gutter)); padding: clamp(16px, 4vw, 28px);
-  border: 1px solid var(--line); border-radius: var(--radius-panel);
+  border: 1px solid var(--control-stroke); border-radius: var(--panel-outline);
   background: var(--surface); color: var(--ink);
 }
 .question-editor::backdrop { background: #1a1a1860; }
-.question-editor h2 { margin: 0; font: 700 22px/1.35 var(--serif); }
+.question-editor h2 { margin: 0; font: 700 22px/1.35 var(--sans); }
 .question-editor form, .question-editor label { display: grid; gap: 8px; }
 .question-editor form { gap: 14px; }
 .question-editor label { font-weight: 600; }
 .question-editor :is(input:not([type="checkbox"]), textarea, select) {
-  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--surface); color: var(--ink); font: 16px/1.5 var(--sans);
+  width: 100%; padding: 8px 10px; border: 1px solid var(--control-stroke); border-radius: var(--control-outline);
+  background-color: var(--surface); color: var(--ink); font: 16px/1.5 var(--sans);
 }
 .question-editor textarea { resize: vertical; min-height: 7rem; max-height: 45dvh; }
 .question-editor p { margin: 0; color: var(--muted); font-size: 14px; }
 .question-editor-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.question-editor-actions [type="submit"]:enabled { background: var(--accent); color: var(--surface); border-color: transparent; }
-.question-editor-actions [type="submit"]:enabled:hover { background: var(--accent-hover); }
 .question-group-options {
   min-inline-size: 0; margin: 0; padding: 8px 12px;
   border: 1px solid var(--line); border-radius: var(--radius);
