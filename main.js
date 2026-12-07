@@ -211,20 +211,22 @@ function home() {
   const resumeIcon = { knowledge: "book", question: "question", archive: "folder", record: "record", reference: "record" };
   const resumeMeta = last ? [last.source || (last.archiveProject ? "" : names[last.type]), last.category].filter(Boolean).join(" · ") : "";
   return `<div class="home">
-    <h1>知序</h1>
+    <h1 class="home-wordmark" lang="en"><img src="/home-wordmark.png" alt="You Know Nothing." width="2172" height="724"></h1>
     <form class="home-search" role="search" aria-label="全局搜索">
-      ${icon("search", 22)}
-      <input id="home-query" type="search" name="q" aria-label="搜索内容"
-        placeholder="搜索全站内容" required>
-      <button type="submit">搜索</button>
+      <div class="search-field">
+        ${icon("search", 22)}
+        <input id="home-query" type="search" name="q" aria-label="搜索内容"
+          placeholder="搜索全站内容" required>
+      </div>
+      <button class="button-primary" type="submit">搜索 ${icon("arrow", 19)}</button>
     </form>
     ${last ? `<section class="home-resume" aria-labelledby="recent-reading">
       <h2 id="recent-reading">继续阅读</h2>
       <a href="${href(last.id)}${last.type === "knowledge" ? "?resume" : ""}">
         ${icon(resumeIcon[contentSection(last)], 20)}
         <span class="home-resume-content">
-          <span class="home-resume-meta">${esc(resumeMeta)}</span>
           <span class="home-resume-title">${esc(last.title)}</span>
+          <span class="home-resume-meta">${esc(resumeMeta)}</span>
         </span>
         ${icon("arrow", 16)}
       </a>
@@ -506,6 +508,7 @@ function render({ preserve = false, loadFailed = false } = {}) {
       const project = d.archiveProject;
       const topic = kind === "track" && Object.hasOwn(visibleTracks, id) ? visibleTracks[id] : null;
       const topicPath = topic?.related?.includes(d.id) ? "track/" + id : "";
+      if (topicPath) active = "question";
       const items = topicPath ? topic.related.map(byId).filter((item) => item?.type === "knowledge")
         : project ? projectArticles(project) : knowledgeCategories.get(d.category);
       sidebarConfig = {
@@ -561,11 +564,10 @@ function render({ preserve = false, loadFailed = false } = {}) {
   document.title = isHome ? "知序" : (title || "内容详情") + " · 知序";
   document.querySelector("#app").innerHTML = `
     <header class="mast${isHome ? " home-mast" : ""}"><div class="mast-inner">
-      ${isHome ? "" : `<span class="brand">${icon("book", 24)}知序</span>`}
       <nav aria-label="全局导航">${navKeys.map((key) => link("#/" + (key === "question" ? defaultQuestionPath : key), names[key], "nav", active === key)).join("")}</nav>
       ${isHome ? "" : `<a class="search-link" href="#/search" aria-label="搜索"${k === "search" ? ' aria-current="page"' : ""}>${icon("search")}<span>搜索</span></a>`}
     </div></header>
-    <main${isHome ? ' class="home-page"' : ""}>${content || `<div class="catalog">${heading("找不到该内容")}</div>`}
+    <main${isHome ? ' class="home-page"' : inQuestionBank ? ' class="bank-page"' : ""}>${content || `<div class="catalog">${heading("找不到该内容")}</div>`}
       <span id="copy-status" class="visually-hidden" role="status"></span>
     </main>`;
   const main = document.querySelector("main");
