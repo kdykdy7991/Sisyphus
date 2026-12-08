@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="title desc">
+  <title id="title">摩尔投票第一遍结果必须验证的原因</title>
+  <desc id="desc">左半部分展示 nums = [1,2,3] 不存在超过一半的元素，但第一遍摩尔投票仍会输出 candidate = 2；右半部分展示 nums = [2,2,1,1,1,2,2] 存在多数元素 2，验证通过。两者对比说明第二遍验证不可省。</desc>
+  <defs>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:18px;font-weight:650}.h2{font-size:15px;font-weight:650}
+      .n{font-size:13px;font-weight:600}.s{font-size:12px;fill:#475569}
+      .mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+    </style>
+  </defs>
+  <rect width="920" height="440" fill="#f8fafc"/>
+  <text class="t h" x="460" y="34" text-anchor="middle">第一遍只是「筛出候选者」，不等于答案</text>
+  <text class="s" x="460" y="56" text-anchor="middle">无多数元素时，摩尔投票仍会输出某个数——所以题目要求「不存在返回 −1」就必须验证</text>
+
+  <!-- left: no majority -->
+  <rect x="30" y="78" width="410" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="t h2" x="235" y="104" text-anchor="middle">情况一：没有多数元素</text>
+  <text class="mono" x="235" y="128" text-anchor="middle" fill="#475569">nums = [1, 2, 3]，n = 3</text>
+
+  <rect x="52" y="146" width="366" height="86" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text class="mono" x="72" y="170">i=0  x=1  → candidate=1, count=1</text>
+  <text class="mono" x="72" y="194">i=1  x=2  → 不同，count=0</text>
+  <text class="mono" x="72" y="218">i=2  x=3  → count=0 换人，candidate=3, count=1</text>
+
+  <rect x="52" y="246" width="366" height="54" rx="6" fill="#fee2e2" stroke="#f87171" stroke-width="1.4"/>
+  <text class="n" x="70" y="268" fill="#991b1b">第一遍输出 candidate = 3</text>
+  <text class="s" x="70" y="288">但 3 只出现 1 次，1 次 × 2 = 2 ≤ 3，不是多数元素</text>
+
+  <rect x="52" y="312" width="366" height="46" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.4"/>
+  <text class="n" x="70" y="334">第二遍验证 → 不通过</text>
+  <text class="mono" x="70" y="352" fill="#1d4ed8">返回 −1</text>
+
+  <!-- right: majority exists -->
+  <rect x="480" y="78" width="410" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="t h2" x="685" y="104" text-anchor="middle">情况二：存在多数元素</text>
+  <text class="mono" x="685" y="128" text-anchor="middle" fill="#475569">nums = [2,2,1,1,1,2,2]，n = 7</text>
+
+  <rect x="502" y="146" width="366" height="86" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text class="mono" x="522" y="170">第一遍结束 → candidate = 2, count = 1</text>
+  <text class="s" x="522" y="194">多数元素的票多于其他所有元素之和，抵消不完，必然存活</text>
+  <text class="s" x="522" y="218">count 只是净票数，不能当作出现次数</text>
+
+  <rect x="502" y="246" width="366" height="54" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text class="n" x="520" y="268" fill="#b45309">第二遍统计：count(2) = 4</text>
+  <text class="s" x="520" y="288">4 × 2 = 8 &gt; 7，确实严格超过一半</text>
+
+  <rect x="502" y="312" width="366" height="46" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.4"/>
+  <text class="n" x="520" y="334">第二遍验证 → 通过</text>
+  <text class="mono" x="520" y="352" fill="#15803d">返回 2</text>
+
+  <rect x="30" y="392" width="860" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text class="s" x="460" y="412" text-anchor="middle" fill="#b45309">结论：第一遍是「过滤器」，第二遍是「验收」；题目要求区分「存在 / 不存在」，两遍都不能省</text>
+</svg>
