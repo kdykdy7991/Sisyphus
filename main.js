@@ -11,6 +11,7 @@ import { writeClipboard } from "./content-id.js";
 import { sortQuestions } from "./question-order.js";
 import { importQuestionsControl, mountQuestionImport } from "./question-import-ui.js";
 import { mountQuestionGroups, mountTrackEditor, trackEditorControl } from "./question-organizer-ui.js";
+import { mountAutoHideHeader } from "./auto-hide-header.js";
 const byDate = (a, b) => b.date.localeCompare(a.date);
 const docs = [...entries].sort(byDate);
 const bundledById = new Map(entries.map((doc) => [doc.id, doc]));
@@ -422,6 +423,7 @@ function matchesQuestionFilters(item, ratings, score, favorite) {
 }
 let renderVersion = 0;
 let liveQuestionsChecked = false;
+let unmountHeader;
 function render({ preserve = false, loadFailed = false } = {}) {
   const version = ++renderVersion;
   const hash = location.hash;
@@ -562,14 +564,17 @@ function render({ preserve = false, loadFailed = false } = {}) {
   const previousFocus = preserve ? document.activeElement : null;
   const previousScroll = scrollY;
   document.title = isHome ? "知序" : (title || "内容详情") + " · 知序";
+  unmountHeader?.();
   document.querySelector("#app").innerHTML = `
+    <div class="mast-slot"><div class="mast-edge" aria-hidden="true"></div>
     <header class="mast${isHome ? " home-mast" : ""}"><div class="mast-inner">
       <nav aria-label="全局导航">${navKeys.map((key) => link("#/" + (key === "question" ? defaultQuestionPath : key), names[key], "nav", active === key)).join("")}</nav>
       ${isHome ? "" : `<a class="search-link" href="#/search" aria-label="搜索"${k === "search" ? ' aria-current="page"' : ""}>${icon("search")}<span>搜索</span></a>`}
-    </div></header>
+    </div></header></div>
     <main${isHome ? ' class="home-page"' : inQuestionBank ? ' class="bank-page"' : ""}>${content || `<div class="catalog">${heading("找不到该内容")}</div>`}
       <span id="copy-status" class="visually-hidden" role="status"></span>
     </main>`;
+  unmountHeader = mountAutoHideHeader(document.querySelector(".mast-slot"));
   const main = document.querySelector("main");
   if (needsContent) {
     ratingsChanged = () => {};
