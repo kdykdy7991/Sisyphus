@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="369" viewBox="0 0 960 369" role="img">
+  <title>最短超串 · 两次重叠怎样省得更多</title>
+  <desc>先选最大的重叠得到长度九，先拼 aaa 到 aabb 再拼 bbaab 得到长度八。</desc>
+  <rect x="0" y="0" width="960" height="369" rx="16" fill="#f8fafc" stroke="#f8fafc" />
+  <g font-family="system-ui, sans-serif">
+    <text x="34" y="51" font-size="30" fill="#172338" font-weight="700" text-anchor="start">最短超串 · 两次重叠怎样省得更多</text>
+    <text x="34" y="88" font-size="21" fill="#475569" font-weight="400" text-anchor="start">输入 aaa、aabb、bbaab。箭头上方的数字是本次省下的字符数。</text>
+    <rect x="34" y="121" width="893" height="87" rx="12" fill="#fff" stroke="#dbe3ed" />
+    <text x="52" y="155" font-size="22" fill="#172338" font-weight="700" text-anchor="start">先取最大重叠</text>
+    <rect x="237" y="145" width="90" height="39" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="282" y="171" font-size="21" fill="#172338" font-weight="700" text-anchor="middle">bbaab</text>
+    <rect x="376" y="145" width="90" height="39" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="421" y="171" font-size="21" fill="#172338" font-weight="700" text-anchor="middle">aabb</text>
+    <rect x="515" y="145" width="90" height="39" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="560" y="171" font-size="21" fill="#172338" font-weight="700" text-anchor="middle">aaa</text>
+    <text x="350" y="145" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">3</text>
+    <text x="350" y="173" font-size="24" fill="#1d4ed8" font-weight="700" text-anchor="middle">→</text>
+    <text x="489" y="145" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">0</text>
+    <text x="489" y="173" font-size="24" fill="#1d4ed8" font-weight="700" text-anchor="middle">→</text>
+    <text x="627" y="172" font-size="24" fill="#166534" font-weight="700" text-anchor="start">⇒</text>
+    <text x="670" y="170" font-size="22" fill="#172338" font-weight="700" text-anchor="start">bbaabbaaa</text>
+    <text x="835" y="172" font-size="20" fill="#166534" font-weight="700" text-anchor="start">长度 9</text>
+    <rect x="34" y="227" width="893" height="87" rx="12" fill="#fff" stroke="#dbe3ed" />
+    <text x="52" y="261" font-size="22" fill="#172338" font-weight="700" text-anchor="start">换个顺序拼</text>
+    <rect x="237" y="251" width="90" height="39" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="282" y="277" font-size="21" fill="#172338" font-weight="700" text-anchor="middle">aaa</text>
+    <rect x="376" y="251" width="90" height="39" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="421" y="277" font-size="21" fill="#172338" font-weight="700" text-anchor="middle">aabb</text>
+    <rect x="515" y="251" width="90" height="39" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="560" y="277" font-size="21" fill="#172338" font-weight="700" text-anchor="middle">bbaab</text>
+    <text x="350" y="251" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">2</text>
+    <text x="350" y="279" font-size="24" fill="#1d4ed8" font-weight="700" text-anchor="middle">→</text>
+    <text x="489" y="251" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">2</text>
+    <text x="489" y="279" font-size="24" fill="#1d4ed8" font-weight="700" text-anchor="middle">→</text>
+    <text x="627" y="278" font-size="24" fill="#166534" font-weight="700" text-anchor="start">⇒</text>
+    <text x="670" y="276" font-size="22" fill="#172338" font-weight="700" text-anchor="start">aaabbaab</text>
+    <text x="835" y="278" font-size="20" fill="#166534" font-weight="700" text-anchor="start">长度 8</text>
+    <text x="34" y="345" font-size="21" fill="#475569" font-weight="400" text-anchor="start">一次省 3 个再省 0 个，少于两次各省 2 个。</text>
+  </g>
+</svg>

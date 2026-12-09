@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 385" width="960" height="385" role="img">
+  <title>有向图判环 · 队列为什么会卡住</title>
+  <desc>左侧检索与读取配置均可开始，完成后汇总，再校验。右侧 A 与 B 形成环，下游 C 无法开始但不在环中。</desc>
+  <rect x="0" y="0" width="960" height="385" rx="16" fill="#f8fafc" stroke="#f8fafc" />
+  <g font-family="system-ui, sans-serif">
+    <text x="36" y="48" font-size="30" fill="#172338" font-weight="700" text-anchor="start">有向图判环 · 队列为什么会卡住</text>
+    <rect x="32" y="78" width="438" height="275" rx="12" fill="#fff" stroke="#dbe3ed" />
+    <rect x="490" y="78" width="438" height="275" rx="12" fill="#fff" stroke="#dbe3ed" />
+    <text x="52" y="116" font-size="23" fill="#1d4ed8" font-weight="700" text-anchor="start">无环 · 能把所有任务排完</text>
+    <text x="510" y="116" font-size="23" fill="#b91c1c" font-weight="700" text-anchor="start">有环 · 还有任务在等</text>
+    <rect x="53" y="147" width="92" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="99.0" y="175" font-size="20" fill="#172338" font-weight="700" text-anchor="middle">检索</text>
+    <rect x="53" y="217" width="92" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="99.0" y="245" font-size="20" fill="#172338" font-weight="700" text-anchor="middle">读配置</text>
+    <rect x="206" y="182" width="92" height="42" rx="8" fill="#fff" stroke="#cbd5e1" />
+    <text x="252.0" y="210" font-size="20" fill="#172338" font-weight="700" text-anchor="middle">汇总</text>
+    <rect x="343" y="182" width="92" height="42" rx="8" fill="#fff" stroke="#cbd5e1" />
+    <text x="389.0" y="210" font-size="20" fill="#172338" font-weight="700" text-anchor="middle">校验</text>
+    <path d="M145 168L202 201" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#edge)" />
+    <path d="M145 238L202 205" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#edge)" />
+    <path d="M298 203H339" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#edge)" />
+    <rect x="530" y="181" width="70" height="42" rx="8" fill="#fee2e2" stroke="#b91c1c" />
+    <text x="565.0" y="209" font-size="20" fill="#172338" font-weight="700" text-anchor="middle">A</text>
+    <rect x="660" y="181" width="70" height="42" rx="8" fill="#fee2e2" stroke="#b91c1c" />
+    <text x="695.0" y="209" font-size="20" fill="#172338" font-weight="700" text-anchor="middle">B</text>
+    <rect x="812" y="181" width="70" height="42" rx="8" fill="#fff" stroke="#cbd5e1" />
+    <text x="847.0" y="209" font-size="20" fill="#172338" font-weight="700" text-anchor="middle">C</text>
+    <path d="M565 179Q630 126 695 179" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#loop)" />
+    <path d="M695 226Q630 268 565 226" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#loop)" />
+    <path d="M730 202H808" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#edge)" />
+    <text x="52" y="299" font-size="19" fill="#475569" font-weight="400" text-anchor="start">检索和读配置先入队，随后是汇总。</text>
+    <text x="52" y="328" font-size="19" fill="#475569" font-weight="400" text-anchor="start">处理完校验时，任务一个也没剩。</text>
+    <text x="510" y="299" font-size="19" fill="#475569" font-weight="400" text-anchor="start">A 和 B 互相等待。</text>
+    <text x="510" y="328" font-size="19" fill="#475569" font-weight="400" text-anchor="start">C 没法开工，但它不在环里。</text>
+  </g>
+  <defs>
+    <marker id="edge" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#475569" />
+    </marker>
+    <marker id="loop" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#b91c1c" />
+    </marker>
+  </defs>
+</svg>

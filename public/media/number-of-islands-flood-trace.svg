@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img">
+  <title>岛屿数量 · 一次搜索标一整座岛</title>
+  <desc>左侧是输入，右侧用三种颜色标记三座岛。斜角相邻但没有共享边的陆地仍分开计数。</desc>
+  <rect x="0" y="0" width="960" height="420" rx="16" fill="#f8fafc" stroke="#f8fafc" />
+  <g font-family="system-ui, sans-serif">
+    <text x="36" y="48" font-size="30" fill="#172338" font-weight="700" text-anchor="start">岛屿数量 · 一次搜索标一整座岛</text>
+    <rect x="36" y="78" width="425" height="274" rx="12" fill="#fff" stroke="#dbe3ed" />
+    <rect x="499" y="78" width="425" height="274" rx="12" fill="#fff" stroke="#dbe3ed" />
+    <text x="56" y="112" font-size="22" fill="#172338" font-weight="700" text-anchor="start">原网格 · 逐行扫描</text>
+    <rect x="99" y="132" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="124" y="160" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="159" y="132" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="184" y="160" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="219" y="132" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="244" y="160" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="279" y="132" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="304" y="160" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="339" y="132" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="364" y="160" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="99" y="182" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="124" y="210" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="159" y="182" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="184" y="210" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="219" y="182" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="244" y="210" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="279" y="182" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="304" y="210" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="339" y="182" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="364" y="210" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="99" y="232" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="124" y="260" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="159" y="232" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="184" y="260" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="219" y="232" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="244" y="260" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="279" y="232" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="304" y="260" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="339" y="232" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="364" y="260" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="99" y="282" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="124" y="310" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="159" y="282" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="184" y="310" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="219" y="282" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="244" y="310" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="279" y="282" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="304" y="310" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="339" y="282" width="50" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="364" y="310" font-size="21" fill="#94a3b8" font-weight="700" text-anchor="middle">1</text>
+    <text x="519" y="112" font-size="22" fill="#172338" font-weight="700" text-anchor="start">标记结果 · 共 3 座岛</text>
+    <rect x="562" y="132" width="50" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="587" y="160" font-size="21" fill="#1d4ed8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="622" y="132" width="50" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="647" y="160" font-size="21" fill="#1d4ed8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="682" y="132" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="707" y="160" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="742" y="132" width="50" height="42" rx="6" fill="#ffedd5" stroke="#9a3412" />
+    <text x="767" y="160" font-size="21" fill="#9a3412" font-weight="700" text-anchor="middle">2</text>
+    <rect x="802" y="132" width="50" height="42" rx="6" fill="#ffedd5" stroke="#9a3412" />
+    <text x="827" y="160" font-size="21" fill="#9a3412" font-weight="700" text-anchor="middle">2</text>
+    <rect x="562" y="182" width="50" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="587" y="210" font-size="21" fill="#1d4ed8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="622" y="182" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="647" y="210" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="682" y="182" width="50" height="42" rx="6" fill="#ffedd5" stroke="#9a3412" />
+    <text x="707" y="210" font-size="21" fill="#9a3412" font-weight="700" text-anchor="middle">2</text>
+    <rect x="742" y="182" width="50" height="42" rx="6" fill="#ffedd5" stroke="#9a3412" />
+    <text x="767" y="210" font-size="21" fill="#9a3412" font-weight="700" text-anchor="middle">2</text>
+    <rect x="802" y="182" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="827" y="210" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="562" y="232" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="587" y="260" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="622" y="232" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="647" y="260" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="682" y="232" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="707" y="260" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="742" y="232" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="767" y="260" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="802" y="232" width="50" height="42" rx="6" fill="#ede9fe" stroke="#6d28d9" />
+    <text x="827" y="260" font-size="21" fill="#6d28d9" font-weight="700" text-anchor="middle">3</text>
+    <rect x="562" y="282" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="587" y="310" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="622" y="282" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="647" y="310" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="682" y="282" width="50" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="707" y="310" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <rect x="742" y="282" width="50" height="42" rx="6" fill="#ede9fe" stroke="#6d28d9" />
+    <text x="767" y="310" font-size="21" fill="#6d28d9" font-weight="700" text-anchor="middle">3</text>
+    <rect x="802" y="282" width="50" height="42" rx="6" fill="#ede9fe" stroke="#6d28d9" />
+    <text x="827" y="310" font-size="21" fill="#6d28d9" font-weight="700" text-anchor="middle">3</text>
+    <text x="36" y="390" font-size="21" fill="#475569" font-weight="400" text-anchor="start">右图每种颜色来自一次搜索。只有上下左右的相邻陆地可以互相走到。</text>
+  </g>
+</svg>

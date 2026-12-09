@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="414" viewBox="0 0 960 414" role="img">
+  <title>编辑距离 · 怎样填出 ca → cu</title>
+  <desc>四行四列的前缀表，左上为零的格子对应 c 到 c，当前格按一次替换得到一。</desc>
+  <rect x="0" y="0" width="960" height="414" rx="16" fill="#f8fafc" stroke="#f8fafc" />
+  <g font-family="system-ui, sans-serif">
+    <text x="34" y="51" font-size="30" fill="#172338" font-weight="700" text-anchor="start">编辑距离 · 怎样填出 ca → cu</text>
+    <text x="34" y="90" font-size="21" fill="#475569" font-weight="400" text-anchor="start">行是 cat 的前缀，列是 cut 的前缀。∅ 表示空串。</text>
+    <text x="158" y="133" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">∅</text>
+    <text x="239" y="133" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">c</text>
+    <text x="320" y="133" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">cu</text>
+    <text x="401" y="133" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">cut</text>
+    <text x="70" y="181" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">∅</text>
+    <rect x="122" y="149" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="158" y="181" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">0</text>
+    <rect x="203" y="149" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="239" y="181" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="284" y="149" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="320" y="181" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="365" y="149" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="401" y="181" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <text x="70" y="236" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">c</text>
+    <rect x="122" y="204" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="158" y="236" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="203" y="204" width="72" height="48" rx="7" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="239" y="236" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">0</text>
+    <rect x="284" y="204" width="72" height="48" rx="7" fill="#ffedd5" stroke="#9a3412" />
+    <text x="320" y="236" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="365" y="204" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="401" y="236" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <text x="70" y="291" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">ca</text>
+    <rect x="122" y="259" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="158" y="291" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="203" y="259" width="72" height="48" rx="7" fill="#ffedd5" stroke="#9a3412" />
+    <text x="239" y="291" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="284" y="259" width="72" height="48" rx="7" fill="#dcfce7" stroke="#166534" />
+    <text x="320" y="291" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="365" y="259" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="401" y="291" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <text x="70" y="346" font-size="21" fill="#475569" font-weight="700" text-anchor="middle">cat</text>
+    <rect x="122" y="314" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="158" y="346" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="203" y="314" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="239" y="346" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="284" y="314" width="72" height="48" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="320" y="346" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="365" y="314" width="72" height="48" rx="7" fill="#ecfdf5" stroke="#166534" />
+    <text x="401" y="346" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="485" y="146" width="440" height="198" rx="12" fill="#fff" stroke="#dbe3ed" />
+    <text x="505" y="180" font-size="23" fill="#172338" font-weight="700" text-anchor="start">当前格 ca → cu</text>
+    <text x="505" y="219" font-size="20" fill="#9a3412" font-weight="400" text-anchor="start">上方：c → cu，再删 a，1 + 1 = 2</text>
+    <text x="505" y="252" font-size="20" fill="#9a3412" font-weight="400" text-anchor="start">左边：ca → c，再插 u，1 + 1 = 2</text>
+    <text x="505" y="285" font-size="20" fill="#1d4ed8" font-weight="400" text-anchor="start">左上：c → c，再把 a 换成 u，0 + 1 = 1</text>
+    <text x="505" y="325" font-size="21" fill="#166534" font-weight="700" text-anchor="start">取最小值 1</text>
+    <text x="34" y="391" font-size="21" fill="#475569" font-weight="400" text-anchor="start">整串的答案在右下角，cat → cut 只需一步。</text>
+  </g>
+</svg>
