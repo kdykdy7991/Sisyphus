@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 518" width="960" height="518" role="img" aria-labelledby="title desc">
+  <title id="title">三数之和的双指针走查</title>
+  <desc id="desc">固定负四时和偏小，左指针右移。固定首个负一时依次找到负一、负一、二与负一、零、一。跳过第二个固定负一后，固定零时和偏大，右指针左移。</desc>
+  <defs>
+    <rect id="anchor" width="56" height="44" rx="7" fill="#ede9fe" stroke="#6d28d9"/>
+    <rect id="left" width="56" height="44" rx="7" fill="#dbeafe" stroke="#1d4ed8"/>
+    <rect id="right" width="56" height="44" rx="7" fill="#ffedd5" stroke="#c2410c"/>
+    <g id="cells" fill="#fff" stroke="#cbd5e1">
+      <rect width="56" height="44" rx="7"/>
+      <rect x="64" width="56" height="44" rx="7"/>
+      <rect x="128" width="56" height="44" rx="7"/>
+      <rect x="192" width="56" height="44" rx="7"/>
+      <rect x="256" width="56" height="44" rx="7"/>
+      <rect x="320" width="56" height="44" rx="7"/>
+    </g>
+    <text id="values" y="29" fill="#162234" font-size="20" font-weight="600" text-anchor="middle">
+      <tspan x="28">−4</tspan><tspan x="92">−1</tspan><tspan x="156">−1</tspan>
+      <tspan x="220">0</tspan><tspan x="284">1</tspan><tspan x="348">2</tspan>
+    </text>
+  </defs>
+  <rect width="960" height="518" rx="18" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" fill="#162234">
+    <text x="38" y="54" font-size="30" font-weight="700">三数之和 · 双指针关键状态</text>
+    <use href="#anchor" x="38" y="76"/>
+    <text x="66" y="104" fill="#5b21b6" font-size="21" font-weight="700" text-anchor="middle">i</text>
+    <text x="106" y="104" font-size="20">固定值</text>
+    <use href="#left" x="213" y="76"/>
+    <text x="241" y="104" fill="#1d4ed8" font-size="21" font-weight="700" text-anchor="middle">L</text>
+    <text x="281" y="104" font-size="20">左指针</text>
+    <use href="#right" x="389" y="76"/>
+    <text x="417" y="104" fill="#9a3412" font-size="21" font-weight="700" text-anchor="middle">R</text>
+    <text x="457" y="104" font-size="20">右指针</text>
+    <g transform="translate(80 145)">
+      <text x="-42" y="29" font-size="21" font-weight="700">1</text>
+      <use href="#cells"/><use href="#anchor"/><use href="#left" x="64"/><use href="#right" x="320"/><use href="#values"/>
+      <text x="400" y="18" font-size="22" font-weight="700">−4 − 1 + 2 = −3</text>
+      <text x="400" y="47" font-size="20" fill="#334155">和偏小，L 右移</text>
+    </g>
+    <g transform="translate(80 222)">
+      <text x="-42" y="29" font-size="21" font-weight="700">2</text>
+      <use href="#cells"/><use href="#anchor" x="64"/><use href="#left" x="128"/><use href="#right" x="320"/><use href="#values"/>
+      <text x="400" y="18" font-size="22" font-weight="700">−1 − 1 + 2 = 0</text>
+      <text x="400" y="47" font-size="20" fill="#166534">记录 [−1, −1, 2]，两端向内移动</text>
+    </g>
+    <g transform="translate(80 299)">
+      <text x="-42" y="29" font-size="21" font-weight="700">3</text>
+      <use href="#cells"/><use href="#anchor" x="64"/><use href="#left" x="192"/><use href="#right" x="256"/><use href="#values"/>
+      <text x="400" y="18" font-size="22" font-weight="700">−1 + 0 + 1 = 0</text>
+      <text x="400" y="47" font-size="20" fill="#166534">记录 [−1, 0, 1]，本轮结束</text>
+    </g>
+    <path d="M38 378H922" stroke="#cbd5e1" stroke-dasharray="6 5"/>
+    <text x="38" y="409" font-size="20" fill="#334155">外层跳过第二个 −1，固定值来到 0。</text>
+    <g transform="translate(80 437)">
+      <text x="-42" y="29" font-size="21" font-weight="700">4</text>
+      <use href="#cells"/><use href="#anchor" x="192"/><use href="#left" x="256"/><use href="#right" x="320"/><use href="#values"/>
+      <text x="400" y="18" font-size="22" font-weight="700">0 + 1 + 2 = 3</text>
+      <text x="400" y="47" font-size="20" fill="#334155">和偏大，R 左移，与 L 相遇</text>
+    </g>
+  </g>
+</svg>

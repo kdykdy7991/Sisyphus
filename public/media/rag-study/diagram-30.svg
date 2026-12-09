@@ -5,7 +5,7 @@
 <rect x="70" y="150" width="250" height="100" rx="16" fill="#31485A" stroke="#75A7C6" stroke-width="3"/>
 <text x="195" y="190" text-anchor="middle" font-size="24" font-family="Arial" font-weight="bold" fill="#D8EDF7">用户 Query</text><text x="195" y="222" text-anchor="middle" font-size="17" font-family="Arial" fill="#B9D5E3">问题 / 身份 / 预算</text>
 <rect x="390" y="150" width="300" height="100" rx="16" fill="#4A3D57" stroke="#A38AB8" stroke-width="3"/>
-<text x="540" y="190" text-anchor="middle" font-size="24" font-family="Arial" font-weight="bold" fill="#E7DDF0">Query 理解与路由</text><text x="540" y="222" text-anchor="middle" font-size="17" font-family="Arial" fill="#CDBED8">意图 / 改写 / 工具选择</text>
+<text x="540" y="190" text-anchor="middle" font-size="24" font-family="Arial" font-weight="bold" fill="#E7DDF0">Query 理解与路由</text><text x="540" y="222" text-anchor="middle" font-size="17" font-family="Arial" fill="#CDBED8">意图 / 改写 / 授权范围</text>
 <path d="M320 200H380M690 200H735V310M735 310H130M735 310H1360" stroke="#9DA7B0" stroke-width="3" fill="none"/>
 <g font-family="Arial" text-anchor="middle">
 <rect x="60" y="350" width="210" height="110" rx="15" fill="#2C4C4B" stroke="#70B4A7" stroke-width="3"/><text x="165" y="394" font-size="22" font-weight="bold" fill="#CFF1E9">grep / Glob</text><text x="165" y="426" font-size="16" fill="#A7D0C5">精确 / 文件导航</text>
@@ -18,7 +18,7 @@
 <path d="M165 310V340M405 310V340M645 310V340M885 310V340M1125 310V340M1350 310V340" stroke="#9DA7B0" stroke-width="3"/>
 <path d="M165 460V515M405 460V515M645 460V515M885 460V515M1125 460V515M1350 460V515M165 515H1350" stroke="#9DA7B0" stroke-width="3" fill="none"/>
 <rect x="480" y="545" width="540" height="100" rx="16" fill="#3C4650" stroke="#9CA9B4" stroke-width="3"/>
-<text x="750" y="585" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#E4E9EC">候选融合与排序</text><text x="750" y="617" text-anchor="middle" font-size="17" font-family="Arial" fill="#C1CBD1">权限过滤 · 去重 · RRF · Rerank</text>
+<text x="750" y="585" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#E4E9EC">候选融合与排序</text><text x="750" y="617" text-anchor="middle" font-size="17" font-family="Arial" fill="#C1CBD1">已授权候选 · 去重 · RRF · 重排</text>
 <path d="M750 645V690" stroke="#9DA7B0" stroke-width="4"/>
 <rect x="480" y="690" width="540" height="90" rx="16" fill="#2E514A" stroke="#75B29F" stroke-width="3"/>
 <text x="750" y="728" text-anchor="middle" font-size="25" font-family="Arial" font-weight="bold" fill="#D9F1E7">证据组装与来源保留</text><text x="750" y="756" text-anchor="middle" font-size="17" font-family="Arial" fill="#B6D7C9">文档 ID / Chunk ID / 版本 / 引用</text>

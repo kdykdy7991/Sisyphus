@@ -1,14 +1,9 @@
-{"id":"rag-knowledge-base-security","title":"第八章｜RAG 安全与知识库污染","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"RAG 安全与知识库污染","tags":["RAG"],"related":["rag-self-reflective-retrieval","rag-retrieval-architecture","q-rag-evidence-integrity","agent-sandbox-review"],"source":"RAG专题最终接入包_20261205.zip · 08_RAG安全与知识库污染.md","updatedAt":"2026-12-05T09:54:04.328Z"}
+{"id":"rag-knowledge-base-security","title":"第八章｜RAG 安全与知识库污染","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"RAG 安全与知识库污染","tags":["RAG"],"related":["rag-self-reflective-retrieval","rag-retrieval-architecture","q-rag-evidence-integrity","agent-sandbox-review"],"source":"RAG专题最终接入包_20261205.zip · 08_RAG安全与知识库污染.md","updatedAt":"2026-12-09T08:32:31.218Z"}
 
-> 本章严格围绕原始资料 17.8 的问题展开：**RAG
-> 召回内容中被恶意注入错误信息，会不会影响生成？如何避免？**
-> 在此基础上补充 RAG 专属的信任边界、访问控制和事件处置。这里讨论的是
-> RAG 数据与检索链路安全，不扩展成通用 Agent 安全专题。
 
 ## 1. 为什么 RAG 会引入新的安全边界
 
-RAG
-把外部文档、知识库内容和检索结果送入模型上下文。它降低了模型只依赖参数化知识的局限，但也把数据源的可信度带进了生成过程。
+检索增强生成（Retrieval-Augmented Generation，RAG）把外部文档、知识库内容和检索结果送入模型上下文。它降低了模型只依赖参数化知识的局限，但也把数据源的可信度带进了生成过程。
 
 因此，RAG 的安全问题不只是模型有没有拒绝恶意请求，还包括：
 
@@ -21,13 +16,17 @@ RAG
 
 ![RAG 安全攻击面与信任边界](/media/rag-study/diagram-23.svg)
 
+> **从源文档到输出的信任边界**。沿处理链逐段看，入库确认来源，索引保留权限和版本，查询时按当前主体授权，生成后检查引用和输出。
+>
+> 本章示意图。据 [OWASP RAG 安全指南](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) 整理。
+
 OWASP 的 RAG Security Cheat Sheet
 将安全控制覆盖到文档入库、Embedding、向量存储、检索、生成、输出验证和下游集成，而不是只在
 Prompt 中增加一句安全提醒。
 
 ## 2. 两类容易混淆的攻击：错误事实与恶意指令
 
-原始问题中的"恶意注入错误信息"可能包含两类不同风险。
+知识库投毒改变系统依赖的事实，间接提示注入试图改变模型的行为，两者可以出现在同一份文档里。
 
 ### 2.1 知识库投毒（Document / Knowledge Base Poisoning）
 
@@ -56,6 +55,10 @@ Prompt 中增加一句安全提醒。
 
 ![知识库投毒与间接提示注入的区别](/media/rag-study/diagram-24.svg)
 
+> **投毒和间接提示注入的判断对象**。左侧追查事实来源是否被篡改，右侧追查文档里的文字是否被当成指令。两项检查可以同时用于同一份文档。
+>
+> 本章示意图。据 [OWASP RAG 安全指南](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) 整理。
+
 两类攻击可以同时出现在同一份文档中：前半段伪造事实，后半段诱导模型忽略系统约束。
 
 ## 3. RAG 的主要风险面
@@ -80,9 +83,9 @@ Prompt 中增加一句安全提醒。
 
 -   建立可信数据源白名单和文档接入审批流程。
 -   记录上传者、来源系统、时间、审批人、文档版本。
--   对解析后的文本进行检查，而不只检查文件扩展名或 MIME Type。
+-   同时检查文件媒体类型（MIME Type）和解析后的实际文本。
 -   检查隐藏指令、异常字符、零宽字符和可疑文本片段。
--   对已批准文档建立受保护的 Hash Manifest，发现内容变化时重新审核。
+-   对已批准文档建立受保护的哈希校验清单（Hash Manifest），发现内容变化时重新审核。
 -   未经审核的新增来源先进入隔离区，不应自动对在线检索可见。
 
 **重要边界**：Hash
@@ -97,7 +100,7 @@ Prompt 中增加一句安全提醒。
 -   `document_id`、`chunk_id`、`source_uri`。
 -   文档版本、内容 Hash、入库时间。
 -   来源系统、上传者、审批状态。
--   租户、部门、密级、允许角色等 ACL 元数据。
+-   租户、部门、密级、允许角色等访问控制列表（ACL）元数据。
 -   Embedding 模型与索引版本。
 
 向量索引写权限应限制在受控入库流程中，避免普通业务请求或 Agent
@@ -115,7 +118,7 @@ Prompt 中增加一句安全提醒。
 4.  只返回当前主体有权访问的 Chunk。
 5.  记录命中的文档 ID、Chunk ID、权限判定和索引版本。
 
-不要只采用"先把所有结果召回，再在应用层过滤"的方式；更安全的设计是在相似度结果暴露给调用方之前就执行访问边界控制。
+优先在检索查询中应用授权过滤或租户隔离。若使用服务内部的后置过滤，被过滤的候选必须留在受控边界内，不能进入重排服务、模型输入、调用方响应或通用日志。过滤还可能造成授权候选不足，需另行验证召回率。
 
 ### 4.4 上下文组装阶段：明确检索内容是不可信数据
 
@@ -151,6 +154,10 @@ Token，避免无关或恶意内容大量挤入上下文。检测规则可以辅
 
 ![RAG 分层防御与安全控制点](/media/rag-study/diagram-25.svg)
 
+> **RAG 的分层防御**。查找每层的确定性控制，尤其是入库审批、索引权限继承和查询授权。生成侧的提示约束和引用校验用于补充。
+>
+> 本章示意图。据 [OWASP RAG 安全指南](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) 整理。
+
 ## 5. 权限继承：为什么不能只在文档级做一次授权
 
 一个常见错误是：原始文档有权限控制，但在切块、Embedding
@@ -167,6 +174,16 @@ Chunk 被继续召回。
 
 ![文档权限向量化后的继承链](/media/rag-study/diagram-26.svg)
 
+> **文档权限随派生数据传递**。从源文档追到片段和索引，再按当前请求的主体和权限版本校验。下方失败分支覆盖撤权后的索引和缓存清理。
+>
+> 本章示意图。据 [OWASP RAG 安全指南](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) 整理。
+
+![索引示例含文档 ID、用户 ID 和内容字段，权限数据与文档一同写入索引](/media/rag-study/azure-document-authorization.png)
+
+> **将文档权限写入索引**。图中红框是用来过滤结果的用户 ID 字段。查询端应根据当前登录主体施加过滤，生产系统还需处理群组权限与权限变更。Azure 在这里是实现示例，图只覆盖文档权限与索引的映射。
+>
+> 原图来自 [Microsoft Learn 文档安全筛选示例](https://learn.microsoft.com/en-us/azure/developer/python/get-started-app-chat-document-security-trim#architectural-overview)。
+
 ### 5.1 删除和撤权也要传播到派生数据
 
 删除源文档，不代表 RAG 中的数据已经删除。还需要检查：
@@ -177,8 +194,7 @@ Chunk 被继续召回。
 -   关键词索引和其他派生索引。
 -   响应缓存和语义缓存。
 
-需要有可追踪的级联删除或撤权流程，并定期检查是否存在找不到源文档的孤儿
-Chunk。
+撤权从新请求的鉴权开始生效。索引异步更新期间，可以用权威权限判断拦截过期条目，同时让响应及语义缓存按权限范围隔离，并在文档撤权、删除或更新后失效。回归时分别检查新查询与缓存命中路径，确认已撤权内容均不可读，并核查孤儿片段。
 
 ## 6. 来源可信、内容相关与事实正确是三件事
 
@@ -227,6 +243,10 @@ Chunk。
 
 ![RAG 知识库投毒事件响应闭环](/media/rag-study/diagram-27.svg)
 
+> **从隔离污染来源到恢复检索**。先阻断在线召回，再按文档版本和请求轨迹确定影响范围。恢复前回归验证权限、引用和缓存。
+>
+> 本章示意图。据 [OWASP RAG 安全指南](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) 整理。
+
 建议流程：
 
 1.  **隔离**：将可疑文档从在线检索中下架，冻结相关索引写入。
@@ -251,19 +271,15 @@ Chunk。
 
 ## 参考资料
 
-1.  原始资料 17.8：RAG
-    召回内容中被恶意注入错误信息，会影响生成吗？怎么避免？
-2.  OWASP Cheat Sheet Series，RAG
+1.  OWASP Cheat Sheet Series，RAG
     Security：<https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html>
-3.  OWASP，LLM Prompt Injection Prevention Cheat
+2.  OWASP，LLM Prompt Injection Prevention Cheat
     Sheet：<https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html>
-4.  RAGAS Faithfulness
-    指标说明：<https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/faithfulness/>
+3.  RAGAS Faithfulness
+    指标说明：<https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/>
 
 ------------------------------------------------------------------------
 
-**关联知识节点**：K135\
-**关联面试问答**：Q073
 
 ## 关联阅读与面试问答
 

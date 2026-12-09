@@ -1,21 +1,15 @@
-{"id":"rag-evaluation-diagnostics","title":"第六章｜RAGAS 与 RAG 质量评测：从单项指标到实验闭环","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"RAGAS 与 RAG 质量评测：从单项指标到实验闭环","tags":["RAG","证据评测","召回指标"],"related":["rag-end-to-end","rag-chunking","rag-hybrid-rrf","rag-reranking","q-interview-082","agent-eval-dataset-judge","rag-agentic-and-graph","rag-self-reflective-retrieval","q-rag-evidence-integrity","q-rag-enterprise-pipeline","q-rag-lost-in-the-middle","q-rag-agentic-runtime-design"],"source":"RAG专题最终接入包_20261205.zip · 06_RAGAS与RAG质量评测.md","updatedAt":"2026-12-05T09:54:04.328Z"}
-
-> 本章重点不是记住几个英文指标，而是建立一套判断 RAG
-> 系统质量的思路：先把检索和生成拆开评估，再用可重复的数据集和实验定位问题。
+{"id":"rag-evaluation-diagnostics","title":"第六章｜RAGAS 与 RAG 质量评测：从单项指标到实验闭环","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"RAGAS 与 RAG 质量评测：从单项指标到实验闭环","tags":["RAG","证据评测","召回指标"],"related":["rag-end-to-end","rag-chunking","rag-hybrid-rrf","rag-reranking","q-interview-082","agent-eval-dataset-judge","rag-agentic-and-graph","rag-self-reflective-retrieval","q-rag-evidence-integrity","q-rag-enterprise-pipeline","q-rag-lost-in-the-middle","q-rag-agentic-runtime-design"],"source":"RAG专题最终接入包_20261205.zip · 06_RAGAS与RAG质量评测.md","updatedAt":"2026-12-09T08:26:34.051Z"}
 
 ## 1. 为什么 RAG 不能只看最终答案
 
-![RAGAS 分阶段评测框架](/media/rag-study/diagram-15.svg)
-
-一个 RAG 系统至少包含两个核心阶段：
+检索增强生成（Retrieval-Augmented Generation，RAG）至少包含两个评测阶段：
 
 1.  **Retrieval**：系统有没有找到正确、充分、相关的证据？
 2.  **Generation**：模型有没有正确使用证据，回答了用户真正的问题？
 
 最终答案错误，可能是检索阶段没有找到正确材料，也可能是生成阶段忽略了证据、错误归纳或补充了没有依据的内容。
 
-只看最终答案会把不同根因混在一起，难以知道应该修改
-Chunking、Embedding、Top-K、Reranker、Prompt 还是模型。
+只看最终答案很难区分是分块（Chunking）、向量嵌入（Embedding）、候选截断（Top-K，即只取排序前 K 项）、重排器（Reranker）、提示词（Prompt）还是生成模型出了问题。
 
 RAG 评测应同时观察：
 
@@ -25,23 +19,17 @@ RAG 评测应同时观察：
 
 ## 2. RAGAS 是什么
 
-RAGAS 是一个面向 LLM 应用的评测框架，提供 RAG、Agent / Tool
-Use、自然语言比较、SQL 和通用 Rubric 等多类评测指标。
+RAGAS（Retrieval Augmented Generation Assessment）是面向大语言模型（LLM）应用的评测框架，提供 RAG、智能体工具调用、自然语言比较、SQL 查询及自定义评分规则（Rubric）等指标。
 
 它不是一个固定的"RAG
 总分算法"，也不是所有指标都必须同时运行。不同指标关注不同问题，有些指标需要
-LLM Judge，有些需要
-Embedding，有些依赖参考答案或参考上下文，也可以定义自定义指标。
+模型评审（LLM Judge），有些需要向量嵌入、参考答案或参考上下文，也可以自定义指标。
 
-![AWS 对 RAGAS 检索与生成指标的划分](/media/rag-study/source-14.png)
+![左侧是生成指标 Faithfulness 和 Answer Relevancy，右侧是检索指标 Context Precision 和 Context Recall](/media/rag-study/source-14.png)
 
-[打开原图](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/02/27/Image1-1.png)
-
-来源：[AWS --- Evaluate RAG responses with Amazon Bedrock, LlamaIndex
-and
-RAGAS](https://aws.amazon.com/blogs/machine-learning/evaluate-rag-responses-with-amazon-bedrock-llamaindex-and-ragas/)。图示把
-Faithfulness、Answer Relevancy 放在生成侧，把 Context Precision、Context
-Recall 放在检索侧。
+> **检索与生成分开评估**。左侧分别看答案是否受上下文支持、是否切题，右侧分别看相关片段是否排在前面、所需证据是否找全。具体计算以本章第 4 节的指标定义为准。
+>
+> 出处：[AWS 技术博客](https://aws.amazon.com/blogs/machine-learning/evaluate-rag-responses-with-amazon-bedrock-llamaindex-and-ragas/) · [原图](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/02/27/Image1-1.png)。
 
 ### 2.1 RAGAS 的定位
 
@@ -57,7 +45,7 @@ Recall、Context Entities Recall、Noise Sensitivity、Response
 Relevancy、Faithfulness，以及多模态相关指标；Agent / Tool Use 还包括
 Topic Adherence、Tool Call Accuracy、Tool Call F1、Agent Goal Accuracy
 等。[Ragas Available
-Metrics](https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/)。
+Metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/)。
 
 ## 3. 评测数据结构：每条样本应该包含什么
 
@@ -104,6 +92,10 @@ Metrics](https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/)。
 
 ![RAGAS 指标地图](/media/rag-study/diagram-16.svg)
 
+> **检索与生成的评测指标**。左侧检查相关片段的排序和证据覆盖，右侧检查生成答案能否从上下文推出、是否切题及是否符合参考事实。噪声敏感度通过生成答案衡量检索内容带来的错误，见第 4.6 节。
+>
+> 本章教学示意图。据 [Ragas 指标目录](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/) 整理。
+
 ### 4.1 Context Precision：检索结果排得好不好
 
 **定义**：衡量检索结果中，相关 Chunk 是否排在不相关 Chunk 前面。
@@ -112,17 +104,16 @@ Metrics](https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/)。
 
 示意公式：
 
-\[ ContextPrecision@K =
-`\frac{\sum_{k=1}^{K} Precision@k \cdot v_k}`{=tex}
-{`\text{Top-K 中相关项总数}`{=tex}} \]
+$$
+\operatorname{ContextPrecision}@K = \frac{\sum_{k=1}^{K} \operatorname{Precision}@k \cdot v_k}{\sum_{k=1}^{K}v_k}
+$$
 
-其中 (v_k) 表示第 k 个结果是否相关。
+其中 $K$ 是参与评估的检索片段数，$v_k$ 为第 $k$ 项的相关标记（相关为 1，否则为 0），$\operatorname{Precision}@k$ 是前 $k$ 项的相关比例。分母统计这批结果中已命中的相关片段数。没有命中时，按所用实现记录此边界情况，并用覆盖率补充诊断。
 
 -   相关证据在第一位，通常比埋在最后更有价值。
 -   不相关 Chunk 排在前面，会拉低 Precision。
 -   如果有参考答案，可以用它辅助判断每个 Chunk 是否相关。
--   当前 RAGAS 文档也提供不使用参考答案的版本：用 LLM 比较检索 Chunk
-    与已生成的 Response；这并不意味着完全不需要任何其他输入。
+-   Ragas v0.4 的 Context Utilization 用生成答案判断片段是否有用，旧接口对应无参考答案的 Context Precision。生成答案遗漏要点时，这个口径也可能漏掉本该有用的片段。
 
 **直观理解**：召回了十段，其中两段真正能回答问题，但它们排在第九和第十位，说明检索排序质量不好。
 
@@ -133,23 +124,23 @@ Metrics](https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/)。
 常见计算思路是把参考答案拆成多个 Claim，再判断每个 Claim
 是否能从召回上下文推导：
 
-\[ ContextRecall =
-`\frac{\text{参考答案中受召回上下文支持的 Claim 数}}`{=tex}
-{`\text{参考答案总 Claim 数}`{=tex}} \]
+$$
+\operatorname{ContextRecall} = \frac{N_{\mathrm{ref,supported}}}{N_{\mathrm{ref}}}
+$$
 
-它更关注是否遗漏关键证据。
+其中 $N_{\mathrm{ref,supported}}$ 是受检索上下文支持的参考答案断言数，$N_{\mathrm{ref}}$ 是参考答案断言总数。这里的断言（Claim）指可单独判断是否有证据支持的陈述。
 
-**关键点**：LLM-based Context Recall 需要 `reference`
-作为比较基准，或者提供
-`reference_contexts`。没有参考基准，无法判断"本来应该召回但实际没有召回"的内容。
+LLM 版 Context Recall 使用参考答案 `reference` 来拆分断言。已有参考证据时，可以选用与 `reference_contexts` 做片段匹配的非 LLM 版本，或按证据 ID 比较。按断言计数和按片段或 ID 计数的结果应分别记录。
 
 ### 4.3 Faithfulness：答案是否有证据支持
 
 **定义**：衡量生成答案中的事实性陈述，是否能由检索上下文支持。
 
-\[ Faithfulness =
-`\frac{\text{答案中受检索上下文支持的 Claim 数}}`{=tex}
-{`\text{答案中的 Claim 总数}`{=tex}} \]
+$$
+\operatorname{Faithfulness} = \frac{N_{\mathrm{resp,supported}}}{N_{\mathrm{resp}}}
+$$
+
+其中 $N_{\mathrm{resp,supported}}$ 是受上下文支持的生成答案断言数，$N_{\mathrm{resp}}$ 是生成答案断言总数。若参考答案有四条必要断言，上下文只支持两条，生成答案只写了这两条，那么 Context Recall 为 0.5，Faithfulness 为 1。
 
 例如：
 
@@ -168,9 +159,7 @@ RAGAS 的 Answer Relevancy 会根据 Response
 生成若干反向问题，再计算这些问题与原始用户问题的 Embedding
 相似度并聚合。
 
-它主要评估答案是否切题、是否遗漏重点或包含过多无关内容。
-
-**它不评估事实是否正确。**
+它衡量答案与问题的语义相关性。反推的问题仍可能与原问题很相似，即使答案漏掉部分事实，因此应结合参考答案或人工标准检查完整性和正确性。
 
 例如，用户问"RAGAS 的 Context Recall 需要什么输入"，模型回答一段很流畅的
 RAGAS
@@ -180,18 +169,18 @@ RAGAS
 
 它衡量参考答案中的关键实体，有多少出现在检索上下文中。
 
-\[ ContextEntityRecall =
-`\frac{|Entities(reference)\cap Entities(context)|}`{=tex}
-{\|Entities(reference)\|} \]
+$$
+\operatorname{ContextEntitiesRecall} = \frac{\lvert E_{\mathrm{ref}} \cap E_{\mathrm{ctx}}\rvert}{\lvert E_{\mathrm{ref}}\rvert}
+$$
 
-适合实体、设备型号、地点、人物、产品名称、时间和编号等事实密集的任务。
+其中 $E_{\mathrm{ref}}$ 是参考答案中的实体集合，$E_{\mathrm{ctx}}$ 是检索上下文中的实体集合。该指标适合设备型号、地点、人物、产品名称、时间和编号等事实密集的任务。
 
 如果问题涉及多个实体关系，仅看整体文本相似度可能不够；实体覆盖率可以提供另一种诊断视角。
 
 ### 4.6 Noise Sensitivity：系统是否被无关内容误导
 
 Noise Sensitivity
-衡量系统在利用相关或无关检索文档时，产生错误回答的情况。该指标通常需要问题、参考答案、生成答案和检索上下文。
+逐条检查生成断言，先与参考答案比对，再判断错误能否归因于检索片段。Ragas v0.4 提供 `relevant` 和 `irrelevant` 两种模式，分别观察来自相关片段和无关片段的错误。该指标使用问题、参考答案、生成答案和检索上下文。
 
 -   数值越低，通常表示对噪声越不敏感。
 -   如果检索结果里混入无关内容，而模型把它错误地写进答案，就会暴露噪声问题。
@@ -200,7 +189,7 @@ Noise Sensitivity
 
 ### 4.7 Answer Correctness / Factual Correctness：答案与参考事实是否一致
 
-这类指标用于将生成答案与参考答案比较，关注事实性和语义匹配。
+Ragas v0.4 的 Factual Correctness 将生成答案和参考答案拆成断言，通过自然语言推断判断事实重合度，可以报告精确率、召回率或 F1（两者的调和平均值）。
 
 它与 Answer Relevancy 不同：
 
@@ -230,13 +219,17 @@ Comparison 类指标；历史版本和迁移文档中也出现过 AnswerCorrectn
 | 结果组合 | 可能原因 | 下一步检查 |
 | --- | --- | --- |
 | Context Recall 低 | 证据没有被召回 | Chunking、Query、Embedding、Top-K、过滤条件 |
-| Context Precision 低 | 候选噪声多或排序差 | BM25/Vector 权重、RRF、Reranker、Metadata Filter |
+| Context Precision 低 | 候选噪声多或排序差 | BM25 关键词检索与向量检索的权重、倒数排名融合（RRF）、重排器、元数据过滤 |
 | Faithfulness 低 | 模型编造或错误使用上下文 | Prompt、证据组装、模型、引用约束 |
 | Answer Relevancy 低 | 答案偏题、不完整或冗余 | Query 理解、回答结构、生成 Prompt |
 | Noise Sensitivity 高 | 模型容易被无关上下文影响 | 过滤、去重、重排、上下文组装 |
 | 指标都不错但事实错误 | 参考资料本身可能有误，或 Judge 漏判 | 人工核验、来源可信度、参考答案质量 |
 
 ![RAG 评测指标诊断路径](/media/rag-study/diagram-17.svg)
+
+> **从异常指标回查失败样本**。每张卡片给出一个优先排查方向。以覆盖率下降为例，沿召回候选、重排结果、最终入模上下文逐层检查，定位证据在哪一步丢失。
+>
+> 本章教学示意图。
 
 这些对应关系是排查线索，不是严格的一一映射。最终应回到失败样本和实际检索轨迹判断。
 
@@ -254,6 +247,10 @@ RAGAS 的测试集生成文档区分了：
 -   Abstract Query：需要更宽泛的解释、归纳或综合。
 
 ![RAGAS 测试集构建与实验闭环](/media/rag-study/diagram-18.svg)
+
+> **测试集构建与回归**。将真实和专家问题与合成查询汇入同一审核流程。核实参考答案和证据后，再按查询类型和边界场景标注、切分并冻结版本。
+>
+> 本章教学示意图。据 [Ragas 测试集生成文档](https://docs.ragas.io/en/stable/concepts/test_data_generation/rag/) 整理。
 
 建议至少覆盖：
 
@@ -276,7 +273,7 @@ RAGAS 的 Testset Generation 可以通过文档切分、知识图谱构建和 Qu
 Synthesizer
 生成不同类型的查询。它是数据构造工具，不意味着合成样本天然正确。[Ragas
 Testset Generation for
-RAG](https://docs.ragas.io/en/latest/concepts/test_data_generation/rag/)。
+RAG](https://docs.ragas.io/en/stable/concepts/test_data_generation/rag/)。
 
 ### 6.3 评测集应当与调参过程隔离
 
@@ -306,26 +303,23 @@ RAGAS
 8.  一次修改一个主要变量，再运行同一测试集。
 9.  对比质量、延迟、Token、成本和失败样本变化。
 
-![AWS RAGAS 评测参考架构](/media/rag-study/source-15.png)
+![从固定测试集、运行 RAG 和计算指标，到失败样本分析与单变量对照](/media/rag-study/diagram-15.svg)
 
-[打开原图](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/02/27/Image2-1.png)
+> **可重复的评测实验**。先冻结测试集，保存实际送入模型的证据和生成答案，再用失败样本提出假设并做单变量对照。复跑时沿用原样本和评审配置。
+>
+> 本章教学示意图。据 [Ragas 实验文档](https://docs.ragas.io/en/stable/concepts/experimentation/) 整理。
 
-来源：[AWS --- Evaluate RAG responses with Amazon Bedrock, LlamaIndex
-and
-RAGAS](https://aws.amazon.com/blogs/machine-learning/evaluate-rag-responses-with-amazon-bedrock-llamaindex-and-ragas/)。这是
-AWS 示例架构，图中的 Bedrock、LlamaIndex 和具体模型不是 RAGAS
-必须依赖的组件。
+![SageMaker 问答经 LangChain 和 Bedrock 知识库检索与生成，再由 RAGAS 和 LlamaIndex 评测](/media/rag-study/source-15.png)
 
-AWS 同一篇文章还展示了逐条评测结果的 Score 与 Feedback
-表格。它能帮助理解：评测输出不应只有一个总分，还应保留每条样本的评分理由，便于回查失败案例。
+> **AWS 的 RAG 评测参考架构**。沿图从左到右读。先用 Amazon SageMaker 常见问题（FAQ）构造参考问答，检索到的文档与问题一并送给生成模型，再用 RAGAS 或 LlamaIndex 对每条样本评分。图中的服务是案例选型。
+>
+> 出处：[AWS 技术博客](https://aws.amazon.com/blogs/machine-learning/evaluate-rag-responses-with-amazon-bedrock-llamaindex-and-ragas/) · [原图](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/02/27/Image2-1.png)。
 
-![AWS 官方 RAGAS 评测结果表](/media/rag-study/source-16.png)
+![LlamaIndex 逐样本评测表，红框标出 Score 和 Feedback 两列](/media/rag-study/source-16.png)
 
-[打开原图](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/02/27/Image6-1.png)
-
-来源：[AWS --- Evaluate RAG responses with Amazon Bedrock, LlamaIndex
-and
-RAGAS](https://aws.amazon.com/blogs/machine-learning/evaluate-rag-responses-with-amazon-bedrock-llamaindex-and-ragas/)。
+> **LlamaIndex 的逐样本评分与反馈**。Score 给出该项评审的分数，Feedback 记录评审模型的理由。结合同行的 Context 和 Ground Truth，可以回查证据和参考答案。截图只展示本次案例的样本。
+>
+> 出处：[AWS 技术博客](https://aws.amazon.com/blogs/machine-learning/evaluate-rag-responses-with-amazon-bedrock-llamaindex-and-ragas/) · [原图](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2025/02/27/Image6-1.png)。
 
 ### 7.1 每次实验要记录什么
 
@@ -410,22 +404,25 @@ Accuracy。但这些指标不能自动替代业务专用的轨迹评测，还需
 
 ## 参考资料
 
+- [RAGAS 原始论文（EACL 2024）](https://aclanthology.org/2024.eacl-demo.16/)，用于追溯早期指标设计。
+- [Ragas Factual Correctness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/factual_correctness/)，用于核对 v0.4 断言级评分。
+
 1.  Ragas，List of available
-    metrics：<https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/>
+    metrics：<https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/>
 2.  Ragas，Context
-    Precision：<https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/context_precision/>
+    Precision：<https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/>
 3.  Ragas，Context
-    Recall：<https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/context_recall/>
-4.  Ragas，Faithfulness：<https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/faithfulness/>
+    Recall：<https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/>
+4.  Ragas，Faithfulness：<https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/>
 5.  Ragas，Response
-    Relevancy：<https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/answer_relevance/>
+    Relevancy：<https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/>
 6.  Ragas，Context Entities
-    Recall：<https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/context_entities_recall/>
+    Recall：<https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_entities_recall/>
 7.  Ragas，Noise
-    Sensitivity：<https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/noise_sensitivity/>
+    Sensitivity：<https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/noise_sensitivity/>
 8.  Ragas，Testset Generation for
-    RAG：<https://docs.ragas.io/en/latest/concepts/test_data_generation/rag/>
-9.  Ragas，Experiments：<https://docs.ragas.io/en/latest/concepts/experimentation/>
+    RAG：<https://docs.ragas.io/en/stable/concepts/test_data_generation/rag/>
+9.  Ragas，Experiments：<https://docs.ragas.io/en/stable/concepts/experimentation/>
 10. Ragas，v0.3 to v0.4
     Migration：<https://docs.ragas.io/en/stable/howtos/migrations/migrate_from_v03_to_v04/>
 11. AWS，Evaluate RAG responses with Amazon Bedrock, LlamaIndex and
@@ -433,11 +430,7 @@ Accuracy。但这些指标不能自动替代业务专用的轨迹评测，还需
 
 ------------------------------------------------------------------------
 
-**关联知识节点**：K121\
-**关联面试问答**：Q072、Q169
-
-
-## 补充阅读 · 原有工程笔记
+## 工程实践：从证据覆盖到对照实验
 
 ### 先定义“找到证据”到底是什么意思
 
@@ -452,8 +445,8 @@ Accuracy。但这些指标不能自动替代业务专用的轨迹评测，还需
 | Precision@K | 排名前 K 的相关结果数除以 K，截断不足时须说明口径 | 有多少候选在占用上下文但不提供证据 |
 | Recall@K | 命中的标注相关项除以全部标注相关项 | 标注证据漏了多少 |
 | Hit@K | 至少命中一项的查询比例 | 关键词或定位问题能否找到起点 |
-| MRR | 每个查询首个相关项排名的倒数，未命中记 0，再取均值 | 第一条有效候选是否够靠前 |
-| nDCG@K | 位置折损后的分级相关性除以理想排序的相同度量 | 高等级证据是否排在前面 |
+| 平均倒数排名（MRR） | 每个查询首个相关项排名的倒数，未命中记 0，再取均值 | 第一条有效候选是否够靠前 |
+| 归一化折损累积增益（nDCG@K） | 位置折损后的分级相关性除以理想排序的相同度量 | 高等级证据是否排在前面 |
 | 必需证据组覆盖 | 同时覆盖所有必需证据组的查询比例 | 最终上下文是否足以回答 |
 
 例子：四条标注证据 A、B、C、D，前五名是 X、A、Y、B、Z，则 Precision@5 为 2/5、Recall@5 为 2/4、单查询倒数排名为 1/2，Hit@5 为 1。若问题还必须找到 C，证据组的完整覆盖仍为 0。知识库里重复段落多时，先按规范化来源去重，并记录如何处理平局和同一父文档下的重叠片段。
@@ -480,7 +473,7 @@ Accuracy。但这些指标不能自动替代业务专用的轨迹评测，还需
 
 ### 来源与边界
 
-本地技术知识库 K121、K127–K135、K250、K302–K304；原问答 Q069、Q072、Q169、Q180–Q185。示例为教学构造，指标按本文口径计算；具体评测框架的同名指标可能使用其他算法，接入时应核对所在版本。
+示例为教学构造。检索指标按本节声明的粒度和口径计算，评测框架的同名指标可能采用其他算法。下方关联题目和专题资料可用于继续复习。
 
 ## 关联阅读与面试问答
 
