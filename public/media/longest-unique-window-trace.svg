@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="386" viewBox="0 0 940 386" role="img">
+  <title>最长无重复子串 · abba</title>
+  <desc>读到第二个 b 时左边界跳到 2。读到最后的 a 时，旧位置在窗口外，左边界保持 2。</desc>
+  <rect x="0" y="0" width="940" height="386" rx="16" fill="#f8fafc" stroke="#f8fafc" />
+  <g font-family="system-ui, sans-serif">
+    <text x="32" y="49" font-size="29" fill="#172338" font-weight="700" text-anchor="start">最长无重复子串 · abba</text>
+    <text x="32" y="83" font-size="20" fill="#172338" font-weight="400" text-anchor="start">蓝色为当前窗口。下标从 0 开始。</text>
+    <text x="32" y="141" font-size="20" fill="#172338" font-weight="650" text-anchor="start">读到下标 0</text>
+    <rect x="176" y="112" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="201" y="141" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <rect x="234" y="112" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="259" y="141" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="292" y="112" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="317" y="141" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="350" y="112" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="375" y="141" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <text x="440" y="140" font-size="20" fill="#172338" font-weight="400" text-anchor="start">首次读到 a，左边界为 0</text>
+    <text x="32" y="204" font-size="20" fill="#172338" font-weight="650" text-anchor="start">读到下标 1</text>
+    <rect x="176" y="175" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="201" y="204" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <rect x="234" y="175" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="259" y="204" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="292" y="175" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="317" y="204" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="350" y="175" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="375" y="204" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <text x="440" y="203" font-size="20" fill="#172338" font-weight="400" text-anchor="start">首次读到 b，窗口扩大到 ab</text>
+    <text x="32" y="267" font-size="20" fill="#172338" font-weight="650" text-anchor="start">读到下标 2</text>
+    <rect x="176" y="238" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="201" y="267" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <rect x="234" y="238" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="259" y="267" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="292" y="238" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="317" y="267" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="350" y="238" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="375" y="267" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <text x="440" y="266" font-size="20" fill="#172338" font-weight="400" text-anchor="start">b 上次位于 1，左边界跳到 2</text>
+    <text x="32" y="330" font-size="20" fill="#172338" font-weight="650" text-anchor="start">读到下标 3</text>
+    <rect x="176" y="301" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="201" y="330" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <rect x="234" y="301" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="259" y="330" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="292" y="301" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="317" y="330" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="350" y="301" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="375" y="330" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <text x="440" y="329" font-size="20" fill="#172338" font-weight="400" text-anchor="start">a 上次位于 0，已离开窗口，左边界仍为 2</text>
+  </g>
+</svg>

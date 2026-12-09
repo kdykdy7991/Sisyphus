@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="330" viewBox="0 0 940 330" role="img">
+  <title>最长回文子串 · 奇偶中心向外扩展</title>
+  <desc>xabay 的中心落在 b 上，得到 aba。xabbay 的中心落在两个 b 之间，得到 abba。外侧 x 与 y 不同。</desc>
+  <rect x="0" y="0" width="940" height="330" rx="16" fill="#f8fafc" stroke="#f8fafc" />
+  <g font-family="system-ui, sans-serif">
+    <text x="32" y="49" font-size="29" fill="#172338" font-weight="700" text-anchor="start">最长回文子串 · 奇偶中心向外扩展</text>
+    <text x="32" y="83" font-size="20" fill="#172338" font-weight="400" text-anchor="start">紫色标出中心，蓝色标出已确认的回文区间。</text>
+    <text x="32" y="151" font-size="20" fill="#172338" font-weight="650" text-anchor="start">奇数中心</text>
+    <rect x="166" y="122" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="191" y="151" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">x</text>
+    <rect x="224" y="122" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="249" y="151" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <rect x="282" y="122" width="50" height="44" rx="7" fill="#ede9fe" stroke="#7c3aed" />
+    <text x="307" y="151" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="340" y="122" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="365" y="151" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <rect x="398" y="122" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="423" y="151" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">y</text>
+    <text x="545" y="140" font-size="20" fill="#172338" font-weight="650" text-anchor="start">b → aba，切片 s[1:4]</text>
+    <text x="545" y="168" font-size="19" fill="#172338" font-weight="400" text-anchor="start">外侧 x、y 不同，停止扩展</text>
+    <text x="32" y="259" font-size="20" fill="#172338" font-weight="650" text-anchor="start">偶数中心</text>
+    <rect x="166" y="230" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="191" y="259" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">x</text>
+    <rect x="224" y="230" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="249" y="259" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <rect x="282" y="230" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="307" y="259" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="340" y="230" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="365" y="259" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">b</text>
+    <rect x="398" y="230" width="50" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" />
+    <text x="423" y="259" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">a</text>
+    <rect x="456" y="230" width="50" height="44" rx="7" fill="#fff" stroke="#cbd5e1" />
+    <text x="481" y="259" font-size="22" fill="#172338" font-weight="650" text-anchor="middle">y</text>
+    <path d="M336 224 V281" stroke="#7c3aed" stroke-width="3" stroke-dasharray="4 3" />
+    <text x="545" y="248" font-size="20" fill="#172338" font-weight="650" text-anchor="start">bb → abba，切片 s[1:5]</text>
+    <text x="545" y="276" font-size="19" fill="#172338" font-weight="400" text-anchor="start">外侧 x、y 不同，停止扩展</text>
+  </g>
+</svg>
