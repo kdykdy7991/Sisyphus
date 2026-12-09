@@ -1,4 +1,4 @@
-{"id":"q-interview-104","title":"给定整数数组，如何找出出现次数严格超过 n/2 的元素？不存在时返回 -1。","type":"question","category":"编程与计算机基础","date":"2026-12-01","updatedAt":"2026-12-08T12:00:00.000Z","summary":"用最直白的方式讲透多数元素：从哈希计数表到摩尔投票两遍扫描，配 Python 代码和遍历图，讲清「抵消」直觉、为什么必须第二遍验证，以及 -1 返回值与真实值 -1 的歧义。","tags":["算法","数组","摩尔投票","哈希表","Python"],"related":["q-interview-exam14-1"],"stage":"实现机制","status":"verified","source":"用户提供的《08_滴滴Agent开发工程师》面经（`08_滴滴Agent开发工程师.md:96`，原条目 104，原问：算法题，寻找众数，不存在时返回 -1）；补充 Boyer–Moore 多数投票算法原始文献、Hesselink 的形式化推导与 LeetCode 官方题解；核验日期 2026-12-08","factStatus":"抵消直觉与正确性来自 Boyer–Moore 原始文献与 Hesselink 的不变量推导；复杂度为通行口径；代码为 Python 参考实现；未引用个人项目"}
+{"id":"q-interview-104","title":"给定整数数组，如何找出出现次数严格超过 n/2 的元素？不存在时返回 -1。","type":"question","category":"编程与计算机基础","date":"2026-12-01","updatedAt":"2026-12-08T12:00:00.000Z","summary":"用最直白的方式讲透多数元素：从哈希计数表到摩尔投票两遍扫描，配 Python 代码和遍历图，讲清「抵消」直觉、为什么必须第二遍验证，以及 -1 返回值与真实值 -1 的歧义。","tags":["算法","数组","摩尔投票","哈希表","Python"],"related":["q-interview-exam14-1"],"stage":"实现机制","status":"verified","source":"用户提供的《08_滴滴Agent开发工程师》面经（`08_滴滴Agent开发工程师.md:96`，原条目 104，原问：算法题，寻找众数，不存在时返回 -1）；补充 Boyer–Moore 多数投票算法原始文献、Hesselink 的形式化推导与 LeetCode 官方题解；核验日期 2026-12-08","factStatus":"抵消直觉与正确性来自 Boyer–Moore 原始文献与 Hesselink 的不变量推导（PDF 已直接读取）；LeetCode 与 Wikipedia 页面在本机抓取受限、未逐字核对；复杂度为通行口径；代码为 Python 参考实现；未引用个人项目"}
 
 ## 题目信息
 
@@ -155,3 +155,5 @@ def majority_element(nums):
 - Boyer, R. S.; Moore, J. S. MJRTY — A Fast Majority Vote Algorithm（原为 1981 年技术报告，1991 年收录于 *Automated Reasoning: Essays in Honor of Woody Bledsoe*）
 
 > 核查日期：2026-12-08。本题由空壳稿重写，保留原 Q ID 与原始问法，补全考察意图、可运行代码、摩尔投票遍历图、验证必要性对比图与边界追问；状态由 `needs-research` 更新为 `verified`。
+>
+> 证据边界：Hesselink 的《The Boyer-Moore Majority Vote Algorithm》PDF 已直接取回并逐段读过；Wikipedia 条目内容经搜索结果读到正文摘要，但页面本身在本机抓取超时，未逐字核对；LeetCode 题目页与官方题解在本机抓取时被反爬拦截（跳转到 leetcode.cn 的威胁拦截页），因此正文结论以原始文献与 Hesselink 的不变量推导为准，未逐字引用官方题解原文。
