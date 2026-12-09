@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="464" viewBox="0 0 960 464" role="img">
+  <title>下一个更大元素 · 栈里留着还在等的下标</title>
+  <desc>输入 2、2、1、3、2，读到 3 时连弹 2、1、0，给三者写入答案下标 3。</desc>
+  <rect x="0" y="0" width="960" height="464" rx="16" fill="#f8fafc" stroke="#f8fafc" />
+  <g font-family="system-ui, sans-serif">
+    <text x="32" y="49" font-size="29" fill="#182437" font-weight="700" text-anchor="start">下一个更大元素 · 栈里留着还在等的下标</text>
+    <text x="32" y="84" font-size="20" fill="#475569" font-weight="400" text-anchor="start">输入 [2, 2, 1, 3, 2]。栈从左到右为栈底到栈顶。</text>
+    <text x="50" y="133" font-size="20" fill="#182437" font-weight="700" text-anchor="start">读到</text>
+    <text x="215" y="133" font-size="20" fill="#182437" font-weight="700" text-anchor="start">这一步做什么</text>
+    <text x="728" y="133" font-size="20" fill="#182437" font-weight="700" text-anchor="start">处理后栈内下标</text>
+    <rect x="32" y="146" width="896" height="44" rx="8" fill="#fff" stroke="#cbd5e1" />
+    <text x="50" y="175" font-size="21" fill="#182437" font-weight="650" text-anchor="start">0 → 2</text>
+    <text x="215" y="175" font-size="20" fill="#182437" font-weight="400" text-anchor="start">还没有能回答的位置</text>
+    <text x="728" y="175" font-size="20" fill="#182437" font-weight="400" text-anchor="start">[0]</text>
+    <rect x="32" y="198" width="896" height="44" rx="8" fill="#fff" stroke="#cbd5e1" />
+    <text x="50" y="227" font-size="21" fill="#182437" font-weight="650" text-anchor="start">1 → 2</text>
+    <text x="215" y="227" font-size="20" fill="#182437" font-weight="400" text-anchor="start">两个 2 相等，继续一起等</text>
+    <text x="728" y="227" font-size="20" fill="#182437" font-weight="400" text-anchor="start">[0, 1]</text>
+    <rect x="32" y="250" width="896" height="44" rx="8" fill="#fff" stroke="#cbd5e1" />
+    <text x="50" y="279" font-size="21" fill="#182437" font-weight="650" text-anchor="start">2 → 1</text>
+    <text x="215" y="279" font-size="20" fill="#182437" font-weight="400" text-anchor="start">1 比栈顶小，直接入栈</text>
+    <text x="728" y="279" font-size="20" fill="#182437" font-weight="400" text-anchor="start">[0, 1, 2]</text>
+    <rect x="32" y="302" width="896" height="44" rx="8" fill="#dbeafe" stroke="#cbd5e1" />
+    <text x="50" y="331" font-size="21" fill="#1d4ed8" font-weight="650" text-anchor="start">3 → 3</text>
+    <text x="215" y="331" font-size="20" fill="#182437" font-weight="400" text-anchor="start">连续弹出 2、1、0，答案都填下标 3</text>
+    <text x="728" y="331" font-size="20" fill="#182437" font-weight="400" text-anchor="start">[3]</text>
+    <rect x="32" y="354" width="896" height="44" rx="8" fill="#fff" stroke="#cbd5e1" />
+    <text x="50" y="383" font-size="21" fill="#182437" font-weight="650" text-anchor="start">4 → 2</text>
+    <text x="215" y="383" font-size="20" fill="#182437" font-weight="400" text-anchor="start">2 比栈顶小，直接入栈</text>
+    <text x="728" y="383" font-size="20" fill="#182437" font-weight="400" text-anchor="start">[3, 4]</text>
+    <text x="32" y="429" font-size="20" fill="#475569" font-weight="400" text-anchor="start">最终下标 [3, 3, 3, −1, −1]。最后两个位置一直没有等到更大的值。</text>
+  </g>
+</svg>
