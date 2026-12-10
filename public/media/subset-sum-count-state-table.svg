@@ -63,7 +63,7 @@
   <text class="cell" x="540" y="285" text-anchor="middle">2</text>
   <text class="cell" x="660" y="285" text-anchor="middle" fill="#15803d">6</text>
 
-  <text class="s" x="30" y="318">读 −1 之后，和为 0 从 1 变成 3：多出来的两种是「两个 1 都选上」与「只选一个 1 再选 −1」——两个 1 下标不同，各算一种。</text>
+  <text class="s" x="30" y="318">读 −1 之后，和为 0 从 1 变成 3：多出来的两种是「挑第一个 1 再选 −1」和「挑第二个 1 再选 −1」——两个 1 下标不同，各算一种；两个 1 都选上得到的是和 2。</text>
 
   <text class="t h2" x="30" y="352" fill="#1d4ed8">二、每一步的转移：复制旧表，再从旧表累加到新表</text>
 
@@ -80,18 +80,18 @@
 
   <!-- wrong path -->
   <rect x="480" y="366" width="410" height="196" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="1.6"/>
-  <text class="n" x="500" y="390" fill="#991b1b">错误：原地改同一张表</text>
+  <text class="n" x="500" y="390" fill="#991b1b">错误：读的是本轮刚更新的值</text>
   <text class="mono" x="500" y="416">旧表  {0: 1}</text>
-  <text class="s" x="630" y="416">读入 value</text>
-  <text class="mono" x="500" y="440" fill="#991b1b">同表[0 + value] += 同表[0]</text>
-  <text class="mono" x="500" y="466" fill="#991b1b">同表[1 + value] += 同表[1]  ← 新项被当旧项读</text>
-  <text class="s" x="500" y="492">本轮刚写进去的和，又被拿来加了一次当前下标</text>
-  <text class="mono" x="500" y="516" fill="#991b1b">同表 {0: 1} → {0: 1, 1: 2}</text>
-  <text class="s" x="500" y="540">等于把同一个下标选了两次，方案数翻倍</text>
+  <text class="s" x="630" y="416">读入 value = 1</text>
+  <text class="mono" x="500" y="440" fill="#991b1b">for total in list(counts):  ← 只快照了键</text>
+  <text class="mono" x="500" y="466" fill="#991b1b">同表[total + value] += 同表[total]  ← 读到当前值</text>
+  <text class="s" x="500" y="492">下一次循环读到的 total 已被本轮改写</text>
+  <text class="mono" x="500" y="516" fill="#991b1b">[1,1] 凑 2：正确得 1，这段代码得 2</text>
+  <text class="s" x="500" y="540">把 {1a,1b} 多算了一遍；套 list 并不等于安全</text>
 
   <rect x="30" y="578" width="860" height="56" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
   <text class="n" x="50" y="600" fill="#b45309">核心规则</text>
-  <text class="s" x="120" y="600">转移的来源和写入的目标必须是两张不同的表；只要落在同一张表，就一定会重复使用当前下标。</text>
+  <text class="s" x="120" y="600">转移的来源必须是旧值：要么用两张表，要么把来源的键和值一起快照（list(counts.items())）；只快照键仍会读到本轮新值。</text>
   <text class="s" x="50" y="622">非负场景可换成经典一维 0/1 背包计数（目标为和的下标，必须倒序循环）；有负数时只能用字典版。</text>
 
   <text class="s" x="460" y="664" text-anchor="middle">来源：用户提供的京东零售平台算法开发面经原题；状态表演化与转移规则按 MIT 6.006 子集和讲义绘制。</text>
