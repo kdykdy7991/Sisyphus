@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="650" viewBox="0 0 1080 650" role="img">
+  <title>编辑距离 · 从右下角回溯出最优编辑脚本</title>
+  <desc>kitten 到 sitting 的前缀距离表：行轴是 kitten 的各个前缀，列轴按列号对应 sitting 的各个前缀；蓝色格子标出从右下角回溯到左上角所走的路径，右侧列出三步编辑操作。</desc>
+  <rect x="0" y="0" width="1080" height="650" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, sans-serif">
+    <text x="34" y="52" font-size="30" fill="#172338" font-weight="700" text-anchor="start">编辑距离 · 从右下角回溯出最优编辑脚本</text>
+    <text x="34" y="90" font-size="21" fill="#475569" text-anchor="start">行轴是 kitten 的前缀；第 j 列对应 sitting 的前 j 个字符。</text>
+    <text x="34" y="122" font-size="21" fill="#475569" text-anchor="start">蓝色格是回溯走过的路径，右下角 3 就是答案。</text>
+    <text x="207.0" y="186" font-size="19" fill="#475569" font-weight="700" text-anchor="middle">0</text>
+    <text x="269.0" y="186" font-size="19" fill="#475569" font-weight="700" text-anchor="middle">1</text>
+    <text x="331.0" y="186" font-size="19" fill="#475569" font-weight="700" text-anchor="middle">2</text>
+    <text x="393.0" y="186" font-size="19" fill="#475569" font-weight="700" text-anchor="middle">3</text>
+    <text x="455.0" y="186" font-size="19" fill="#475569" font-weight="700" text-anchor="middle">4</text>
+    <text x="517.0" y="186" font-size="19" fill="#475569" font-weight="700" text-anchor="middle">5</text>
+    <text x="579.0" y="186" font-size="19" fill="#475569" font-weight="700" text-anchor="middle">6</text>
+    <text x="641.0" y="186" font-size="19" fill="#475569" font-weight="700" text-anchor="middle">7</text>
+    <text x="424.0" y="154" font-size="18" fill="#94a3b8" text-anchor="middle">列号 j = sitting 的前 j 个字符</text>
+    <text x="162" y="230.0" font-size="18" fill="#475569" font-weight="700" text-anchor="end">∅</text>
+    <text x="162" y="276.0" font-size="18" fill="#475569" font-weight="700" text-anchor="end">k</text>
+    <text x="162" y="322.0" font-size="18" fill="#475569" font-weight="700" text-anchor="end">ki</text>
+    <text x="162" y="368.0" font-size="18" fill="#475569" font-weight="700" text-anchor="end">kit</text>
+    <text x="162" y="414.0" font-size="18" fill="#475569" font-weight="700" text-anchor="end">kitt</text>
+    <text x="162" y="460.0" font-size="18" fill="#475569" font-weight="700" text-anchor="end">kitte</text>
+    <text x="162" y="506.0" font-size="18" fill="#475569" font-weight="700" text-anchor="end">kitten</text>
+    <text x="40" y="361.0" font-size="18" fill="#94a3b8" text-anchor="middle" transform="rotate(-90 40 361.0)">行 = kitten 的前缀</text>
+    <rect x="176" y="200" width="62" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="207.0" y="231" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">0</text>
+    <rect x="238" y="200" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="269.0" y="231" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="300" y="200" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="331.0" y="231" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="362" y="200" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="393.0" y="231" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="424" y="200" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="455.0" y="231" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="486" y="200" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="517.0" y="231" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">5</text>
+    <rect x="548" y="200" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="579.0" y="231" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">6</text>
+    <rect x="610" y="200" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="641.0" y="231" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">7</text>
+    <rect x="176" y="246" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="207.0" y="277" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="238" y="246" width="62" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="269.0" y="277" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="300" y="246" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="331.0" y="277" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="362" y="246" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="393.0" y="277" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="424" y="246" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="455.0" y="277" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="486" y="246" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="517.0" y="277" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">5</text>
+    <rect x="548" y="246" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="579.0" y="277" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">6</text>
+    <rect x="610" y="246" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="641.0" y="277" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">7</text>
+    <rect x="176" y="292" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="207.0" y="323" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="238" y="292" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="269.0" y="323" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="300" y="292" width="62" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="331.0" y="323" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="362" y="292" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="393.0" y="323" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="424" y="292" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="455.0" y="323" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="486" y="292" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="517.0" y="323" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="548" y="292" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="579.0" y="323" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">5</text>
+    <rect x="610" y="292" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="641.0" y="323" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">6</text>
+    <rect x="176" y="338" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="207.0" y="369" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="238" y="338" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="269.0" y="369" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="300" y="338" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="331.0" y="369" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="362" y="338" width="62" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="393.0" y="369" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="424" y="338" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="455.0" y="369" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="486" y="338" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="517.0" y="369" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="548" y="338" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="579.0" y="369" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="610" y="338" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="641.0" y="369" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">5</text>
+    <rect x="176" y="384" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="207.0" y="415" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="238" y="384" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="269.0" y="415" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="300" y="384" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="331.0" y="415" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="362" y="384" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="393.0" y="415" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="424" y="384" width="62" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="455.0" y="415" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">1</text>
+    <rect x="486" y="384" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="517.0" y="415" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="548" y="384" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="579.0" y="415" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="610" y="384" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="641.0" y="415" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="176" y="430" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="207.0" y="461" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">5</text>
+    <rect x="238" y="430" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="269.0" y="461" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">5</text>
+    <rect x="300" y="430" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="331.0" y="461" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="362" y="430" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="393.0" y="461" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="424" y="430" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="455.0" y="461" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="486" y="430" width="62" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="517.0" y="461" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="548" y="430" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="579.0" y="461" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="610" y="430" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="641.0" y="461" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="176" y="476" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="207.0" y="507" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">6</text>
+    <rect x="238" y="476" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="269.0" y="507" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">6</text>
+    <rect x="300" y="476" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="331.0" y="507" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">5</text>
+    <rect x="362" y="476" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="393.0" y="507" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">4</text>
+    <rect x="424" y="476" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="455.0" y="507" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="486" y="476" width="62" height="46" rx="6" fill="#fff" stroke="#cbd5e1" />
+    <text x="517.0" y="507" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="548" y="476" width="62" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="579.0" y="507" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">2</text>
+    <rect x="610" y="476" width="62" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" />
+    <text x="641.0" y="507" font-size="22" fill="#172338" font-weight="700" text-anchor="middle">3</text>
+    <rect x="702" y="200" width="344" height="392" rx="12" fill="#fff" stroke="#dbe3ed" />
+    <text x="724" y="240" font-size="23" fill="#172338" font-weight="700" text-anchor="start">回溯得到 3 步编辑</text>
+    <circle cx="738" cy="277" r="15" fill="#9a3412" />
+    <text x="738" y="283" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+    <text x="768" y="284" font-size="21" fill="#172338" font-weight="700" text-anchor="start">替换</text>
+    <text x="824" y="284" font-size="21" fill="#9a3412" text-anchor="start">k → s</text>
+    <circle cx="738" cy="325" r="15" fill="#9a3412" />
+    <text x="738" y="331" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+    <text x="768" y="332" font-size="21" fill="#172338" font-weight="700" text-anchor="start">替换</text>
+    <text x="824" y="332" font-size="21" fill="#9a3412" text-anchor="start">e → i</text>
+    <circle cx="738" cy="373" r="15" fill="#1d4ed8" />
+    <text x="738" y="379" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+    <text x="768" y="380" font-size="21" fill="#172338" font-weight="700" text-anchor="start">插入</text>
+    <text x="824" y="380" font-size="21" fill="#1d4ed8" text-anchor="start">g（在末尾）</text>
+    <line x1="724" y1="434" x2="1024" y2="434" stroke="#e2e8f0" />
+    <text x="724" y="470" font-size="19" fill="#475569" text-anchor="start">每一步都落在满足 dp 值的</text>
+    <text x="724" y="498" font-size="19" fill="#475569" text-anchor="start">邻居上，从 (6,7) 退回 (0,0)。</text>
+    <text x="724" y="532" font-size="19" fill="#64748b" text-anchor="start">并列时任选一条最短路径，</text>
+    <text x="724" y="560" font-size="19" fill="#64748b" text-anchor="start">最优编辑脚本可能不唯一。</text>
+    <text x="34" y="634" font-size="21" fill="#475569" text-anchor="start">蓝色路径倒过来读，就是从 kitten 走到 sitting 的实际步骤：替换 k、替换 e、末尾插入 g。</text>
+  </g>
+</svg>
