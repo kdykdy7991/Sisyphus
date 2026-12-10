@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 700" role="img" aria-labelledby="title desc">
+  <title id="title">子集和计数的状态表演化与新旧两张表转移</title>
+  <desc id="desc">上半部分以 nums = [1,1,-1,0] 为例，逐行展示「和 → 方案数」状态表如何演化，最终和为 1 的方案数是 6；下半部分对比正确做法（复制旧表后从旧表累加到新表）与错误做法（原地修改同一张表，会重复使用当前下标）。</desc>
+  <defs>
+    <style>
+      .t{font-family:system-ui,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .h{font-size:18px;font-weight:650}.h2{font-size:15px;font-weight:650}
+      .n{font-size:13px;font-weight:600}.s{font-size:12px;fill:#475569}
+      .mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+      .cell{font-family:ui-monospace,Consolas,monospace;font-size:14px;font-weight:600}
+    </style>
+  </defs>
+  <rect width="920" height="700" fill="#f8fafc"/>
+  <text class="t h" x="460" y="32" text-anchor="middle">子集和计数：状态表怎么一步步长出来</text>
+  <text class="s" x="460" y="53" text-anchor="middle">nums = [1, 1, −1, 0]，target = 1；表里存「和 → 方案数」，按下标计数</text>
+
+  <text class="t h2" x="30" y="82" fill="#1d4ed8">一、状态表逐行演化</text>
+  <rect x="30" y="94" width="700" height="30" rx="6" fill="#e2e8f0"/>
+  <text class="n" x="120" y="114" text-anchor="middle">刚处理完</text>
+  <text class="n" x="270" y="114" text-anchor="middle">和 −1</text>
+  <text class="n" x="360" y="114" text-anchor="middle">和 0</text>
+  <text class="n" x="450" y="114" text-anchor="middle">和 1</text>
+  <text class="n" x="540" y="114" text-anchor="middle">和 2</text>
+  <text class="n" x="660" y="114" text-anchor="middle">和为 1 的方案数</text>
+
+  <rect x="30" y="128" width="700" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="mono" x="120" y="149" text-anchor="middle">还没开始</text>
+  <text class="s" x="270" y="149" text-anchor="middle">—</text>
+  <text class="cell" x="360" y="149" text-anchor="middle">1</text>
+  <text class="s" x="450" y="149" text-anchor="middle">—</text>
+  <text class="s" x="540" y="149" text-anchor="middle">—</text>
+  <text class="cell" x="660" y="149" text-anchor="middle">0</text>
+
+  <rect x="30" y="162" width="700" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="mono" x="120" y="183" text-anchor="middle">第一个 1</text>
+  <text class="s" x="270" y="183" text-anchor="middle">—</text>
+  <text class="cell" x="360" y="183" text-anchor="middle">1</text>
+  <text class="cell" x="450" y="183" text-anchor="middle">1</text>
+  <text class="s" x="540" y="183" text-anchor="middle">—</text>
+  <text class="cell" x="660" y="183" text-anchor="middle">1</text>
+
+  <rect x="30" y="196" width="700" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="mono" x="120" y="217" text-anchor="middle">第二个 1</text>
+  <text class="s" x="270" y="217" text-anchor="middle">—</text>
+  <text class="cell" x="360" y="217" text-anchor="middle">1</text>
+  <text class="cell" x="450" y="217" text-anchor="middle">2</text>
+  <text class="cell" x="540" y="217" text-anchor="middle">1</text>
+  <text class="cell" x="660" y="217" text-anchor="middle">2</text>
+
+  <rect x="30" y="230" width="700" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="mono" x="120" y="251" text-anchor="middle">−1</text>
+  <text class="cell" x="270" y="251" text-anchor="middle">1</text>
+  <text class="cell" x="360" y="251" text-anchor="middle">3</text>
+  <text class="cell" x="450" y="251" text-anchor="middle">3</text>
+  <text class="cell" x="540" y="251" text-anchor="middle">1</text>
+  <text class="cell" x="660" y="251" text-anchor="middle">3</text>
+
+  <rect x="30" y="264" width="700" height="32" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.6"/>
+  <text class="mono" x="120" y="285" text-anchor="middle">0</text>
+  <text class="cell" x="270" y="285" text-anchor="middle">2</text>
+  <text class="cell" x="360" y="285" text-anchor="middle">6</text>
+  <text class="cell" x="450" y="285" text-anchor="middle" fill="#15803d">6</text>
+  <text class="cell" x="540" y="285" text-anchor="middle">2</text>
+  <text class="cell" x="660" y="285" text-anchor="middle" fill="#15803d">6</text>
+
+  <text class="s" x="30" y="318">读 −1 之后，和为 0 从 1 变成 3：多出来的两种是「两个 1 都选上」与「只选一个 1 再选 −1」——两个 1 下标不同，各算一种。</text>
+
+  <text class="t h2" x="30" y="352" fill="#1d4ed8">二、每一步的转移：复制旧表，再从旧表累加到新表</text>
+
+  <!-- correct path -->
+  <rect x="30" y="366" width="410" height="196" rx="10" fill="#ffffff" stroke="#4ade80" stroke-width="1.6"/>
+  <text class="n" x="50" y="390" fill="#15803d">正确：两张表，来源和目标是不同的表</text>
+  <text class="mono" x="50" y="416">旧表  {0: 1}</text>
+  <text class="s" x="180" y="416">读入 value</text>
+  <text class="mono" x="50" y="440" fill="#15803d">新表 = 旧表.copy()   ← 不选</text>
+  <text class="mono" x="50" y="466" fill="#15803d">新表[s + value] += 旧表[s]  ← 选</text>
+  <text class="s" x="50" y="492">转移只从旧表读，所以当前下标最多用一次</text>
+  <text class="mono" x="50" y="516">旧表 {0: 1} → 新表 {0: 1, 1: 1}</text>
+  <text class="s" x="50" y="540">下一步的输入是这张新表，本轮的旧表整体作废</text>
+
+  <!-- wrong path -->
+  <rect x="480" y="366" width="410" height="196" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="1.6"/>
+  <text class="n" x="500" y="390" fill="#991b1b">错误：原地改同一张表</text>
+  <text class="mono" x="500" y="416">旧表  {0: 1}</text>
+  <text class="s" x="630" y="416">读入 value</text>
+  <text class="mono" x="500" y="440" fill="#991b1b">同表[0 + value] += 同表[0]</text>
+  <text class="mono" x="500" y="466" fill="#991b1b">同表[1 + value] += 同表[1]  ← 新项被当旧项读</text>
+  <text class="s" x="500" y="492">本轮刚写进去的和，又被拿来加了一次当前下标</text>
+  <text class="mono" x="500" y="516" fill="#991b1b">同表 {0: 1} → {0: 1, 1: 2}</text>
+  <text class="s" x="500" y="540">等于把同一个下标选了两次，方案数翻倍</text>
+
+  <rect x="30" y="578" width="860" height="56" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text class="n" x="50" y="600" fill="#b45309">核心规则</text>
+  <text class="s" x="120" y="600">转移的来源和写入的目标必须是两张不同的表；只要落在同一张表，就一定会重复使用当前下标。</text>
+  <text class="s" x="50" y="622">非负场景可换成经典一维 0/1 背包计数（目标为和的下标，必须倒序循环）；有负数时只能用字典版。</text>
+
+  <text class="s" x="460" y="664" text-anchor="middle">来源：用户提供的京东零售平台算法开发面经原题；状态表演化与转移规则按 MIT 6.006 子集和讲义绘制。</text>
+  <text class="s" x="460" y="684" text-anchor="middle">表内数字已与暴力递归、记忆化递归、字典 DP 三种实现随机对拍核对一致。</text>
+</svg>
