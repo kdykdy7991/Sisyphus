@@ -1,4 +1,4 @@
-{"id":"agent-state-memory","title":"Agent 会话状态与记忆：窗口、检查点和回读","type":"knowledge","category":"Prompt 与上下文工程","date":"2026-12-02","summary":"从会话恢复、上下文预算和长期记忆治理拆分三类存储。","tags":["Memory","检查点","上下文压缩"],"related":["context","ctx-memory","ctx-compaction","agent-runtime-loop","q-interview-134","q-agent-multi-turn-state-management","q-agent-sliding-window-summary-compaction"],"updatedAt":"2026-12-04T16:22:13.586Z"}
+{"id":"agent-state-memory","title":"Agent 会话状态与记忆：窗口、检查点和回读","type":"knowledge","category":"Prompt 与上下文工程","date":"2026-12-02","summary":"从会话恢复、上下文预算和长期记忆治理拆分三类存储。","tags":["Memory","检查点","上下文压缩"],"related":["context","ctx-memory","ctx-compaction","agent-runtime-loop","q-interview-134","q-agent-multi-turn-state-management","q-agent-sliding-window-summary-compaction"],"updatedAt":"2026-12-11T09:42:58.100Z"}
 
 > **整理目标**：把前辈提供的三道 Agent
 > 记忆相关面试题整理成可口述、可展开、能回答实现细节的面试材料。\
@@ -52,6 +52,12 @@ Events 记录发生了什么，State 汇总当前仍然有效的目标、约束�
 ## 上下文压缩：保留近期原文并压缩较早历史
 
 先从模型窗口扣除系统指令、工具定义、当前输入、输出预留与安全余量，再计算近期原文窗口可用的 Token。接近预设水位时，在完整消息或已配对的工具调用与结果处切分，将较早历史压成包含目标、约束、关键决策、进度和证据引用的摘要。下一轮由结构化 State、历史摘要与近期原文重组上下文。原始轨迹继续保留，遇到精确证据需求可按引用回读。
+
+![教学动图：上下文接近水位时在工具调用前切分，调用和结果成对保留。下一轮使用 State、历史摘要和近期原文，需要精确时间时按摘要引用回读日志。](/media/agent-memory/context-compaction-replay.gif)
+
+> **上下文压缩与按需回读**。排查连接超时的教学示例。压缩时在工具调用前切分，把调用和结果一起留在近期窗口。较早历史压成摘要，原始轨迹仍持久化。用户追问超时的精确时间时，按摘要中的「日志 #12」回读所需片段。
+>
+> 原创动图，压缩与回读机制参照 [LangChain 官方文章的 Summarization 一节](https://www.langchain.com/blog/context-engineering-deep-agents-remember)。
 
 评估时同时比较 Token 开销、关键约束遗漏、工具调用正确性和跨压缩轮次任务完成率。压缩触发、安全切分、失败恢复及 ReFold 与 Handoff 的项目实践见[滑动窗口与摘要压缩问答](#/doc/q-agent-sliding-window-summary-compaction)。
 
@@ -241,6 +247,7 @@ State
 | Claude Code Context Compaction | [Anthropic 官方文章](https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context) | 说明上下文窗口接近上限时的压缩思路；文章中的 1M 是其产品情境，不是通用参数 |
 | Agent 记忆与上下文管理总览 | 本文自绘 `images/01_agent_memory_architecture.svg` | 汇总 Session、State、长期记忆和 Compaction 的关系 |
 | 滑动窗口与摘要压缩流程 | 本文自绘 `images/02_sliding_window_compaction.svg` | 展示从压缩触发到新上下文重建的步骤 |
+| 上下文压缩与按需回读（GIF） | 本文原创教学示例，机制参照 [LangChain 官方文章](https://www.langchain.com/blog/context-engineering-deep-agents-remember) | 展示调用与结果如何成对保留，以及如何按摘要引用回读原始证据 |
 
 **离线阅读说明：** 配图均随网站提供。点击「打开原图」或来源文章链接会访问原站。
 
