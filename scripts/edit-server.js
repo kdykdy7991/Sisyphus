@@ -26,7 +26,7 @@ const login = (res, status = 200, message = "") => res.writeHead(status, {
 }).end(`<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>登录 · 知序</title>
 ${stylesheet ? `<link rel="stylesheet" href="${stylesheet}">` : ""}
-<body class="login-page"><main class="login"><header class="login-brand"><h1 lang="en"><img src="${wordmark}" alt="You Know Nothing." width="2172" height="724"></h1><p>知识库与面试练习</p>
+<body class="login-page"><main class="login"><header class="login-brand"><h1 lang="en"><img src="${wordmark}" alt="You Know Nothing." width="2172" height="724"></h1>
 </header><form action="/__login" method="post"><h2>登录</h2>
 <label for="password">访问密码</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 ${message ? `<p role="alert">${message}</p>` : ""}<button class="mode-button button-primary" type="submit">登录</button>

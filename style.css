@@ -522,7 +522,6 @@ input[type="search"]::-webkit-search-cancel-button:hover { background-color: var
 .login-brand, .login form { padding: clamp(24px, 5vw, 46px); }
 .login-brand { align-content: center; border-inline-end: 1px solid var(--line); }
 .login-brand h1 { margin: 0; }
-.login-brand p { margin: 12px 0 0; color: var(--muted); }
 .login h2 { margin: 0 0 22px; font: 700 26px/1.35 var(--sans); }
 .login label, .login input, .login button { display: block; width: 100%; }
 .login label { font-size: 14px; font-weight: 600; }
