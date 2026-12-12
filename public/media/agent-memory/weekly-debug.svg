@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 384" role="img" aria-label="同一个错误答案，可能出错在不同环节" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#506578"/></marker></defs>
+<rect x="0" y="0" width="900" height="384" rx="20" fill="#f7fafb"/>
+<rect x="32" y="28" width="6" height="28" rx="2" fill="#087868"/>
+<text x="54" y="53" fill="#18334a" font-size="29" font-weight="700" text-anchor="start">同一个错误答案，可能出错在不同环节</text>
+<rect x="26" y="102" width="195" height="175" rx="14" fill="#e5edff"/>
+<text x="123" y="145" fill="#18334a" font-size="24" font-weight="700" text-anchor="middle">主记录</text>
+<text x="123" y="199" fill="#18334a" font-size="19" font-weight="600" text-anchor="middle">v2 已生效</text>
+<text x="123" y="245" fill="#506578" font-size="18" font-weight="400" text-anchor="middle">检查写入和版本</text>
+<path d="M222 186 L241 186" fill="none" stroke="#506578" stroke-width="2.4" marker-end="url(#tip)"/>
+<rect x="244" y="102" width="195" height="175" rx="14" fill="#ffedd6"/>
+<text x="341" y="145" fill="#ac511c" font-size="24" font-weight="700" text-anchor="middle">检索结果</text>
+<text x="341" y="199" fill="#18334a" font-size="19" font-weight="600" text-anchor="middle">只返回旧版 v1</text>
+<text x="341" y="245" fill="#506578" font-size="18" font-weight="400" text-anchor="middle">检查索引与过滤</text>
+<path d="M440 186 L459 186" fill="none" stroke="#506578" stroke-width="2.4" marker-end="url(#tip)"/>
+<rect x="462" y="102" width="195" height="175" rx="14" fill="white"/>
+<text x="559" y="145" fill="#18334a" font-size="24" font-weight="700" text-anchor="middle">模型输入</text>
+<text x="559" y="199" fill="#18334a" font-size="19" font-weight="600" text-anchor="middle">没有有效偏好</text>
+<text x="559" y="245" fill="#506578" font-size="18" font-weight="400" text-anchor="middle">检查裁剪与组装</text>
+<path d="M658 186 L677 186" fill="none" stroke="#506578" stroke-width="2.4" marker-end="url(#tip)"/>
+<rect x="680" y="102" width="195" height="175" rx="14" fill="white"/>
+<text x="777" y="145" fill="#18334a" font-size="24" font-weight="700" text-anchor="middle">生成结果</text>
+<text x="777" y="199" fill="#18334a" font-size="19" font-weight="600" text-anchor="middle">仍把风险放首位</text>
+<text x="777" y="245" fill="#506578" font-size="18" font-weight="400" text-anchor="middle">检查输出与默认值</text>
+<text x="450" y="339" fill="#087868" font-size="22" font-weight="600" text-anchor="middle">先找第一个偏离预期的环节，再判断后续行为是否合理。</text>
+</svg>

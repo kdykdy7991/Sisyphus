@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 404" role="img" aria-label="修改一个偏好，会影响哪些记录？" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#506578"/></marker></defs>
+<rect x="0" y="0" width="900" height="404" rx="20" fill="#f7fafb"/>
+<rect x="32" y="28" width="6" height="28" rx="2" fill="#087868"/>
+<text x="54" y="53" fill="#18334a" font-size="29" font-weight="700" text-anchor="start">修改一个偏好，会影响哪些记录？</text>
+<rect x="32" y="84" width="404" height="285" rx="14" fill="white"/>
+<text x="53" y="124" fill="#3656ab" font-size="25" font-weight="700" text-anchor="start">整份画像</text>
+<rect x="52" y="146" width="364" height="147" rx="14" fill="#e5edff"/>
+<text x="70" y="176" fill="#18334a" font-size="22" font-weight="400" text-anchor="start">语言        中文</text>
+<text x="70" y="227" fill="#3656ab" font-size="22" font-weight="700" text-anchor="start">首节        风险 → 里程碑</text>
+<text x="70" y="278" fill="#18334a" font-size="22" font-weight="400" text-anchor="start">周期        每周五</text>
+<text x="53" y="339" fill="#506578" font-size="20" font-weight="500" text-anchor="start">整体读取，合并时保护其他字段</text>
+<rect x="464" y="84" width="404" height="285" rx="14" fill="white"/>
+<text x="485" y="124" fill="#087868" font-size="25" font-weight="700" text-anchor="start">独立条目</text>
+<rect x="484" y="146" width="364" height="45" rx="7" fill="#f7fafb"/>
+<text x="502" y="176" fill="#18334a" font-size="22" font-weight="400" text-anchor="start">语言        中文</text>
+<rect x="484" y="197" width="364" height="45" rx="7" fill="#dff3ec"/>
+<text x="502" y="227" fill="#087868" font-size="22" font-weight="700" text-anchor="start">首节        风险 → 里程碑</text>
+<rect x="484" y="248" width="364" height="45" rx="7" fill="#f7fafb"/>
+<text x="502" y="278" fill="#18334a" font-size="22" font-weight="400" text-anchor="start">周期        每周五</text>
+<text x="485" y="339" fill="#506578" font-size="20" font-weight="500" text-anchor="start">按键更新，读取时组合相关条目</text>
+</svg>

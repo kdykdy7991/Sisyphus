@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 375" role="img" aria-label="同一次周报交付，可以留下三种信息" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#506578"/></marker></defs>
+<rect x="0" y="0" width="900" height="375" rx="20" fill="#f7fafb"/>
+<rect x="32" y="28" width="6" height="28" rx="2" fill="#087868"/>
+<text x="54" y="53" fill="#18334a" font-size="29" font-weight="700" text-anchor="start">同一次周报交付，可以留下三种信息</text>
+<rect x="32" y="87" width="270" height="224" rx="14" fill="#e5edff"/>
+<text x="52" y="127" fill="#3656ab" font-size="26" font-weight="700" text-anchor="start">情景记忆</text>
+<text x="52" y="167" fill="#3656ab" font-size="21" font-weight="500" text-anchor="start">发生过什么</text>
+<text x="52" y="231" fill="#18334a" font-size="21" font-weight="700" text-anchor="start">周一，用户退回初稿</text>
+<text x="52" y="273" fill="#506578" font-size="20" font-weight="500" text-anchor="start">证据是一次具体反馈</text>
+<rect x="314" y="87" width="270" height="224" rx="14" fill="#dff3ec"/>
+<text x="334" y="127" fill="#087868" font-size="26" font-weight="700" text-anchor="start">语义记忆</text>
+<text x="334" y="167" fill="#087868" font-size="21" font-weight="500" text-anchor="start">什么仍然成立</text>
+<text x="334" y="231" fill="#18334a" font-size="21" font-weight="700" text-anchor="start">甲项目周报先列风险</text>
+<text x="334" y="273" fill="#506578" font-size="20" font-weight="500" text-anchor="start">由用户明确确认</text>
+<rect x="596" y="87" width="270" height="224" rx="14" fill="#ffedd6"/>
+<text x="616" y="127" fill="#ac511c" font-size="26" font-weight="700" text-anchor="start">程序性记忆</text>
+<text x="616" y="167" fill="#ac511c" font-size="21" font-weight="500" text-anchor="start">以后怎样做</text>
+<text x="616" y="231" fill="#18334a" font-size="21" font-weight="700" text-anchor="start">先核对数据，再生成</text>
+<text x="616" y="273" fill="#506578" font-size="20" font-weight="500" text-anchor="start">经验证后复用的步骤</text>
+<text x="450" y="352" fill="#506578" font-size="21" font-weight="500" text-anchor="middle">记录一次反馈，不等于自动获得一条长期规则。</text>
+</svg>

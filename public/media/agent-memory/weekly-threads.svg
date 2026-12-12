@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="同一位用户，两条独立会话" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#506578"/></marker></defs>
+<rect x="0" y="0" width="900" height="400" rx="20" fill="#f7fafb"/>
+<rect x="32" y="28" width="6" height="28" rx="2" fill="#087868"/>
+<text x="54" y="53" fill="#18334a" font-size="29" font-weight="700" text-anchor="start">同一位用户，两条独立会话</text>
+<rect x="35" y="86" width="389" height="132" rx="14" fill="#e5edff"/>
+<text x="59" y="122" fill="#3656ab" font-size="23" font-weight="700" text-anchor="start">会话 A  ·  周一</text>
+<text x="59" y="163" fill="#18334a" font-size="23" font-weight="500" text-anchor="start">编辑中的周报草稿</text>
+<text x="59" y="196" fill="#506578" font-size="20" font-weight="500" text-anchor="start">已完成第 1 节</text>
+<rect x="475" y="86" width="389" height="132" rx="14" fill="#e5edff"/>
+<text x="499" y="122" fill="#3656ab" font-size="23" font-weight="700" text-anchor="start">会话 B  ·  周五</text>
+<text x="499" y="163" fill="#18334a" font-size="23" font-weight="500" text-anchor="start">新建周报，不继承草稿</text>
+<text x="499" y="196" fill="#506578" font-size="20" font-weight="500" text-anchor="start">读取适用的格式偏好</text>
+<rect x="35" y="285" width="829" height="84" rx="14" fill="#dff3ec"/>
+<text x="450" y="337" fill="#087868" font-size="25" font-weight="700" text-anchor="middle">跨会话记录    /    用户 U7  ·  甲项目  ·  周报先列风险</text>
+<path d="M120 218 L120 282" fill="none" stroke="#506578" stroke-width="2.4" marker-end="url(#tip)"/>
+<path d="M544 284 L544 221" fill="none" stroke="#506578" stroke-width="2.4" marker-end="url(#tip)"/>
+<text x="140" y="259" fill="#18334a" font-size="20" font-weight="500" text-anchor="start">用户明确要求保存</text>
+<text x="564" y="259" fill="#18334a" font-size="20" font-weight="500" text-anchor="start">按身份与项目读取</text>
+</svg>
