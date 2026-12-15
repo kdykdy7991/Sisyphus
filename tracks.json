@@ -270,8 +270,7 @@
       "q-computer-use-eval-budget"
     ],
     "related": [
-      "computer-use",
-      "agent-ui-operation"
+      "computer-use"
     ]
   },
   "agent-multi-agent-architecture": {

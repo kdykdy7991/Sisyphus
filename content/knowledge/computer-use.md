@@ -1,4 +1,4 @@
-{"id": "computer-use", "title": "Computer Use：从界面观测到可验证操作的完整闭环", "type": "knowledge", "category": "Agent 工程", "date": "2026-12-05", "updatedAt": "2026-12-07T01:17:16.727Z", "summary": "讲清 Computer Use 的观察—决策—执行—再观察闭环、模型与 Harness 的职责边界、截图/无障碍树/混合三种观测取舍、坐标映射与权限校验、一次任务的六步拆解，以及模型层与 Harness 层的难点和截至 2026 年的能力与局限。", "tags": ["Computer Use", "GUI Agent", "Harness", "无障碍树", "坐标映射", "提示注入"], "related": ["agent-ui-operation", "q-computer-use-local-cloud", "q-computer-use-observation", "q-computer-use-eval-budget"], "source": "第三方面试整理稿《6 Computer Use[按需学习]》（2026 年 10 月字节秋招大模型开发一面）；补充 Anthropic 官方 Computer Use 发布文、开发研究笔记与 computer use tool 文档、OpenAI Computer-Using Agent 发布文与 OSWorld 评测图，以及该发布页公开的 CUA 真实轨迹帧与动作数据（trajectories/find_customer）、Anthropic《Piloting Claude in Chrome》研究预览截图与提示注入攻击成功率对比图；核验日期 2026-12-06", "factStatus": "机制与数据来自两家公司官方发布与工具文档；整理稿中的模型发布时间线按原文保留并标注待核实；未引用个人项目实现"}
+{"id": "computer-use", "title": "Computer Use：从界面观测到可验证操作的完整闭环", "type": "knowledge", "category": "Agent 工程", "date": "2026-12-05", "updatedAt": "2026-12-15T02:59:39.819Z", "summary": "讲清 Computer Use 的观察—决策—执行—再观察闭环、模型与 Harness 的职责边界、截图/无障碍树/混合三种观测取舍、坐标映射与权限校验、一次任务的六步拆解，以及模型层与 Harness 层的难点和截至 2026 年的能力与局限。", "tags": ["Computer Use", "GUI Agent", "Harness", "无障碍树", "坐标映射", "提示注入"], "related": ["q-computer-use-local-cloud", "q-computer-use-observation", "q-computer-use-eval-budget"], "source": "第三方面试整理稿《6 Computer Use[按需学习]》（2026 年 10 月字节秋招大模型开发一面）；补充 Anthropic 官方 Computer Use 发布文、开发研究笔记与 computer use tool 文档、OpenAI Computer-Using Agent 发布文与 OSWorld 评测图，以及该发布页公开的 CUA 真实轨迹帧与动作数据（trajectories/find_customer）、Anthropic《Piloting Claude in Chrome》研究预览截图与提示注入攻击成功率对比图；核验日期 2026-12-06", "factStatus": "机制与数据来自两家公司官方发布与工具文档；整理稿中的模型发布时间线按原文保留并标注待核实；未引用个人项目实现"}
 
 ## 导读
 
@@ -11,8 +11,6 @@
 1. **模型不直接控制电脑。** 无论 Anthropic 还是 OpenAI，模型只输出结构化动作请求；截图采集、鼠标键盘事件、浏览器自动化、权限校验都由外部程序（Harness）完成。Anthropic 官方原话是「Your application must explicitly run the computer use tool; Claude cannot run it directly」。
 2. **能力在快速演进，但尚未完全跑通。** 官方自述早期版本在滚动、拖拽、缩放等动作上「cumbersome and error-prone」；后续版本逐年补动作、提分辨率、加抗注入。涉及具体模型分数与版本时都要看适用条件。
 3. **面试准备可以从闭环和职责分工入手。** 能说清模型如何根据界面状态提出动作、Harness 如何执行并验证结果，再解释 [本地与云端两种方案](#/doc/q-computer-use-local-cloud) 的差别。
-
-本篇与站内已有的 [Computer Use：从界面观测到可验证操作](#/doc/agent-ui-operation) 是同一主题的「精读版」与「速查版」：那篇聚焦观测方式与坐标映射，本篇补齐闭环机制、执行层职责、六步流程与演进脉络。
 
 ## 第一章 定位与边界
 
@@ -254,7 +252,7 @@ $$
 
 ![同一按钮在 800×450 模型截图的 (600,300)，按 2 倍比例映射到 1600×900 原图的 (1200,600)](/media/computer-use-coordinate-map.svg)
 
-> 图：复用站内已有配图，与 [agent-ui-operation](#/doc/agent-ui-operation) 的坐标章节一致。裁剪、补边与多显示器场景的额外偏移，以及「不要将同一缩放算两次」的注意事项，见该文。
+> 有裁剪时，先把缩图坐标按裁剪区域的尺寸还原，再加上裁剪区域的原点偏移。有补边时，先扣除补边偏移，并拒绝落在补边上的点。跨显示器时还要换算各自的原点与设备像素比，避免重复应用同一次缩放。
 
 ### 5.3 请求不等于权限
 
