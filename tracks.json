@@ -308,7 +308,9 @@
   "agent-assessment": {
     "title": "Agent 评测",
     "section": "生产级工程建设",
-    "questions": [],
+    "questions": [
+      "q-agent-project-evaluation"
+    ],
     "related": [
       "agent-assessment-00"
     ]
