@@ -1,4 +1,4 @@
-{"id":"q-agent-project-intro","title":"简单介绍一下你的 Agent 项目？","type":"question","category":"求职与项目经历","date":"2026-12-17","updatedAt":"2026-12-17T06:08:49.635Z","summary":"以卫星物联网告警工单为例，介绍 Agent Harness 平台如何辅助初判、支撑长任务执行，以及如何衡量业务效果。","tags":["Agent Harness","卫星物联网","故障诊断","Pi"],"related":["q-pred-project-intro","q-agent-task-recovery","q-agent-project-evaluation","archive-satellite-agent","q-agent-project-architecture","q-agent-harness-runtime-architecture","q-agent-project-rsi"],"stage":"个人项目","status":"initial","factStatus":"经领域专家评审，调查报告的业务可用率为 78.3%，该统计口径已由用户核实。"}
+{"id":"q-agent-project-intro","title":"简单介绍一下你的 Agent 项目？","type":"question","category":"求职与项目经历","date":"2026-12-17","updatedAt":"2026-12-17T06:43:40.569Z","summary":"以卫星物联网告警工单为例，介绍 Agent Harness 平台如何辅助初判、支撑长任务执行，以及如何衡量业务效果。","tags":["Agent Harness","卫星物联网","故障诊断","Pi"],"related":["q-pred-project-intro","q-agent-task-recovery","q-agent-project-evaluation","archive-satellite-agent","q-agent-project-architecture","q-agent-harness-runtime-architecture","q-agent-project-rsi"],"stage":"个人项目","status":"initial","factStatus":"经领域专家评审，调查报告的业务可用率为 78.3%，该统计口径已由用户核实。","source":"用户提供的《Agent Harness 架构图与面试问答》系统边界修订版"}
 
 ## 参考回答
 
@@ -6,18 +6,18 @@
 
 **基本功能。** 平台通过统一 Task API 提供 Agent 服务，业务系统提交工单后，Agent 根据领域 Skills 和实际调查结果自主选择排查路径，通过 MCP 获取实时业务数据，通过 RAG 检索领域知识，最后生成包含诊断结论、支撑证据和处置建议的报告。平台支持异步执行、连续追问、执行轨迹查询和上下文延续，最终由运维人员审核并完成工单分派。
 
-**核心设计。** 整体包含六个模块：服务接入与任务管理、异步调度与持久化、Agent 核心执行、基础资源与能力支撑、运行观测与业务交付、评测与持续演进。技术上，我们基于 Pi Coding Agent 及其 SDK 进行二次开发，复用 Session、Agent Loop 和模型通信能力，重点建设服务化 Router、Task 与 Session 解耦、PostgreSQL 并发调度、ReFold 渐进式上下文折叠、跨 Operation Handoff、工具权限和受限执行机制。模型侧基于 vLLM 实现内网部署。我们还在规划借鉴 ACE 的 RSI 机制，通过事件触发的经验学习 Agent 和结构化经验条目的增量更新，实现跨 Task 的经验复用。
+**核心设计。** 我们通过统一的服务接入与任务管理模块（Router）提供 Agent 服务，通过异步任务队列和多 Worker 支持后台执行，将业务任务与运行会话解耦。Agent 执行侧基于 Pi Coding Agent 进行扩展，重点完善长任务的上下文管理和执行治理，包括渐进式上下文折叠（ReFold）、跨轮次上下文交接（Handoff）、工具权限和受限执行机制。模型和业务能力通过本地推理服务、MCP 等接入。我们采用评估驱动开发（EDD）的思路，结合端到端评测与执行轨迹分析持续优化系统，同时正在探索借鉴 ACE 的跨任务经验学习机制（RSI），通过结构化经验组织与增量更新改善后续任务的排查策略。
 
 **量化结果。** 在长工具轨迹专项实验中，累计 Token 消耗降低约 **65.6%～67.7%**，多轮任务执行完成率从 **74% 提升到 98%**。在业务层面，我们选取了 **200 条真实工单**开展影子评测，通过领域专家评审，调查报告的业务可用率达到 **78.3%**，人工辅助初判平均耗时从 **31.4 分钟缩短至 17.1 分钟**。
 
 ## 对应架构图
 
-![图1 Agent Harness 平台总体架构](/media/harness-platform-rsi.svg)
+![图1 Agent Harness 平台总体架构](/media/harness-platform-boundary.svg)
 
-*图 1　六个功能模块组成服务化执行平台；观测、评测与规划中的 RSI 形成反馈链路。*
+*图 1　三个内部核心部分与外部能力服务组成执行链路；RSI 是单独的规划扩展。*
 
 ## 考察点与追问
 
-- 为什么需要自研 Harness？通用 Pi 执行循环与企业服务的任务生命周期、权限、可靠性、可观测性是不同层面的职责。
+- 为什么需要建设 Harness？通用 Pi 执行循环与企业服务的任务生命周期、权限、可靠性、可观测性是不同层面的职责。
 - Agent 自主调查如何实现？Skills 给出领域方法，MCP 提供实时事实，RAG 提供知识，Pi Agent Loop 根据工具反馈动态决策。
 - 为什么保留人工审核？工单分派涉及业务风险，Agent 负责证据调查和建议，运维人员保留最终决策权。

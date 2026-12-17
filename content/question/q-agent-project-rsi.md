@@ -1,12 +1,16 @@
-{"id":"q-agent-project-rsi","title":"你的项目如何设计 RSI 跨任务自我改进机制？","type":"question","category":"Agent 工程","date":"2026-12-17","summary":"介绍规划中的跨任务经验学习机制，从事件触发、增量更新到审核发布和经验复用。","tags":["Agent Harness","ACE","RSI","经验学习"],"related":["q-agent-project-architecture","q-agent-harness-runtime-architecture","q-agent-project-evaluation"],"stage":"个人项目","status":"initial","source":"用户提供的《Agent Harness 架构图与面试问答》最终统一版","updatedAt":"2026-12-17T06:08:49.635Z"}
+{"id":"q-agent-project-rsi","title":"你的项目如何设计 RSI 跨任务自我改进机制？","type":"question","category":"Agent 工程","date":"2026-12-17","summary":"介绍规划中的跨任务经验学习机制，从事件触发、增量更新到审核发布和经验复用。","tags":["Agent Harness","ACE","RSI","经验学习"],"related":["q-agent-project-architecture","q-agent-harness-runtime-architecture","q-agent-project-evaluation"],"stage":"个人项目","status":"initial","source":"用户提供的《Agent Harness 架构图与面试问答》系统边界修订版","updatedAt":"2026-12-17T06:43:40.569Z"}
 
 ## 参考回答
 
-这项能力仍在规划中。我们正在探索跨 Task 的非参数化自我改进机制，主要借鉴 ACE 的结构化经验组织与条目级增量更新思想。设计上，通过专家纠正、关键证据遗漏等事件异步触发经验学习 Agent，结合执行轨迹和业务反馈提取候选经验。先用 Embedding 检索相关历史经验，再由 LLM 比较适用条件、策略和证据，判断是新增、修正、合并、废弃还是不更新。Agent 输出结构化 Delta，审核与评测通过后，由程序按经验 ID 执行局部事务更新，避免反复重写整个经验库。后续 Task 按故障特征检索已发布经验并注入上下文，使用反馈进入下一轮学习。整个过程不涉及模型权重更新，也不需要改变 Pi Agent Loop。
+我们正在探索跨 Task 的非参数化自我改进机制，主要借鉴 ACE 的结构化经验组织与条目级增量更新思想。设计上，通过专家纠正、关键证据遗漏等事件异步触发经验学习 Agent，结合执行轨迹和业务反馈提取候选经验。先用 Embedding 检索相关历史经验，再由 LLM 比较适用条件、策略和证据，判断是新增、修正、合并、废弃还是不更新。Agent 输出结构化 Delta，审核与评测通过后，由程序按经验 ID 执行局部事务更新，避免反复重写整个经验库。后续 Task 按故障特征检索已发布经验并注入上下文，使用反馈进入下一轮学习。整个过程不涉及模型权重更新，也不需要改变 Pi Agent Loop。
 
-## 实现链路
+## 对应架构图
 
-对应[总体架构图的模块 06](#/doc/q-agent-project-architecture)和[核心运行图的 RSI 输入](#/doc/q-agent-harness-runtime-architecture)。
+![图3 RSI 跨任务经验学习规划](/media/harness-rsi-plan-boundary.svg)
+
+*图 3　规划中的独立学习与经验复用链路，复用现有平台的任务调度和 Runtime Adapter；不计入已实现架构。*
+
+## 实现链路（对应图 3，复用图 1 的 01～03）
 
 | 步骤 | 输入与输出 | 实现机制 |
 | --- | --- | --- |
