@@ -1,4 +1,4 @@
-{"id":"q-rag-project-retrieval","title":"你们项目中的 RAG 检索是如何实现的？做过哪些优化？","type":"question","category":"RAG 与知识检索","date":"2026-12-17","summary":"以故障码和自然语言查询为例，说明双路召回、集合级准入和 RRF 等权融合。","tags":["RAG","混合检索","RRF"],"related":["archive-rag-system","archive-satellite-agent","q-interview-035","q-pred-dual-recall","q-rag-dense-gate","q-rag-project-reranker"],"stage":"个人项目","status":"initial","source":"用户提供的本地检索核查结果与项目选型说明、RAG 项目档案","followups":["q-rag-gate-vs-rrf","q-rag-gate-selection"],"updatedAt":"2026-12-17T07:48:38.007Z"}
+{"id":"q-rag-project-retrieval","title":"你们项目中的 RAG 检索是如何实现的？做过哪些优化？","type":"question","category":"RAG 与知识检索","date":"2026-12-17","summary":"以故障码和自然语言查询为例，说明双路召回、集合级准入和 RRF 等权融合。","tags":["RAG","混合检索","RRF"],"related":["archive-rag-system","archive-satellite-agent","q-interview-035","q-pred-dual-recall","q-rag-dense-gate","q-rag-project-reranker"],"stage":"个人项目","status":"initial","source":"用户提供的本地检索核查结果与项目选型说明、RAG 项目档案","followups":["q-rag-gate-vs-rrf"],"updatedAt":"2026-12-17T07:48:38.007Z"}
 
 ## 参考回答
 
