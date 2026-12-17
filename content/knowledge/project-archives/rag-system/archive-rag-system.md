@@ -1,4 +1,4 @@
-{"id":"archive-rag-system","title":"RAG 知识库系统项目详解","type":"knowledge","category":"项目档案","archiveProject":"rag-system","date":"2026-12-02","summary":"从 DocReader 文档解析、结构感知分块到 BM25 与向量混合检索、MCP 证据回读及知识库版本发布，说明实现、验证和适用边界。","tags":["RAG","DocReader","父子分块","混合检索","MCP","版本发布"],"related":["rag-document-ingest-lifecycle","rag-evaluation-diagnostics","rag-hybrid-rrf","mcp-transport-versioning","archive-local-vllm"],"source":"用户提供的《RAG 知识库系统项目详解》及随附原图","factStatus":"实现与验收边界见正文","updatedAt":"2026-12-03T13:18:38.731Z"}
+{"id":"archive-rag-system","title":"RAG 知识库系统项目详解","type":"knowledge","category":"项目档案","archiveProject":"rag-system","date":"2026-12-02","summary":"从 DocReader 文档解析、结构感知分块到 BM25 与向量混合检索、MCP 证据回读及知识库版本发布，说明实现、验证和适用边界。","tags":["RAG","DocReader","父子分块","混合检索","MCP","版本发布"],"related":["rag-document-ingest-lifecycle","rag-evaluation-diagnostics","rag-hybrid-rrf","mcp-transport-versioning","archive-local-vllm","q-rag-project-retrieval","q-rag-dense-gate","q-rag-project-reranker"],"source":"用户提供的《RAG 知识库系统项目详解》及随附原图","factStatus":"实现与验收边界见正文","updatedAt":"2026-12-17T07:49:09.239Z"}
 
 ## 项目概览
 
@@ -276,6 +276,8 @@ RRF 的代价也很明确：它看重排名而非原始分数之间的距离，�
 
 ### 5.4 相似度阈值、元数据过滤与降级
 
+项目中不同集合分别使用 0.50 或 0.53，`skdy-common` 使用 0.53。此次[检索优化](#/doc/q-rag-project-retrieval)调整了集合级最低余弦相似度，双路仍等权融合，`rrf_k` 保持 60。
+
 检索系统不能假定每次查询都有正确答案。项目可以为 collection 设置 `dense_min_similarity`，默认未设置。开启时，它不是融合后的一次普通过滤，而是稠密路的准入约束。
 
 ```python
@@ -295,6 +297,8 @@ if dense_min_similarity is not None:
 当某一路检索异常时，该路返回空列表并记录 `dense_failed` 或 `sparse_failed` 事件；上层根据 trace 推导 `degraded` 及原因。单路返回仍可能有价值，但调用方必须知道结果是降级产物。若启用了上述 Dense 准入阈值，Dense 为空时会直接返回空，不再由 Sparse 单独兜底。
 
 ### 5.5 可选重排与最终排序
+
+卫星物联网场景的 48 GB 显存优先用于主模型长上下文和并发，未额外部署重排模型。[共享准入造成的漏召回](#/doc/q-rag-dense-gate)需要先在候选生成阶段处理。[重排对照实验](#/doc/q-rag-reranker-evaluation)可用于判断剩余排序问题是否值得增加推理开销。
 
 召回的目标是找到尽可能相关的候选；重排（Rerank）则是在有限候选上进一步判断与查询的相关性。Cross-Encoder 可以联合编码查询与候选，通常比各自编码的召回阶段更细致，但计算开销也更大；项目也支持配置 LLM 重排后端。
 
@@ -539,7 +543,7 @@ Connector 的作用是把变化中的外部资料纳入统一知识管理，而�
 | 检索 | `retrieval_multiplier` | 2 |
 | 检索 | MCP `top_k` | 默认 10，上限 50；部分内部调用默认 5 |
 | RRF | `k` | 60 |
-| Dense 阈值 | `dense_min_similarity` | collection 级，默认 None；启用后约束 Sparse 准入 |
+| Dense 阈值 | `dense_min_similarity` | 默认 None，项目配置 0.50 / 0.53，启用后同时约束 Sparse 准入 |
 | 重排 | `rerank.backend` | `none`（默认关闭） |
 | 重排 | `top_m` | 30 |
 | 上下文回读 | `before` / `after` | 默认 1，范围 0–10 |

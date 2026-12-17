@@ -1,4 +1,4 @@
-{"id":"archive-satellite-agent","title":"Harness 平台与卫星物联网故障诊断项目详解","type":"knowledge","category":"项目档案","archiveProject":"satellite-agent","date":"2026-12-02","summary":"基于 Pi Agent 建设服务化 Harness，统一异步任务、执行可靠性、工具权限与 ReFold、Handoff，在卫星物联网场景中完成多源证据调查和报告。","tags":["Harness","Pi Agent","Router","MCP","ReFold","Handoff","故障诊断"],"related":[],"source":"用户提供的《Harness 平台与卫星物联网故障诊断项目详解》及随附原图","factStatus":"区分平台验收、技术专项对照与业务影子评测，简历口径见正文","updatedAt":"2026-12-17T06:43:40.569Z"}
+{"id":"archive-satellite-agent","title":"Harness 平台与卫星物联网故障诊断项目详解","type":"knowledge","category":"项目档案","archiveProject":"satellite-agent","date":"2026-12-02","summary":"基于 Pi Agent 建设服务化 Harness，统一异步任务、执行可靠性、工具权限与 ReFold、Handoff，在卫星物联网场景中完成多源证据调查和报告。","tags":["Harness","Pi Agent","Router","MCP","ReFold","Handoff","故障诊断"],"related":["q-rag-project-retrieval","q-rag-dense-gate","q-rag-project-reranker"],"source":"用户提供的《Harness 平台与卫星物联网故障诊断项目详解》及随附原图","factStatus":"区分平台验收、技术专项对照与业务影子评测，简历口径见正文","updatedAt":"2026-12-17T07:49:09.239Z"}
 
 ## 项目概览
 
@@ -366,7 +366,7 @@ Skill 并不是一段替代模型的固定代码。它提供领域方法，模�
 
 业务知识库采用 BM25 与向量检索双路召回：BM25 对设备名、指标名和专业术语的精确匹配较好；向量检索有利于匹配不同表达下的相似故障语义。两路结果采用 RRF（Reciprocal Rank Fusion，倒数排名融合），不必直接比较不同检索器的原始分数。
 
-常见 RRF 形式为：`score(d) = Σ 1/(k + rank_i(d))`。某文档在多个召回列表中都排名靠前，就会获得更高融合分数。这里的公式用于解释原理，不指定当前实现中未给出的 k 值。
+项目使用[双路等权 RRF](#/doc/q-rag-project-retrieval)，平滑参数为 60。实际调整的是知识库的最低余弦相似度。以 `skdy-common` 为例，只有进入 Dense 候选且相似度至少为 0.53 的片段才能参与融合，BM25 精确命中也受此限制。Agent 可以根据新证据继续查询。当前部署[未额外启用重排模型](#/doc/q-rag-project-reranker)。
 
 检索作为 MCP 工具暴露给 Agent，因此不是每个请求都固定注入一大段知识，而是根据调查进展主动获取。返回片段携带来源，便于将结论与证据关联。RAG 的文档解析、分块、索引建设属于独立知识库项目，本篇只说明其在 Agent 调查链路中的角色。
 

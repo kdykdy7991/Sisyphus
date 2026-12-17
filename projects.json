@@ -13,6 +13,9 @@
       "q-interview-006",
       "q-interview-021-3",
       "q-interview-035",
+      "q-rag-project-retrieval",
+      "q-rag-dense-gate",
+      "q-rag-project-reranker",
       "q-agent-premature-termination",
       "q-agent-tool-calling-optimization",
       "q-alert-agent-sampling-config"

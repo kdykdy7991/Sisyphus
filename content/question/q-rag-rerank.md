@@ -1,4 +1,4 @@
-{"id":"q-rag-rerank","title":"为什么 RAG 通常先召回再使用 Cross-Encoder 重排？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第九批面经整理：为什么 RAG 通常先召回再使用 Cross-Encoder 重排？","tags":["RAG","检索"],"related":["rag-reranking","rag-hybrid-rrf"],"stage":"核心原理","source":"技术知识库 K127/K129，原问答 Q182 通用部分；用户提供的第九批面经审核稿","status":"initial","factStatus":"通用原理","followups":["q-rag-evidence-assembly"],"updatedAt":"2026-12-03T07:12:33.000Z"}
+{"id":"q-rag-rerank","title":"为什么 RAG 通常先召回再使用 Cross-Encoder 重排？","type":"question","category":"RAG 与知识检索","date":"2026-12-01","summary":"第九批面经整理：为什么 RAG 通常先召回再使用 Cross-Encoder 重排？","tags":["RAG","检索"],"related":["rag-reranking","rag-hybrid-rrf","q-rag-project-reranker"],"stage":"核心原理","source":"技术知识库 K127/K129，原问答 Q182 通用部分；用户提供的第九批面经审核稿","status":"initial","factStatus":"通用原理","followups":["q-rag-evidence-assembly"],"updatedAt":"2026-12-17T07:49:09.239Z"}
 
 ## 参考回答
 Bi-Encoder 分别编码 query 和文档，文档向量可提前计算并建立索引，在线只需编码 query，再用向量相似度快速召回，适合大规模搜索。Cross-Encoder 将 query 与候选文本联合输入模型，让两者 token 进行交互，能够更细致地判断否定、条件、术语及上下文关系，但必须对每个候选重新推理，不能直接为整个文档库预计算一个通用相关性分数。
@@ -34,7 +34,7 @@ return assemble_evidence(ranked, token_budget=1800)
 余弦相似度、BM25、RRF、Cross-Encoder logits 不在同一个尺度。Reranker 的分数不是天然校准概率，即使经过 sigmoid 也不一定等于真实相关概率。对有答案/无答案的业务测试集绘制 precision-recall 曲线，依据漏召回与误引证代价选择阈值；必要时校准，保留未知分支。RRF 用名次融合多路结果，Cross-Encoder 重新理解 query-document pair，两者不能混为一谈。
 
 ## 项目实践
-你的已确认检索方案包含 BM25、向量召回、RRF；Reranker 可以作为独立候选扩展，通过固定召回与生成配置对比验证收益。不能把本题的精排伪代码写成项目已实现或将示例 K 当作实际参数。
+项目支持可选重排，当前部署未启用。若必要证据在准入时被排除，重排无法恢复它。只有候选池已经覆盖证据，才适合评估排序改善能否抵消额外推理成本。详见[为什么没有部署 Reranker](#/doc/q-rag-project-reranker)。
 
 ## 可能追问
 - **精排为什么不能提高召回上限？** 给定候选集合，未召回的证据无法通过排序出现；但较小 Top-K 内的 Recall 可以提高。

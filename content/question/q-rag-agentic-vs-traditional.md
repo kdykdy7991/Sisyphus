@@ -1,4 +1,4 @@
-{"id":"q-rag-agentic-vs-traditional","title":"什么是 Agentic RAG？它和传统 RAG 有什么区别？","type":"question","category":"RAG 与知识检索","date":"2026-12-05","summary":"什么是 Agentic RAG？它和传统 RAG 有什么区别？","tags":["RAG"],"related":["rag-foundations","rag-agentic-and-graph"],"stage":"技术对比","status":"initial","source":"RAG专题最终接入包_20261205.zip · Q227","updatedAt":"2026-12-05T09:54:04.328Z"}
+{"id":"q-rag-agentic-vs-traditional","title":"什么是 Agentic RAG？它和传统 RAG 有什么区别？","type":"question","category":"RAG 与知识检索","date":"2026-12-05","summary":"什么是 Agentic RAG？它和传统 RAG 有什么区别？","tags":["RAG"],"related":["rag-foundations","rag-agentic-and-graph","q-rag-project-reranker"],"stage":"技术对比","status":"initial","source":"RAG专题最终接入包_20261205.zip · Q227","updatedAt":"2026-12-17T07:49:09.239Z"}
 
 **技术标签**：RAG、Agentic RAG、Agent、检索编排\
 **题型标签**：概念原理、架构设计

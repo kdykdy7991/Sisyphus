@@ -1,4 +1,4 @@
-{"id":"q-pred-dual-recall","title":"【简历预测·高频】你简历写「BM25 + 向量双路召回、RRF 融合」，为什么这么选？有没有实验支撑？", "type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-06T12:00:00.000Z","summary":"从简历技术选型反推的高频追问：讲清两路召回各自补什么、RRF 怎么融合、选型要有实验依据。","tags":["简历预测","高频","RAG","混合检索","RRF"],"related":["q-rag-rerank","archive-rag-system","archive-satellite-agent","q-pred-project-intro"],"stage":"技术选型","status":"initial","source":"用户真实简历项目一领域知识检索段；前辈经验 3.3.4.2.2.1（技术选型后面必追问「有没有实验对比」）；事实口径核对 archive-rag-system","factStatus":"混合检索机制为通用原理；本项目选型细节按简历与既有 RAG 档案表述，未编造具体实验数字"}
+{"id":"q-pred-dual-recall","title":"【简历预测·高频】你简历写「BM25 + 向量双路召回、RRF 融合」，为什么这么选？有没有实验支撑？","type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-17T07:49:09.239Z","summary":"从简历技术选型反推的高频追问：讲清两路召回各自补什么、RRF 怎么融合、选型要有实验依据。","tags":["简历预测","高频","RAG","混合检索","RRF"],"related":["q-rag-rerank","archive-rag-system","archive-satellite-agent","q-pred-project-intro","q-rag-project-retrieval","q-rag-dense-gate","q-rag-project-reranker"],"stage":"技术选型","status":"initial","source":"用户真实简历项目一领域知识检索段；前辈经验 3.3.4.2.2.1（技术选型后面必追问「有没有实验对比」）；事实口径核对 archive-rag-system","factStatus":"混合检索机制为通用原理；本项目选型细节按简历与既有 RAG 档案表述，未编造具体实验数字"}
 
 ## 简历线索
 
@@ -18,7 +18,7 @@
 
 融合用 RRF，是因为 BM25 分数和向量相似度分数不在同一个量纲上，直接加权求和不好定权重。RRF 不看具体分数，只看每个文档在两路结果里的排名，按排名倒数贡献分数再相加，这样对分数尺度不敏感，实现也简单。召回之后保留知识片段和来源信息，让 Agent 在调查时能主动检索、也能追溯证据。
 
-如果面试官追问「有没有实验对比」，我会讲清楚：混合检索相比单路召回在什么任务上更好，需要有固定任务集的对照;不同基石模型的选型也要有数据支撑。RAG 那条链路的选型与消融我们单独整理过，见 [RAG 检索选型](#/doc/q-rag-rerank)。
+项目已有确定性假向量回归测试，验证了排序和降级行为。要判断真实业务收益，还要用相同的标注查询比较 BM25、Dense 和混合检索，分别看故障码命中率和自然语言查询的证据覆盖率。详见[项目检索优化](#/doc/q-rag-project-retrieval)。
 
 ## 深入展开：为什么 RRF 而不是加权求和
 
@@ -33,8 +33,8 @@ RRF 公式是 $\text{score}(d)=\sum_k \frac{1}{r_k(d)+k_0}$，其中 $r_k(d)$ �
 
 ## 最可能被追问的三句话
 
-1. 「RRF 的 k 取多少？」→ 常见默认 60 左右，按数据调；没有实验就说明用的默认值；
-2. 「为什么不用重排模型？」→ [q-rag-rerank](#/doc/q-rag-rerank)；
+1. 「RRF 的 k 取多少？」→ 项目沿用 60，实际调整的是集合级最低相似度；
+2. 「为什么不用重排模型？」→ [资源和检索瓶颈的取舍](#/doc/q-rag-project-reranker)；
 3. 「知识片段怎么保证可追溯？」→ [证据引用与人工复核](#/doc/q-agent-evidence-handoff)。
 
 ## 事实边界

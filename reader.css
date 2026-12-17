@@ -221,3 +221,8 @@
 [data-import-preview] { max-height: 38dvh; overflow: auto; }
 [data-import-preview] summary { cursor: pointer; }
 [data-import-preview] pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.65 var(--mono); }
+
+.threshold-demo { padding: 16px; background: var(--r-tint); border-radius: var(--radius); }
+.threshold-demo input { display: block; width: 100%; margin: 12px 0; }
+.threshold-demo output { font-variant-numeric: tabular-nums; font-size: 14px; }
+.threshold-demo + table .admitted td:last-child { background: var(--r-tint); font-weight: 700; }

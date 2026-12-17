@@ -358,9 +358,39 @@ function loadMermaid() {
   return mermaidLoader;
 }
 let diagramId = 0;
+function mountThresholdDemo(table) {
+  if (table?.rows[0]?.cells[3]?.textContent.trim() !== "准入结果") return;
+  const rows = [...table.querySelectorAll("tbody tr")];
+  if (!rows.length || rows.some(row => row.cells.length !== 4)) return;
+  const relevant = row => row.cells[2].textContent.trim() === "相关";
+  const total = rows.filter(relevant).length;
+  const panel = document.createElement("div");
+  panel.className = "threshold-demo";
+  panel.innerHTML = `<label>最低相似度 <strong></strong>
+    <input type="range" min="0.20" max="0.90" step="0.01" value="0.66">
+    </label><output></output>`;
+  table.before(panel);
+  const slider = panel.querySelector("input");
+  const percent = (hits, count) => count ? Math.round(100 * hits / count) + "%" : "—";
+  slider.oninput = () => {
+    panel.querySelector("strong").textContent = slider.valueAsNumber.toFixed(2);
+    const kept = rows.filter(row => {
+      const pass = Number(row.cells[1].textContent) >= slider.valueAsNumber;
+      row.cells[3].textContent = pass ? "保留" : "过滤";
+      row.classList.toggle("admitted", pass);
+      return pass;
+    });
+    const hits = kept.filter(relevant).length;
+    panel.querySelector("output").textContent =
+      `保留 ${kept.length} 条　精确率 ${percent(hits, kept.length)}　召回率 ${percent(hits, total)}`;
+  };
+  slider.oninput();
+}
+
 export function mountReader(d, api, resume, nextAfterDelete) {
   const root = document.querySelector(".reader");
   const find = (sel) => root.querySelector(sel);
+  if (d.id === "q-rag-dense-gate") mountThresholdDemo(find(".answer-text table"));
   const favorite = find("[data-fav]");
   favorite.onclick = () => {
     api.toggle(d.id);
