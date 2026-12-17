@@ -159,7 +159,6 @@
       "q-interview-020",
       "q-interview-054",
       "q-rag-evidence-assembly",
-      "q-interview-006",
       "q-interview-002",
       "q-interview-021-3",
       "q-interview-121-1",
@@ -200,7 +199,6 @@
       "q-ctx-prefix-fold",
       "q-react-loop-execution",
       "q-tool-failure-policy",
-      "q-agent-task-recovery",
       "q-tool-call-eval",
       "q-interview-002",
       "q-interview-021-3",
@@ -355,7 +353,6 @@
       "q-agent-model-service-failure",
       "q-agent-model-quality-degradation",
       "q-agent-fallback-permission-tiering",
-      "q-agent-task-recovery",
       "q-agent-loop-stop",
       "q-agent-router-model-compat",
       "q-tool-call-eval"
@@ -489,7 +486,6 @@
       "q-ctx-prefix-fold",
       "q-react-loop-execution",
       "q-tool-failure-policy",
-      "q-agent-task-recovery",
       "q-tool-call-eval"
     ],
     "related": [

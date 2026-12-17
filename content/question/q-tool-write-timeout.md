@@ -1,4 +1,4 @@
-{"id":"q-tool-write-timeout","title":"具有外部副作用的工具调用超时后，如何安全重试并验证幂等性？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：具有外部副作用的工具调用超时后，如何安全重试并验证幂等性？","tags":["Agent","工具调用"],"related":["tool-retry-safety","q-agent-task-recovery"],"stage":"异常与边界","status":"initial","source":"原问答 Q034、技术知识库 K075/K233；用户提供的第十批面经审核稿","factStatus":"通用原理","parent":"q-tool-failure-policy","updatedAt":"2026-12-03T07:27:00.000Z"}
+{"id":"q-tool-write-timeout","title":"具有外部副作用的工具调用超时后，如何安全重试并验证幂等性？","type":"question","category":"工具调用与能力扩展","date":"2026-12-01","summary":"第十批面经整理：具有外部副作用的工具调用超时后，如何安全重试并验证幂等性？","tags":["Agent","工具调用"],"related":["tool-retry-safety"],"stage":"异常与边界","status":"initial","source":"原问答 Q034、技术知识库 K075/K233；用户提供的第十批面经审核稿","factStatus":"通用原理","parent":"q-tool-failure-policy","updatedAt":"2026-12-03T07:27:00.000Z"}
 
 ## 参考回答
 创建工单超时后，我不会直接让模型再创建一次，因为有可能服务端已创建成功，只是响应在网络中丢失。首先根据工具的副作用和服务端幂等契约判断是否允许重试。对于同一次逻辑业务操作，在第一次发出请求前就持久化稳定幂等键，后续重试沿用相同键与相同业务参数；服务端通过唯一约束与事务识别重复请求，并返回原有业务结果。

@@ -1,4 +1,4 @@
-{"id":"q-interview-047-1","title":"如果把自动修复 Agent 改成云端服务并支持 500 人并发，你会如何设计系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"从 500 人并发的定义澄清出发，讲清异步任务架构、容量演算、租约与状态裁定、背压与多租户隔离、推理池与工具池治理，以及压测验收方法；区分现有单机项目事实与云端扩展设计。","tags":["Agent","并发","系统设计","多租户","容量规划"],"related":["q-agent-scaling-bottleneck","q-agent-task-recovery","q-interview-006","q-interview-002","archive-satellite-agent","archive-local-vllm","backend-service","cache"],"stage":"实现机制","status":"initial","source":"用户提供的第三批面经审核稿；项目事实取自本地项目档案与既有问答，云端方案为设计推演","factStatus":"项目现状为已有事实；容量演算与云端扩展为设计推演，非实测","updatedAt":"2026-12-07T06:18:21.542Z"}
+{"id":"q-interview-047-1","title":"如果把自动修复 Agent 改成云端服务并支持 500 人并发，你会如何设计系统？","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"从 500 人并发的定义澄清出发，讲清异步任务架构、容量演算、租约与状态裁定、背压与多租户隔离、推理池与工具池治理，以及压测验收方法；区分现有单机项目事实与云端扩展设计。","tags":["Agent","并发","系统设计","多租户","容量规划"],"related":["q-agent-scaling-bottleneck","q-interview-002","archive-satellite-agent","archive-local-vllm","backend-service","cache"],"stage":"实现机制","status":"initial","source":"用户提供的第三批面经审核稿；项目事实取自本地项目档案与既有问答，云端方案为设计推演","factStatus":"项目现状为已有事实；容量演算与云端扩展为设计推演，非实测","updatedAt":"2026-12-17T07:30:05.523Z"}
 
 ## 参考回答
 
@@ -116,7 +116,7 @@ WHERE id = :op_id
 
 更新行数为 0 时，旧执行代际不能提交成功。`attempt` 是每次重新领取递增的执行代际，租约过期后旧 Worker 的提交权自动失效。这样"取消与成功并发"就有了确定的事务先后语义。
 
-需要注意边界：**数据库状态条件无法撤销已经发生的外部副作用。** 如果工具会写工单、发消息或改代码，工具侧还需要用同一业务操作的幂等键或状态核对，处理"已成功但响应丢失"。项目目前的工具以只读查询和报告回传为主，带副作用工具的安全重试属于设计推演，详见 [q-agent-task-recovery](#/doc/q-agent-task-recovery) 与 [tool-retry-safety](#/doc/tool-retry-safety)。
+需要注意边界：**数据库状态条件无法撤销已经发生的外部副作用。** 如果工具会写工单、发消息或改代码，工具侧还需要用同一业务操作的幂等键或状态核对，处理"已成功但响应丢失"。项目目前的工具以只读查询和报告回传为主，带副作用工具的安全重试属于设计推演，详见 q-agent-task-recovery 与 [tool-retry-safety](#/doc/tool-retry-safety)。
 
 ## 过载保护：背压、公平与隔离
 
@@ -248,7 +248,7 @@ WHERE id = :op_id
 
 如果工具不支持幂等，就在执行前查询目标状态：目标已达到则视为成功并跳过；目标状态不支持查询时，把动作收敛到一次性的外部事务（例如以固定分支名创建提交，重复执行会失败而不是产生第二个副作用），并把不可安全重试的动作标为需要人工确认。
 
-验证方式是故障注入：在工具调用返回前杀掉 Worker、在回写业务系统前超时、在取消后延迟送达结果，分别检查是否出现重复副作用、状态是否被覆盖、报告是否与事实一致。相关设计见 [q-agent-task-recovery](#/doc/q-agent-task-recovery) 与 [q-interview-006](#/doc/q-interview-006)。
+验证方式是故障注入：在工具调用返回前杀掉 Worker、在回写业务系统前超时、在取消后延迟送达结果，分别检查是否出现重复副作用、状态是否被覆盖、报告是否与事实一致。相关设计见 q-agent-task-recovery 与 q-interview-006。
 
 ## 参考来源
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-002","title":"介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-03T08:04:14.000Z","source":"用户提供的第二批面经审核稿"}
+{"id":"q-interview-002","title":"介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","type":"question","category":"Agent 工程","date":"2026-12-01","summary":"第二批面经整理：介绍你的 Agent 平台：业务需求、架构、个人贡献与实际价值","tags":["Agent"],"related":[],"stage":"个人项目","status":"initial","updatedAt":"2026-12-17T07:30:05.523Z","source":"用户提供的第二批面经审核稿"}
 
 ## 参考回答
 我负责建设的是面向卫星物联网告警研判的企业 Agent 平台。以前工单到达后，运维人员需要在测运控、卫星参数、PaaS 节点及终端通信等系统间查询信息，根据经验定位原因，调查链路随故障而变化，固定流程很难覆盖所有证据组合。平台希望把多源信息调查和初步研判自动化，向工单系统返回原因、证据和处置建议，由人员审核与分派，而不是由模型直接执行高风险操作。
@@ -40,11 +40,11 @@
 **Q：为什么不用 Claude Code、Codex？** 不是否定其长任务能力，而是业务接入、内网本地模型和平台控制边界不同。参见 [q-agent-platform-build-or-extend](#/doc/q-agent-platform-build-or-extend)。
 
 ## 关联题
-[q-agent-workflow-boundary](#/doc/q-agent-workflow-boundary)、[q-agent-router-runtime-roles](#/doc/q-agent-router-runtime-roles)、[q-interview-021-3](#/doc/q-interview-021-3)、[q-interview-006](#/doc/q-interview-006)。
+[q-agent-workflow-boundary](#/doc/q-agent-workflow-boundary)、[q-agent-router-runtime-roles](#/doc/q-agent-router-runtime-roles)、[q-interview-021-3](#/doc/q-interview-021-3)、q-interview-006。
 
 ## 补充追问
 
-**追问：Agent 系统与传统后端架构有哪些不同？** 常规后端的身份认证、事务、数据一致性、限流、监控仍适用；新增的难点是模型非确定性、动态工具路径、长上下文、提示注入、Token 预算、结果证据与语义验收。架构上把 LLM 决策置于确定性 Runtime 内；业务状态以数据库/工具服务为准，模型输出不能直接改变权限或宣告验收成功。项目实际采用 Pi 执行底座、多 Worker 调度，不把它等同于多 Agent 协作。关联 [q-interview-006](#/doc/q-interview-006)、[q-interview-061](#/doc/q-interview-061)、[q-interview-072](#/doc/q-interview-072)。
+**追问：Agent 系统与传统后端架构有哪些不同？** 常规后端的身份认证、事务、数据一致性、限流、监控仍适用；新增的难点是模型非确定性、动态工具路径、长上下文、提示注入、Token 预算、结果证据与语义验收。架构上把 LLM 决策置于确定性 Runtime 内；业务状态以数据库/工具服务为准，模型输出不能直接改变权限或宣告验收成功。项目实际采用 Pi 执行底座、多 Worker 调度，不把它等同于多 Agent 协作。关联 q-interview-006、[q-interview-061](#/doc/q-interview-061)、[q-interview-072](#/doc/q-interview-072)。
 
 ## 补充追问
 

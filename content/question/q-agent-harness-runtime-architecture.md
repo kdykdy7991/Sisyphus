@@ -1,4 +1,4 @@
-{"id":"q-agent-harness-runtime-architecture","title":"你的 Agent Harness 核心运行机制是如何实现的？","type":"question","category":"Agent 工程","date":"2026-12-17","summary":"说明 Operation 执行前的装配、Pi Session 内的循环和执行后的结果提交。","tags":["Agent Harness","Pi","ReFold","Handoff"],"related":["archive-satellite-agent","q-agent-project-architecture","q-agent-task-recovery"],"stage":"个人项目","status":"initial","source":"用户提供的《Agent Harness 架构图与面试问答》系统边界修订版","updatedAt":"2026-12-17T06:43:40.569Z"}
+{"id":"q-agent-harness-runtime-architecture","title":"你的 Agent Harness 核心运行机制是如何实现的？","type":"question","category":"Agent 工程","date":"2026-12-17","summary":"说明 Operation 执行前的装配、Pi Session 内的循环和执行后的结果提交。","tags":["Agent Harness","Pi","ReFold","Handoff"],"related":["archive-satellite-agent","q-agent-project-architecture"],"stage":"个人项目","status":"initial","source":"用户提供的《Agent Harness 架构图与面试问答》系统边界修订版","updatedAt":"2026-12-17T06:43:40.569Z"}
 
 ## 参考回答
 

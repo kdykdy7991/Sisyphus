@@ -1,4 +1,4 @@
-{"id":"paper-agent-ticketing","title":"工单系统为什么适合 Agent？——Harrison Chase 文章解析","type":"knowledge","category":"Agent 工程","date":"2026-12-07","updatedAt":"2026-12-07T02:58:40.554Z","summary":"解读 Harrison Chase 的四种工单协作模式，并说明任务状态、执行记录、异步审批与最终验收如何分工。","tags":["文章解读","工单系统","Agent 协作","异步审批","任务状态"],"related":["agent-runtime-loop","agent-state-memory","agent-protocol-interoperability","spec-driven-agent-work","agent-eval-lifecycle","tool-retry-safety","archive-satellite-agent","q-agent-task-recovery","q-tool-write-timeout","q-multi-agent-architecture-patterns"],"source":"Harrison Chase《The unreasonable effectiveness of ticketing systems for agents》，2026-12-05；英文正文与原图来自完整原文版学习资料。","factStatus":"英文引文、附录原文和四张原图来自所附材料，GTM 任务面板来自原文的图片链接。译文、参考架构、三张自绘图及项目映射为整理者提供。"}
+{"id":"paper-agent-ticketing","title":"工单系统为什么适合 Agent？——Harrison Chase 文章解析","type":"knowledge","category":"Agent 工程","date":"2026-12-07","updatedAt":"2026-12-17T07:26:33.735Z","summary":"解读 Harrison Chase 的四种工单协作模式，并说明任务状态、执行记录、异步审批与最终验收如何分工。","tags":["文章解读","工单系统","Agent 协作","异步审批","任务状态"],"related":["agent-runtime-loop","agent-state-memory","agent-protocol-interoperability","spec-driven-agent-work","agent-eval-lifecycle","tool-retry-safety","archive-satellite-agent","q-tool-write-timeout","q-multi-agent-architecture-patterns"],"source":"Harrison Chase《The unreasonable effectiveness of ticketing systems for agents》，2026-12-05；英文正文与原图来自完整原文版学习资料。","factStatus":"英文引文、附录原文和四张原图来自所附材料，GTM 任务面板来自原文的图片链接。译文、参考架构、三张自绘图及项目映射为整理者提供。"}
 
 ## 导读
 
@@ -341,7 +341,7 @@ Pending → Ready → Running → Verifying → Done
 
 这篇文章适合关联以下问题（作为复习入口，不重复创建正式题库）：
 
-- [如何设计支持跨会话恢复、人工介入和长期执行的 Agent 系统？](#/doc/q-agent-task-recovery)
+- 如何设计支持跨会话恢复、人工介入和长期执行的 Agent 系统？
 - [为什么业务任务状态不应完全保存在模型上下文中？Ticket、Session、Run 与 Checkpoint 有什么区别？](#/doc/q-agent-multi-turn-state-management)
 - 如何实现异步 Human-in-the-Loop，并处理审批失效、重复回调及外部副作用？可参考[工具调用超时后的安全重试](#/doc/q-tool-write-timeout)。
 - [多 Agent 如何进行任务委派、依赖调度与独立验收？什么时候单 Agent 更合适？](#/doc/q-multi-agent-architecture-patterns)

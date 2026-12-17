@@ -1,4 +1,4 @@
-{"id":"agent-robustness-design","title":"Agent 健壮性设计：故障识别、恢复与优雅降级","type":"knowledge","category":"Agent 工程","date":"2026-12-05","updatedAt":"2026-12-07T06:15:55.278Z","summary":"八章讲解 Agent 故障分类、工具调用失败与模型服务失败的处理链路、实现机制、局限权衡与面试追问。","tags":["Agent 健壮性","故障恢复","熔断","优雅降级","备用模型"],"related":["tool-retry-safety","agent-runtime-loop","backend-service","agent-resource-governance-guide","q-tool-failure-policy","q-agent-model-service-failure","q-agent-model-quality-degradation","q-agent-fallback-permission-tiering","q-tool-write-timeout","q-agent-task-recovery","q-agent-loop-stop","q-agent-router-model-compat","q-tool-call-eval"],"source":"用户提供的第 12 章《Agent 健壮性设计》截图；补充 Azure Architecture Center、AWS Builders' Library、Resilience4j 文档与 τ-bench 论文","factStatus":"故障分类与处理流程来自用户提供的第 12 章整理稿；外部机制与参数已标注来源；案例为教学示例，非个人项目实测"}
+{"id":"agent-robustness-design","title":"Agent 健壮性设计：故障识别、恢复与优雅降级","type":"knowledge","category":"Agent 工程","date":"2026-12-05","updatedAt":"2026-12-17T07:26:33.735Z","summary":"八章讲解 Agent 故障分类、工具调用失败与模型服务失败的处理链路、实现机制、局限权衡与面试追问。","tags":["Agent 健壮性","故障恢复","熔断","优雅降级","备用模型"],"related":["tool-retry-safety","agent-runtime-loop","backend-service","agent-resource-governance-guide","q-tool-failure-policy","q-agent-model-service-failure","q-agent-model-quality-degradation","q-agent-fallback-permission-tiering","q-tool-write-timeout","q-agent-loop-stop","q-agent-router-model-compat","q-tool-call-eval"],"source":"用户提供的第 12 章《Agent 健壮性设计》截图；补充 Azure Architecture Center、AWS Builders' Library、Resilience4j 文档与 τ-bench 论文","factStatus":"故障分类与处理流程来自用户提供的第 12 章整理稿；外部机制与参数已标注来源；案例为教学示例，非个人项目实测"}
 
 ## 导读
 
@@ -406,7 +406,7 @@ AWS 给出的两条缓解手段：
 | 能力退化发现 | [模型接口返回成功但业务结果无效（能力退化）时，如何发现、验证并处理？](#/doc/q-agent-model-quality-degradation) | 质量指标、代表性探测任务与质量闸门 |
 | 备用模型权限 | [切换到能力更弱的备用模型后，如何按任务风险分级降低 Agent 权限？](#/doc/q-agent-fallback-permission-tiering) | 能力判定与风险分级的权限映射 |
 | 写操作超时 | [具有外部副作用的工具调用超时后，如何安全重试并验证幂等性？](#/doc/q-tool-write-timeout) | 写操作在降级阶梯中的位置 |
-| 任务恢复 | [Worker 在报告生成后、回传业务系统前崩溃，如何恢复任务？](#/doc/q-agent-task-recovery) | 跨层恢复与状态保存 |
+| 任务恢复 | Worker 在报告生成后、回传业务系统前崩溃，如何恢复任务？ | 跨层恢复与状态保存 |
 | 循环终止 | [Agent 连续调用同一工具时，如何区分正常迭代与无进展循环，并安全终止？](#/doc/q-agent-loop-stop) | 硬预算与安全终止 |
 | 模型协议兼容 | [设计多模型 Agent Runtime 时，如何统一模型协议，同时保留供应商特有能力？](#/doc/q-agent-router-model-compat) | 备用模型切换后的权限收缩 |
 | 效果验证 | [如何评估工具调用能力，并定位调用成功但任务失败的原因？](#/doc/q-tool-call-eval) | 质量指标与代表性探测任务 |

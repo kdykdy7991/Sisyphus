@@ -1,4 +1,4 @@
-{"id":"q-agent-project-architecture","title":"你的 Agent 项目架构是什么？","type":"question","category":"Agent 工程","date":"2026-12-17","summary":"说明平台内部的任务管理、异步调度和 Agent 执行如何与工单系统、模型及 MCP 服务协作。","tags":["Agent Harness","Router","Dispatcher"],"related":["archive-satellite-agent","q-agent-project-intro","q-agent-harness-runtime-architecture","q-agent-project-rsi"],"stage":"个人项目","status":"initial","source":"用户提供的《Agent Harness 架构图与面试问答》系统边界修订版","updatedAt":"2026-12-17T06:43:40.569Z"}
+{"id":"q-agent-project-architecture","title":"你的 Agent 项目架构是什么？","type":"question","category":"Agent 工程","date":"2026-12-17","summary":"说明平台内部的任务管理、异步调度和 Agent 执行如何与工单系统、模型及 MCP 服务协作。","tags":["Agent Harness","Router","Dispatcher"],"related":["archive-satellite-agent","q-agent-project-intro","q-agent-harness-runtime-architecture","q-agent-project-rsi"],"stage":"个人项目","status":"initial","source":"用户提供的《Agent Harness 架构图与面试问答》系统边界修订版","updatedAt":"2026-12-17T06:53:19.544Z"}
 
 ## 参考回答
 
@@ -6,7 +6,7 @@
 
 **01 服务接入与任务管理。** 我们通过一个统一的服务接入与任务管理模块（Router），对外提供 Agent 服务，负责身份鉴权、任务生命周期管理和运行配置。不同业务可以配置各自的模型、工具、Skills 和执行策略，共用同一套 Harness。任务受理时会冻结本次运行配置，业务系统也可以通过统一接口查询进度和结果。
 
-**02 异步调度与持久化。** 考虑到 Agent 任务执行时间较长，我们采用异步任务队列和多 Worker 的执行架构，业务系统提交任务后即可获取任务 ID，不需要持续等待。为了支持持续交互，我们将一个业务任务定义为 Task，每次输入对应一个 Operation，每个 Operation 创建独立的 Agent Session。调度上支持不同 Task 并行、同一个 Task 内的 Operation 串行，同时将任务状态、执行轨迹和结果持久化，支持进度查询、异常处理和后续交互。
+**02 异步调度与持久化。** 考虑到 Agent 任务执行时间较长，我们采用异步任务队列，业务系统提交任务后即可获取任务 ID，不需要持续等待。为了支持持续交互，我们将一个业务任务定义为 Task，每次输入对应一个 Operation，每个 Operation 创建独立的 Agent Session。调度上支持不同 Task 并行、同一个 Task 内的 Operation 串行，同时将任务状态、执行轨迹和结果持久化，支持进度查询、异常处理和后续交互。
 
 **03 Agent 核心执行。** 我们基于 Pi Coding Agent 进行扩展，复用其 Agent Loop、会话管理和模型通信能力，通过运行时适配层（Runtime Adapter）装配每次执行所需的模型、领域指导、工具和历史上下文。针对长任务中的上下文膨胀问题，我们引入渐进式上下文折叠机制（ReFold），并保留完整历史供按需回读；针对跨轮次的信息延续问题，我们引入上下文交接机制（Handoff）。同时通过工具权限、执行预算和异常保护等机制，保障 Agent 的执行稳定性和安全性。
 
