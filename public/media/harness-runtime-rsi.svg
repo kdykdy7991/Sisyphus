@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1240" viewBox="0 0 1600 1240">
+<defs>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526B83"/></marker>
+<marker id="feedback" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#188477"/></marker>
+<marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#63538C"/></marker>
+<marker id="rsi-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9A6324"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1240" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
+<text x="54" y="50" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#176C68" text-anchor="start">02  /  HARNESS RUNTIME</text>
+<text x="54" y="91" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="36" font-weight="700" fill="#172B42" text-anchor="start">Agent Harness 核心运行架构</text>
+<text x="54" y="119" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="400" fill="#52667A" text-anchor="start">单次 Operation 内的执行循环，以及跨 Operation 的上下文交接</text>
+<rect x="950" y="100" width="18" height="18" rx="4" fill="#E8F5F1" stroke="#176C68" stroke-width="1.4"/>
+<text x="976" y="115" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="500" fill="#52667A" text-anchor="start">自研平台 / 策略</text>
+<rect x="1150" y="100" width="18" height="18" rx="4" fill="#F1EDF9" stroke="#63538C" stroke-width="1.4"/>
+<text x="1176" y="115" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="500" fill="#52667A" text-anchor="start">Pi 原生能力</text>
+<rect x="1350" y="100" width="18" height="18" rx="4" fill="#EAF1F9" stroke="#375D86" stroke-width="1.4"/>
+<text x="1376" y="115" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="500" fill="#52667A" text-anchor="start">外部服务 / 通用模块</text>
+<g transform="translate(0 120)"><rect x="54" y="150" width="313" height="850" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="55" y="151" width="7" height="848" rx="3" fill="#176C68" stroke="none" stroke-width="1.4"/>
+<text x="74" y="179" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#176C68" text-anchor="start">平台运行管理</text>
+<rect x="72" y="200" width="277" height="79" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="210.5" y="225" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Task / Operation</text>
+<text x="210.5" y="246" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Router · 冻结运行快照</text>
+<path d="M210 279 V305" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="72" y="305" width="277" height="79" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="210.5" y="330" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Worker</text>
+<text x="210.5" y="351" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">领取并执行 Operation</text>
+<path d="M210 384 V410" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="72" y="410" width="277" height="85" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="210.5" y="435" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Runtime Adapter</text>
+<text x="210.5" y="456" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">组装 Session / 配置</text>
+<text x="210.5" y="476" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">初始化工具与权限</text>
+<path d="M210 495 V521" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="72" y="521" width="277" height="105" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="210.5" y="546" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">跨 Operation Handoff</text>
+<text x="210.5" y="567" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">继承已成功提交的结果</text>
+<text x="210.5" y="587" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">重建下一次执行上下文</text>
+<path d="M349 572 H380 V244 H420" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
+<rect x="72" y="664" width="277" height="307" rx="9" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="210" y="694" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#375D86" text-anchor="middle">PostgreSQL</text>
+<rect x="85" y="716" width="251" height="64" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="210" y="741" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#172B42" text-anchor="middle">Task / Operation 状态</text>
+<text x="210" y="763" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">持久化任务生命周期</text>
+<rect x="85" y="794" width="251" height="64" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="210" y="819" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#172B42" text-anchor="middle">完整历史 / 事件</text>
+<text x="210" y="841" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">原始证据可追溯</text>
+<rect x="85" y="872" width="251" height="64" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="210" y="897" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#172B42" text-anchor="middle">运行轨迹 / Usage</text>
+<text x="210" y="919" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">模型与工具用量记录</text>
+<path d="M210 664 V626" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
+<path d="M349 452 H383 V215 H420" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="397" y="150" width="763" height="850" rx="14" fill="#FFFFFF" stroke="#63538C" stroke-width="1.6"/>
+<rect x="398" y="151" width="7" height="848" rx="3" fill="#63538C" stroke="none" stroke-width="1.4"/>
+<text x="420" y="182" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#63538C" text-anchor="start">Pi Agent Session  /  pi-coding-agent</text>
+<text x="1140" y="181" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="end">单次 Operation 运行环境</text>
+<rect x="420" y="204" width="716" height="83" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="778.0" y="229" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">Session 初始化</text>
+<text x="778.0" y="250" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">历史消息注入 · System Prompt · Skills · 可用工具</text>
+<path d="M778 287 V311" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="420" y="311" width="716" height="580" rx="10" fill="#F1EDF9" stroke="#63538C" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="437" y="338" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#63538C" text-anchor="start">Agent Loop 执行链路 · pi-agent-core</text>
+<text x="1119" y="337" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="400" fill="#63538C" text-anchor="end">保留原生核心执行机制</text>
+<rect x="446" y="357" width="282" height="72" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="587.0" y="382" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">Agent 状态</text>
+<text x="587.0" y="403" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Messages · Tools</text>
+<path d="M728 393 H750" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="750" y="357" width="360" height="72" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="930.0" y="382" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">transformContext</text>
+<text x="930.0" y="403" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">模型调用前转换消息视图</text>
+<path d="M930 429 V450" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="750" y="450" width="360" height="130" rx="9" fill="#E8F5F1" stroke="#176C68" stroke-width="1.5"/>
+<text x="930" y="477" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#176C68" text-anchor="middle">Context Hook · pi-coding-agent</text>
+<rect x="766" y="491" width="157" height="52" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="936" y="491" width="158" height="52" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="844" y="514" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#176C68" text-anchor="middle">ReFold</text>
+<text x="844" y="532" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="400" fill="#52667A" text-anchor="middle">渐进式折叠</text>
+<text x="1015" y="514" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#176C68" text-anchor="middle">History Restore</text>
+<text x="1015" y="532" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="400" fill="#52667A" text-anchor="middle">按需恢复历史</text>
+<text x="930" y="565" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">派生请求视图 · 原文留存 / 工具按需恢复</text>
+<path d="M930 580 V600" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="750" y="600" width="360" height="65" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="930.0" y="625" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">convertToLlm</text>
+<text x="930.0" y="646" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">构建模型消息与工具描述</text>
+<path d="M1110 632 H1190" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="750" y="699" width="360" height="65" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="930.0" y="724" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">模型响应</text>
+<text x="930.0" y="745" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">解析文本 / 结构化 Tool Call</text>
+<path d="M1190 712 H1110" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M587 690 L710 738 L587 786 L464 738 Z" fill="#FFFFFF" stroke="#63538C" stroke-width="1.5"/>
+<text x="587" y="744" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#63538C" text-anchor="middle">存在 Tool Call？</text>
+<path d="M750 731 H710" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M464 738 H433 V517 H446" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="446" y="477" width="282" height="80" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="587.0" y="502" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">工具调度与结果回填</text>
+<text x="587.0" y="523" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">校验 · 执行 · 追加消息</text>
+<text x="457" y="722" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="600" fill="#63538C" text-anchor="start">是</text>
+<path d="M587 477 V429" stroke="#63538C" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
+<text x="600" y="457" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="500" fill="#63538C" text-anchor="start">继续循环</text>
+<path d="M587 557 V683 H1174 V802 H1190" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="620" y="678" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="500" fill="#52667A" text-anchor="start">受控工具调用 / 结果返回</text>
+<path d="M1190 827 H1174 V687 H600 V557" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
+<path d="M587 786 V809" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="599" y="800" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="600" fill="#63538C" text-anchor="start">否</text>
+<rect x="446" y="809" width="282" height="64" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="587.0" y="834" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">结束本轮执行</text>
+<text x="587.0" y="855" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">最终回复 / 终态</text>
+<rect x="750" y="796" width="360" height="77" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="930" y="825" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">运行保护</text>
+<text x="930" y="849" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">预算 · 取消 · 提前终止保护</text>
+<path d="M587 873 V909" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="420" y="909" width="716" height="70" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="778.0" y="934" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Operation 结果提交</text>
+<text x="778.0" y="955" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">报告 / 执行事件 / Usage · 成功后可供下一次 Handoff</text>
+<path d="M420 943 H349" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
+<rect x="1190" y="150" width="356" height="850" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<rect x="1191" y="151" width="7" height="848" rx="3" fill="#375D86" stroke="none" stroke-width="1.4"/>
+<text x="1210" y="179" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#375D86" text-anchor="start">模型与业务能力</text>
+<rect x="1208" y="200" width="320" height="97" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1368.0" y="225" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">运行配置</text>
+<text x="1368.0" y="246" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">模型 / Skills / 工具许可</text>
+<text x="1368.0" y="266" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">按快照确定能力范围</text>
+<rect x="1208" y="330" width="320" height="354" rx="9" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1368" y="360" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#375D86" text-anchor="middle">模型通信与本地推理</text>
+<rect x="1223" y="382" width="290" height="76" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1368.0" y="407" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">pi-ai</text>
+<text x="1368.0" y="428" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">统一模型通信 / Provider</text>
+<path d="M1368 458 V485" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1223" y="485" width="290" height="94" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1368.0" y="510" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">vLLM</text>
+<text x="1368.0" y="531" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Qwen3.8-27B · NVFP4</text>
+<text x="1368.0" y="551" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">FP8 KV Cache · MTP</text>
+<path d="M1368 579 V603" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1223" y="603" width="290" height="65" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1368.0" y="628" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">RTX PRO 5000</text>
+<text x="1368.0" y="649" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Blackwell · 48GB</text>
+<path d="M1190 632 H1215 V420 H1223" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1223 440 H1201 V712 H1190" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
+<rect x="1208" y="730" width="320" height="249" rx="9" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1368" y="758" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#176C68" text-anchor="middle">受控工具层</text>
+<text x="1368" y="781" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">白名单 · 参数校验 · 凭据隔离</text>
+<path d="M1190 802 H1208" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1208 827 H1190" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
+<rect x="1223" y="797" width="290" height="76" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1368.0" y="822" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">MCP / RAG</text>
+<text x="1368.0" y="843" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">实时业务数据 · 历史知识</text>
+<rect x="1223" y="888" width="290" height="76" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1368.0" y="913" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">Sandbox</text>
+<text x="1368.0" y="934" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Bubblewrap · Python / Node</text>
+<path d="M54 1073 H1546" stroke="#526B83" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="1097" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="start">ReFold：Operation 内折叠；Handoff：Task 内跨 Operation 交接；RSI（规划）：跨 Task 经验复用。棕色虚线表示规划中的能力。</text>
+</g><g id="planned-experience-injection"><rect x="397" y="147" width="1149" height="97" rx="12" fill="#FFFCF7" stroke="#9A6324" stroke-width="1.5" stroke-dasharray="7 4"/><text x="420" y="171" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#9A6324">RSI · 跨 Task 经验复用（规划中）</text><rect x="420" y="183" width="321" height="47" rx="8" fill="#FFF8EB" stroke="#D7B789" stroke-width="1.5"/><text x="580.5" y="212" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#9A6324">已发布 Playbook 经验库</text><path d="M741 206 H774" fill="none" stroke="#9A6324" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rsi-arrow)"/><rect x="774" y="183" width="350" height="47" rx="8" fill="#FFF8EB" stroke="#D7B789" stroke-width="1.5"/><text x="949" y="212" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#9A6324">按故障类型检索相关经验</text><text x="1148" y="203" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="500" text-anchor="start" fill="#9A6324">后续 Task 初始化时注入</text><text x="1148" y="222" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#52667A">不改写原始执行历史</text><path d="M949 230 V254 H1176 V365 H1136" fill="none" stroke="#9A6324" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rsi-arrow)"/></g></svg>

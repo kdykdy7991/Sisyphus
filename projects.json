@@ -2,6 +2,7 @@
   "satellite-alert": {
     "title": "Harness 平台和告警研判 Agent",
     "questions": [
+      "q-agent-project-intro",
       "q-ctx-tool-bloat",
       "q-context",
       "q-agent-task-recovery",

@@ -1,4 +1,4 @@
-{"id":"archive-satellite-agent","title":"Harness 平台与卫星物联网故障诊断项目详解","type":"knowledge","category":"项目档案","archiveProject":"satellite-agent","date":"2026-12-02","summary":"基于 Pi Agent 建设服务化 Harness，统一异步任务、执行可靠性、工具权限与 ReFold、Handoff，在卫星物联网场景中完成多源证据调查和报告。","tags":["Harness","Pi Agent","Router","MCP","ReFold","Handoff","故障诊断"],"related":[],"source":"用户提供的《Harness 平台与卫星物联网故障诊断项目详解》及随附原图","factStatus":"区分平台验收、技术专项对照与业务影子评测，简历口径见正文","updatedAt":"2026-12-03T09:55:31.838Z"}
+{"id":"archive-satellite-agent","title":"Harness 平台与卫星物联网故障诊断项目详解","type":"knowledge","category":"项目档案","archiveProject":"satellite-agent","date":"2026-12-02","summary":"基于 Pi Agent 建设服务化 Harness，统一异步任务、执行可靠性、工具权限与 ReFold、Handoff，在卫星物联网场景中完成多源证据调查和报告。","tags":["Harness","Pi Agent","Router","MCP","ReFold","Handoff","故障诊断"],"related":[],"source":"用户提供的《Harness 平台与卫星物联网故障诊断项目详解》及随附原图","factStatus":"区分平台验收、技术专项对照与业务影子评测，简历口径见正文","updatedAt":"2026-12-17T05:36:33.000Z"}
 
 ## 项目概览
 
@@ -73,9 +73,9 @@
 
 ## 2. 总体架构与执行流程
 
-![平台总体架构](/media/archive-harness-02-architecture.svg)
+![Agent Harness 平台总体架构，展示工单接入、任务编排、执行与 RSI 经验学习](/media/harness-platform-rsi.svg)
 
-*图 2　业务系统提交任务，Router 受理并持久化，Worker 运行 Pi；模型通过受控工具查询证据。*
+*图 2a　业务系统提交任务，Router 受理并持久化，Worker 运行 Pi；模型通过受控工具查询证据。图中的 RSI 经验学习机制仍处于探索阶段。*
 
 ### 2.1 各层如何分工
 
@@ -89,6 +89,10 @@
 | 推理基础设施 | One API、vLLM、Qwen、Prometheus | 模型访问、本地推理、监控与用量 |
 
 ### 2.2 Pi Agent Loop 是怎样工作的
+
+![Harness 核心运行架构，展示单次 Operation 的执行循环与跨 Operation 的上下文交接](/media/harness-runtime-rsi.svg)
+
+*图 2b　Worker 领取 Operation 后启动执行循环，跨 Operation 时通过 Handoff 交接上下文。*
 
 Pi 会将系统提示、上下文消息和本轮可用工具定义送入模型。模型可以直接回复，也可以返回一条或多条工具调用。运行时根据工具名称定位实现、校验参数、执行工具，并将结果按 `toolCallId` 配对回填。模型看到这些结果后继续决定下一步，直到不再请求工具并返回终稿，或因取消、超时、运行错误而结束。
 
