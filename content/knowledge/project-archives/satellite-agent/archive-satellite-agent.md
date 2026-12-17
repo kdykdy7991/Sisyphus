@@ -1,4 +1,4 @@
-{"id":"archive-satellite-agent","title":"Harness 平台与卫星物联网故障诊断项目详解","type":"knowledge","category":"项目档案","archiveProject":"satellite-agent","date":"2026-12-02","summary":"基于 Pi Agent 建设服务化 Harness，统一异步任务、执行可靠性、工具权限与 ReFold、Handoff，在卫星物联网场景中完成多源证据调查和报告。","tags":["Harness","Pi Agent","Router","MCP","ReFold","Handoff","故障诊断"],"related":[],"source":"用户提供的《Harness 平台与卫星物联网故障诊断项目详解》及随附原图","factStatus":"区分平台验收、技术专项对照与业务影子评测，简历口径见正文","updatedAt":"2026-12-17T05:36:33.000Z"}
+{"id":"archive-satellite-agent","title":"Harness 平台与卫星物联网故障诊断项目详解","type":"knowledge","category":"项目档案","archiveProject":"satellite-agent","date":"2026-12-02","summary":"基于 Pi Agent 建设服务化 Harness，统一异步任务、执行可靠性、工具权限与 ReFold、Handoff，在卫星物联网场景中完成多源证据调查和报告。","tags":["Harness","Pi Agent","Router","MCP","ReFold","Handoff","故障诊断"],"related":[],"source":"用户提供的《Harness 平台与卫星物联网故障诊断项目详解》及随附原图","factStatus":"区分平台验收、技术专项对照与业务影子评测，简历口径见正文","updatedAt":"2026-12-17T06:08:49.635Z"}
 
 ## 项目概览
 
@@ -73,26 +73,28 @@
 
 ## 2. 总体架构与执行流程
 
-![Agent Harness 平台总体架构，展示工单接入、任务编排、执行与 RSI 经验学习](/media/harness-platform-rsi.svg)
+![Agent Harness 平台总体架构，展示工单接入、任务管理、执行与规划中的 RSI 经验学习](/media/harness-platform-rsi.svg)
 
-*图 2a　业务系统提交任务，Router 受理并持久化，Worker 运行 Pi；模型通过受控工具查询证据。图中的 RSI 经验学习机制仍处于探索阶段。*
+*图 2a　平台总体架构。棕色虚线表示规划中的 RSI 经验学习路径。*
 
-### 2.1 各层如何分工
+### 2.1 六个功能模块如何分工
 
-| 层次 | 主要组件 | 职责 |
-| :--- | :--- | :--- |
-| 业务接入 | 工单系统、调用方 | 提交告警、追加问题、查询报告、人工审核 |
-| 服务治理 | Router、API Key、能力快照 | 鉴权、幂等、配置冻结、任务接口 |
-| 执行调度 | Dispatcher、Worker、PostgreSQL | 领取任务、并发控制、租约、状态与事件持久化 |
-| Agent 运行时 | Pi Agent | 组织消息、调用模型、执行工具、生成终稿 |
-| 领域能力 | Skills、MCP、RAG、Bash | 提供排查策略、查询业务证据及受限计算 |
-| 推理基础设施 | One API、vLLM、Qwen、Prometheus | 模型访问、本地推理、监控与用量 |
+业务系统通过 Router 提交任务。任务持久化后，Dispatcher 调度 Worker，由 Runtime Adapter 装配 Pi Session。模块 04 为执行提供资源和能力，模块 05 记录执行过程并交付结果，模块 06 利用评测结果改进 Harness。
 
-### 2.2 Pi Agent Loop 是怎样工作的
+| 编号 | 功能模块 | 关键组件 | 主要职责 |
+| --- | --- | --- | --- |
+| 01 | 服务接入与任务管理 | 业务系统、Router、Task API、能力快照 | 受理、鉴权、幂等、管理和查询 |
+| 02 | 异步调度与持久化 | PostgreSQL、Dispatcher、Worker | 领取、并发控制、租约、状态与事件持久化 |
+| 03 | Agent 核心执行 | Runtime Adapter、Pi Session、Agent Loop、Context Hook、pi-ai | 装配、模型工具循环、上下文与执行治理 |
+| 04 | 基础资源与能力支撑 | Skills、vLLM、MCP、RAG、Sandbox | 领域指导、模型推理、证据查询和受限计算 |
+| 05 | 运行观测与业务交付 | Task 状态、Execution Trace、报告、人工审核 | 观测、溯源、结果交付 |
+| 06 | 评测与持续演进 | 离线评测、工程优化、RSI（规划） | 评测驱动迭代及跨任务经验学习 |
 
-![Harness 核心运行架构，展示单次 Operation 的执行循环与跨 Operation 的上下文交接](/media/harness-runtime-rsi.svg)
+### 2.2 Harness 核心运行与 Pi Agent Loop
 
-*图 2b　Worker 领取 Operation 后启动执行循环，跨 Operation 时通过 Handoff 交接上下文。*
+![执行前装配、Pi Session 内的模型与工具循环、执行后提交与跨 Operation 交接](/media/harness-runtime-rsi.svg)
+
+*图 2b　模块 03 的运行过程。Worker 在 Pi Session 外提交执行结果，后续 Operation 校验并加载成功提交的 Handoff。*
 
 Pi 会将系统提示、上下文消息和本轮可用工具定义送入模型。模型可以直接回复，也可以返回一条或多条工具调用。运行时根据工具名称定位实现、校验参数、执行工具，并将结果按 `toolCallId` 配对回填。模型看到这些结果后继续决定下一步，直到不再请求工具并返回终稿，或因取消、超时、运行错误而结束。
 

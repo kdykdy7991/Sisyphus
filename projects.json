@@ -3,6 +3,9 @@
     "title": "Harness 平台和告警研判 Agent",
     "questions": [
       "q-agent-project-intro",
+      "q-agent-project-architecture",
+      "q-agent-harness-runtime-architecture",
+      "q-agent-project-rsi",
       "q-ctx-tool-bloat",
       "q-context",
       "q-agent-task-recovery",

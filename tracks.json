@@ -180,6 +180,7 @@
     "questions": [
       "q-interview-134",
       "q-agent-multi-turn-state-management",
+      "q-agent-project-rsi",
       "q-agent-sliding-window-summary-compaction"
     ],
     "related": [
@@ -280,6 +281,8 @@
     "hint": "先读架构选型资料，再按五类架构、系统设计题、动态网页案例、A2A 协议的顺序复习。",
     "questions": [
       "q-multi-agent-architecture-patterns",
+      "q-agent-project-architecture",
+      "q-agent-harness-runtime-architecture",
       "q-interview-072",
       "q-interview-086",
       "q-interview-157"
@@ -413,6 +416,7 @@
     "hint": "先读使用说明建立三类框架，再按必考→高频→深挖顺序过题；每题都从简历一句话出发，技术细节沿关联题目深入，不在本题重复。",
     "questions": [
       "q-pred-project-intro",
+      "q-agent-project-intro",
       "q-pred-role-boundary",
       "q-pred-project-outcome",
       "q-pred-eval-numbers",

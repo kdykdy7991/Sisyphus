@@ -1,152 +1,168 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1340" viewBox="0 0 1600 1340">
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1250" viewBox="0 0 1640 1250" font-family="Noto Sans CJK SC, sans-serif">
 <defs>
-<marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#526B83"/></marker>
-<marker id="feedback" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#188477"/></marker>
-<marker id="purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#63538C"/></marker>
-<marker id="rsi-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#9A6324"/></marker></defs>
-<rect x="0" y="0" width="1600" height="1340" rx="0" fill="#F8FAFC" stroke="none" stroke-width="1.4"/>
-<text x="54" y="50" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#176C68" text-anchor="start">01  /  PLATFORM ARCHITECTURE</text>
-<text x="54" y="91" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="36" font-weight="700" fill="#172B42" text-anchor="start">Agent Harness 平台总体架构</text>
-<text x="54" y="119" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="400" fill="#52667A" text-anchor="start">面向卫星物联网工单调查的服务化 Agent 执行平台</text>
-<rect x="950" y="100" width="18" height="18" rx="4" fill="#E8F5F1" stroke="#176C68" stroke-width="1.4"/>
-<text x="976" y="115" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="500" fill="#52667A" text-anchor="start">自研平台 / 策略</text>
-<rect x="1150" y="100" width="18" height="18" rx="4" fill="#F1EDF9" stroke="#63538C" stroke-width="1.4"/>
-<text x="1176" y="115" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="500" fill="#52667A" text-anchor="start">Pi 原生能力</text>
-<rect x="1350" y="100" width="18" height="18" rx="4" fill="#EAF1F9" stroke="#375D86" stroke-width="1.4"/>
-<text x="1376" y="115" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="500" fill="#52667A" text-anchor="start">外部服务 / 通用模块</text>
-<rect x="54" y="147" width="1100" height="104" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-<rect x="55" y="148" width="7" height="102" rx="3" fill="#375D86" stroke="none" stroke-width="1.4"/>
-<text x="74" y="176" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#375D86" text-anchor="start">业务接入层</text>
-<rect x="76" y="188" width="510" height="49" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="331.0" y="213" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">卫星物联网工单系统</text>
-<rect x="602" y="188" width="530" height="49" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="867.0" y="213" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">业务系统 / Task API 调用方</text>
-<path d="M331 237 V264 H604 V277" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M867 237 V264 H604" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="54" y="277" width="1100" height="137" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-<rect x="55" y="278" width="7" height="135" rx="3" fill="#176C68" stroke="none" stroke-width="1.4"/>
-<text x="74" y="306" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#176C68" text-anchor="start">Router V1 · 任务接入与编排</text>
-<text x="1136" y="305" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="end">自研平台层</text>
-<rect x="76" y="322" width="250" height="75" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="201.0" y="347" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">API Key 鉴权</text>
-<text x="201.0" y="368" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">模型 / 工具能力授权</text>
-<rect x="342" y="322" width="250" height="75" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="467.0" y="347" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Task / Operation</text>
-<text x="467.0" y="368" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">任务受理 · 连续输入</text>
-<rect x="608" y="322" width="250" height="75" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="733.0" y="347" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">运行配置快照</text>
-<text x="733.0" y="368" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">模型 · Skills · 工具许可</text>
-<rect x="874" y="322" width="250" height="75" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="999.0" y="347" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">任务控制</text>
-<text x="999.0" y="368" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">幂等 · 取消 · 执行策略</text>
-<path d="M604 414 V437" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<rect x="54" y="437" width="1100" height="130" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-<rect x="55" y="438" width="7" height="128" rx="3" fill="#176C68" stroke="none" stroke-width="1.4"/>
-<text x="74" y="466" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#176C68" text-anchor="start">异步调度与持久化</text>
-<text x="1136" y="465" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="end">并发执行 · 状态持久化</text>
-<rect x="76" y="479" width="404" height="72" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="278.0" y="504" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">PostgreSQL</text>
-<text x="278.0" y="525" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">持久任务 · 事件 · 历史 · 状态</text>
-<path d="M480 515 H525" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<text x="503" y="501" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="500" fill="#52667A" text-anchor="middle">领取</text>
-<rect x="531" y="479" width="193" height="72" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="627.5" y="504" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Worker 1</text>
-<text x="627.5" y="525" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">执行 Operation</text>
-<rect x="734" y="479" width="193" height="72" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="830.5" y="504" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Worker 2</text>
-<text x="830.5" y="525" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">执行 Operation</text>
-<rect x="937" y="479" width="193" height="72" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="1033.5" y="504" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Worker N</text>
-<text x="1033.5" y="525" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">执行 Operation</text>
-<path d="M627 551 V579 H604 V594" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M830 551 V579 H627" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1033 551 V579 H830" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="54" y="594" width="1100" height="252" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-<rect x="55" y="595" width="7" height="250" rx="3" fill="#176C68" stroke="none" stroke-width="1.4"/>
-<text x="74" y="623" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#176C68" text-anchor="start">Agent Harness · 执行与运行治理</text>
-<text x="1136" y="622" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="end">Pi 执行底座 + 自研机制</text>
-<rect x="76" y="635" width="1056" height="59" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="604.0" y="660" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Runtime Adapter · Session 装配</text>
-<text x="604" y="681" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="16" font-weight="400" fill="#52667A" text-anchor="middle">跨 Operation Handoff · 执行预算 · 异常保护</text>
-<path d="M604 694 V707" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<rect x="76" y="707" width="1056" height="123" rx="9" fill="#F1EDF9" stroke="#63538C" stroke-width="1.5" stroke-dasharray="6 5"/>
-<text x="92" y="729" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="start">Pi Agent Session  /  pi-coding-agent</text>
-<rect x="90" y="743" width="244" height="73" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="212.0" y="768" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">Agent Loop</text>
-<text x="212.0" y="789" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">pi-agent-core</text>
-<rect x="348" y="743" width="258" height="73" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="477.0" y="768" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">上下文管理</text>
-<text x="477.0" y="789" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Context Hook · ReFold / Restore</text>
-<rect x="620" y="743" width="228" height="73" rx="8" fill="#F1EDF9" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="734.0" y="768" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#63538C" text-anchor="middle">模型通信</text>
-<text x="734.0" y="789" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">pi-ai / Provider</text>
-<rect x="862" y="743" width="256" height="73" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="990.0" y="768" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">领域与工具</text>
-<text x="990.0" y="789" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Skills · 受控工具执行</text>
-<path d="M334 780 H348" stroke="#63538C" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
-<path d="M606 780 H620" stroke="#63538C" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#purple)"/>
-<rect x="54" y="878" width="1100" height="151" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-<rect x="55" y="879" width="7" height="149" rx="3" fill="#375D86" stroke="none" stroke-width="1.4"/>
-<text x="74" y="907" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#375D86" text-anchor="start">基础资源与执行环境</text>
-<text x="1136" y="906" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="end">内网部署</text>
-<rect x="76" y="921" width="250" height="90" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="201.0" y="946" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">本地推理服务</text>
-<text x="201.0" y="967" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">vLLM · Qwen3.8-27B</text>
-<text x="201.0" y="987" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">NVFP4 · 48GB GPU</text>
-<rect x="342" y="921" width="250" height="90" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="467.0" y="946" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">领域知识库</text>
-<text x="467.0" y="967" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">BM25 + Embedding</text>
-<text x="467.0" y="987" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">RRF 混合召回</text>
-<rect x="608" y="921" width="250" height="90" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="733.0" y="946" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">业务 MCP 服务</text>
-<text x="733.0" y="967" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">监控 · 设备 · 工单</text>
-<text x="733.0" y="987" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">实时数据查询</text>
-<rect x="874" y="921" width="250" height="90" rx="8" fill="#EAF1F9" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="999.0" y="946" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#375D86" text-anchor="middle">受限执行环境</text>
-<text x="999.0" y="967" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Bubblewrap 沙箱</text>
-<text x="999.0" y="987" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Python / Node</text>
-<path d="M734 816 V855 H313 V921" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M990 816 V866 H733 V921" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M990 866 H999 V921" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<path d="M608 967 H592" stroke="#526B83" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-<rect x="1192" y="277" width="354" height="290" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-<rect x="1193" y="278" width="7" height="288" rx="3" fill="#176C68" stroke="none" stroke-width="1.4"/>
-<text x="1212" y="306" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#176C68" text-anchor="start">运行观测</text>
-<rect x="1210" y="322" width="318" height="90" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="1369.0" y="347" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">任务状态</text>
-<text x="1369.0" y="368" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Operation 进度 / 终态</text>
-<text x="1369.0" y="388" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">通过 Router API 查询</text>
-<rect x="1210" y="429" width="318" height="116" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="1369.0" y="454" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">Execution Trace</text>
-<text x="1369.0" y="475" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">模型调用 · 工具事件</text>
-<text x="1369.0" y="495" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Token / 耗时 / 异常</text>
-<text x="1369.0" y="515" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">执行结果与证据追溯</text>
-<path d="M1154 346 H1210" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
-<path d="M1154 515 H1174 V481 H1210" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
-<rect x="1192" y="594" width="354" height="252" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-<rect x="1193" y="595" width="7" height="250" rx="3" fill="#176C68" stroke="none" stroke-width="1.4"/>
-<text x="1212" y="623" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#176C68" text-anchor="start">业务结果交付</text>
-<rect x="1210" y="635" width="318" height="90" rx="8" fill="#E8F5F1" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="1369.0" y="660" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#176C68" text-anchor="middle">故障调查报告</text>
-<text x="1369.0" y="681" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">诊断结论 · 证据</text>
-<text x="1369.0" y="701" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">处置建议</text>
-<path d="M1154 657 H1210" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
-<path d="M1369 725 V741" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
-<rect x="1210" y="741" width="318" height="89" rx="8" fill="#FFF5E5" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="1369.0" y="766" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#97652A" text-anchor="middle">人工审核与分派</text>
-<text x="1369.0" y="787" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">业务侧运维人员</text>
-<text x="1369.0" y="807" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">最终决策权</text>
-<rect x="1192" y="878" width="354" height="151" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-<rect x="1193" y="879" width="7" height="149" rx="3" fill="#97652A" stroke="none" stroke-width="1.4"/>
-<text x="1212" y="907" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#97652A" text-anchor="start">离线评测与迭代</text>
-<rect x="1210" y="921" width="318" height="90" rx="8" fill="#FFF5E5" stroke="#CBD5E1" stroke-width="1.4"/>
-<text x="1369.0" y="946" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#97652A" text-anchor="middle">评估驱动优化</text>
-<text x="1369.0" y="967" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">影子评测 · Rubric</text>
-<text x="1369.0" y="987" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="middle">Bad Case / 专项验证</text>
-<path d="M1369 830 V878" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
-<path d="M1528 367 H1560 V177 H1128" stroke="#188477" stroke-width="2.0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#feedback)"/>
-<text x="1552" y="255" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="400" fill="#176C68" text-anchor="end">状态回传</text>
-<path d="M54 1285 H1546" stroke="#526B83" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="54" y="1309" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" fill="#52667A" text-anchor="start">实线：执行 / 调用关系    绿色虚线：状态与结果反馈    棕色虚线：规划中的 RSI 学习与经验注入    多 Worker 不代表 Multi-Agent。</text>
-<g id="planned-rsi"><rect x="54" y="1056" width="1492" height="200" rx="13" fill="#FFFCF7" stroke="#9A6324" stroke-width="1.5" stroke-dasharray="7 4"/><text x="75" y="1086" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#9A6324">RSI · 跨 Task 经验学习</text><text x="1527" y="1085" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="500" text-anchor="end" fill="#9A6324">规划中 / ACE-inspired / 异步执行，不阻塞工单调查</text><rect x="1282" y="1111" width="246" height="107" rx="8" fill="#FFF8EB" stroke="#D7B789" stroke-width="1.5"/><text x="1405.0" y="1137" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#9A6324">执行与专家反馈</text><text x="1405.0" y="1160" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">轨迹 / 调查报告</text><text x="1405.0" y="1180" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">专家纠正 / 新策略</text><rect x="1054" y="1111" width="208" height="107" rx="8" fill="#FFF8EB" stroke="#D7B789" stroke-width="1.5"/><text x="1158.0" y="1137" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#9A6324">事件触发</text><text x="1158.0" y="1160" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">筛选可学习事件</text><text x="1158.0" y="1180" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">无价值：不触发</text><rect x="708" y="1111" width="326" height="107" rx="8" fill="#FFF8EB" stroke="#D7B789" stroke-width="1.5"/><text x="871.0" y="1137" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#9A6324">经验学习 Agent</text><text x="871.0" y="1160" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">经验提取 · 检索已有经验</text><text x="871.0" y="1180" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">新增 / 修正 / 合并 / NO_OP</text><rect x="400" y="1111" width="288" height="107" rx="8" fill="#FFF8EB" stroke="#D7B789" stroke-width="1.5"/><text x="544.0" y="1137" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#9A6324">审核与评测</text><text x="544.0" y="1160" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">候选经验 · 对照验证</text><text x="544.0" y="1180" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">通过后发布版本</text><rect x="76" y="1111" width="304" height="107" rx="8" fill="#FFF8EB" stroke="#D7B789" stroke-width="1.5"/><text x="228.0" y="1137" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#9A6324">Playbook · 领域经验库</text><text x="228.0" y="1160" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">增量更新 · 去重 / 版本管理</text><text x="228.0" y="1180" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52667A">后续 Task 检索注入</text><path d="M1282 1164 H1262" fill="none" stroke="#9A6324" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rsi-arrow)"/><path d="M1054 1164 H1034" fill="none" stroke="#9A6324" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rsi-arrow)"/><path d="M708 1164 H688" fill="none" stroke="#9A6324" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rsi-arrow)"/><path d="M400 1164 H380" fill="none" stroke="#9A6324" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rsi-arrow)"/><path d="M1528 487 H1570 V1164 H1528" fill="none" stroke="#9A6324" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rsi-arrow)"/><path d="M1528 785 H1570" fill="none" stroke="#9A6324" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 1164 H32 V664 H76" fill="none" stroke="#9A6324" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rsi-arrow)"/><text x="23" y="915" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="14" font-weight="500" text-anchor="middle" fill="#9A6324" transform="rotate(-90 23 915)">后续任务：检索已发布经验并注入上下文</text><text x="76" y="1240" font-family="Noto Sans CJK SC, Noto Sans SC, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#52667A">学习任务复用 Router / PostgreSQL / Worker；经验库不直接覆盖原始业务知识。</text></g></svg>
+<marker id="line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8194a7"/></marker>
+<marker id="feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#197e76"/></marker>
+<marker id="plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#966021"/></marker>
+<marker id="pi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#65518c"/></marker>
+<marker id="self" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#116b68"/></marker>
+</defs>
+<rect x="0" y="0" width="1640" height="1250" rx="0" fill="#f4f7fa" stroke="none" stroke-width="1.3"/>
+<text x="40" y="31" font-size="14" font-weight="700" fill="#116b68" text-anchor="start">01 / PLATFORM ARCHITECTURE</text>
+<text x="40" y="68" font-size="32" font-weight="700" fill="#162d44" text-anchor="start">Agent Harness 平台总体架构</text>
+<text x="40" y="94" font-size="15" font-weight="400" fill="#526c80" text-anchor="start">六个功能模块 · 服务化执行主链路与观测、评测、经验学习反馈链路</text>
+<rect x="1025" y="42" width="16" height="16" rx="3" fill="#e6f3ef" stroke="#116b68" stroke-width="1.3"/>
+<text x="1048" y="55" font-size="14" font-weight="400" fill="#526c80" text-anchor="start">自研平台 / 策略</text>
+<rect x="1230" y="42" width="16" height="16" rx="3" fill="#f0ecf8" stroke="#65518c" stroke-width="1.3"/>
+<text x="1253" y="55" font-size="14" font-weight="400" fill="#526c80" text-anchor="start">Pi 原生能力</text>
+<rect x="1405" y="42" width="16" height="16" rx="3" fill="#e9f0f8" stroke="#315d88" stroke-width="1.3"/>
+<text x="1428" y="55" font-size="14" font-weight="400" fill="#526c80" text-anchor="start">外部服务 / 通用资源</text>
+<rect x="40" y="122" width="1010" height="210" rx="12" fill="#ffffff" stroke="#c8d5e1" stroke-width="1.3"/>
+<rect x="40" y="122" width="5" height="210" rx="2" fill="#116b68" stroke="none" stroke-width="1.3"/>
+<text x="57" y="149" font-size="20" font-weight="700" fill="#116b68" text-anchor="start">01  服务接入与任务管理</text>
+<text x="1035" y="147" font-size="13" font-weight="400" fill="#526c80" text-anchor="end">业务接入 + Router</text>
+<rect x="58" y="161" width="972" height="44" rx="7" fill="#e9f0f8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="544.0" y="189.5" font-size="17" font-weight="700" fill="#315d88" text-anchor="middle">卫星物联网工单系统 / 其他 Task API 调用方</text>
+<path d="M544 205 V221" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)"/>
+<rect x="58" y="222" width="972" height="94" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="72" y="244" font-size="16" font-weight="700" fill="#116b68" text-anchor="start">Router · 统一 Task API</text>
+<rect x="72" y="252" width="222" height="53" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="183.0" y="274.5" font-size="15" font-weight="700" fill="#116b68" text-anchor="middle">鉴权与幂等</text>
+<text x="183.0" y="294.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">API Key · Idempotency-Key</text>
+<rect x="305" y="252" width="222" height="53" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="416.0" y="274.5" font-size="15" font-weight="700" fill="#116b68" text-anchor="middle">Task / Operation</text>
+<text x="416.0" y="294.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">创建 · 追加输入 · 取消</text>
+<rect x="538" y="252" width="237" height="53" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="656.5" y="274.5" font-size="15" font-weight="700" fill="#116b68" text-anchor="middle">不可变能力快照</text>
+<text x="656.5" y="294.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">模型 · Skills · 工具许可</text>
+<rect x="786" y="252" width="230" height="53" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="901.0" y="274.5" font-size="15" font-weight="700" fill="#116b68" text-anchor="middle">状态与结果查询</text>
+<text x="901.0" y="294.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">事件游标 · 报告查询</text>
+<rect x="40" y="364" width="1010" height="205" rx="12" fill="#ffffff" stroke="#c8d5e1" stroke-width="1.3"/>
+<rect x="40" y="364" width="5" height="205" rx="2" fill="#116b68" stroke="none" stroke-width="1.3"/>
+<text x="57" y="391" font-size="20" font-weight="700" fill="#116b68" text-anchor="start">02  异步调度与持久化</text>
+<text x="1035" y="389" font-size="13" font-weight="400" fill="#526c80" text-anchor="end">不同 Task 并行 · 同 Task 串行</text>
+<rect x="58" y="408" width="301" height="105" rx="7" fill="#e9f0f8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="208.5" y="448.0" font-size="17" font-weight="700" fill="#315d88" text-anchor="middle">PostgreSQL</text>
+<text x="208.5" y="468.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">Task / Operation / Event</text>
+<text x="208.5" y="487.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">能力快照 · 完整历史 · 结果</text>
+<rect x="390" y="408" width="302" height="105" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="541.0" y="448.0" font-size="17" font-weight="700" fill="#116b68" text-anchor="middle">Dispatcher</text>
+<text x="541.0" y="468.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">事务领取队头 Operation</text>
+<text x="541.0" y="487.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">SKIP LOCKED · 占用标记</text>
+<rect x="724" y="408" width="306" height="105" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="877.0" y="448.0" font-size="17" font-weight="700" fill="#116b68" text-anchor="middle">Worker 1 … N</text>
+<text x="877.0" y="468.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">执行 Operation · 租约</text>
+<text x="877.0" y="487.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">Fencing Token · 状态回写</text>
+<path d="M544 332 V348 H208 V408" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)"/>
+<text x="360" y="345" font-size="12.5" font-weight="400" fill="#526c80" text-anchor="middle">受理事务</text>
+<path d="M359 460 H390" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)" marker-start="url(#line)"/>
+<path d="M692 460 H724" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)"/>
+<text x="544" y="546" font-size="12.5" font-weight="400" fill="#526c80" text-anchor="middle">短事务领取与回写；模型推理和工具 I/O 在事务之外执行</text>
+<rect x="40" y="604" width="1010" height="224" rx="12" fill="#ffffff" stroke="#c8d5e1" stroke-width="1.3"/>
+<rect x="40" y="604" width="5" height="224" rx="2" fill="#116b68" stroke="none" stroke-width="1.3"/>
+<text x="57" y="631" font-size="20" font-weight="700" fill="#116b68" text-anchor="start">03  Agent 核心执行</text>
+<text x="1035" y="629" font-size="13" font-weight="400" fill="#526c80" text-anchor="end">图 2 展开 Runtime 细节</text>
+<rect x="58" y="644" width="972" height="51" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="544.0" y="666.5" font-size="17" font-weight="700" fill="#116b68" text-anchor="middle">Runtime Adapter · Session 装配</text>
+<text x="544.0" y="686.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">快照校验 · 历史重建 / Handoff · Skills 与工具装载</text>
+<path d="M877 513 V586 H544 V644" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)"/>
+<path d="M544 695 V708" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)"/>
+<rect x="58" y="708" width="972" height="104" rx="8" fill="#f0ecf8" stroke="#65518c" stroke-width="1.3" stroke-dasharray="7 4"/>
+<text x="72" y="730" font-size="15" font-weight="700" fill="#65518c" text-anchor="start">Pi Agent Session / pi-coding-agent</text>
+<rect x="72" y="739" width="223" height="60" rx="7" fill="#f0ecf8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="183.5" y="765.0" font-size="15" font-weight="700" fill="#65518c" text-anchor="middle">Agent Loop</text>
+<text x="183.5" y="785.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">pi-agent-core</text>
+<rect x="307" y="739" width="234" height="60" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="424.0" y="765.0" font-size="15" font-weight="700" fill="#116b68" text-anchor="middle">上下文管理</text>
+<text x="424.0" y="785.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">Context Hook · ReFold</text>
+<rect x="553" y="739" width="218" height="60" rx="7" fill="#f0ecf8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="662.0" y="765.0" font-size="15" font-weight="700" fill="#65518c" text-anchor="middle">模型通信</text>
+<text x="662.0" y="785.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">pi-ai / Provider</text>
+<rect x="783" y="739" width="232" height="60" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="899.0" y="765.0" font-size="15" font-weight="700" fill="#116b68" text-anchor="middle">工具与执行治理</text>
+<text x="899.0" y="785.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">验参 · 权限 · 预算 / 保护</text>
+<rect x="1090" y="122" width="510" height="210" rx="12" fill="#ffffff" stroke="#c8d5e1" stroke-width="1.3"/>
+<rect x="1090" y="122" width="5" height="210" rx="2" fill="#116b68" stroke="none" stroke-width="1.3"/>
+<text x="1107" y="149" font-size="20" font-weight="700" fill="#116b68" text-anchor="start">05  运行观测与业务交付</text>
+<rect x="1108" y="161" width="474" height="67" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="1345.0" y="191.5" font-size="17" font-weight="700" fill="#116b68" text-anchor="middle">运行观测</text>
+<text x="1345.0" y="211.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">Task 状态 · Execution Trace · Usage</text>
+<rect x="1108" y="246" width="474" height="70" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="1345.0" y="278.0" font-size="17" font-weight="700" fill="#116b68" text-anchor="middle">业务结果交付</text>
+<text x="1345.0" y="298.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">报告：结论 / 证据 / 建议 · 人工审核与分派</text>
+<path d="M1345 228 V246" fill="none" stroke="#197e76" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#feedback)" stroke-dasharray="7 5"/>
+<path d="M1030 278 H1068 V195 H1108" fill="none" stroke="#197e76" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#feedback)" marker-start="url(#feedback)" stroke-dasharray="7 5"/>
+<text x="1060" y="267" font-size="12.5" font-weight="400" fill="#526c80" text-anchor="end">API</text>
+<rect x="1090" y="364" width="510" height="464" rx="12" fill="#ffffff" stroke="#c8d5e1" stroke-width="1.3"/>
+<rect x="1090" y="364" width="5" height="464" rx="2" fill="#116b68" stroke="none" stroke-width="1.3"/>
+<text x="1107" y="391" font-size="20" font-weight="700" fill="#116b68" text-anchor="start">04  基础资源与能力支撑</text>
+<text x="1585" y="389" font-size="13" font-weight="400" fill="#526c80" text-anchor="end">内网服务</text>
+<rect x="1108" y="408" width="474" height="66" rx="7" fill="#e9f0f8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="1345.0" y="438.0" font-size="17" font-weight="700" fill="#315d88" text-anchor="middle">Skills · 领域排查策略</text>
+<text x="1345.0" y="458.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">按能力快照加载到 Session</text>
+<rect x="1108" y="492" width="474" height="72" rx="7" fill="#e9f0f8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="1345.0" y="515.5" font-size="17" font-weight="700" fill="#315d88" text-anchor="middle">本地推理服务</text>
+<text x="1345.0" y="535.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">模型访问 / vLLM · Qwen3.8-27B NVFP4</text>
+<text x="1345.0" y="554.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">FP8 KV Cache · MTP · 48GB GPU</text>
+<rect x="1108" y="581" width="474" height="63" rx="7" fill="#e9f0f8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="1345.0" y="609.5" font-size="17" font-weight="700" fill="#315d88" text-anchor="middle">MCP · 实时业务数据</text>
+<text x="1345.0" y="629.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">监控 / 设备 / 告警 / 工单</text>
+<rect x="1108" y="662" width="474" height="63" rx="7" fill="#e9f0f8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="1345.0" y="690.5" font-size="17" font-weight="700" fill="#315d88" text-anchor="middle">RAG · 领域知识库</text>
+<text x="1345.0" y="710.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">BM25 + Embedding · RRF；MCP 封装</text>
+<rect x="1108" y="743" width="474" height="63" rx="7" fill="#e9f0f8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="1345.0" y="771.5" font-size="17" font-weight="700" fill="#315d88" text-anchor="middle">Sandbox · 受限执行</text>
+<text x="1345.0" y="791.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">Bubblewrap · Python / Node</text>
+<path d="M1108 441 H1079 V660 H1030" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)"/>
+<path d="M662 799 V817 H1065 V528 H1108" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)" marker-start="url(#line)"/>
+<path d="M1015 780 H1081 V613 H1108" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)" marker-start="url(#line)"/>
+<path d="M1081 693 H1108" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)" marker-start="url(#line)"/>
+<path d="M1081 774 H1108" fill="none" stroke="#8194a7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#line)" marker-start="url(#line)"/>
+<path d="M58 782 H25 V484 H58" fill="none" stroke="#197e76" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#feedback)" stroke-dasharray="7 5"/>
+<text x="32" y="590" font-size="12.5" font-weight="400" fill="#526c80" text-anchor="start"></text>
+<path d="M1030 435 H1058 V218 H1108" fill="none" stroke="#197e76" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#feedback)" stroke-dasharray="7 5"/>
+<rect x="40" y="864" width="1560" height="302" rx="12" fill="#ffffff" stroke="#c8d5e1" stroke-width="1.3"/>
+<rect x="40" y="864" width="5" height="302" rx="2" fill="#116b68" stroke="none" stroke-width="1.3"/>
+<text x="57" y="891" font-size="20" font-weight="700" fill="#116b68" text-anchor="start">06  评测与持续演进</text>
+<text x="1585" y="889" font-size="13" font-weight="400" fill="#526c80" text-anchor="end">离线工程迭代 + 规划中的跨 Task 学习</text>
+<rect x="58" y="908" width="377" height="83" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="246.5" y="936.5" font-size="16" font-weight="700" fill="#116b68" text-anchor="middle">离线评测与迭代</text>
+<text x="246.5" y="956.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">200 条工单影子评测 · 专家 Rubric</text>
+<text x="246.5" y="975.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">端到端评测 · 轨迹分析 · 专项评测</text>
+<rect x="58" y="1027" width="377" height="88" rx="7" fill="#e6f3ef" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="246.5" y="1058.0" font-size="16" font-weight="700" fill="#116b68" text-anchor="middle">工程优化</text>
+<text x="246.5" y="1078.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">Bad Case 归因 · 修改 Harness / Skills</text>
+<text x="246.5" y="1097.0" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">重新评测；不是在线自动改代码</text>
+<path d="M247 991 V1027" fill="none" stroke="#197e76" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#feedback)" stroke-dasharray="7 5"/>
+<path d="M58 1072 H15 V686 H58" fill="none" stroke="#197e76" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#feedback)" stroke-dasharray="7 5"/>
+<text x="78" y="1140" font-size="12.5" font-weight="400" fill="#526c80" text-anchor="start">实线：执行 / 调用关系    绿色虚线：状态、反馈与工程迭代</text>
+<rect x="453" y="906" width="1128" height="230" rx="10" fill="#fdf6e8" stroke="#966021" stroke-width="1.3" stroke-dasharray="8 5"/>
+<text x="470" y="931" font-size="17" font-weight="700" fill="#966021" text-anchor="start">RSI · 跨 Task 经验学习（规划中）</text>
+<text x="1562" y="931" font-size="12.5" font-weight="400" fill="#966021" text-anchor="end">异步学习任务复用现有调度能力</text>
+<rect x="470" y="948" width="181" height="110" rx="7" fill="#fdf6e8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="560.5" y="989.5" font-size="15" font-weight="700" fill="#966021" text-anchor="middle">事件触发</text>
+<text x="560.5" y="1009.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">专家纠正 / 证据遗漏</text>
+<text x="560.5" y="1028.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">可学习失败</text>
+<rect x="666" y="948" width="264" height="110" rx="7" fill="#fdf6e8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="798.0" y="989.5" font-size="15" font-weight="700" fill="#966021" text-anchor="middle">经验学习 Agent</text>
+<text x="798.0" y="1009.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">LLM 提取 · Embedding 召回</text>
+<text x="798.0" y="1028.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">LLM 比较 · 生成结构化 Delta</text>
+<rect x="945" y="948" width="240" height="110" rx="7" fill="#fdf6e8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="1065.0" y="989.5" font-size="15" font-weight="700" fill="#966021" text-anchor="middle">审核与评测</text>
+<text x="1065.0" y="1009.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">候选变更 · 对照验证</text>
+<text x="1065.0" y="1028.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">不通过则不发布</text>
+<rect x="1200" y="948" width="363" height="110" rx="7" fill="#fdf6e8" stroke="#c8d5e1" stroke-width="1.3"/>
+<text x="1381.5" y="989.5" font-size="15" font-weight="700" fill="#966021" text-anchor="middle">结构化 Playbook</text>
+<text x="1381.5" y="1009.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">程序按 ID 事务更新 · 版本管理</text>
+<text x="1381.5" y="1028.5" font-size="13.5" font-weight="400" fill="#526c80" text-anchor="middle">后续 Task 检索已发布经验</text>
+<path d="M651 1003 H666" fill="none" stroke="#966021" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#plan)" stroke-dasharray="7 5"/>
+<path d="M930 1003 H945" fill="none" stroke="#966021" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#plan)" stroke-dasharray="7 5"/>
+<path d="M1185 1003 H1200" fill="none" stroke="#966021" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#plan)" stroke-dasharray="7 5"/>
+<text x="970" y="1102" font-size="12.5" font-weight="400" fill="#966021" text-anchor="middle">后续任务使用反馈进入新一轮学习；原始业务知识与历史记录不被改写</text>
+<path d="M1582 281 H1617 V850 H247 V908" fill="none" stroke="#197e76" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#feedback)" stroke-dasharray="7 5"/>
+<path d="M1582 298 H1628 V857 H461 V1003 H470" fill="none" stroke="#966021" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#plan)" stroke-dasharray="7 5"/>
+<path d="M1563 1058 V1176 H31 V668 H58" fill="none" stroke="#966021" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#plan)" stroke-dasharray="7 5"/>
+<text x="807" y="1190" font-size="12.5" font-weight="400" fill="#966021" text-anchor="middle">规划：新 Task 初始化时检索并注入已发布经验</text>
+<path d="M40 1207 H1600" stroke="#8194a7"/>
+<text x="40" y="1230" font-size="13" font-weight="400" fill="#526c80" text-anchor="start">颜色区分职责归属；模块 04、05、06 为能力支撑及旁路反馈，不是依次调用的六层。棕色虚线：规划中。</text>
+</svg>
