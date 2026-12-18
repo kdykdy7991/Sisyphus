@@ -312,11 +312,12 @@ function questionBankTable(doc) {
 }
 function recordIndex() {
   const questionBankSection = questionBankTable(byId("ref-question-bank"));
+  const records = docs.filter((d) => d.type === "record");
   return `<div class="catalog">${heading(names.record)}
-    ${questionBankSection ? `<section class="index-section sequence-support"><h2>面试问答</h2>${questionBankSection}</section>` : ""}
-    <div class="record-list">${docs.filter((d) => d.type === "record").map((d) =>
+    ${records.length ? `<section class="index-section sequence-support"><h2>我的面经</h2><div class="record-list">${records.map((d) =>
       contentRow(d, `<a class="record-entry" href="${href(d.id)}"><strong>${esc(d.title)}</strong>
-        <time datetime="${esc(d.date)}">${esc(d.date)}</time></a>`)).join("")}</div>
+        <time datetime="${esc(d.date)}">${esc(d.date)}</time></a>`)).join("")}</div></section>` : ""}
+    ${questionBankSection ? `<section class="index-section sequence-support"><h2>面试问答</h2>${questionBankSection}</section>` : ""}
     <section class="index-section sequence-support"><h2>外部面经</h2>
       ${list(docs.filter((d) => d.type === "reference" && d.id !== "ref-question-bank"))}</section></div>`;
 }
