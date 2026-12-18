@@ -127,7 +127,6 @@
       "context",
       "ctx-compaction",
       "ctx-memory",
-      "record-context",
       "ref-ctx",
       "prompt-sampling-reliability",
       "agent-state-memory"
@@ -454,7 +453,6 @@
       "context",
       "ctx-compaction",
       "ctx-memory",
-      "record-context",
       "ref-ctx"
     ],
     "mergedInto": "interview-context"
