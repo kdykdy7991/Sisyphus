@@ -1,4 +1,4 @@
-{"id":"record-panfeng-1","title":"攀峰智能一面","type":"record","category":"技术一面","date":"2026-12-19","summary":"攀峰智能 Agent 开发工程师一面真实面经：Harness 平台与 MCP 工具治理、0.8B 决策模型微调、personal agent 上下文管理与故障排查、token 优化与 SDD 开发流程。","tags":["面经","AI Agent","上下文管理","决策模型","Harness"],"related":["q-context","q-ctx-handoff","q-ctx-prefix-fold","q-agent-loop-stop","q-tool-write-timeout","tool-retry-safety","q-agent-harness-runtime-architecture"],"company":"攀峰智能","role":"Agent 开发工程师","round":"一面","result":"未记录"}
+{"id":"record-panfeng-1","title":"攀峰智能一面","type":"record","category":"技术一面","date":"2026-12-19","summary":"攀峰智能 Agent 开发工程师一面真实面经：Harness 平台与 MCP 工具治理、0.8B 决策模型微调、personal agent 上下文管理与故障排查、token 优化与 SDD 开发流程。","tags":["面经","AI Agent","上下文管理","决策模型","Harness"],"related":["q-context","q-ctx-handoff","q-ctx-prefix-fold","q-agent-loop-stop","q-tool-write-timeout","tool-retry-safety","q-agent-harness-runtime-architecture"],"company":"攀峰智能","role":"Agent 开发工程师","round":"一面","result":"未记录","updatedAt":"2026-12-20T04:36:00.000Z"}
 
 ## 面试概况
 
@@ -11,7 +11,7 @@
 ### 经历与项目背景
 
 1. 先做一个自我介绍。（00:00:28）
-   - 孔德宇，本科南通大学、硕士武汉大学，现于时空道宇（卫星物联网企业）负责 AI 应用开发；此前做无人机测绘、高精定位业务开发，研究生方向为跨模态学习与零样本学习。
+   - 候选人本科毕业于南通大学、硕士毕业于武汉大学，现于某卫星物联网企业负责 AI 应用开发；此前做无人机测绘、高精定位业务开发，研究生方向为跨模态学习与零样本学习。
    - 去年年底转向 AI 应用开发，主导两个项目：内部 **Harness 平台**（先在卫星物联网故障诊断场景落地，让 Agent 根据告警自主查询、整理与分析，给出归因和处置建议；因数据安全要求采用本地部署开源千问模型）；以及针对 800 台地面站接收机运维痛点训练的 **0.8B 纯决策模型**。
 2. 之前做高精定位，为什么转向 AI 应用？刚转过去一开始做什么？（00:03:55）
    - 25 年 12 月公司架构调整、组建 AI 部门，主动申请转岗。
@@ -85,7 +85,7 @@
     - 公司要求内部数据严格、必须用本地模型，不能接外部 API，但本地显卡资源不足。
 18. 听下来你更想做模型训练？（00:33:53）
     - 候选人澄清更想做 **AI 应用场景落地**，不是模型训练；卡不够是因为公司强制本地模型，且本地模型并发有限，难以验证高并发 Agent 平台。
-    - 面试官追问：做 Agent 不一定依赖自己训模型，可用外部公开模型；候选人答卫星数据要求严格，不可能接外部 API，最多接集团总部（吉利）提供的过时模型版本。
+    - 面试官追问：做 Agent 不一定依赖自己训模型，可用外部公开模型；候选人答卫星数据要求严格，不可能接外部 API，最多接集团总部提供的过时模型版本。
 
 ### 反问环节
 

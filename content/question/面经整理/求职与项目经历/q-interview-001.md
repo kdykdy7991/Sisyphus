@@ -1,10 +1,10 @@
-{"id":"q-interview-001","title":"请做一段面向 AI / Agent 岗位的自我介绍","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面向 AI / Agent 岗位的自我介绍：本人定稿口述版，涵盖教育背景、早期工作、两个 AI 项目与求职方向。","tags":["求职"],"related":["q-agent-project-intro","q-pred-project-intro","q-interview-002","q-interview-016","q-interview-166"],"stage":"个人项目","status":"initial","followups":["q-interview-324-1","q-interview-324-2","q-interview-324-3","q-interview-extra18-1-1","q-interview-extra18-1-3"],"updatedAt":"2026-12-17T14:58:26.288Z","source":"用户提供的第十二批面经审核稿；自我介绍口述定稿（2026-12-17）"}
+{"id":"q-interview-001","title":"请做一段面向 AI / Agent 岗位的自我介绍","type":"question","category":"求职与项目经历","date":"2026-12-01","summary":"面向 AI / Agent 岗位的自我介绍：本人定稿口述版，涵盖教育背景、早期工作、两个 AI 项目与求职方向。","tags":["求职"],"related":["q-agent-project-intro","q-pred-project-intro","q-interview-002","q-interview-016","q-interview-166"],"stage":"个人项目","status":"initial","followups":["q-interview-324-1","q-interview-324-2","q-interview-324-3","q-interview-extra18-1-1","q-interview-extra18-1-3"],"updatedAt":"2026-12-20T04:36:00.000Z","source":"用户提供的第十二批面经审核稿；自我介绍口述定稿（2026-12-17）"}
 
 ## 考察意图
 能否在一到两分钟内建立与岗位匹配的能力画像，按“教育背景—早期工作—两个 AI 项目—求职方向”的主线引出面试官值得继续追问的项目，而不是把简历从头读一遍。
 
 ## 参考回答
-面试官您好，我叫孔德宇，硕士毕业于武汉大学，本科毕业于南通大学，现就职于时空道宇，主要从事 AI 应用开发工作。
+面试官您好，硕士毕业于武汉大学，本科毕业于南通大学，现就职于某卫星物联网企业，主要从事 AI 应用开发工作。
 
 我早期的工作主要集中在无人机测绘、高精定位以及相关业务系统的开发。硕士期间也做过知识图谱、跨模态学习和零样本分类方面的研究，有一定的深度学习基础。
 
@@ -33,4 +33,4 @@
 **最能体现你能力的贡献是什么？** 选一个完整机制讲清，例如 Agent 上下文折叠与证据保留，或任务生命周期与持久化控制，再引出 [q-context](#/doc/q-context)、[q-agent-router-runtime-roles](#/doc/q-agent-router-runtime-roles)。不要连续罗列十几个名词。
 
 ## 资料依据
-个人简历（AI 应用开发工程师--孔德宇.pdf，教育、工作经历及两项核心项目）；自我介绍口述定稿由本人提供（2026-12-17）；项目详细答辩见 [q-agent-project-intro](#/doc/q-agent-project-intro)、[q-pred-project-intro](#/doc/q-pred-project-intro)、[q-interview-002](#/doc/q-interview-002)、[q-interview-166](#/doc/q-interview-166)。
+个人简历（AI 应用开发工程师.pdf，教育、工作经历及两项核心项目）；自我介绍口述定稿由本人提供（2026-12-17）；项目详细答辩见 [q-agent-project-intro](#/doc/q-agent-project-intro)、[q-pred-project-intro](#/doc/q-pred-project-intro)、[q-interview-002](#/doc/q-interview-002)、[q-interview-166](#/doc/q-interview-166)。
