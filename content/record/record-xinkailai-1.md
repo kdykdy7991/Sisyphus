@@ -1,10 +1,10 @@
-{"id":"record-xinkailai-1","title":"新凯来一面","type":"record","category":"技术一面","date":"2026-12-18","summary":"新凯来 AI Agent 开发一面真实面经：项目经历、Harness 上下文管理与评测指标、工具权限、RAG 召回与模型微调对比。","tags":["面经","AI Agent","上下文管理","RAG","模型微调"],"related":["q-context","q-ctx-handoff","q-ctx-prefix-fold","q-cache","q-agent-sandbox-permission-layers","rag-hybrid-rrf","q-rag-evidence-integrity","q-llm-agent-model-eval"],"company":"新凯来","role":"AI Agent 开发","round":"一面","result":"未记录"}
+{"id":"record-xinkailai-1","title":"新凯来一面","type":"record","category":"技术一面","date":"2026-12-18","summary":"新凯来 AI Agent 开发一面真实面经：项目经历、Harness 上下文管理与评测指标、工具权限、RAG 召回与模型微调对比。","tags":["面经","AI Agent","上下文管理","RAG","模型微调"],"related":["q-context","q-ctx-handoff","q-ctx-prefix-fold","q-cache","q-agent-sandbox-permission-layers","rag-hybrid-rrf","q-rag-evidence-integrity","q-llm-agent-model-eval","q-lc2390-remove-stars"],"company":"新凯来","role":"AI Agent 开发","round":"一面","result":"未记录","updatedAt":"2026-12-20T23:49:00.000Z"}
 
 ## 面试概况
 
 2026-12-18 新凯来一面，岗位为 AI Agent 开发，面试约 63 分钟。前半段围绕候选人经历与两个项目展开，随后追问 Harness 平台的上下文管理、工具权限与评测指标，以及 RAG 召回、模型微调对比。面试反馈与结果未记录。
 
-本篇依据面试录音转写稿整理，仅收录技术问答第 1–20 题，问题按面试顺序编号，括号内为录音时间点；现场算法题、反问环节与薪资沟通未收入本篇。
+本篇依据面试录音转写稿整理，收录技术问答第 1–20 题及现场算法题，问题按面试顺序编号，括号内为录音时间点；反问环节与薪资沟通未收入本篇。
 
 ## 原始问答
 
@@ -39,6 +39,13 @@
 18. RRF 的 K 值取的是多少？为什么这么取？默认的是多少还记得吗？（24:52）
 19. 保留知识片段来源来提高诊断可追溯性，如果检索回来的片段相互矛盾怎么办？比如两个文档对同一个故障给出不同的处理建议。（25:58）
 20. 千问 0.8B 做到 93%，比 27B 的 87% 还高，0.8B 怎么可能打败 27B？这个对比公不公平？你是怎么做的这个对比？（27:39）
+
+### 现场算法题
+
+21. **LeetCode 2390：从字符串中移除星号（Removing Stars From a String）。**（28:54–54:46）
+    - 面试官通过会议聊天发送题目，要求共享屏幕在 LeetCode 完成；求职者完成并通过后口述思路，提到用左右标记遍历并把字符写入结果字符串，遇到星号时删除结果中的一个字符。
+    - 面试官点评“能做出来就行，但可能想复杂了”，并提示用栈更简单：字符入栈，遇到星号就弹出栈顶，最后剩下的字符就是答案。
+    - 详细解析见 [从字符串中移除星号](#/doc/q-lc2390-remove-stars)。
 
 ## 后续补充
 
