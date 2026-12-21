@@ -149,6 +149,40 @@ function questionParts(d) {
   const raw = (token) => token.raw;
   return [tokens.slice(0, at).map(raw).join(""), tokens.slice(at + 1).map(raw).join("")];
 }
+// 只取「参考回答」正文，到下一个二级标题为止，便于复用带多个章节的问答。
+function answerBody(q) {
+  const tokens = md.lexer(q.body);
+  const at = tokens.findIndex(isAnswerHeading);
+  if (at < 0) return "";
+  const out = [];
+  for (let i = at + 1; i < tokens.length; i++) {
+    if (tokens[i].type === "heading" && tokens[i].depth <= 2) break;
+    out.push(tokens[i].raw);
+  }
+  return out.join("");
+}
+function recordAnswerRefs(d, docs) {
+  const refs = d.answerRefs;
+  if (!Array.isArray(refs) || !refs.length) return "";
+  const seen = new Set();
+  const blocks = [];
+  for (const ref of refs) {
+    if (!ref || typeof ref.id !== "string" || seen.has(ref.id)) continue;
+    const q = docs.find((item) => item.id === ref.id);
+    if (!q || typeof q.body !== "string") continue;
+    seen.add(ref.id);
+    const answer = answerBody(q);
+    if (!answer.trim()) continue;
+    const labels = (Array.isArray(ref.questions) ? ref.questions : []).map((n) => "Q" + n).join("、");
+    blocks.push(`<article class="r-answer-ref">
+      <h3><a href="${docHref(q.id)}">${esc(q.title)}</a></h3>
+      ${labels ? `<p class="answer-ref-origin">对应原始问题：${esc(labels)}</p>` : ""}
+      <div class="r-prose answer-text">${prose(answer)}</div>
+    </article>`);
+  }
+  if (!blocks.length) return "";
+  return `<section class="r-prose r-answer-refs"><h2>参考回答</h2>${blocks.join("")}</section>`;
+}
 function questionAnswer(d, docs, { ancestors = [] } = {}) {
   const [prompt, answer] = questionParts(d);
   const path = [...ancestors, d.id];
@@ -332,7 +366,7 @@ export function renderReader(d, docs, api, directory, organize) {
     ${toc ? '<nav class="r-toc" aria-label="本篇目录"><p class="toc-title">本篇目录</p><div class="toc-links"></div></nav>' : ""}
     <div class="r-paper">
       ${facts}
-      ${question ? questionAnswer(d, docs) : `<article class="r-prose">${prose(d.body)}</article>`}
+      ${question ? questionAnswer(d, docs) : `<article class="r-prose">${prose(d.body)}</article>${recordAnswerRefs(d, docs)}`}
     </div>
     ${editable ? questionEditorDialog + questionDeleteDialog : ""}
     ${organize ? questionGroupsDialog : ""}

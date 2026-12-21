@@ -63,6 +63,19 @@ async function loadDoc(path, type) {
   if (type === "record") {
     for (const field of ["company", "role", "round", "result"])
       assert(nonempty(d[field]), path + " 缺少 " + field + "，未知时填未记录");
+    if (Object.hasOwn(d, "answerRefs")) {
+      assert(Array.isArray(d.answerRefs), path + " answerRefs 必须为数组");
+      const seenRefs = new Set();
+      for (const ref of d.answerRefs) {
+        assert(isObject(ref) && typeof ref.id === "string" && idPattern.test(ref.id),
+          path + " answerRefs 条目缺少合法 id");
+        assert(!seenRefs.has(ref.id), path + " answerRefs 存在重复问答 id " + ref.id);
+        seenRefs.add(ref.id);
+        assert(Array.isArray(ref.questions) && ref.questions.length > 0 &&
+          ref.questions.every((n) => Number.isInteger(n) && n > 0),
+          path + " answerRefs.questions 必须为原始问题编号数组：" + ref.id);
+      }
+    }
   }
   if (Object.hasOwn(d, "simulated")) assert.equal(typeof d.simulated, "boolean", path + " simulated 无效");
   for (const field of ["source", "factStatus"])
@@ -141,6 +154,10 @@ for (const [old, target] of Object.entries(archiveAliases))
     "项目档案旧链接无效：" + old + " → " + target);
 for (const d of docs.values()) {
   for (const id of [...d.related, ...d.links]) assert(docs.has(id), d.path + " 引用不存在 " + id);
+  for (const ref of d.answerRefs ?? []) {
+    assert(docs.has(ref.id), d.path + " answerRefs 引用不存在 " + ref.id);
+    assert(docs.get(ref.id).type === "question", d.path + " answerRefs 必须指向面试问答 " + ref.id);
+  }
   if (d.parent) assert(docs.get(d.parent)?.followups?.includes(d.id),
     d.path + " 主问题不存在或未登记此追问 " + d.parent);
   for (const id of d.followups ?? []) assert(docs.get(id)?.type === "question" && docs.get(id).parent === d.id,

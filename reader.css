@@ -108,6 +108,11 @@
 }
 
 .question-prompt { margin-bottom: 16px; }
+.r-answer-refs { margin-top: 28px; }
+.answer-ref + .answer-ref { margin-top: 24px; }
+.answer-ref > h3 { font: 700 19px/1.5 var(--serif); margin: 0 0 6px; }
+.answer-ref > h3 a { color: var(--accent); text-decoration: none; }
+.answer-ref-origin { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
 .follow-item .answer-text h2 { font-size: 19px; margin-top: 25px; }
 .r-follow { margin-top: 28px; }
 .r-follow { padding: 14px 18px; background: var(--quote); border-radius: var(--radius); }

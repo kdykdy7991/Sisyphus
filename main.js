@@ -478,7 +478,8 @@ function render({ preserve = false, loadFailed = false } = {}) {
   const other = k === "track/other";
   const inQuestionBank = k === allQuestionsPath || track || project || other;
   const d = current();
-  const requiredBodies = d ? withFollowups([d]) : k === "record" ? [byId("ref-question-bank")].filter(Boolean) : [];
+  const answerRefDocs = (d?.answerRefs || []).map((ref) => byId(ref.id)).filter(Boolean);
+  const requiredBodies = d ? withFollowups([d, ...answerRefDocs]) : k === "record" ? [byId("ref-question-bank")].filter(Boolean) : [];
   const needsContent = (d && !reader) || requiredBodies.some((doc) => doc.body === undefined);
   if (needsContent && !loadFailed) {
     const loadReader = d && !reader ? import("./reader.js").then((module) => { reader = module; }) : null;
