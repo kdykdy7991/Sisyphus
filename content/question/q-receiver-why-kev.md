@@ -1,4 +1,4 @@
-{"id":"q-receiver-why-kev","title":"为什么选择 Kev，而不是直接微调 Qwen？","type":"question","category":"领域决策模型","date":"2026-12-22","updatedAt":"2026-12-22T13:37:55.807Z","summary":"从有限候选策略空间内的判别式决策任务，以及推理延迟、本地部署与校准拒判需求，说明选择 Kev 架构而不是直接微调 Qwen 生成式模型的原因。","tags":["地面站接收机","领域决策模型","Kev","Qwen","模型选型"],"related":["archive-receiver-decision","q-receiver-project-intro","q-interview-143","q-kev-pointer-head","q-jev-domain-project","q-pred-jev-model"],"stage":"技术选型","status":"initial","source":"用户提供的面试问答口述稿（2026-12-22）","factStatus":"选型理由来自用户口述；架构细节与项目口径见接收机项目档案。"}
+{"id":"q-receiver-why-kev","title":"为什么选择 Kev，而不是直接微调 Qwen？","type":"question","category":"领域决策模型","date":"2026-12-22","updatedAt":"2026-12-22T13:37:55.807Z","summary":"从有限候选策略空间内的判别式决策任务，以及推理延迟、本地部署与校准拒判需求，说明选择 Kev 架构而不是直接微调 Qwen 生成式模型的原因。","tags":["地面站接收机","领域决策模型","Kev","Qwen","模型选型"],"related":["archive-receiver-decision","q-receiver-project-intro","q-kev-pointer-head","q-jev-domain-project","q-pred-jev-model"],"stage":"技术选型","status":"initial","source":"用户提供的面试问答口述稿（2026-12-22）","factStatus":"选型理由来自用户口述；架构细节与项目口径见接收机项目档案。"}
 
 ## 考察意图
 
@@ -28,4 +28,4 @@ Kev 采用了判别式决策架构，通过 State–Question–Options 组织输
 
 ## 关联
 
-项目背景与架构细节见 [项目档案](#/doc/archive-receiver-decision)；相关问答见 [q-receiver-project-intro](#/doc/q-receiver-project-intro)、[q-interview-143](#/doc/q-interview-143)、[q-jev-domain-project](#/doc/q-jev-domain-project)、[q-pred-jev-model](#/doc/q-pred-jev-model)。
+项目背景与架构细节见 [项目档案](#/doc/archive-receiver-decision)；相关问答见 [q-receiver-project-intro](#/doc/q-receiver-project-intro)、[q-jev-domain-project](#/doc/q-jev-domain-project)、[q-pred-jev-model](#/doc/q-pred-jev-model)。
