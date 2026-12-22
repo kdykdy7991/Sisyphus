@@ -173,11 +173,11 @@ function recordAnswerRefs(d, docs) {
     seen.add(ref.id);
     const answer = answerBody(q);
     if (!answer.trim()) continue;
-    const labels = (Array.isArray(ref.questions) ? ref.questions : []).map((n) => "Q" + n).join("、");
+    const labels = (Array.isArray(ref.questions) ? ref.questions : []).map((n) => "Q" + n).join("、") || "回答 " + (blocks.length + 1);
     blocks.push(`<article class="r-answer-ref">
-      <h3><a href="${docHref(q.id)}">${esc(q.title)}</a></h3>
-      ${labels ? `<p class="answer-ref-origin">对应原始问题：${esc(labels)}</p>` : ""}
+      <h3><span>${esc(labels)}</span> <a href="${docHref(q.id)}">${esc(q.title)}</a></h3>
       <div class="r-prose answer-text">${prose(answer)}</div>
+      <button type="button" class="answer-toc-back">返回目录</button>
     </article>`);
   }
   if (!blocks.length) return "";
@@ -336,7 +336,7 @@ export function renderReader(d, docs, api, directory, organize) {
   const pageLink = (item, direction, label) => item
     ? `<a class="icon-button" rel="${direction}" aria-label="${label}" title="${label}" href="${docHref(item.id)}${context ? "?" + context : ""}">${icon("chev", 16)}</a>`
     : `<button class="icon-button" type="button" aria-label="${label}" disabled>${icon("chev", 16)}</button>`;
-  const toc = !question && (d.body.match(/^##[ \t]+/gm) || []).length >= 3;
+  const toc = !question && (d.answerRefs?.length || (d.body.match(/^##[ \t]+/gm) || []).length >= 3);
   const facts = d.type === "record" ? `<dl class="r-record-facts">${[
     ["日期", d.date], ["公司", d.company], ["岗位", d.role], ["轮次", d.round], ["结果", d.result],
   ].map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value || "未记录")}</dd></div>`).join("")}</dl>` : "";
@@ -436,13 +436,20 @@ export function mountReader(d, api, resume, nextAfterDelete) {
     const remove = find("[data-delete-question]");
     if (remove) mountQuestionDelete(remove, find("[data-delete-dialog]"), d.id, nextAfterDelete);
   }
-  const headings = [...root.querySelectorAll(".r-paper > .r-prose h2")];
+  const headings = [...root.querySelectorAll(".r-paper > .r-prose h2, .r-answer-ref > h3")];
   const contents = find(".r-toc");
   const tocButtons = [];
   if (contents) {
     for (const h of headings) {
       const button = document.createElement("button");
       button.textContent = h.textContent;
+      if (h.matches(".r-answer-ref > h3")) {
+        button.className = "toc-answer";
+        h.parentElement.querySelector(".answer-toc-back").onclick = () => {
+          button.focus({ preventScroll: true });
+          button.scrollIntoView({ block: "center" });
+        };
+      }
       button.onclick = () => {
         h.tabIndex = -1;
         h.focus({ preventScroll: true });

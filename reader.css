@@ -109,10 +109,22 @@
 
 .question-prompt { margin-bottom: 16px; }
 .r-answer-refs { margin-top: 28px; }
-.answer-ref + .answer-ref { margin-top: 24px; }
-.answer-ref > h3 { font: 700 19px/1.5 var(--serif); margin: 0 0 6px; }
+.r-answer-ref { margin-top: 32px; }
+.r-answer-ref > h3 {
+  padding: 14px 16px; margin: 0; background: var(--r-tint);
+  border: 0; border-left: 4px solid #527c99; border-radius: var(--radius-small);
+}
+.r-answer-ref > h3 span {
+  display: block; margin-bottom: 5px; color: #3d6a89; font: 700 15px/1.4 var(--sans);
+}
 .r-answer-ref > h3 a { color: #1f4e79; text-decoration: none; }
-.answer-ref-origin { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.r-answer-ref > h3 a:hover { text-decoration: underline; }
+.answer-toc-back {
+  display: block; margin: 4px 0 0 auto; padding: 5px 8px; background: none;
+  border: 0; color: #1f4e79; font: 14px/1.5 var(--sans);
+}
+.answer-toc-back:hover { text-decoration: underline; }
+.r-toc .toc-answer { margin-left: 8px; border-left: 2px solid var(--divider); font-size: 14px; }
 .follow-item .answer-text h2 { font-size: 19px; margin-top: 25px; }
 .r-follow { margin-top: 28px; }
 .r-follow { padding: 14px 18px; background: var(--quote); border-radius: var(--radius); }
@@ -181,6 +193,7 @@
   .toc-links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
 }
 @media (max-width: 660px) {
+  .r-toc:has(.toc-answer) .toc-links { grid-template-columns: 1fr; }
   .r-head { padding-bottom: 8px; margin-bottom: 13px; }
   .r-tools { margin-inline-start: 0; }
   .reader-back span { overflow-wrap: anywhere; }
