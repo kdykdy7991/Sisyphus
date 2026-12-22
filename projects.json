@@ -27,7 +27,17 @@
     "title": "地面站接收机智能运维决策模型",
     "questions": [
       "q-receiver-project-intro",
+      "q-receiver-strategy-labels",
+      "q-receiver-dataset-pipeline",
+      "q-receiver-sqo-format",
+      "q-receiver-point-in-time",
       "q-receiver-why-kev",
+      "q-kev-pointer-head",
+      "q-receiver-accuracy-eval",
+      "q-receiver-temperature-scaling",
+      "q-receiver-coverage-risk",
+      "q-receiver-small-vs-large",
+      "q-receiver-lora-hyperparams",
       "q-interview-139",
       "q-receiver-action-boundary"
     ]
