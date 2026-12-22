@@ -27,6 +27,7 @@
     "title": "地面站接收机智能运维决策模型",
     "questions": [
       "q-receiver-project-intro",
+      "q-receiver-why-kev",
       "q-interview-139",
       "q-interview-143",
       "q-receiver-baselines",
