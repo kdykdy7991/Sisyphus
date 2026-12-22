@@ -54,12 +54,7 @@
       "q-llm-speculative-decoding",
       "q-llm-vllm-scheduler",
       "q-llm-agent-model-eval",
-      "q-llm-agent-task-cost",
-      "q-llm-model-api-compatibility",
-      "q-llm-model-fallback",
-      "q-llm-model-family",
-      "q-llm-model-selection",
-      "q-llm-multi-model-routing"
+      "q-llm-agent-task-cost"
     ],
     "related": [
       "k-llm-architecture-training",

@@ -1,4 +1,4 @@
-{"id":"q-interview-310-2","title":"经典 RLHF 中的奖励模型和 PPO 分别承担什么作用？你的项目是否实际采用这一路线？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","偏好与强化训练"],"related":["q-interview-143"],"stage":"基础定义","status":"needs-research","parent":"q-llm-sft-preference-learning","updatedAt":"2026-12-03T08:32:55.000Z"}
+{"id":"q-interview-310-2","title":"经典 RLHF 中的奖励模型和 PPO 分别承担什么作用？你的项目是否实际采用这一路线？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","偏好与强化训练"],"related":[],"stage":"基础定义","status":"needs-research","parent":"q-llm-sft-preference-learning","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

@@ -1,4 +1,4 @@
-{"id":"q-pred-jev-model","title":"【简历预测·重点深挖】你简历写「LoRA + Pointer Head 联合微调、State–Question–Options 范式」，为什么不用生成式微调？", "type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-06T12:00:00.000Z","summary":"从简历第二个项目反推的深挖题：讲清判别式决策、Pointer Head 打分、LoRA 联合训练与为何不用生成式。","tags":["简历预测","重点深挖","Jev","Pointer Head","LoRA","判别式决策"],"related":["archive-receiver-decision","q-receiver-baselines","q-interview-139","q-interview-143","q-pred-role-boundary"],"stage":"实现机制","status":"initial","source":"用户真实简历项目二「PPP-RTK 站网运维决策模型（Jev-like）」；前辈经验 3.3.4.1.3（重点项目深挖）；事实口径核对 archive-receiver-decision","factStatus":"架构与数值来自项目档案；数据集与准确率已与 v3 业务实验对齐，性能与校准涉及不同历史记录"}
+{"id":"q-pred-jev-model","title":"【简历预测·重点深挖】你简历写「LoRA + Pointer Head 联合微调、State–Question–Options 范式」，为什么不用生成式微调？","type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-22T13:37:26.540Z","summary":"从简历第二个项目反推的深挖题：讲清判别式决策、Pointer Head 打分、LoRA 联合训练与为何不用生成式。","tags":["简历预测","重点深挖","Jev","Pointer Head","LoRA","判别式决策"],"related":["archive-receiver-decision","q-interview-139","q-pred-role-boundary"],"stage":"实现机制","status":"initial","source":"用户真实简历项目二「PPP-RTK 站网运维决策模型（Jev-like）」；前辈经验 3.3.4.1.3（重点项目深挖）；事实口径核对 archive-receiver-decision","factStatus":"架构与数值来自项目档案；数据集与准确率已与 v3 业务实验对齐，性能与校准涉及不同历史记录"}
 
 ## 简历线索
 
@@ -26,12 +26,12 @@
 
 | 问题 | 要点 |
 | --- | --- |
-| 为什么不用生成式 | 候选可限定，打分比生成更准更快；见 [q-receiver-baselines](#/doc/q-receiver-baselines) |
+| 为什么不用生成式 | 候选可限定，打分比生成更准更快；见 q-receiver-baselines |
 | Pointer Head vs 分类头 | 指向输入中的候选位置，候选参与编码；原理见 [项目档案](#/doc/archive-receiver-decision) |
 | LoRA 配置 | 档案记录 r=16、α=32、缩放系数 2；微批量 1、累积 8 步更新 |
 | 为什么小模型赢大模型 | 领域数据 + 专用决策路径，不是参数量对比 |
 
-对比实验的严谨口径：三个模型用**同一套独立测试题、同一批可见证据、四候选和专家标签**，Qwen3.8-27B 通过本地 vLLM 的首 token logprobs 打分，Kev 用 Pointer Head 直接打分。这一口径见 [q-interview-143](#/doc/q-interview-143) 与档案第 5 节。
+对比实验的严谨口径：三个模型用**同一套独立测试题、同一批可见证据、四候选和专家标签**，Qwen3.8-27B 通过本地 vLLM 的首 token logprobs 打分，Kev 用 Pointer Head 直接打分。这一口径见 q-interview-143 与档案第 5 节。
 
 ## 最可能被追问的三句话
 

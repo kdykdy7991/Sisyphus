@@ -1,4 +1,4 @@
-{"id":"q-interview-hr09-8","title":"项目是否采用 RLHF 或 DPO？实际使用的方法与这些方法有何区别？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"如实说明项目用的是监督训练加概率校准与拒判，并从数据、采样、奖励模型和是否改策略参数四点上对比 RLHF 与 DPO。","tags":["微调","偏好与强化学习","RLHF","DPO"],"related":["q-llm-sft-preference-learning","q-interview-310-2","archive-receiver-decision","k-jev-model-finetuning","k-jev-decision-model"],"stage":"个人项目","status":"verified","factStatus":"通用原理与公式依据 InstructGPT 与 DPO 论文核查；项目数据引自项目档案并已标注口径差异","updatedAt":"2026-12-05T18:42:00.000Z","parent":"q-interview-143"}
+{"id":"q-interview-hr09-8","title":"项目是否采用 RLHF 或 DPO？实际使用的方法与这些方法有何区别？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"如实说明项目用的是监督训练加概率校准与拒判，并从数据、采样、奖励模型和是否改策略参数四点上对比 RLHF 与 DPO。","tags":["微调","偏好与强化学习","RLHF","DPO"],"related":["q-llm-sft-preference-learning","q-interview-310-2","archive-receiver-decision","k-jev-model-finetuning","k-jev-decision-model"],"stage":"个人项目","status":"verified","factStatus":"通用原理与公式依据 InstructGPT 与 DPO 论文核查；项目数据引自项目档案并已标注口径差异","updatedAt":"2026-12-22T13:33:00.556Z"}
 
 ## 题目信息
 
@@ -79,7 +79,7 @@ $$
 
 项目档案记载的接收机决策项目（[Jev 项目详解](#/doc/archive-receiver-decision)）：训练阶段是 LoRA（r=16、alpha=32、dropout=0.05）与 Pointer Head（256 维）联合训练，损失为专家唯一首选标签的交叉熵；训练之后在独立校准集上做温度缩放，再用冻结的阈值做拒判与人工转交。档案中没有奖励模型、偏好数据、PPO 或 DPO 训练的记录，也没有偏好对的标注流程。
 
-因此回答口径是：项目没有采用 RLHF 或 DPO；与这类方法的差别不在“用了哪种技巧”，而在训练信号形态和最终要控制的风险不同。训练职责与排障细节见 [q-interview-143](#/doc/q-interview-143)，通用方法对比见 [SFT、RLHF 与 DPO 的差异](#/doc/q-llm-sft-preference-learning)。
+因此回答口径是：项目没有采用 RLHF 或 DPO；与这类方法的差别不在“用了哪种技巧”，而在训练信号形态和最终要控制的风险不同。训练职责与排障细节见 q-interview-143，通用方法对比见 [SFT、RLHF 与 DPO 的差异](#/doc/q-llm-sft-preference-learning)。
 
 事实边界：简历口径的 ECE 0.508→0.120 采用 5 等宽桶，与 v3 的 10 等宽桶不是同一口径；训练墙钟约 2.9 小时、显存约 17.9 GiB 属历史推算，不是本次独立计时；测试零错误只表示该批接受样本中未观察到错误，不等于线上风险恒为零。
 

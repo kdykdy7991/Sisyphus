@@ -1,4 +1,4 @@
-{"id":"q-interview-336-1","title":"如何区分适合训练的稳定领域行为与应由运行时注入或规则控制的动态业务约束？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","智能日历"],"related":["q-interview-143"],"stage":"个人项目","status":"needs-research","parent":"q-interview-121-1","updatedAt":"2026-12-03T08:32:55.000Z"}
+{"id":"q-interview-336-1","title":"如何区分适合训练的稳定领域行为与应由运行时注入或规则控制的动态业务约束？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","智能日历"],"related":[],"stage":"个人项目","status":"needs-research","parent":"q-interview-121-1","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

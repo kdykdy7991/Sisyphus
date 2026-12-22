@@ -1,4 +1,4 @@
-{"id":"q-pred-jev-calibration","title":"【简历预测·重点深挖】你简历写「ECE 0.508 降到 0.120、保留 69% 推荐且全部正确」，怎么算出来的？", "type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-06T12:00:00.000Z","summary":"从简历可靠性数字反推的深挖题：讲清模型答对与置信度失准的区别、Temperature Scaling、Coverage–Risk 拒判阈值。","tags":["简历预测","重点深挖","概率校准","ECE","拒判"],"related":["archive-receiver-decision","q-threshold","q-receiver-baselines","q-pred-jev-model","q-interview-139"],"stage":"实验评测","status":"initial","source":"用户真实简历项目二决策可靠性段；前辈经验 3.3.4.1.3（重点项目深挖）；事实口径核对 archive-receiver-decision 第 7 节","factStatus":"ECE 与保留比例来自简历；档案提示校准与性能涉及不同历史记录，不合并为一次实验"}
+{"id":"q-pred-jev-calibration","title":"【简历预测·重点深挖】你简历写「ECE 0.508 降到 0.120、保留 69% 推荐且全部正确」，怎么算出来的？","type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-22T13:37:26.540Z","summary":"从简历可靠性数字反推的深挖题：讲清模型答对与置信度失准的区别、Temperature Scaling、Coverage–Risk 拒判阈值。","tags":["简历预测","重点深挖","概率校准","ECE","拒判"],"related":["archive-receiver-decision","q-pred-jev-model","q-interview-139"],"stage":"实验评测","status":"initial","source":"用户真实简历项目二决策可靠性段；前辈经验 3.3.4.1.3（重点项目深挖）；事实口径核对 archive-receiver-decision 第 7 节","factStatus":"ECE 与保留比例来自简历；档案提示校准与性能涉及不同历史记录，不合并为一次实验"}
 
 ## 简历线索
 
@@ -28,7 +28,7 @@
 | 温度 T | 平滑 logits 的参数 | 只改置信度，不改预测类别 |
 | 保留 69%、全部正确 | 高置信子集覆盖率 100% 正确 | Coverage–Risk 的选取结果 |
 
-Temperature Scaling 的细节和为什么它不影响预测，见 [q-threshold](#/doc/q-threshold) 与 [项目档案第 7 节](#/doc/archive-receiver-decision)。阈值选择如何结合业务风险，见 [q-receiver-baselines](#/doc/q-receiver-baselines)。
+Temperature Scaling 的细节和为什么它不影响预测，见 q-threshold 与 [项目档案第 7 节](#/doc/archive-receiver-decision)。阈值选择如何结合业务风险，见 q-receiver-baselines。
 
 **关键点**：校准不改「答对多少」，只改「报出来的概率准不准」。这是这道题最容易答偏的地方——不要把 ECE 下降说成准确率提升。
 

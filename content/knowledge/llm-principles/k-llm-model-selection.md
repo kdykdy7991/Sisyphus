@@ -1,4 +1,4 @@
-{"id":"k-llm-model-selection","title":"大模型选型与 Agent 工程应用","type":"knowledge","category":"大语言模型原理","date":"2026-12-07","updatedAt":"2026-12-07T07:27:48.156Z","source":"《大语言模型专题_完整接入包》 · k-llm-model-selection.md","summary":"用业务约束和独立评测选择模型，设计路由、故障转移和任务级成本验证。","tags":["大语言模型","专题资料"],"related":["q-llm-agent-model-eval","q-llm-agent-task-cost","q-llm-model-api-compatibility","q-llm-model-fallback","q-llm-model-family","q-llm-model-selection","q-llm-multi-model-routing"]}
+{"id":"k-llm-model-selection","title":"大模型选型与 Agent 工程应用","type":"knowledge","category":"大语言模型原理","date":"2026-12-07","updatedAt":"2026-12-07T07:27:48.156Z","source":"《大语言模型专题_完整接入包》 · k-llm-model-selection.md","summary":"用业务约束和独立评测选择模型，设计路由、故障转移和任务级成本验证。","tags":["大语言模型","专题资料"],"related":["q-llm-agent-model-eval","q-llm-agent-task-cost"]}
 
 ## 导读
 

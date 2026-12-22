@@ -1,4 +1,4 @@
-{"id":"q-interview-336-2","title":"你的领域数据集如何分工构建，各数据划分的样本量和来源是什么？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","智能日历"],"related":["q-interview-143"],"stage":"个人项目","status":"needs-research","parent":"q-interview-139","updatedAt":"2026-12-03T08:32:55.000Z"}
+{"id":"q-interview-336-2","title":"你的领域数据集如何分工构建，各数据划分的样本量和来源是什么？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调","智能日历"],"related":[],"stage":"个人项目","status":"needs-research","parent":"q-interview-139","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

@@ -1,4 +1,4 @@
-{"id":"q-interview-288","title":"领域模型实际采用哪种训练目标和参数更新方法？哪些后训练算法未使用？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调"],"related":[],"stage":"基础定义","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z","parent":"q-interview-143"}
+{"id":"q-interview-288","title":"领域模型实际采用哪种训练目标和参数更新方法？哪些后训练算法未使用？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"面经整理待审，见 1 份面经。","tags":["微调"],"related":[],"stage":"基础定义","status":"needs-research","updatedAt":"2026-12-03T08:32:55.000Z"}
 
 ## 题目信息
 

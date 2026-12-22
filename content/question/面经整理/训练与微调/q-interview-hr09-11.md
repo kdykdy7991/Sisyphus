@@ -1,4 +1,4 @@
-{"id":"q-interview-hr09-11","title":"LoRA 的低秩参数化原理是什么？rank、alpha、目标层、参数量和权重合并如何影响训练与推理？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"用低秩更新、缩放系数、目标层和合并路径解释 LoRA 的容量、成本与推理取舍。","tags":["微调","LoRA","PEFT"],"related":["lora","k-jev-model-finetuning","q-llm-sft-adapter-selection","archive-receiver-decision","q-interview-143"],"stage":"核心原理","status":"needs-research","factStatus":"原理与数字依据 LoRA 原论文与 PEFT 文档核查；项目参数引自项目档案，部分待原始日志核实","updatedAt":"2026-12-07T06:18:21.542Z"}
+{"id":"q-interview-hr09-11","title":"LoRA 的低秩参数化原理是什么？rank、alpha、目标层、参数量和权重合并如何影响训练与推理？","type":"question","category":"训练与微调","date":"2026-12-01","summary":"用低秩更新、缩放系数、目标层和合并路径解释 LoRA 的容量、成本与推理取舍。","tags":["微调","LoRA","PEFT"],"related":["lora","k-jev-model-finetuning","q-llm-sft-adapter-selection","archive-receiver-decision"],"stage":"核心原理","status":"needs-research","factStatus":"原理与数字依据 LoRA 原论文与 PEFT 文档核查；项目参数引自项目档案，部分待原始日志核实","updatedAt":"2026-12-22T13:33:00.556Z"}
 
 ## 题目信息
 
@@ -103,7 +103,7 @@ $$
 
 项目档案记载的接收机决策项目（[Jev 项目详解](#/doc/archive-receiver-decision)）：Kev-0.8B 以 Qwen3.5-0.8B 为主干并冻结原权重，LoRA r=16、alpha=32（缩放系数 2）、dropout=0.05，目标覆盖注意力、MLP 与 Gated DeltaNet 共 12 类投影模块；Pointer Head 256 维全程参与训练。优化器 AdamW（weight decay 0.01、grad clip 1.0），OneCycleLR 峰值 2e-5，8 epoch，micro-batch 1、梯度累积 8；FP32 权重 + BF16 autocast，框架为 PyTorch、Transformers、PEFT/LoRA，未使用 DeepSpeed；训练集 700 题、188 个独立事件。
 
-事实边界：待修复清单仍标注 LoRA 完整目标模块清单与逐阶段学习率、seed 待原始日志核实；档案没有记录推理时是否把适配器合并进基座，因此不能声称已合并，也不能给出合并前后的延迟对比。项目超参数与排障细节见 [q-interview-143](#/doc/q-interview-143)。
+事实边界：待修复清单仍标注 LoRA 完整目标模块清单与逐阶段学习率、seed 待原始日志核实；档案没有记录推理时是否把适配器合并进基座，因此不能声称已合并，也不能给出合并前后的延迟对比。项目超参数与排障细节见 q-interview-143。
 
 ## 可能追问
 
