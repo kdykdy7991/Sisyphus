@@ -1,6 +1,8 @@
-{"id":"q-context","title":"Harness 如何实现 ReFold 渐进式局部折叠、保护关键证据并按需恢复？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"从智慧工单的一次工具调用推演 ReFold 的标记、存储、分批折叠和证据恢复，解释 Handoff 与前缀缓存的边界。含两分钟口述稿和面试速查表。","tags":["ReFold","Handoff","上下文压缩","证据回读","Prefix Cache","Harness"],"related":["q-refold-vs-handoff","context","ctx-compaction","q-ctx-eval","agent-state-memory","cache","record-xinkailai-1","q-ctx-handoff","q-prompt-compression-cache"],"stage":"个人项目","status":"verified","source":"既有题 q-context；原始题设补充；本地原问答 Q002、技术知识 K003、K004；用户提供的第七批面经审核稿；新凯来一面 Q10–Q13；Harness refold-pi/v2 实现及上下文管理性能专项评测","factStatus":"已核对项目源码和隔离评测，工单数据为说明示例","followups":[],"updatedAt":"2026-12-22T06:21:43.843Z"}
+{"id":"q-context","title":"Harness 如何实现 ReFold 渐进式局部折叠、保护关键证据并按需恢复？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"从智慧工单的一次工具调用推演 ReFold 的标记、存储、分批折叠和证据恢复，解释 Handoff 与前缀缓存的边界。含两分钟口述稿和面试速查表。","tags":["ReFold","Handoff","上下文压缩","证据回读","Prefix Cache","Harness"],"related":["q-refold-vs-handoff","context","ctx-compaction","q-ctx-eval","agent-state-memory","cache","record-xinkailai-1","q-ctx-handoff","q-prompt-compression-cache","q-refold-evidence-safety","q-refold-batch-prefix","q-prefix-rewrite-miss"],"stage":"个人项目","status":"verified","source":"既有题 q-context；原始题设补充；本地原问答 Q002、技术知识 K003、K004；用户提供的第七批面经审核稿；新凯来一面 Q10–Q13；Harness refold-pi/v2 实现及上下文管理性能专项评测","factStatus":"已核对项目源码和隔离评测，工单数据为说明示例","followups":[],"updatedAt":"2026-12-22T06:24:46.890Z"}
 
 ## 参考回答
+
+按面试原题练习口述：[第 11 题 · 关键信息保护](#/doc/q-refold-evidence-safety) · [第 12 题 · 分块压缩](#/doc/q-refold-batch-prefix) · [第 13 题 · 前缀失效](#/doc/q-prefix-rewrite-miss)
 
 **ReFold 管一轮任务里反复发送的工具明细，Handoff 管同一任务下一轮该继承什么。** 比如做告警研判，第一轮要查工单、设备指标和服务日志，第二轮用户可能只追问某次超时的根因。这两次执行各自是一个 Operation，共用同一个 Task。
 

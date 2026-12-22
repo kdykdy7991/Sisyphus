@@ -1,4 +1,4 @@
-{"id":"q-refold-vs-handoff","title":"渐进式局部折叠（ReFold）与跨轮次 Handoff 分别解决什么问题？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-22","updatedAt":"2026-12-22T06:21:43.843Z","summary":"用智慧工单的连续调查区分轮内工具明细膨胀和跨轮历史累积，说明何时折叠、如何交接、怎样验证效果。","tags":["Harness","ReFold","Handoff","上下文管理","证据回读"],"related":["record-xinkailai-1","q-context","q-ctx-handoff","q-ctx-eval","q-ctx-prefix-fold"],"stage":"个人项目","status":"verified","source":"新凯来一面第 10 题（12:12）；Harness 上下文管理规格、refold-pi/v2 实现与性能专项评测","factStatus":"智慧工单流程为讲解示例，性能数字来自隔离实验"}
+{"id":"q-refold-vs-handoff","title":"渐进式局部折叠（ReFold）与跨轮次 Handoff 分别解决什么问题？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-22","updatedAt":"2026-12-22T06:24:46.890Z","summary":"用智慧工单的连续调查区分轮内工具明细膨胀和跨轮历史累积，说明何时折叠、如何交接、怎样验证效果。","tags":["Harness","ReFold","Handoff","上下文管理","证据回读"],"related":["record-xinkailai-1","q-context","q-ctx-handoff","q-ctx-eval","q-ctx-prefix-fold"],"stage":"个人项目","status":"verified","source":"新凯来一面第 10 题（12:12）；Harness 上下文管理规格、refold-pi/v2 实现与性能专项评测","factStatus":"智慧工单流程为讲解示例，性能数字来自隔离实验"}
 
 ## 参考回答
 
@@ -143,5 +143,6 @@ Step 4～6 原文
 
 ## 复习与依据
 
-- [新凯来一面第 10 题，12 分 12 秒](#/doc/record-xinkailai-1) · [第 11～13 题的 ReFold 实现详解](#/doc/q-context)
+- [新凯来一面第 10 题，12 分 12 秒](#/doc/record-xinkailai-1) · [ReFold 十四节实现详解](#/doc/q-context)
+- [第 11 题 · 关键信息保护](#/doc/q-refold-evidence-safety) · [第 12 题 · 分块压缩](#/doc/q-refold-batch-prefix) · [第 13 题 · 前缀失效](#/doc/q-prefix-rewrite-miss)
 - 项目依据为 `specs/005-context-management/spec.md` 及同目录 `evidence/context-management-performance-review.md` 中的 R4、H3n 和 H1n 对照记录。
