@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img" aria-label="Handoff 跨 Operation 的 Full、Index、Original 分层加载与 HistoryRef 回读示意"><defs><marker id="ho-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#60708c"/></marker><marker id="ho-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#096A69"/></marker><linearGradient id="ho-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset="1" stop-color="#eef3f8"/></linearGradient></defs><rect width="1040" height="640" rx="20" fill="url(#ho-bg)"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><text x="36" y="48" font-size="24" font-weight="700" fill="#26334a">Handoff：Full / Index / Original 分层加载与 HistoryRef 回读</text><text x="36" y="76" font-size="14" fill="#5a687d">跨 Operation 历史继承 · 按历史顺序与上下文预算主动分层注入 · 信息不足时按需回读</text>
+
+<text x="36" y="112" font-size="15" font-weight="700" fill="#26334a">同一 Task 下的历史 Operation（PostgreSQL 持久化业务事件与 Handoff）</text>
+
+<rect x="36" y="126" width="132" height="70" rx="8" fill="#eaf0fb" stroke="#88a6d8" stroke-width="1.5"/><text x="102" y="153" font-size="13" font-weight="700" fill="#2f548c" text-anchor="middle">Operation 1</text><text x="102" y="178" font-size="11.5" fill="#4a6ca3" text-anchor="middle">Index · 摘要 + 引用</text>
+<rect x="180" y="126" width="132" height="70" rx="8" fill="#eaf0fb" stroke="#88a6d8" stroke-width="1.5"/><text x="246" y="153" font-size="13" font-weight="700" fill="#2f548c" text-anchor="middle">Operation 2</text><text x="246" y="178" font-size="11.5" fill="#4a6ca3" text-anchor="middle">Index · 摘要 + 引用</text>
+<rect x="324" y="126" width="132" height="70" rx="8" fill="#eaf0fb" stroke="#88a6d8" stroke-width="1.5"/><text x="390" y="153" font-size="13" font-weight="700" fill="#2f548c" text-anchor="middle">Operation 3</text><text x="390" y="178" font-size="11.5" fill="#4a6ca3" text-anchor="middle">Index · 摘要 + 引用</text>
+
+<rect x="468" y="126" width="132" height="70" rx="8" fill="#fff8ec" stroke="#d9b26f" stroke-width="1.5"/><text x="534" y="153" font-size="13" font-weight="700" fill="#80581a" text-anchor="middle">Operation 4</text><text x="534" y="178" font-size="11.5" fill="#967038" text-anchor="middle">Full · 完整 Handoff</text>
+<rect x="612" y="126" width="132" height="70" rx="8" fill="#fff8ec" stroke="#d9b26f" stroke-width="1.5"/><text x="678" y="153" font-size="13" font-weight="700" fill="#80581a" text-anchor="middle">Operation 5</text><text x="678" y="178" font-size="11.5" fill="#967038" text-anchor="middle">Full · 完整 Handoff</text>
+<rect x="756" y="126" width="132" height="70" rx="8" fill="#fff8ec" stroke="#d9b26f" stroke-width="1.5"/><text x="822" y="153" font-size="13" font-weight="700" fill="#80581a" text-anchor="middle">Operation 6</text><text x="822" y="178" font-size="11.5" fill="#967038" text-anchor="middle">Full · 完整 Handoff</text>
+
+<rect x="900" y="126" width="104" height="70" rx="8" fill="#e4f2ef" stroke="#71ae92" stroke-width="1.8"/><text x="952" y="153" font-size="13" font-weight="700" fill="#1f5f49" text-anchor="middle">Operation 7</text><text x="952" y="178" font-size="11.5" fill="#2e6b56" text-anchor="middle">本轮启动</text>
+
+<text x="36" y="224" font-size="11.5" fill="#5a687d">Index：较早 Operation 的简短摘要与历史恢复引用，最多 32 个　·　Full：近期最多 3 个 Operation 的完整 Handoff 总结　·　Original：缺少有效 Handoff 时回退到原始业务历史</text>
+
+<path d="M390 202 V228 H200 V252" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#ho-arrow)"/>
+<path d="M678 202 V252" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#ho-arrow)"/>
+<text x="952" y="240" font-size="11.5" font-weight="700" fill="#1f5f49" text-anchor="middle">Harness 主动加载</text>
+
+<rect x="36" y="258" width="968" height="112" rx="12" fill="#ffffff" stroke="#dbe2ee" stroke-width="1.4"/><text x="56" y="284" font-size="15" font-weight="700" fill="#26334a">Operation 7 初始上下文</text>
+<rect x="56" y="298" width="290" height="56" rx="8" fill="#eaf0fb" stroke="#88a6d8"/><text x="201" y="322" font-size="12.5" font-weight="700" fill="#2f548c" text-anchor="middle">历史 Handoff 索引（Index）</text><text x="201" y="342" font-size="11" fill="#4a6ca3" text-anchor="middle">简短摘要 + 引用</text>
+<rect x="362" y="298" width="300" height="56" rx="8" fill="#fff8ec" stroke="#d9b26f"/><text x="512" y="322" font-size="12.5" font-weight="700" fill="#80581a" text-anchor="middle">近期完整 Handoff 总结（Full）</text><text x="512" y="342" font-size="11" fill="#967038" text-anchor="middle">最近最多 3 个 Operation</text>
+<rect x="678" y="298" width="306" height="56" rx="8" fill="#e4f2ef" stroke="#71ae92"/><text x="831" y="322" font-size="12.5" font-weight="700" fill="#1f5f49" text-anchor="middle">本轮用户输入</text><text x="831" y="342" font-size="11" fill="#2e6b56" text-anchor="middle">当前任务诉求</text>
+
+<path d="M520 376 V408" fill="none" stroke="#60708c" stroke-width="2.2" marker-end="url(#ho-arrow)"/>
+<rect x="410" y="412" width="220" height="44" rx="8" fill="#eef3fb" stroke="#9fb2d2" stroke-width="1.5"/><text x="520" y="439" font-size="14" font-weight="700" fill="#263249" text-anchor="middle">LLM 推理</text>
+
+<path d="M630 434 H706" fill="none" stroke="#096A69" stroke-width="2.2" marker-end="url(#ho-teal)" stroke-dasharray="6 4"/><text x="668" y="422" font-size="11" font-weight="700" fill="#096A69" text-anchor="middle">信息不足</text>
+
+<rect x="712" y="398" width="292" height="72" rx="10" fill="#e4f2ef" stroke="#71ae92" stroke-width="1.6"/><text x="730" y="423" font-size="13.5" font-weight="700" fill="#1f5f49">主动调用 restore_history</text><text x="730" y="447" font-size="11.5" font-family="monospace" fill="#2e6b56">{"items":[{"ref":"h_xxxxx"}]}</text>
+
+<rect x="36" y="494" width="968" height="130" rx="12" fill="#ffffff" stroke="#dbe2ee" stroke-width="1.4"/><rect x="36" y="494" width="5" height="130" rx="2" fill="#315F88"/><text x="56" y="520" font-size="15" font-weight="700" fill="#26334a">HistoryRef 解析与按需回读</text>
+<text x="56" y="546" font-size="12.5" fill="#44546c">h_xxxxx → 解析为 Operation ID + Sequence 区间 → 通过数据库索引查询 PostgreSQL 业务事件</text>
+<text x="56" y="570" font-size="12.5" fill="#44546c">按引用类型恢复：完整 Handoff 总结 / 指定范围业务历史 / 具体历史证据</text>
+<rect x="56" y="582" width="928" height="30" rx="6" fill="#f1f5fa" stroke="#c9d5e6"/><text x="70" y="602" font-size="11.5" fill="#4a5b73">Handoff 实现跨 Operation 的历史继承与按需回读，不需要重新激活之前的 Session；定位采用 Operation ID + Sequence → B-tree 索引，典型 O(log N + K)</text>
+</g></svg>

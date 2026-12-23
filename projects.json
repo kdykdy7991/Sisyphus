@@ -12,6 +12,8 @@
       "q-refold-batch-prefix",
       "q-prefix-rewrite-miss",
       "q-context",
+      "q-harness-tool-permissions",
+      "q-agent-completion-vs-usability",
       "q-interview-002",
       "q-interview-021-3",
       "q-interview-035",

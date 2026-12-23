@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="660" viewBox="0 0 1040 660" role="img" aria-label="ReFold 的 Step 构建、Fold Card 折叠与按 Step ID 原文恢复示意"><defs><marker id="rf-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#60708c"/></marker><marker id="rf-teal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#096A69"/></marker><linearGradient id="rf-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset="1" stop-color="#eef3f8"/></linearGradient></defs><rect width="1040" height="660" rx="20" fill="url(#rf-bg)"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><text x="36" y="48" font-size="24" font-weight="700" fill="#26334a">ReFold：Step 构建、Fold Card 折叠与原文恢复</text><text x="36" y="76" font-size="14" fill="#5a687d">原始消息数组保持不变，Harness 通过 transformContext 动态构建模型上下文视图</text>
+
+<rect x="36" y="104" width="430" height="418" rx="12" fill="#ffffff" stroke="#dbe2ee" stroke-width="1.4"/><rect x="36" y="104" width="5" height="418" rx="2" fill="#654D92"/><text x="54" y="132" font-size="16" font-weight="700" fill="#463a86">Session 原始消息数组（Pi SDK 内存）</text><text x="54" y="152" font-size="11.5" fill="#72679b">session.agent.state.messages · 下标自 0 起</text>
+
+<rect x="54" y="168" width="330" height="28" rx="5" fill="#f1f4f9" stroke="#d5deec"/><text x="64" y="187" font-size="12" font-weight="700" fill="#60708c">0</text><text x="96" y="187" font-size="12.5" fill="#26334a">User · 用户输入</text>
+
+<rect x="54" y="202" width="330" height="28" rx="5" fill="#efebf7" stroke="#b9aee0"/><text x="64" y="221" font-size="12" font-weight="700" fill="#654D92">1</text><text x="96" y="221" font-size="12.5" fill="#463a86">Assistant · toolCall</text>
+<rect x="54" y="236" width="330" height="28" rx="5" fill="#efebf7" stroke="#b9aee0"/><text x="64" y="255" font-size="12" font-weight="700" fill="#654D92">2</text><text x="96" y="255" font-size="12.5" fill="#463a86">ToolResult</text>
+<rect x="396" y="202" width="54" height="62" rx="6" fill="#efe9fb" stroke="#9a8cd5" stroke-width="1.4"/><text x="423" y="238" font-size="12" font-weight="700" fill="#463a86" text-anchor="middle">Step 0</text>
+
+<rect x="54" y="270" width="330" height="28" rx="5" fill="#efebf7" stroke="#b9aee0"/><text x="64" y="289" font-size="12" font-weight="700" fill="#654D92">3</text><text x="96" y="289" font-size="12.5" fill="#463a86">Assistant · toolCall</text>
+<rect x="54" y="304" width="330" height="28" rx="5" fill="#efebf7" stroke="#b9aee0"/><text x="64" y="323" font-size="12" font-weight="700" fill="#654D92">4</text><text x="96" y="323" font-size="12.5" fill="#463a86">ToolResult</text>
+<rect x="396" y="270" width="54" height="62" rx="6" fill="#efe9fb" stroke="#9a8cd5" stroke-width="1.4"/><text x="423" y="306" font-size="12" font-weight="700" fill="#463a86" text-anchor="middle">Step 1</text>
+
+<rect x="54" y="338" width="330" height="28" rx="5" fill="#efebf7" stroke="#b9aee0"/><text x="64" y="357" font-size="12" font-weight="700" fill="#654D92">5</text><text x="96" y="357" font-size="12.5" fill="#463a86">Assistant · toolCall</text>
+<rect x="54" y="372" width="330" height="28" rx="5" fill="#efebf7" stroke="#b9aee0"/><text x="64" y="391" font-size="12" font-weight="700" fill="#654D92">6</text><text x="96" y="391" font-size="12.5" fill="#463a86">ToolResult</text>
+<rect x="396" y="338" width="54" height="62" rx="6" fill="#efe9fb" stroke="#9a8cd5" stroke-width="1.4"/><text x="423" y="374" font-size="12" font-weight="700" fill="#463a86" text-anchor="middle">Step 2</text>
+
+<rect x="54" y="406" width="330" height="28" rx="5" fill="#e4f2ef" stroke="#71ae92"/><text x="64" y="425" font-size="12" font-weight="700" fill="#1f5f49">7</text><text x="96" y="425" font-size="12.5" fill="#1f5f49">Assistant · toolCall</text>
+<rect x="54" y="440" width="330" height="28" rx="5" fill="#e4f2ef" stroke="#71ae92"/><text x="64" y="459" font-size="12" font-weight="700" fill="#1f5f49">8</text><text x="96" y="459" font-size="12.5" fill="#1f5f49">ToolResult</text>
+<rect x="396" y="406" width="54" height="62" rx="6" fill="#e4f2ef" stroke="#71ae92" stroke-width="1.4"/><text x="423" y="442" font-size="12" font-weight="700" fill="#1f5f49" text-anchor="middle">Step 3</text>
+
+<text x="54" y="497" font-size="11.5" fill="#72679b">一条含 toolCall 的 Assistant + 对应一个或多个 ToolResult = 一个 Step；普通消息不单独构成 Step</text>
+
+<path d="M472 300 H568" fill="none" stroke="#60708c" stroke-width="2.2" marker-end="url(#rf-arrow)"/><text x="520" y="286" font-size="11.5" font-weight="700" fill="#60708c" text-anchor="middle">transformContext</text><text x="520" y="320" font-size="11" fill="#60708c" text-anchor="middle">折叠 Step 0–2</text>
+
+<rect x="574" y="104" width="430" height="418" rx="12" fill="#ffffff" stroke="#dbe2ee" stroke-width="1.4"/><rect x="574" y="104" width="5" height="418" rx="2" fill="#096A69"/><text x="592" y="132" font-size="16" font-weight="700" fill="#0f5349">发送给模型的上下文视图</text><text x="592" y="152" font-size="11.5" fill="#5a7d76">Harness 动态折叠 · 保留摘要与 Step ID</text>
+
+<rect x="592" y="168" width="390" height="34" rx="6" fill="#f1f4f9" stroke="#d5deec"/><text x="608" y="190" font-size="12.5" fill="#26334a">User · 用户输入</text>
+
+<rect x="592" y="214" width="390" height="94" rx="8" fill="#fff8ec" stroke="#d9b26f" stroke-width="1.6"/><text x="608" y="238" font-size="14" font-weight="700" fill="#80581a">Fold Card · Step 0–2</text><text x="608" y="262" font-size="12" fill="#967038">进展摘要、工具名称、Step ID</text><text x="608" y="286" font-size="11.5" fill="#967038">替换对应历史内容，原文仍在数组与业务事件中</text>
+
+<rect x="592" y="320" width="390" height="34" rx="6" fill="#e4f2ef" stroke="#71ae92"/><text x="608" y="342" font-size="12.5" fill="#1f5f49">Assistant · toolCall（Step 3 原文）</text>
+<rect x="592" y="362" width="390" height="34" rx="6" fill="#e4f2ef" stroke="#71ae92"/><text x="608" y="384" font-size="12.5" fill="#1f5f49">ToolResult（Step 3 原文）</text>
+<text x="592" y="430" font-size="11.5" fill="#5a7d76">FoldingState 以 Step 索引记录 start / end（左闭右开）</text>
+<rect x="592" y="444" width="390" height="40" rx="6" fill="#f4f7fb" stroke="#c9d5e6"/><text x="608" y="469" font-size="12.5" font-family="monospace" fill="#26334a">{ number: 0, start: 1, end: 3 }</text>
+
+<rect x="36" y="538" width="968" height="106" rx="12" fill="#eef7f2" stroke="#71ae92" stroke-width="1.5"/><text x="56" y="566" font-size="16" font-weight="700" fill="#1f5f49">原文恢复 · restore_history</text><text x="56" y="592" font-size="12.5" fill="#2e6b56">模型调用 {"items":[{"step":0}]} → Harness 按 Step ID 定位 start/end 区间 → 提取原文作为新的 ToolResult 返回</text><text x="56" y="616" font-size="12" fill="#2e6b56">无需语义检索，也无需重新执行历史工具；Operation 结束后 Session 与 FoldingState 释放，ReFold 恢复能力随之失效</text>
+</g></svg>

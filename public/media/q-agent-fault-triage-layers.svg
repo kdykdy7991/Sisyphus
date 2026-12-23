@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-label="接收机离线误判的逐层排查：从工具是否调用、参数是否正确、数据是否正确、证据是否进上下文到模型是否仍判断错误，逐层定位到具体执行环节"><defs><marker id="tl-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#60708c"/></marker><marker id="tl-red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#a32b23"/></marker><linearGradient id="tl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset="1" stop-color="#eef3f8"/></linearGradient></defs><rect width="1040" height="620" rx="20" fill="url(#tl-bg)"/><g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><text x="36" y="48" font-size="24" font-weight="700" fill="#26334a">逐层排查：把最终结果错误定位到具体执行环节</text><text x="36" y="76" font-size="14" fill="#5a687d">示例：Agent 判断接收机离线是网络故障，业务反馈实际是供电异常</text>
+
+<rect x="36" y="92" width="968" height="34" rx="8" fill="#eef3fb" stroke="#9fb2d2"/><text x="56" y="114" font-size="12.5" fill="#263249">左侧沿 Trace 逐层确认「是」则继续深入；任一层为「否」，即为根因所在环节，转向右侧对应排查方向。</text>
+
+<rect x="36" y="140" width="524" height="72" rx="10" fill="#ffffff" stroke="#c9d5e6" stroke-width="1.4"/><circle cx="66" cy="176" r="15" fill="#315F88"/><text x="66" y="181" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text><text x="94" y="170" font-size="14" font-weight="700" fill="#26334a">是否调用了供电状态查询工具？</text><text x="94" y="193" font-size="11.5" fill="#5a687d">沿 Operation Trace 检查工具调用清单</text>
+<path d="M564 176 H626" fill="none" stroke="#a32b23" stroke-width="2" marker-end="url(#tl-red)" stroke-dasharray="6 4"/><text x="595" y="166" font-size="11" font-weight="700" fill="#a32b23" text-anchor="middle">没有调用</text>
+<rect x="630" y="140" width="374" height="72" rx="10" fill="#fdf0ec" stroke="#d99a85"/><text x="648" y="168" font-size="13" font-weight="700" fill="#8c3f2c">排查工具选择或调查策略</text><text x="648" y="192" font-size="11.5" fill="#9c5a48">为什么没有发起供电查询</text>
+
+<path d="M298 212 V232" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#tl-arrow)"/><text x="316" y="227" font-size="11" font-weight="700" fill="#60708c">是</text>
+
+<rect x="36" y="236" width="524" height="72" rx="10" fill="#ffffff" stroke="#c9d5e6" stroke-width="1.4"/><circle cx="66" cy="272" r="15" fill="#315F88"/><text x="66" y="277" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text><text x="94" y="266" font-size="14" font-weight="700" fill="#26334a">工具调用参数是否正确？</text><text x="94" y="289" font-size="11.5" fill="#5a687d">核对入参与工具定义</text>
+<path d="M564 272 H626" fill="none" stroke="#a32b23" stroke-width="2" marker-end="url(#tl-red)" stroke-dasharray="6 4"/><text x="595" y="262" font-size="11" font-weight="700" fill="#a32b23" text-anchor="middle">参数错误</text>
+<rect x="630" y="236" width="374" height="72" rx="10" fill="#fdf0ec" stroke="#d99a85"/><text x="648" y="264" font-size="13" font-weight="700" fill="#8c3f2c">排查模型工具调用能力及工具定义</text><text x="648" y="288" font-size="11.5" fill="#9c5a48">Schema 描述、参数生成是否清晰</text>
+
+<path d="M298 308 V328" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#tl-arrow)"/><text x="316" y="323" font-size="11" font-weight="700" fill="#60708c">是</text>
+
+<rect x="36" y="332" width="524" height="72" rx="10" fill="#ffffff" stroke="#c9d5e6" stroke-width="1.4"/><circle cx="66" cy="368" r="15" fill="#315F88"/><text x="66" y="373" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text><text x="94" y="362" font-size="14" font-weight="700" fill="#26334a">工具是否返回了正确的数据？</text><text x="94" y="385" font-size="11.5" fill="#5a687d">核对工具执行结果与业务真值</text>
+<path d="M564 368 H626" fill="none" stroke="#a32b23" stroke-width="2" marker-end="url(#tl-red)" stroke-dasharray="6 4"/><text x="595" y="358" font-size="11" font-weight="700" fill="#a32b23" text-anchor="middle">数据错误</text>
+<rect x="630" y="332" width="374" height="72" rx="10" fill="#fdf0ec" stroke="#d99a85"/><text x="648" y="360" font-size="13" font-weight="700" fill="#8c3f2c">排查 MCP 工具或业务数据</text><text x="648" y="384" font-size="11.5" fill="#9c5a48">上游数据源、接口返回是否正确</text>
+
+<path d="M298 404 V424" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#tl-arrow)"/><text x="316" y="419" font-size="11" font-weight="700" fill="#60708c">是</text>
+
+<rect x="36" y="428" width="524" height="72" rx="10" fill="#ffffff" stroke="#c9d5e6" stroke-width="1.4"/><circle cx="66" cy="464" r="15" fill="#315F88"/><text x="66" y="469" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text><text x="94" y="458" font-size="14" font-weight="700" fill="#26334a">关键证据是否进入模型上下文？</text><text x="94" y="481" font-size="11.5" fill="#5a687d">核对上下文视图与折叠/交接记录</text>
+<path d="M564 464 H626" fill="none" stroke="#a32b23" stroke-width="2" marker-end="url(#tl-red)" stroke-dasharray="6 4"/><text x="595" y="454" font-size="11" font-weight="700" fill="#a32b23" text-anchor="middle">证据缺失</text>
+<rect x="630" y="428" width="374" height="72" rx="10" fill="#fdf0ec" stroke="#d99a85"/><text x="648" y="456" font-size="13" font-weight="700" fill="#8c3f2c">排查上下文管理机制</text><text x="648" y="480" font-size="11.5" fill="#9c5a48">摘要遗漏、引用失效或注入预算不足</text>
+
+<path d="M298 500 V520" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#tl-arrow)"/><text x="316" y="515" font-size="11" font-weight="700" fill="#60708c">是</text>
+
+<rect x="36" y="524" width="524" height="72" rx="10" fill="#ffffff" stroke="#c9d5e6" stroke-width="1.4"/><circle cx="66" cy="560" r="15" fill="#315F88"/><text x="66" y="565" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text><text x="94" y="554" font-size="14" font-weight="700" fill="#26334a">模型看到正确证据后是否仍然判断错误？</text><text x="94" y="577" font-size="11.5" fill="#5a687d">证据齐全但结论不符</text>
+<path d="M564 560 H626" fill="none" stroke="#a32b23" stroke-width="2" marker-end="url(#tl-red)" stroke-dasharray="6 4"/><text x="595" y="550" font-size="11" font-weight="700" fill="#a32b23" text-anchor="middle">判断错误</text>
+<rect x="630" y="524" width="374" height="72" rx="10" fill="#fdf0ec" stroke="#d99a85"/><text x="648" y="552" font-size="13" font-weight="700" fill="#8c3f2c">排查模型推理或领域知识</text><text x="648" y="576" font-size="11.5" fill="#9c5a48">Prompt、Skills 或领域知识补充</text>
+
+<text x="36" y="612" font-size="11.5" fill="#5a687d">代表性坏例可沉淀为评测样本，用于后续针对性优化与回归评测，验证根因修复是否真正生效。</text>
+</g></svg>
