@@ -1,4 +1,4 @@
-{"id":"q-project-progress-ownership","title":"你参与的项目目前进展如何？团队如何分工？你本人承担哪些工作？","type":"question","category":"求职与项目经历","date":"2026-12-21","updatedAt":"2026-12-21T09:46:13.000Z","summary":"从项目当前状态、推进节奏、团队分工和个人贡献四个角度组织回答，适用于询问项目是否仍在推进、投入精力与职责边界的提问。","tags":["求职与项目经历","个人项目","项目进展","团队分工"],"related":["record-xinkailai-1","q-interview-extra05-4","q-pred-role-boundary","q-interview-272"],"stage":"个人项目","status":"initial","source":"用户提供的新凯来一面参考回答 A01","factStatus":"项目推进节奏、团队规模与分工为用户本人事实"}
+{"id":"q-project-progress-ownership","title":"你参与的项目目前进展如何？团队如何分工？你本人承担哪些工作？","type":"question","category":"求职与项目经历","date":"2026-12-21","updatedAt":"2026-12-21T09:46:13.000Z","summary":"从项目当前状态、推进节奏、团队分工和个人贡献四个角度组织回答，适用于询问项目是否仍在推进、投入精力与职责边界的提问。","tags":["求职与项目经历","个人项目","项目进展","团队分工"],"related":["record-xinkailai-1","q-pred-role-boundary"],"stage":"个人项目","status":"initial","source":"用户提供的新凯来一面参考回答 A01","factStatus":"项目推进节奏、团队规模与分工为用户本人事实"}
 
 ## 考察意图
 

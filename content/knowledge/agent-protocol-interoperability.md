@@ -1,4 +1,4 @@
-{"id":"agent-protocol-interoperability","title":"跨 Agent 的任务契约：A2A、MCP 与内部编排","type":"knowledge","category":"工具调用与能力扩展","date":"2026-12-02","updatedAt":"2026-12-05T03:56:45.623Z","summary":"说明 A2A 能力发现、消息与异步任务、状态更新、MCP 对比以及跨系统的安全与验收边界。","tags":["A2A","MCP","任务契约","Agent Card"],"related":["agent-architecture-selection","mcp-integration-design","q-interview-157","q-interview-072"]}
+{"id":"agent-protocol-interoperability","title":"跨 Agent 的任务契约：A2A、MCP 与内部编排","type":"knowledge","category":"工具调用与能力扩展","date":"2026-12-02","updatedAt":"2026-12-24T06:17:20.420Z","summary":"说明 A2A 能力发现、消息与异步任务、状态更新、MCP 对比以及跨系统的安全与验收边界。","tags":["A2A","MCP","任务契约","Agent Card"],"related":["agent-architecture-selection","mcp-integration-design"]}
 
 ## 1. Multi-Agent 与 A2A 的关系
 
@@ -148,5 +148,5 @@ A2A 规范定义了认证、授权、能力检查、任务状态和错误语义�
 ## 关联阅读
 
 - [Agent 架构选型：规则、工作流、执行循环与多 Agent](#/doc/agent-architecture-selection)
-- [MCP 与 A2A 的区别是什么？如何选择？](#/doc/q-interview-157)
+- MCP 与 A2A 的区别是什么？如何选择？
 - [MCP 接入设计：工具契约、发现和信任边界](#/doc/mcp-integration-design)

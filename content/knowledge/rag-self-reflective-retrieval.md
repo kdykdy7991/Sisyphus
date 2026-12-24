@@ -1,4 +1,4 @@
-{"id":"rag-self-reflective-retrieval","title":"第七章｜Self-RAG 与自反思检索","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"Self-RAG 与自反思检索","tags":["RAG"],"related":["rag-evaluation-diagnostics","rag-knowledge-base-security","q-rag-evidence-integrity","q-interview-082"],"source":"RAG专题最终接入包_20261205.zip · 07_Self-RAG与自反思检索.md","updatedAt":"2026-12-09T08:32:31.218Z"}
+{"id":"rag-self-reflective-retrieval","title":"第七章｜Self-RAG 与自反思检索","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"Self-RAG 与自反思检索","tags":["RAG"],"related":["rag-evaluation-diagnostics","rag-knowledge-base-security","q-rag-evidence-integrity"],"source":"RAG专题最终接入包_20261205.zip · 07_Self-RAG与自反思检索.md","updatedAt":"2026-12-24T06:17:20.146Z"}
 
 
 ## 1. 为什么需要 Self-RAG
@@ -276,4 +276,4 @@ Self-RAG 的训练路径未必合适。
 - [第六章｜RAGAS 与 RAG 质量评测：从单项指标到实验闭环](#/doc/rag-evaluation-diagnostics)
 - [第八章｜RAG 安全与知识库污染](#/doc/rag-knowledge-base-security)
 - [如何保证 RAG 答案有证据支撑，并防止检索内容误导模型？](#/doc/q-rag-evidence-integrity)
-- [如何设计 RAG 评测体系，并定位检索与生成阶段的问题？](#/doc/q-interview-082)
+- 如何设计 RAG 评测体系，并定位检索与生成阶段的问题？

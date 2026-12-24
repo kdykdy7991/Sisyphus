@@ -14,9 +14,6 @@
       "q-context",
       "q-harness-tool-permissions",
       "q-agent-completion-vs-usability",
-      "q-interview-002",
-      "q-interview-021-3",
-      "q-interview-035",
       "q-rag-project-retrieval",
       "q-rag-dense-gate",
       "q-rag-project-reranker",
@@ -40,7 +37,6 @@
       "q-receiver-coverage-risk",
       "q-receiver-small-vs-large",
       "q-receiver-lora-hyperparams",
-      "q-interview-139",
       "q-receiver-action-boundary"
     ]
   }

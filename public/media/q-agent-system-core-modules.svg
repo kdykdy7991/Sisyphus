@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" width="960" height="626" role="img">
+  <title>Agent 系统核心模块：模型负责决策，Harness 负责执行支撑</title>
+  <desc>模型层位于上方负责理解、推理决策与生成；Harness 工程层包含上下文与记忆管理、执行引擎、工具系统、任务调度、安全治理、可观测与评测。底部对比传统应用预先编排的固定路径与 Agent 系统运行时动态决定的执行闭环。</desc>
+  <defs>
+    <marker id="ag-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+    <marker id="ag-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="626" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">Agent 系统核心模块</text>
+    <text x="36" y="72" font-size="16" fill="#475569">模型负责理解、推理与决策，Harness 负责支撑和管理整个执行过程</text>
+
+    <!-- 模型层 -->
+    <rect x="32" y="90" width="896" height="62" rx="12" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="56" y="117" font-size="20" fill="#1d4ed8" font-weight="700">模型层 Model</text>
+    <text x="56" y="140" font-size="15" fill="#1e3a8a">理解任务 · 推理决策 · 内容生成</text>
+    <text x="904" y="128" font-size="14" fill="#64748b" text-anchor="end">可替换的决策核心</text>
+
+    <!-- Harness 工程层 -->
+    <rect x="32" y="170" width="896" height="280" rx="14" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="56" y="200" font-size="20" fill="#172338" font-weight="700">Harness 工程层</text>
+    <text x="220" y="200" font-size="15" fill="#64748b">执行支撑 · 治理约束 · 观测反馈</text>
+
+    <!-- 第一行 -->
+    <rect x="56" y="218" width="196" height="100" rx="10" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="72" y="244" font-size="18" fill="#172338" font-weight="700">上下文与记忆</text>
+    <text x="72" y="263" font-size="13" fill="#64748b">Context &amp; Memory</text>
+    <text x="72" y="285" font-size="14" fill="#334155">历史消息 · 任务状态</text>
+    <text x="72" y="304" font-size="14" fill="#334155">知识检索 · 上下文压缩</text>
+
+    <rect x="268" y="218" width="360" height="100" rx="10" fill="#eef2ff" stroke="#818cf8" />
+    <text x="284" y="244" font-size="18" fill="#3730a3" font-weight="700">执行引擎（Agent Loop）</text>
+    <text x="284" y="263" font-size="13" fill="#4f46e5">每一轮把当前上下文交给模型</text>
+    <text x="284" y="285" font-size="14" fill="#1e1b4b">组织模型推理、工具调用、结果反馈与终止判断</text>
+    <text x="284" y="304" font-size="14" fill="#1e1b4b">命中终止条件才退出，否则带着新结果进入下一轮</text>
+
+    <rect x="644" y="218" width="260" height="100" rx="10" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="660" y="244" font-size="18" fill="#172338" font-weight="700">工具系统 Tools</text>
+    <text x="660" y="263" font-size="13" fill="#64748b">MCP / API / 本地执行</text>
+    <text x="660" y="285" font-size="14" fill="#334155">访问外部数据</text>
+    <text x="660" y="304" font-size="14" fill="#334155">执行实际操作</text>
+
+    <!-- 第二行 -->
+    <rect x="56" y="334" width="272" height="96" rx="10" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="72" y="362" font-size="18" fill="#172338" font-weight="700">任务调度 Scheduling</text>
+    <text x="72" y="386" font-size="14" fill="#334155">任务分发 · 并发控制</text>
+    <text x="72" y="407" font-size="14" fill="#334155">状态持久化 · 异常恢复</text>
+
+    <rect x="344" y="334" width="272" height="96" rx="10" fill="#fff7ed" stroke="#fdba74" />
+    <text x="360" y="362" font-size="18" fill="#9a3412" font-weight="700">安全治理 Guardrails</text>
+    <text x="360" y="386" font-size="14" fill="#7c2d12">权限控制 · 沙箱隔离</text>
+    <text x="360" y="407" font-size="14" fill="#7c2d12">循环检测 · 执行限制</text>
+
+    <rect x="632" y="334" width="272" height="96" rx="10" fill="#f0fdfa" stroke="#5eead4" />
+    <text x="648" y="362" font-size="18" fill="#115e59" font-weight="700">可观测与评测</text>
+    <text x="648" y="380" font-size="12" fill="#0f766e">Observability &amp; Evaluation</text>
+    <text x="648" y="402" font-size="14" fill="#134e4a">执行追踪 · 用量统计</text>
+    <text x="648" y="421" font-size="14" fill="#134e4a">效果评估 · 持续优化</text>
+
+    <!-- 对比区 -->
+    <rect x="32" y="468" width="440" height="136" rx="12" fill="#ffffff" stroke="#dbe3ed" />
+    <text x="52" y="496" font-size="19" fill="#0f766e" font-weight="700">传统应用</text>
+    <text x="52" y="520" font-size="14.5" fill="#475569">执行路径在开发时预先编排，流程固定</text>
+    <rect x="52" y="534" width="62" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="83" y="555" font-size="14" fill="#334155" text-anchor="middle">输入</text>
+    <line x1="114" y1="550" x2="130" y2="550" stroke="#64748b" stroke-width="1.8" marker-end="url(#ag-arrow)" />
+    <rect x="132" y="534" width="78" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="171" y="555" font-size="14" fill="#334155" text-anchor="middle">步骤 1</text>
+    <line x1="210" y1="550" x2="226" y2="550" stroke="#64748b" stroke-width="1.8" marker-end="url(#ag-arrow)" />
+    <rect x="228" y="534" width="78" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="267" y="555" font-size="14" fill="#334155" text-anchor="middle">步骤 2</text>
+    <line x1="306" y1="550" x2="322" y2="550" stroke="#64748b" stroke-width="1.8" marker-end="url(#ag-arrow)" />
+    <rect x="324" y="534" width="62" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="355" y="555" font-size="14" fill="#334155" text-anchor="middle">输出</text>
+    <text x="452" y="588" font-size="13" fill="#64748b" text-anchor="end">路径由代码决定，异常靠显式分支</text>
+
+    <rect x="488" y="468" width="440" height="136" rx="12" fill="#ffffff" stroke="#93c5fd" />
+    <text x="508" y="496" font-size="19" fill="#1d4ed8" font-weight="700">Agent 系统</text>
+    <text x="508" y="520" font-size="14.5" fill="#475569">执行路径在运行时由模型按目标、状态与反馈动态决定</text>
+    <rect x="508" y="534" width="58" height="32" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="537" y="555" font-size="14" fill="#1e3a8a" text-anchor="middle">目标</text>
+    <line x1="566" y1="550" x2="580" y2="550" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ag-arrow-blue)" />
+    <rect x="582" y="534" width="86" height="32" rx="8" fill="#eef2ff" stroke="#818cf8" />
+    <text x="625" y="555" font-size="14" fill="#3730a3" text-anchor="middle">模型决策</text>
+    <line x1="668" y1="550" x2="682" y2="550" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ag-arrow-blue)" />
+    <rect x="684" y="534" width="90" height="32" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="729" y="555" font-size="14" fill="#1e3a8a" text-anchor="middle">工具/反馈</text>
+    <line x1="774" y1="550" x2="788" y2="550" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ag-arrow-blue)" />
+    <rect x="790" y="534" width="58" height="32" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="819" y="555" font-size="14" fill="#1e3a8a" text-anchor="middle">结果</text>
+    <path d="M819,566 L819,578 L625,578 L625,568" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ag-arrow-blue)" />
+    <text x="722" y="595" font-size="13" fill="#1d4ed8" text-anchor="middle">未达终止条件：带着新结果进入下一轮</text>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-{"id":"q-pred-jev-calibration","title":"【简历预测·重点深挖】你简历写「ECE 0.508 降到 0.120、保留 69% 推荐且全部正确」，怎么算出来的？","type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-22T13:37:26.540Z","summary":"从简历可靠性数字反推的深挖题：讲清模型答对与置信度失准的区别、Temperature Scaling、Coverage–Risk 拒判阈值。","tags":["简历预测","重点深挖","概率校准","ECE","拒判"],"related":["archive-receiver-decision","q-pred-jev-model","q-interview-139"],"stage":"实验评测","status":"initial","source":"用户真实简历项目二决策可靠性段；前辈经验 3.3.4.1.3（重点项目深挖）；事实口径核对 archive-receiver-decision 第 7 节","factStatus":"ECE 与保留比例来自简历；档案提示校准与性能涉及不同历史记录，不合并为一次实验"}
+{"id":"q-pred-jev-calibration","title":"【简历预测·重点深挖】你简历写「ECE 0.508 降到 0.120、保留 69% 推荐且全部正确」，怎么算出来的？","type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-22T13:37:26.540Z","summary":"从简历可靠性数字反推的深挖题：讲清模型答对与置信度失准的区别、Temperature Scaling、Coverage–Risk 拒判阈值。","tags":["简历预测","重点深挖","概率校准","ECE","拒判"],"related":["archive-receiver-decision","q-pred-jev-model"],"stage":"实验评测","status":"initial","source":"用户真实简历项目二决策可靠性段；前辈经验 3.3.4.1.3（重点项目深挖）；事实口径核对 archive-receiver-decision 第 7 节","factStatus":"ECE 与保留比例来自简历；档案提示校准与性能涉及不同历史记录，不合并为一次实验"}
 
 ## 简历线索
 

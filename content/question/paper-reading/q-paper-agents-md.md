@@ -1,4 +1,4 @@
-{"id":"q-paper-agents-md","title":"AGENTS.md 这类仓库上下文文件对 Coding Agent 真的有用吗？结合论文说清结论和对你写提示的启发", "type":"question","category":"Agent 工程","date":"2026-12-06","updatedAt":"2026-12-06T12:25:00.000Z","summary":"用 arXiv:2602.11988 的对照实验回答：自动生成反而有害、手写帮助有限，启发是提示只写 AI 猜不到的非标准约定。","tags":["论文","Coding Agent","AGENTS.md","上下文工程"],"related":["paper-reading","agent-skill","q-agent-skill-description-trigger","q-interview-102"],"stage":"实验评测","status":"initial","source":"arXiv:2602.11988 原文（2026-02，v3 2026-09）；用户《专题阅读与文档维护》截图；核验日期 2026-12-06","factStatus":"数据来自论文原文；对写提示的启发为整理者推导，非论文实验结论"}
+{"id":"q-paper-agents-md","title":"AGENTS.md 这类仓库上下文文件对 Coding Agent 真的有用吗？结合论文说清结论和对你写提示的启发","type":"question","category":"Agent 工程","date":"2026-12-06","updatedAt":"2026-12-06T12:25:00.000Z","summary":"用 arXiv:2602.11988 的对照实验回答：自动生成反而有害、手写帮助有限，启发是提示只写 AI 猜不到的非标准约定。","tags":["论文","Coding Agent","AGENTS.md","上下文工程"],"related":["paper-reading","agent-skill","q-agent-skill-description-trigger"],"stage":"实验评测","status":"initial","source":"arXiv:2602.11988 原文（2026-02，v3 2026-09）；用户《专题阅读与文档维护》截图；核验日期 2026-12-06","factStatus":"数据来自论文原文；对写提示的启发为整理者推导，非论文实验结论"}
 
 ## 考察意图
 

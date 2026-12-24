@@ -1,4 +1,4 @@
-{"id":"q-alert-agent-sampling-config","type":"question","date":"2026-12-04","category":"Prompt 与上下文工程","stage":"个人项目","status":"initial","summary":"以模型推荐配置为基线，区分推理模式、请求输出预算和服务实测配置。","tags":["采样参数","Qwen3.8","vLLM"],"related":["q-interview-141","q-agent-event-replay-run-config","q-cache"],"source":"用户提供的 llm-sampling-parameters.zip","title":"告警研判 Agent 如何选择模型推理采样参数？","updatedAt":"2026-12-04T07:20:02.808Z","factStatus":"官方模型卡参数已核对；项目实际配置和调参结果待核对"}
+{"id":"q-alert-agent-sampling-config","type":"question","date":"2026-12-04","category":"Prompt 与上下文工程","stage":"个人项目","status":"initial","summary":"以模型推荐配置为基线，区分推理模式、请求输出预算和服务实测配置。","tags":["采样参数","Qwen3.8","vLLM"],"related":["q-agent-event-replay-run-config","q-cache"],"source":"用户提供的 llm-sampling-parameters.zip","title":"告警研判 Agent 如何选择模型推理采样参数？","updatedAt":"2026-12-04T07:20:02.808Z","factStatus":"官方模型卡参数已核对；项目实际配置和调参结果待核对"}
 
 ## 参考回答
 

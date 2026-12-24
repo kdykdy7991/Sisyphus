@@ -1,4 +1,4 @@
-{"id":"paper-reading","title":"AGENTS.md 评估：仓库上下文文件真的有用吗","type":"knowledge","category":"Agent 工程","date":"2026-12-06","updatedAt":"2026-12-06T12:35:00.000Z","summary":"解析 arXiv:2602.11988：用 AGENTBENCH 对照实验验证 AGENTS.md 类仓库上下文文件的实际效果，结论是总体不提升成功率且增加成本，并转化为提示词与 Agent 评估的面试答案。","tags":["论文解读","AGENTS.md","Coding Agent","上下文工程","提示词"],"related":["q-paper-agents-md","agent-skill","q-agent-skill-description-trigger","q-interview-102"],"source":"用户提供的《专题阅读与文档维护》截图（7 张）；补充 arXiv:2602.11988 原文（2026-02，v3 2026-09）；核验日期 2026-12-06","factStatus":"论文数据已按 arXiv 原文核对；对写提示的启发为整理者推导，非论文实验结论"}
+{"id":"paper-reading","title":"AGENTS.md 评估：仓库上下文文件真的有用吗","type":"knowledge","category":"Agent 工程","date":"2026-12-06","updatedAt":"2026-12-06T12:35:00.000Z","summary":"解析 arXiv:2602.11988：用 AGENTBENCH 对照实验验证 AGENTS.md 类仓库上下文文件的实际效果，结论是总体不提升成功率且增加成本，并转化为提示词与 Agent 评估的面试答案。","tags":["论文解读","AGENTS.md","Coding Agent","上下文工程","提示词"],"related":["q-paper-agents-md","agent-skill","q-agent-skill-description-trigger"],"source":"用户提供的《专题阅读与文档维护》截图（7 张）；补充 arXiv:2602.11988 原文（2026-02，v3 2026-09）；核验日期 2026-12-06","factStatus":"论文数据已按 arXiv 原文核对；对写提示的启发为整理者推导，非论文实验结论"}
 
 ## 导读
 

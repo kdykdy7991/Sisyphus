@@ -1,4 +1,4 @@
-{"id":"q-pi-session-recovery-compaction","title":"Pi 怎样恢复长会话，切换分支后模型还能看到哪些历史？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"拆解 Pi 的 JSONL 会话树、分支摘要、Compaction 和模型上下文构造，并对照 Router 的任务恢复与跨轮交接。","tags":["Pi Agent","会话树","上下文压缩","ReFold","Handoff"],"related":["ctx-compaction","agent-framework-evaluation","archive-satellite-agent","q-ctx-handoff","q-interview-030-1"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q186、Q187；K257–K259、K263；用户提供的第二批面经审核稿","factStatus":"正文来自用户提供的替换稿，源码、项目资料与教学示例的依据见文内。","updatedAt":"2026-12-03T15:24:17.396Z"}
+{"id":"q-pi-session-recovery-compaction","title":"Pi 怎样恢复长会话，切换分支后模型还能看到哪些历史？","type":"question","category":"Agent 工程","date":"2026-12-02","summary":"拆解 Pi 的 JSONL 会话树、分支摘要、Compaction 和模型上下文构造，并对照 Router 的任务恢复与跨轮交接。","tags":["Pi Agent","会话树","上下文压缩","ReFold","Handoff"],"related":["ctx-compaction","agent-framework-evaluation","archive-satellite-agent","q-ctx-handoff"],"stage":"实现机制","status":"initial","source":"本地技术与面试问答原稿 Q186、Q187；K257–K259、K263；用户提供的第二批面经审核稿","factStatus":"正文来自用户提供的替换稿，源码、项目资料与教学示例的依据见文内。","updatedAt":"2026-12-03T15:24:17.396Z"}
 
 ## 参考回答
 

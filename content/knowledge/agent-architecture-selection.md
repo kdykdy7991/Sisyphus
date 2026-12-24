@@ -1,4 +1,4 @@
-{"id":"agent-architecture-selection","title":"Agent 架构选型：规则、工作流、执行循环与多 Agent","type":"knowledge","category":"Agent 工程","date":"2026-12-02","updatedAt":"2026-12-15T05:29:12.708Z","summary":"从行程冲突、网页检索和公司估值三个案例出发，比较规则、工作流、单 Agent 和多 Agent 的适用条件，说明怎样评估协作收益、管理共享状态和验证结果。","tags":["架构选型","Multi-Agent","Workflow","错误放大","通信开销"],"related":["agent-runtime-loop","q-interview-072","q-multi-agent-architecture-patterns","q-interview-086","agent-protocol-interoperability"],"source":"Towards a Science of Scaling Agent Systems v3、A2A 1.0.0 规范及原专题案例。","factStatus":"论文数据按 v3 引用。案例为架构设计示例，耗时为假设值。"}
+{"id":"agent-architecture-selection","title":"Agent 架构选型：规则、工作流、执行循环与多 Agent","type":"knowledge","category":"Agent 工程","date":"2026-12-02","updatedAt":"2026-12-24T06:17:18.562Z","summary":"从行程冲突、网页检索和公司估值三个案例出发，比较规则、工作流、单 Agent 和多 Agent 的适用条件，说明怎样评估协作收益、管理共享状态和验证结果。","tags":["架构选型","Multi-Agent","Workflow","错误放大","通信开销"],"related":["agent-runtime-loop","q-multi-agent-architecture-patterns","agent-protocol-interoperability"],"source":"Towards a Science of Scaling Agent Systems v3、A2A 1.0.0 规范及原专题案例。","factStatus":"论文数据按 v3 引用。案例为架构设计示例，耗时为假设值。"}
 
 ## 如何判断任务是否值得拆分
 
@@ -139,6 +139,6 @@
 ## 关联阅读
 
 - [Multi-Agent 有哪些典型架构？分别适合什么场景？](#/doc/q-multi-agent-architecture-patterns)
-- [多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？](#/doc/q-interview-072)
-- [如何设计一个具备自主检索、证据验证与报告生成能力的 Deep Research Agent？](#/doc/q-interview-086)
+- 多 Agent 系统如何进行任务分解、通信、协作与验证？什么时候不应该采用多 Agent？
+- 如何设计一个具备自主检索、证据验证与报告生成能力的 Deep Research Agent？
 - [跨 Agent 的任务契约：A2A、MCP 与内部编排](#/doc/agent-protocol-interoperability)

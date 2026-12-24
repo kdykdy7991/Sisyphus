@@ -1,4 +1,4 @@
-{"id":"rag-retrieval-methods","title":"第二章｜数据特征与检索技术谱系","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"数据特征与检索技术谱系","tags":["RAG"],"related":["rag-foundations","rag-end-to-end","q-rag-retrieval-selection","q-coding-agent-context-selection","q-interview-113-2","rag-hybrid-rrf","q-interview-035","q-interview-094"],"source":"RAG专题最终接入包_20261205.zip · 02_数据特征与检索技术谱系.md","updatedAt":"2026-12-05T09:54:04.328Z"}
+{"id":"rag-retrieval-methods","title":"第二章｜数据特征与检索技术谱系","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"数据特征与检索技术谱系","tags":["RAG"],"related":["rag-foundations","rag-end-to-end","q-rag-retrieval-selection","q-coding-agent-context-selection","rag-hybrid-rrf"],"source":"RAG专题最终接入包_20261205.zip · 02_数据特征与检索技术谱系.md","updatedAt":"2026-12-24T06:17:20.321Z"}
 
 > 本章目标：理解不同检索技术分别擅长解决什么问题，知道为什么结构化数据通常不需要向量化、为什么
 > BM25 仍然重要，以及何时需要语义检索、混合检索或 GraphRAG。
@@ -593,4 +593,4 @@ Agentic Retrieval 或 GraphRAG。
 - [第三章｜传统 RAG 工程实现](#/doc/rag-end-to-end)
 - [RAG 过时了吗？如何选择检索架构？](#/doc/q-rag-retrieval-selection)
 - [Coding Agent 获取代码上下文时，如何在按需搜索、结构化索引和向量检索之间取舍？](#/doc/q-coding-agent-context-selection)
-- [RAG 如何进行查询改写，处理多轮对话和复杂检索需求？](#/doc/q-interview-113-2)
+- RAG 如何进行查询改写，处理多轮对话和复杂检索需求？

@@ -1,4 +1,4 @@
-{"id":"q-receiver-dataset-pipeline","title":"6000 多条历史工单是如何转化成 1000 条训练样本的？","type":"question","category":"领域决策模型","date":"2026-12-22","updatedAt":"2026-12-22T14:10:27.000Z","summary":"说明大模型抽取、脚本归并、决策时点状态快照与专家复核如何把历史工单转化为 1000 条领域决策样本，以及三方分工。","tags":["地面站接收机","领域决策模型","数据集构建","信息抽取","事件归并"],"related":["q-interview-139","q-receiver-point-in-time","q-receiver-sqo-format","q-receiver-strategy-labels","q-receiver-action-label","archive-receiver-decision"],"stage":"个人项目","status":"initial","source":"用户提供的面试问答口述稿（2026-12-22）","factStatus":"构建流程与分工来自用户口述；6000+ 简历口径与 v3 实际数据漏斗、标注复核口径见接收机项目档案。"}
+{"id":"q-receiver-dataset-pipeline","title":"6000 多条历史工单是如何转化成 1000 条训练样本的？","type":"question","category":"领域决策模型","date":"2026-12-22","updatedAt":"2026-12-24T06:17:28.815Z","summary":"说明大模型抽取、脚本归并、决策时点状态快照与专家复核如何把历史工单转化为 1000 条领域决策样本，以及三方分工。","tags":["地面站接收机","领域决策模型","数据集构建","信息抽取","事件归并"],"related":["q-receiver-point-in-time","q-receiver-sqo-format","q-receiver-strategy-labels","q-receiver-action-label","archive-receiver-decision"],"stage":"个人项目","status":"initial","source":"用户提供的面试问答口述稿（2026-12-22）","factStatus":"构建流程与分工来自用户口述；6000+ 简历口径与 v3 实际数据漏斗、标注复核口径见接收机项目档案。"}
 
 ## 考察意图
 
@@ -22,7 +22,7 @@
 
 - **简历口径与 v3 冻结范围**：6,000+ 条是 2024 年以来的历史工单基础；v3 冻结数据集的实际构建范围是 2025 年 3 月至 2026 年 9 月的 3,842 条脱敏原始工单与告警流水，归并为 268 个独立故障事件，生成 1,412 个候选 State，最终形成 1,000 道题。两者统计范围不同，不能当作同一批数据的两个版本。见[接收机项目档案](#/doc/archive-receiver-decision)。
 - **数据增强的边界**：缺证样本是在真实状态基础上构造的证据遮蔽变体，需要重新复核标签；早期合成数据仅用于跑通训练和评测链路，不混入 v3。
-- **标签质量把关**：主标注由值班运维工程师完成，独立复核由站端支持工程师进行，分歧由值班负责人仲裁；事后处置结果用于复核，但不能替代当时证据下的策略判断。相关讨论见[处置策略监督标签](#/doc/q-receiver-action-label)与[工单转训练样本](#/doc/q-interview-139)。
+- **标签质量把关**：主标注由值班运维工程师完成，独立复核由站端支持工程师进行，分歧由值班负责人仲裁；事后处置结果用于复核，但不能替代当时证据下的策略判断。相关讨论见[处置策略监督标签](#/doc/q-receiver-action-label)与工单转训练样本。
 - **后续样本组织**：决策时点的可见性约束见[决策时点状态快照](#/doc/q-receiver-point-in-time)，State–Question–Options 结构见[State–Question–Options 具体怎么组织？](#/doc/q-receiver-sqo-format)。
 
 ## 证据边界

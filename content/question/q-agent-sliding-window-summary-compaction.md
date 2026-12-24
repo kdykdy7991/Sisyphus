@@ -1,4 +1,4 @@
-{"id":"q-agent-sliding-window-summary-compaction","title":"企业 AI 助手项目中，基于滑动窗口和摘要压缩的会话记忆是怎么实现的？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-05","summary":"展开 Token 预算、压缩水位、安全切分、结构化摘要、失败回退和项目评测。","tags":["Agent Memory","滑动窗口","上下文压缩"],"related":["agent-state-memory","q-interview-134","q-agent-multi-turn-state-management","q-context","q-prompt-compression-cache","q-ctx-handoff","q-ctx-eval","ctx-compaction"],"stage":"实现机制","status":"initial","source":"用户提供的 Agent记忆与上下文管理-三道面试题-图文版.zip","updatedAt":"2026-12-04T16:22:13.586Z"}
+{"id":"q-agent-sliding-window-summary-compaction","title":"企业 AI 助手项目中，基于滑动窗口和摘要压缩的会话记忆是怎么实现的？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-05","summary":"展开 Token 预算、压缩水位、安全切分、结构化摘要、失败回退和项目评测。","tags":["Agent Memory","滑动窗口","上下文压缩"],"related":["agent-state-memory","q-agent-multi-turn-state-management","q-context","q-prompt-compression-cache","q-ctx-handoff","q-ctx-eval","ctx-compaction"],"stage":"实现机制","status":"initial","source":"用户提供的 Agent记忆与上下文管理-三道面试题-图文版.zip","updatedAt":"2026-12-04T16:22:13.586Z"}
 
 > **真题来源**：2026 年 10 月字节一面，第 2 组原题。\
 > **原题**：企业 AI

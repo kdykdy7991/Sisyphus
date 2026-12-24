@@ -1,4 +1,4 @@
-{"id":"rag-foundations","title":"第一章｜RAG 基础与概念边界","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"RAG 基础与概念边界","tags":["RAG"],"related":["rag-retrieval-methods","q-rag-enterprise-pipeline","q-rag-lost-in-the-middle","q-rag-agentic-vs-traditional","q-interview-121-1"],"source":"RAG专题最终接入包_20261205.zip · 01_RAG基础与概念边界.md","updatedAt":"2026-12-05T09:54:04.328Z"}
+{"id":"rag-foundations","title":"第一章｜RAG 基础与概念边界","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"RAG 基础与概念边界","tags":["RAG"],"related":["rag-retrieval-methods","q-rag-enterprise-pipeline","q-rag-lost-in-the-middle","q-rag-agentic-vs-traditional"],"source":"RAG专题最终接入包_20261205.zip · 01_RAG基础与概念边界.md","updatedAt":"2026-12-05T09:54:04.328Z"}
 
 > 本章目标：先把 RAG
 > 的问题背景、基本机制和概念边界讲清楚。读完后，应该能够解释为什么需要检索、RAG

@@ -1,4 +1,4 @@
-{"id":"q-pred-project-outcome","title":"【简历预测·必考】这个项目做到什么程度了？最核心的成果是什么？", "type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-06T12:00:00.000Z","summary":"从简历项目阶段与量化成果反推的必考题：区分研发、影子评测、试运行，按业务价值而非模型能力报成果。","tags":["简历预测","必考","项目成果","阶段"],"related":["q-interview-272","q-pred-project-intro","q-pred-eval-numbers","archive-satellite-agent"],"stage":"个人项目","status":"initial","source":"用户真实简历两版项目一；前辈经验 3.3.4.1.1 必考问题与 3.3.4.1.3.2/3.3 上线设计追问；事实口径核对 archive-satellite-agent","factStatus":"成果数值来自简历；阶段以本人实际部署为准，未上线不可表述为已上线"}
+{"id":"q-pred-project-outcome","title":"【简历预测·必考】这个项目做到什么程度了？最核心的成果是什么？","type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-24T06:17:21.664Z","summary":"从简历项目阶段与量化成果反推的必考题：区分研发、影子评测、试运行，按业务价值而非模型能力报成果。","tags":["简历预测","必考","项目成果","阶段"],"related":["q-pred-project-intro","q-pred-eval-numbers","archive-satellite-agent"],"stage":"个人项目","status":"initial","source":"用户真实简历两版项目一；前辈经验 3.3.4.1.1 必考问题与 3.3.4.1.3.2/3.3 上线设计追问；事实口径核对 archive-satellite-agent","factStatus":"成果数值来自简历；阶段以本人实际部署为准，未上线不可表述为已上线"}
 
 ## 简历线索
 
@@ -34,7 +34,7 @@
 
 1. 「78.3% 怎么判定的？」→ [评测数字](#/doc/q-pred-eval-numbers)
 2. 「完成率 74→98 的分母是什么？」→ [q-pred-task-completion](#/doc/q-pred-task-completion)
-3. 「没上线的话怎么证明价值？」→ [q-interview-272](#/doc/q-interview-272)
+3. 「没上线的话怎么证明价值？」→ q-interview-272
 
 ## 事实边界
 

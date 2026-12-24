@@ -1,4 +1,4 @@
-{"id":"rag-agentic-and-graph","title":"第五章｜Agentic RAG 与 GraphRAG：让检索具备动态决策能力","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"Agentic RAG 与 GraphRAG：让检索具备动态决策能力","tags":["RAG"],"related":["rag-long-context-selection","rag-evaluation-diagnostics","q-rag-retrieval-selection","q-coding-agent-context-selection","q-rag-agentic-vs-traditional","q-interview-113-2","q-rag-agentic-runtime-design","q-interview-086","agent-architecture-selection"],"source":"RAG专题最终接入包_20261205.zip · 05_AgenticRAG与GraphRAG.md","updatedAt":"2026-12-05T09:54:04.328Z"}
+{"id":"rag-agentic-and-graph","title":"第五章｜Agentic RAG 与 GraphRAG：让检索具备动态决策能力","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-05","summary":"Agentic RAG 与 GraphRAG：让检索具备动态决策能力","tags":["RAG"],"related":["rag-long-context-selection","rag-evaluation-diagnostics","q-rag-retrieval-selection","q-coding-agent-context-selection","q-rag-agentic-vs-traditional","q-rag-agentic-runtime-design","agent-architecture-selection"],"source":"RAG专题最终接入包_20261205.zip · 05_AgenticRAG与GraphRAG.md","updatedAt":"2026-12-24T06:17:20.321Z"}
 
 > 本章聚焦两个容易被混为一谈的概念：Agentic RAG
 > 是让模型参与检索决策；GraphRAG
@@ -456,5 +456,5 @@ Agentic RAG 的设计目标不是让 Agent
 - [RAG 过时了吗？如何选择检索架构？](#/doc/q-rag-retrieval-selection)
 - [Coding Agent 获取代码上下文时，如何在按需搜索、结构化索引和向量检索之间取舍？](#/doc/q-coding-agent-context-selection)
 - [什么是 Agentic RAG？它和传统 RAG 有什么区别？](#/doc/q-rag-agentic-vs-traditional)
-- [RAG 如何进行查询改写，处理多轮对话和复杂检索需求？](#/doc/q-interview-113-2)
+- RAG 如何进行查询改写，处理多轮对话和复杂检索需求？
 - [如果让你设计一个 Agentic RAG 系统，你会怎么设计它的运行时？](#/doc/q-rag-agentic-runtime-design)

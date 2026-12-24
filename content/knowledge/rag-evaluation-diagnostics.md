@@ -1,4 +1,4 @@
-{"id":"rag-evaluation-diagnostics","title":"第六章｜RAGAS 与 RAG 质量评测：从单项指标到实验闭环","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"RAGAS 与 RAG 质量评测：从单项指标到实验闭环","tags":["RAG","证据评测","召回指标"],"related":["rag-end-to-end","rag-chunking","rag-hybrid-rrf","rag-reranking","q-interview-082","agent-eval-dataset-judge","rag-agentic-and-graph","rag-self-reflective-retrieval","q-rag-evidence-integrity","q-rag-enterprise-pipeline","q-rag-lost-in-the-middle","q-rag-agentic-runtime-design"],"source":"RAG专题最终接入包_20261205.zip · 06_RAGAS与RAG质量评测.md","updatedAt":"2026-12-09T08:26:34.051Z"}
+{"id":"rag-evaluation-diagnostics","title":"第六章｜RAGAS 与 RAG 质量评测：从单项指标到实验闭环","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"RAGAS 与 RAG 质量评测：从单项指标到实验闭环","tags":["RAG","证据评测","召回指标"],"related":["rag-end-to-end","rag-chunking","rag-hybrid-rrf","rag-reranking","agent-eval-dataset-judge","rag-agentic-and-graph","rag-self-reflective-retrieval","q-rag-evidence-integrity","q-rag-enterprise-pipeline","q-rag-lost-in-the-middle","q-rag-agentic-runtime-design"],"source":"RAG专题最终接入包_20261205.zip · 06_RAGAS与RAG质量评测.md","updatedAt":"2026-12-24T06:17:20.146Z"}
 
 ## 1. 为什么 RAG 不能只看最终答案
 
@@ -478,7 +478,7 @@ Accuracy。但这些指标不能自动替代业务专用的轨迹评测，还需
 ## 关联阅读与面试问答
 
 - [第三章｜传统 RAG 工程实现](#/doc/rag-end-to-end)
-- [如何设计 RAG 评测体系，并定位检索与生成阶段的问题？](#/doc/q-interview-082)
+- 如何设计 RAG 评测体系，并定位检索与生成阶段的问题？
 - [第五章｜Agentic RAG 与 GraphRAG：让检索具备动态决策能力](#/doc/rag-agentic-and-graph)
 - [第七章｜Self-RAG 与自反思检索](#/doc/rag-self-reflective-retrieval)
 - [如何保证 RAG 答案有证据支撑，并防止检索内容误导模型？](#/doc/q-rag-evidence-integrity)

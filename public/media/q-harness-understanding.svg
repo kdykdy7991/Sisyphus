@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 486" width="960" height="486" role="img">
+  <title>Harness 的三方面问题与工程落点</title>
+  <desc>顶部给出 Agent = Model + Harness：模型负责理解、推理与决策，Harness 负责执行与治理；下方分能力扩展、执行可靠性、过程可控性三栏，分别列出机制与平台工程实践，底部说明 Harness Engineering 的价值。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="486" rx="16" fill="#f8fafc" />
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">Harness 的三方面问题与工程落点</text>
+    <text x="36" y="72" font-size="16" fill="#475569">模型决定做什么，Harness 决定能否在真实业务环境中可靠、可控地做到</text>
+
+    <!-- 公式条 -->
+    <rect x="32" y="90" width="386" height="58" rx="12" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="52" y="116" font-size="19" fill="#1d4ed8" font-weight="700">Model</text>
+    <text x="52" y="138" font-size="14" fill="#1e3a8a">理解 · 推理 · 决策 · 生成</text>
+    <text x="445" y="128" font-size="28" fill="#172338" font-weight="700" text-anchor="middle">+</text>
+    <rect x="482" y="90" width="446" height="58" rx="12" fill="#eef2ff" stroke="#818cf8" />
+    <text x="502" y="116" font-size="19" fill="#3730a3" font-weight="700">Harness</text>
+    <text x="502" y="138" font-size="14" fill="#1e1b4b">执行环境 · 上下文 · 工具调用 · 状态 · 约束与验证</text>
+
+    <!-- 三栏 -->
+    <rect x="32" y="170" width="284" height="252" rx="12" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="32" y="170" width="284" height="48" rx="12" fill="#eff6ff" />
+    <rect x="32" y="202" width="284" height="16" fill="#eff6ff" />
+    <text x="52" y="201" font-size="19" fill="#1d4ed8" font-weight="700">能力扩展</text>
+    <text x="296" y="200" font-size="13" fill="#64748b" text-anchor="end">让模型能做事</text>
+    <text x="52" y="248" font-size="14" fill="#475569">机制</text>
+    <text x="52" y="274" font-size="16" fill="#172338" font-weight="700">Tools · MCP · Skills</text>
+    <text x="52" y="300" font-size="14" fill="#334155">访问外部信息，执行实际操作</text>
+    <rect x="48" y="322" width="252" height="82" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="64" y="346" font-size="13" fill="#64748b">平台工程实践</text>
+    <text x="64" y="370" font-size="14" fill="#1e3a8a">工具系统、MCP 接入</text>
+    <text x="64" y="391" font-size="14" fill="#1e3a8a">Skills 与业务规则承载</text>
+
+    <rect x="338" y="170" width="284" height="252" rx="12" fill="#ffffff" stroke="#c7d2fe" />
+    <rect x="338" y="170" width="284" height="48" rx="12" fill="#eef2ff" />
+    <rect x="338" y="202" width="284" height="16" fill="#eef2ff" />
+    <text x="358" y="201" font-size="19" fill="#3730a3" font-weight="700">执行可靠性</text>
+    <text x="602" y="200" font-size="13" fill="#64748b" text-anchor="end">让任务跑得完</text>
+    <text x="358" y="248" font-size="14" fill="#475569">机制</text>
+    <text x="358" y="274" font-size="16" fill="#172338" font-weight="700">上下文管理 · 状态持久化</text>
+    <text x="358" y="300" font-size="14" fill="#334155">异常恢复 · 循环检测</text>
+    <rect x="354" y="322" width="252" height="82" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="370" y="346" font-size="13" fill="#64748b">平台工程实践</text>
+    <text x="370" y="370" font-size="14" fill="#3730a3">Session 管理、Refold</text>
+    <text x="370" y="391" font-size="14" fill="#3730a3">Handoff、任务状态恢复</text>
+
+    <rect x="644" y="170" width="284" height="252" rx="12" fill="#ffffff" stroke="#fed7aa" />
+    <rect x="644" y="170" width="284" height="48" rx="12" fill="#fff7ed" />
+    <rect x="644" y="202" width="284" height="16" fill="#fff7ed" />
+    <text x="664" y="201" font-size="19" fill="#9a3412" font-weight="700">过程可控性</text>
+    <text x="908" y="200" font-size="13" fill="#64748b" text-anchor="end">让风险管得住</text>
+    <text x="664" y="248" font-size="14" fill="#475569">机制</text>
+    <text x="664" y="274" font-size="16" fill="#172338" font-weight="700">权限控制 · 沙箱隔离</text>
+    <text x="664" y="300" font-size="14" fill="#334155">执行追踪 · 结果评测</text>
+    <rect x="660" y="322" width="252" height="82" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="676" y="346" font-size="13" fill="#64748b">平台工程实践</text>
+    <text x="676" y="370" font-size="14" fill="#9a3412">Sandbox、Trace</text>
+    <text x="676" y="391" font-size="14" fill="#9a3412">权限策略与评测闭环</text>
+
+    <!-- 底部价值条 -->
+    <rect x="32" y="438" width="896" height="34" rx="8" fill="#f1f5f9" stroke="#e2e8f0" />
+    <text x="480" y="461" font-size="14.5" fill="#334155" text-anchor="middle">Harness Engineering 的价值：在模型能力既定时，提高任务完成质量、稳定性与执行效率</text>
+  </g>
+</svg>

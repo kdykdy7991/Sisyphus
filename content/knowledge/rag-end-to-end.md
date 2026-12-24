@@ -1,4 +1,4 @@
-{"id":"rag-end-to-end","title":"第三章｜传统 RAG 工程实现","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"传统 RAG 工程实现","tags":["RAG","解析","检索评估"],"related":["rag-chunking","rag-hybrid-rrf","rag-reranking","q-interview-082","rag-retrieval-methods","rag-long-context-selection","q-rag-evidence-integrity","q-rag-retrieval-selection","q-rag-enterprise-pipeline","q-interview-113-2","q-rag-agentic-runtime-design","rag-document-ingest-lifecycle","q-rag-chunk-strategy","q-rag-rerank","q-rag-document-layout-ingest","q-rag-evidence-assembly"],"source":"RAG专题最终接入包_20261205.zip · 03_传统RAG工程实现.md","updatedAt":"2026-12-05T09:54:04.328Z"}
+{"id":"rag-end-to-end","title":"第三章｜传统 RAG 工程实现","type":"knowledge","category":"RAG 与知识检索","date":"2026-12-02","summary":"传统 RAG 工程实现","tags":["RAG","解析","检索评估"],"related":["rag-chunking","rag-hybrid-rrf","rag-reranking","rag-retrieval-methods","rag-long-context-selection","q-rag-evidence-integrity","q-rag-retrieval-selection","q-rag-enterprise-pipeline","q-rag-agentic-runtime-design","rag-document-ingest-lifecycle","q-rag-chunk-strategy","q-rag-rerank","q-rag-document-layout-ingest","q-rag-evidence-assembly"],"source":"RAG专题最终接入包_20261205.zip · 03_传统RAG工程实现.md","updatedAt":"2026-12-24T06:17:20.321Z"}
 
 > 本章目标：把 RAG 从"向量检索 +
 > Prompt"拆成可以设计、实现、观测和评测的工程流水线。重点是数据进入系统后发生什么，以及一次查询如何从用户问题走到有依据的答案。
@@ -485,11 +485,11 @@ PDF 和办公文档要保留页码、标题路径、表格结构和版本。遇�
 
 ## 关联阅读与面试问答
 
-- [如何设计 RAG 评测体系，并定位检索与生成阶段的问题？](#/doc/q-interview-082)
+- 如何设计 RAG 评测体系，并定位检索与生成阶段的问题？
 - [第二章｜数据特征与检索技术谱系](#/doc/rag-retrieval-methods)
 - [第四章｜Long Context 与 RAG 的架构选择](#/doc/rag-long-context-selection)
 - [如何保证 RAG 答案有证据支撑，并防止检索内容误导模型？](#/doc/q-rag-evidence-integrity)
 - [RAG 过时了吗？如何选择检索架构？](#/doc/q-rag-retrieval-selection)
 - [设计一个企业级 RAG 系统，你会怎么拆分整体流程？](#/doc/q-rag-enterprise-pipeline)
-- [RAG 如何进行查询改写，处理多轮对话和复杂检索需求？](#/doc/q-interview-113-2)
+- RAG 如何进行查询改写，处理多轮对话和复杂检索需求？
 - [如果让你设计一个 Agentic RAG 系统，你会怎么设计它的运行时？](#/doc/q-rag-agentic-runtime-design)

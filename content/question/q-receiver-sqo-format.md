@@ -1,4 +1,4 @@
-{"id":"q-receiver-sqo-format","title":"State–Question–Options 具体怎么组织？","type":"question","category":"领域决策模型","date":"2026-12-22","updatedAt":"2026-12-22T13:57:42.000Z","summary":"说明接收机项目如何把多源监控与历史工单组织为决策时点 State、决策问题 Question、候选策略 Options 与专家监督标签 Label。","tags":["地面站接收机","领域决策模型","State–Question–Options","决策时点快照","监督标签"],"related":["q-receiver-project-intro","q-receiver-why-kev","q-receiver-strategy-labels","q-receiver-point-in-time","q-interview-139","archive-receiver-decision"],"stage":"个人项目","status":"initial","source":"用户提供的面试问答口述稿（2026-12-22）","factStatus":"任务组织方式与示例来自用户口述；决策时点、标签复核与候选判别口径见接收机项目档案，示例为教学示意。"}
+{"id":"q-receiver-sqo-format","title":"State–Question–Options 具体怎么组织？","type":"question","category":"领域决策模型","date":"2026-12-22","updatedAt":"2026-12-24T06:17:28.815Z","summary":"说明接收机项目如何把多源监控与历史工单组织为决策时点 State、决策问题 Question、候选策略 Options 与专家监督标签 Label。","tags":["地面站接收机","领域决策模型","State–Question–Options","决策时点快照","监督标签"],"related":["q-receiver-project-intro","q-receiver-why-kev","q-receiver-strategy-labels","q-receiver-point-in-time","archive-receiver-decision"],"stage":"个人项目","status":"initial","source":"用户提供的面试问答口述稿（2026-12-22）","factStatus":"任务组织方式与示例来自用户口述；决策时点、标签复核与候选判别口径见接收机项目档案，示例为教学示意。"}
 
 ## 考察意图
 
@@ -67,7 +67,7 @@
 ## 要点补充
 
 - **18 种策略与候选项的关系**：按[项目档案](#/doc/archive-receiver-decision)的口径，18 种策略是动作语义体系，不是输出层固定的 18 个类别；v3 每题组织一个首选动作和三个干扰项，并逐题随机置换 A–D，模型理解的是动作文本而非字母位置。具体 18 种清单见[18 种诊断与恢复策略](#/doc/q-receiver-strategy-labels)。
-- **可见性约束**：State 不仅按发生时间，还按 `available_at` 限定证据可见范围；缺证变体要单独复核标签，不能照搬完整证据下的答案。见[决策时点状态快照问答](#/doc/q-receiver-point-in-time)与[工单转训练样本](#/doc/q-interview-139)。
+- **可见性约束**：State 不仅按发生时间，还按 `available_at` 限定证据可见范围；缺证变体要单独复核标签，不能照搬完整证据下的答案。见[决策时点状态快照问答](#/doc/q-receiver-point-in-time)与工单转训练样本。
 - **监督目标**：训练使用专家复核的唯一首选标签计算交叉熵；`acceptable_labels` 与 `harmful_labels` 用于辅助业务评估与风险分析，不等同于训练中已加入风险损失函数。
 
 ## 证据边界

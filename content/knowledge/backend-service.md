@@ -1,4 +1,4 @@
-{"id": "backend-service", "title": "后端与服务化：大模型服务的生命周期、关键指标与工程基础", "type": "knowledge", "category": "模型推理与部署", "date": "2026-12-06", "updatedAt": "2026-12-07T06:15:55.278Z", "summary": "用两条主线建立后端地图：程序如何打包成镜像、实例、Service 与分布式系统；用户请求如何经过网关、负载均衡、Agent/推理服务与存储。再讲清四黄金信号、数据库与索引、Python 异步机制及对应面试题。", "tags": ["后端与服务化", "Docker", "Kubernetes", "SRE指标", "MySQL索引", "asyncio"], "related": ["agent-runtime-loop", "database-async-foundations", "q-backend-stress-test", "q-backend-idempotency", "q-backend-database-types", "q-backend-python-async", "q-database-index-coverage"], "source": "用户提供的《后端与服务化【按需深入】》章节截图（11 张，2026 年 9 月整理稿）；补充 Google SRE Book 第 6 章、Docker/Kubernetes 官方文档、MySQL 8.4 Reference Manual、Python 3.15 asyncio 官方文档；核验日期 2026-12-06", "factStatus": "机制与概念来自官方文档；整理稿中的面试问法与学习路径按原文保留；具体产品行为与版本差异以官网为准；未引用个人项目实现"}
+{"id":"backend-service","title":"后端与服务化：大模型服务的生命周期、关键指标与工程基础","type":"knowledge","category":"模型推理与部署","date":"2026-12-06","updatedAt":"2026-12-24T06:17:26.422Z","summary":"用两条主线建立后端地图：程序如何打包成镜像、实例、Service 与分布式系统；用户请求如何经过网关、负载均衡、Agent/推理服务与存储。再讲清四黄金信号、数据库与索引、Python 异步机制及对应面试题。","tags":["后端与服务化","Docker","Kubernetes","SRE指标","MySQL索引","asyncio"],"related":["agent-runtime-loop","database-async-foundations","q-backend-stress-test","q-backend-idempotency","q-backend-database-types","q-backend-python-async","q-database-index-coverage"],"source":"用户提供的《后端与服务化【按需深入】》章节截图（11 张，2026 年 9 月整理稿）；补充 Google SRE Book 第 6 章、Docker/Kubernetes 官方文档、MySQL 8.4 Reference Manual、Python 3.15 asyncio 官方文档；核验日期 2026-12-06","factStatus":"机制与概念来自官方文档；整理稿中的面试问法与学习路径按原文保留；具体产品行为与版本差异以官网为准；未引用个人项目实现"}
 
 ## 导读
 
@@ -255,7 +255,7 @@ TTFT、TPS、TPOT 对应模型推理链路：模型推理 Service → 推理实�
 
 **定位技巧**：若端到端 P99 很高，但 TTFT、TPOT 正常，则瓶颈可能位于 Agent 排队、数据库或其他依赖中，需要沿图继续定位。这与 [q-agent-scaling-bottleneck](#/doc/q-agent-scaling-bottleneck) 的排查树一致。
 
-关于 TTFT、prefill、decode 的并行性差异，站内已有 [Prefill 与 Decode](#/doc/q-interview-091) 等条目，本专题不重复展开。
+关于 TTFT、prefill、decode 的并行性差异，站内已有 Prefill 与 Decode 等条目，本专题不重复展开。
 
 ### 4.3 流量
 
@@ -401,7 +401,7 @@ Python 中最常见的方式是使用 `asyncio` 库：用 `async def` 定义异�
 - **不要用阻塞调用卡住 loop**：同步阻塞即使写在协程里也会阻塞同一循环。网络 I/O 用 async 库，CPU 密集或阻塞型文件 I/O 用 `asyncio.to_thread()` 或 executor。
 - **结构化并发**：Python 3.11 起可用 `asyncio.TaskGroup`，上下文退出时等待全部任务；任一子任务失败会取消其余任务。
 - **取消与超时**：`task.cancel()` 会在下一个事件循环周期抛出 `CancelledError`；`asyncio.timeout()` 把取消转为 `TimeoutError`。
-- **区分协程与持久化后台任务**：协程调度是进程内的内存行为，进程退出即丢失；需要持久化的后台任务要落库、有租约与恢复机制。详见 [q-interview-130-1](#/doc/q-interview-130-1) 与 [database-async-foundations](#/doc/database-async-foundations)。
+- **区分协程与持久化后台任务**：协程调度是进程内的内存行为，进程退出即丢失；需要持久化的后台任务要落库、有租约与恢复机制。详见 q-interview-130-1 与 [database-async-foundations](#/doc/database-async-foundations)。
 
 ## 第七章 真题映射与来源边界
 

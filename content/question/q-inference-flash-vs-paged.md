@@ -1,4 +1,4 @@
-{"id":"q-inference-flash-vs-paged","title":"FlashAttention 和 PagedAttention 有什么区别？","type":"question","category":"模型推理与部署","date":"2026-12-06","summary":"按 Attention 的 IO、物理 KV block 和请求调度区分三类优化。","tags":["FlashAttention","PagedAttention","KV Cache"],"related":["cache","q-cache","q-interview-138"],"source":"大模型微调与推理优化专题包_20261206.zip · 模型微调与推理优化面试问答.md · Q6","stage":"技术对比","updatedAt":"2026-12-07T06:18:21.542Z"}
+{"id":"q-inference-flash-vs-paged","title":"FlashAttention 和 PagedAttention 有什么区别？","type":"question","category":"模型推理与部署","date":"2026-12-06","summary":"按 Attention 的 IO、物理 KV block 和请求调度区分三类优化。","tags":["FlashAttention","PagedAttention","KV Cache"],"related":["cache","q-cache"],"source":"大模型微调与推理优化专题包_20261206.zip · 模型微调与推理优化面试问答.md · Q6","stage":"技术对比","updatedAt":"2026-12-07T06:18:21.542Z"}
 
 ## 参考回答
 

@@ -1,4 +1,4 @@
-{"id":"q-agent-multi-turn-state-management","title":"多轮对话状态管理要考虑哪些关键因素？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-05","summary":"解释会话中的事件、状态和检查点，以及多轮更新、恢复、隔离和长期记忆沉淀。","tags":["Agent Memory","会话状态","检查点"],"related":["agent-state-memory","q-interview-134","q-agent-sliding-window-summary-compaction","q-interview-093","q-ctx-handoff","ctx-memory"],"stage":"实现机制","status":"initial","source":"用户提供的 Agent记忆与上下文管理-三道面试题-图文版.zip","updatedAt":"2026-12-04T16:22:13.586Z"}
+{"id":"q-agent-multi-turn-state-management","title":"多轮对话状态管理要考虑哪些关键因素？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-05","summary":"解释会话中的事件、状态和检查点，以及多轮更新、恢复、隔离和长期记忆沉淀。","tags":["Agent Memory","会话状态","检查点"],"related":["agent-state-memory","q-agent-sliding-window-summary-compaction","q-ctx-handoff","ctx-memory"],"stage":"实现机制","status":"initial","source":"用户提供的 Agent记忆与上下文管理-三道面试题-图文版.zip","updatedAt":"2026-12-04T16:22:13.586Z"}
 
 ## 参考回答
 

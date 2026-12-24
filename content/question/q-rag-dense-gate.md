@@ -1,4 +1,4 @@
-{"id":"q-rag-dense-gate","title":"为什么使用了混合检索，有些关键词精确匹配的文档仍然搜索不到？","type":"question","category":"RAG 与知识检索","date":"2026-12-17","summary":"通过片段 ID 定位 BM25 命中后在 Dense 准入、融合排序或最终截断时丢失的证据。","tags":["RAG","混合检索","召回过滤"],"related":["q-rag-project-retrieval","archive-rag-system","q-interview-035"],"stage":"异常与边界","status":"initial","source":"用户提供的本地检索核查结果与项目选型说明、RAG 项目档案","followups":["q-rag-independent-admission"],"updatedAt":"2026-12-17T07:48:38.007Z"}
+{"id":"q-rag-dense-gate","title":"为什么使用了混合检索，有些关键词精确匹配的文档仍然搜索不到？","type":"question","category":"RAG 与知识检索","date":"2026-12-17","summary":"通过片段 ID 定位 BM25 命中后在 Dense 准入、融合排序或最终截断时丢失的证据。","tags":["RAG","混合检索","召回过滤"],"related":["q-rag-project-retrieval","archive-rag-system"],"stage":"异常与边界","status":"initial","source":"用户提供的本地检索核查结果与项目选型说明、RAG 项目档案","followups":["q-rag-independent-admission"],"updatedAt":"2026-12-17T07:48:38.007Z"}
 
 ## 参考回答
 

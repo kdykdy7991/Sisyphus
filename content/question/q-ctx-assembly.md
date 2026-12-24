@@ -1,4 +1,4 @@
-{"id":"q-ctx-assembly","title":"每次 LLM 推理前，Harness 如何组装上下文并分配 Token 预算？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：每次 LLM 推理前，Harness 如何组装上下文并分配 Token 预算？","tags":["上下文装配","System Prompt","工具定义"],"related":["context","ctx-memory","q-context"],"stage":"核心原理","status":"initial","source":"原始技术知识库 K003、K190 推演\nraw_result3 面经出现频次：1 份面经，1 处原问\n25_字节跳动火山引擎.md:47，原条目 359-3。该出处的上级提问为 长时间运行的研发 Agent 如何组织和维护会话？。\n　每一轮对话的上下文具体由哪些部分构成？除了压缩后的消息和记忆，还包括什么？；用户提供的第七批面经审核稿","factStatus":"通用原理","followups":[],"updatedAt":"2026-12-03T06:51:58.000Z"}
+{"id":"q-ctx-assembly","title":"每次 LLM 推理前，Harness 如何组装上下文并分配 Token 预算？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"第七批面经整理：每次 LLM 推理前，Harness 如何组装上下文并分配 Token 预算？","tags":["上下文装配","System Prompt","工具定义"],"related":["context","ctx-memory","q-context"],"stage":"核心原理","status":"initial","source":"原始技术知识库 K003、K190 推演\nraw_result3 面经出现频次：1 份面经，1 处原问\n25_字节跳动火山引擎.md:47，原条目 359-3。该出处的上级提问为 长时间运行的研发 Agent 如何组织和维护会话？。\n　每一轮对话的上下文具体由哪些部分构成？除了压缩后的消息和记忆，还包括什么？；用户提供的第七批面经审核稿","factStatus":"通用原理","followups":[],"updatedAt":"2026-12-24T06:17:18.880Z"}
 
 ## 参考回答
 上下文不是数据库里的全部历史，而是本次请求实际送入模型的 token 序列。每次 ReAct 循环之前，我会根据冻结的运行配置，准备系统指令、已授权工具定义、任务目标、适用 Skill、当前状态或 Handoff、必要的历史和最新工具结果。外部检索和工具输出是数据，不应被提升为系统指令。不同模型的 chat template、role 和工具协议可能不同，因此最终由模型适配器进行序列化和 Token 计数。
@@ -48,7 +48,7 @@ $$\sum_{i=1}^{n}P_i=nS+d\frac{n(n-1)}2$$
 ## 可能追问
 **为什么把稳定内容放前面？** 有利于相同渲染 token 前缀的复用，但安全与协议优先，不能为了缓存把消息错位；缓存还受块粒度、容量和命名空间限制。
 
-**长期记忆每轮都全部注入吗？** 不应如此。按任务、权限、来源和时效召回少量有用记忆；用户当前明确要求优先于推断历史偏好。见 [q-interview-134](#/doc/q-interview-134)。
+**长期记忆每轮都全部注入吗？** 不应如此。按任务、权限、来源和时效召回少量有用记忆；用户当前明确要求优先于推断历史偏好。见 q-interview-134。
 
 **长上下文会减少 RAG 的价值吗？** 能放更多数据不代表需要全部放入，RAG/工具检索可以定位相关证据、降低噪声，并获取动态状态。
 

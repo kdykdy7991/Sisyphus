@@ -1,4 +1,4 @@
-{"id": "q-backend-python-async", "title": "Python 的异步方法是如何实现的？异步方法如何通知事件完成？", "type": "question", "category": "编程与计算机基础", "date": "2026-12-06", "updatedAt": "2026-12-06T00:42:00.000Z", "summary": "从事件循环、协程、Task/Future 解释 async/await；完成通知有 await 返回与 set_result/回调两条路径。", "tags": ["Python", "asyncio", "协程", "事件循环"], "related": ["backend-service", "q-interview-130-1", "database-async-foundations"], "stage": "实现机制", "status": "initial", "source": "用户提供《后端与服务化》章节截图 7.3–7.4 面试真题（京东二面延伸问题）；补充 Python 3.15 asyncio 官方文档；核验日期 2026-12-06", "factStatus": "机制来自 Python 官方文档；版本相关 API 标注引入版本；未引用个人项目实现"}
+{"id":"q-backend-python-async","title":"Python 的异步方法是如何实现的？异步方法如何通知事件完成？","type":"question","category":"编程与计算机基础","date":"2026-12-06","updatedAt":"2026-12-24T06:17:26.422Z","summary":"从事件循环、协程、Task/Future 解释 async/await；完成通知有 await 返回与 set_result/回调两条路径。","tags":["Python","asyncio","协程","事件循环"],"related":["backend-service","database-async-foundations"],"stage":"实现机制","status":"initial","source":"用户提供《后端与服务化》章节截图 7.3–7.4 面试真题（京东二面延伸问题）；补充 Python 3.15 asyncio 官方文档；核验日期 2026-12-06","factStatus":"机制来自 Python 官方文档；版本相关 API 标注引入版本；未引用个人项目实现"}
 
 ## 参考回答
 
@@ -56,7 +56,7 @@ Python 官方文档明确，主要的可等待对象有三类：
 
 ### 异步不等于并行
 
-协程在等待 I/O 时让出事件循环，多个网络动作可以有限并发，但**同一时刻只有一个 Task 在执行**，不存在 CPU 并行。这点与 [q-interview-130-1](#/doc/q-interview-130-1) 的结论一致：协程调度是进程内内存行为，进程退出即丢失；需要持久化的后台任务要落库、有租约与恢复机制。两者关系见 [database-async-foundations](#/doc/database-async-foundations)。
+协程在等待 I/O 时让出事件循环，多个网络动作可以有限并发，但**同一时刻只有一个 Task 在执行**，不存在 CPU 并行。这点与 q-interview-130-1 的结论一致：协程调度是进程内内存行为，进程退出即丢失；需要持久化的后台任务要落库、有租约与恢复机制。两者关系见 [database-async-foundations](#/doc/database-async-foundations)。
 
 ## 项目实践与事实边界
 

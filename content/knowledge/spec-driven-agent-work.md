@@ -1,4 +1,4 @@
-{"id":"spec-driven-agent-work","title":"SDD 核心方法与工程实践","type":"knowledge","category":"编程与计算机基础","date":"2026-12-02","summary":"从需求规格、任务拆解和验收证据理解 SDD 的执行闭环与变更管理。","tags":["SDD","AI Coding","验收","持续改进"],"related":["agent-runtime-loop","agent-eval-lifecycle","spec-kit-engineering-practice","q-agent-sdd-deliverable","q-interview-077","q-interview-078","q-interview-079"],"source":"SDD规范驱动开发专题_最终整合包.zip · 01_SDD核心方法与工程实践.md","updatedAt":"2026-12-05T14:06:01.777Z"}
+{"id":"spec-driven-agent-work","title":"SDD 核心方法与工程实践","type":"knowledge","category":"编程与计算机基础","date":"2026-12-02","summary":"从需求规格、任务拆解和验收证据理解 SDD 的执行闭环与变更管理。","tags":["SDD","AI Coding","验收","持续改进"],"related":["agent-runtime-loop","agent-eval-lifecycle","spec-kit-engineering-practice","q-agent-sdd-deliverable"],"source":"SDD规范驱动开发专题_最终整合包.zip · 01_SDD核心方法与工程实践.md","updatedAt":"2026-12-05T14:06:01.777Z"}
 
 > **定位**：面向 AI Coding / Agent
 > 工程实践的中等深度专题。重点理解如何把需求、设计、任务和验收要求沉淀为可维护的项目规范，并让

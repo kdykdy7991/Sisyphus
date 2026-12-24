@@ -1,4 +1,4 @@
-{"id":"q-paper-attention-residuals-followup","title":"注意力残差里「1.25 倍」「+7.5」「延迟 <2%」分别是什么意思？未来架构会怎么走？", "type":"question","category":"模型推理与部署","date":"2026-12-06","updatedAt":"2026-12-06T12:25:00.000Z","summary":"追问论文数字的准确口径，并借论文谈未来架构演进：从 scaling law 回到基础模块的第一性原理创新。","tags":["论文","Attention Residuals","数字口径","架构演进"],"related":["q-paper-attention-residuals","paper-attention-residuals","q-interview-102"],"stage":"技术背景","status":"initial","source":"arXiv:2603.15031 原文；用户《专题阅读与文档维护》截图 1.2.3.1/1.2.3.3；核验日期 2026-12-06","factStatus":"数字口径来自论文原文；对未来架构的判断为个人观点，非论文结论"}
+{"id":"q-paper-attention-residuals-followup","title":"注意力残差里「1.25 倍」「+7.5」「延迟 <2%」分别是什么意思？未来架构会怎么走？","type":"question","category":"模型推理与部署","date":"2026-12-06","updatedAt":"2026-12-06T12:25:00.000Z","summary":"追问论文数字的准确口径，并借论文谈未来架构演进：从 scaling law 回到基础模块的第一性原理创新。","tags":["论文","Attention Residuals","数字口径","架构演进"],"related":["q-paper-attention-residuals","paper-attention-residuals"],"stage":"技术背景","status":"initial","source":"arXiv:2603.15031 原文；用户《专题阅读与文档维护》截图 1.2.3.1/1.2.3.3；核验日期 2026-12-06","factStatus":"数字口径来自论文原文；对未来架构的判断为个人观点，非论文结论"}
 
 ## 考察意图
 

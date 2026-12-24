@@ -1,4 +1,4 @@
-{"id":"q-receiver-point-in-time","title":"如何构建满足 Point-in-Time Correctness 的领域决策训练样本？如何区分事件发生时间、可用时间和决策时间，避免迟到数据造成未来信息泄漏？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"用决策时点快照和事件时间/可用时间截断避免未来信息泄漏；后续判断、处置与恢复结果只用于标签校验与效果验证。","tags":["接收机","领域决策","决策时点快照","未来信息泄漏","状态快照"],"related":["k-jev-model-finetuning","q-receiver-sqo-format","q-receiver-project-intro","q-interview-139","archive-receiver-decision"],"stage":"异常与边界","status":"initial","source":"原问答 Q094 延伸，技术知识库 K174/K294；用户提供的面试问答口述稿（2026-12-22）","factStatus":"项目方法口径来自用户口述与接收机项目档案；09:00–09:15 工单时间线为教学示意，不代表原始数据集中的具体样本。","updatedAt":"2026-12-22T13:59:03.000Z"}
+{"id":"q-receiver-point-in-time","title":"如何构建满足 Point-in-Time Correctness 的领域决策训练样本？如何区分事件发生时间、可用时间和决策时间，避免迟到数据造成未来信息泄漏？","type":"question","category":"领域决策模型","date":"2026-12-01","summary":"用决策时点快照和事件时间/可用时间截断避免未来信息泄漏；后续判断、处置与恢复结果只用于标签校验与效果验证。","tags":["接收机","领域决策","决策时点快照","未来信息泄漏","状态快照"],"related":["k-jev-model-finetuning","q-receiver-sqo-format","q-receiver-project-intro","archive-receiver-decision"],"stage":"异常与边界","status":"initial","source":"原问答 Q094 延伸，技术知识库 K174/K294；用户提供的面试问答口述稿（2026-12-22）","factStatus":"项目方法口径来自用户口述与接收机项目档案；09:00–09:15 工单时间线为教学示意，不代表原始数据集中的具体样本。","updatedAt":"2026-12-24T06:17:28.815Z"}
 
 ## 考察意图
 
@@ -104,7 +104,7 @@ Question:
 
 - **可见性核对与回放测试**：要看服务在当时能否从允许的数据源拿到它。如果告警 10:02 发生、10:08 才入库，模型在 10:05 的决策快照里就不能用这条数据。窗口统计也得遵守同样的截止时间，工单要取当时的版本，不能直接连最新的结案记录。
 - **缺证与零值的区分**：我会用迟到数据和工单回填做回放测试，核对线上快照与离线构造结果。缺可用时间的字段优先排除或单独做敏感性分析。失联后没有观测到收发量应标记缺失，和确实观测到的零分开。
-- **与样本组织的衔接**：State、Question、Options 与 Label 的整体组织方式见[State–Question–Options 具体怎么组织？](#/doc/q-receiver-sqo-format)；事件级切分与标签复核见[怎么把真实运维工单做成可训练的决策样本？](#/doc/q-interview-139)。
+- **与样本组织的衔接**：State、Question、Options 与 Label 的整体组织方式见[State–Question–Options 具体怎么组织？](#/doc/q-receiver-sqo-format)；事件级切分与标签复核见怎么把真实运维工单做成可训练的决策样本？。
 
 ## 证据边界
 

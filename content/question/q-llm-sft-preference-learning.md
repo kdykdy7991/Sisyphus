@@ -1,4 +1,4 @@
-{"id":"q-llm-sft-preference-learning","title":"监督微调（SFT）、基于人类反馈的强化学习（RLHF）和直接偏好优化（DPO）有什么区别？","type":"question","category":"训练与微调","date":"2026-12-02","summary":"比较示范拟合、偏好对比与在线奖励的条件和风险。","tags":[],"related":["k-jev-model-finetuning"],"stage":"技术对比","status":"needs-research","source":"本地技术与面试问答原稿 Q092、Q093；K146、K157、K169、K175","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-07T06:18:21.542Z","followups":["q-interview-310-2"]}
+{"id":"q-llm-sft-preference-learning","title":"监督微调（SFT）、基于人类反馈的强化学习（RLHF）和直接偏好优化（DPO）有什么区别？","type":"question","category":"训练与微调","date":"2026-12-02","summary":"比较示范拟合、偏好对比与在线奖励的条件和风险。","tags":[],"related":["k-jev-model-finetuning"],"stage":"技术对比","status":"needs-research","source":"本地技术与面试问答原稿 Q092、Q093；K146、K157、K169、K175","factStatus":"通用原理；示例为教学或验证方案","updatedAt":"2026-12-07T06:18:21.542Z","followups":[]}
 
 ## 参考回答
 

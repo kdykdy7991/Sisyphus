@@ -1,4 +1,4 @@
-{"id":"prompt-sampling-reliability","title":"从任务协议到采样：如何提高 LLM 输出可靠性","type":"knowledge","category":"Prompt 与上下文工程","date":"2026-12-02","summary":"用可验收约束、可信证据与受控采样处理幻觉。","tags":["Prompt","采样","幻觉"],"related":["context","q-interview-141","q-interview-186"]}
+{"id":"prompt-sampling-reliability","title":"从任务协议到采样：如何提高 LLM 输出可靠性","type":"knowledge","category":"Prompt 与上下文工程","date":"2026-12-02","summary":"用可验收约束、可信证据与受控采样处理幻觉。","tags":["Prompt","采样","幻觉"],"related":["context"]}
 
 ## 先把任务写成能验收的协议
 

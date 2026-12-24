@@ -1,4 +1,4 @@
-{"id":"agent-state-memory","title":"Agent Memory：从一次交互到跨会话复用","type":"knowledge","category":"Prompt 与上下文工程","date":"2026-12-02","summary":"用周报助手追踪一条偏好的写入、检索、纠正和删除，理解记忆类型、存储架构、评测与工程选型。","tags":["Agent Memory","长期记忆","记忆检索","记忆更新","记忆评测"],"related":["context","ctx-memory","ctx-compaction","agent-runtime-loop","q-interview-134","q-agent-multi-turn-state-management","q-agent-sliding-window-summary-compaction"],"updatedAt":"2026-12-12T11:35:45.064Z"}
+{"id":"agent-state-memory","title":"Agent Memory：从一次交互到跨会话复用","type":"knowledge","category":"Prompt 与上下文工程","date":"2026-12-02","summary":"用周报助手追踪一条偏好的写入、检索、纠正和删除，理解记忆类型、存储架构、评测与工程选型。","tags":["Agent Memory","长期记忆","记忆检索","记忆更新","记忆评测"],"related":["context","ctx-memory","ctx-compaction","agent-runtime-loop","q-agent-multi-turn-state-management","q-agent-sliding-window-summary-compaction"],"updatedAt":"2026-12-24T06:17:18.880Z"}
 
 ## 一、Agent 为什么需要记忆
 
@@ -42,7 +42,7 @@
 >
 > 本文绘制，分类参考 [LangChain Memory overview](https://docs.langchain.com/oss/python/concepts/memory)。
 
-例如，一次退稿可以成为日后复盘的情景记忆。用户明确说“以后先列风险”，才有依据把它写成语义记忆。若想让所有周报都执行“先查最新数据，再生成”的流程，还要验证做法、确定适用范围并获得相应授权。流程可以由代码、指令或技能文件承载，存储格式本身并不决定记忆类型。进一步的实现讨论见[短期与长期记忆的设计](#/doc/q-interview-134)。
+例如，一次退稿可以成为日后复盘的情景记忆。用户明确说“以后先列风险”，才有依据把它写成语义记忆。若想让所有周报都执行“先查最新数据，再生成”的流程，还要验证做法、确定适用范围并获得相应授权。流程可以由代码、指令或技能文件承载，存储格式本身并不决定记忆类型。进一步的实现讨论见短期与长期记忆的设计。
 
 ## 二、记忆系统的架构与数据组织
 
@@ -54,7 +54,7 @@
 
 > **记忆服务的写入与读取路径**。上排把交互转成有作用域和版本的记录，下排按当前任务选择有效记录。两排通过已提交的数据衔接。图中的相关度排序适用于多条候选，已知键的偏好可以直接读取。
 >
-> 复用站内[记忆设计问答](#/doc/q-interview-134)的原创图。具体访问接口可对照 [LangGraph Store](https://docs.langchain.com/oss/python/langgraph/add-memory)。
+> 复用站内记忆设计问答的原创图。具体访问接口可对照 [LangGraph Store](https://docs.langchain.com/oss/python/langgraph/add-memory)。
 
 记忆服务最好能回答三个问题：记录属于谁、依据是什么、现在是否有效。下面是用户 U7 在甲项目保存的一条偏好。字段是教学设计，可以在关系表或文档存储中实现。
 

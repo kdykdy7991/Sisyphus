@@ -1,4 +1,4 @@
-{"id":"spec-kit-engineering-practice","title":"Spec Kit 核心机制、个人实践与工作流裁剪","type":"knowledge","category":"Agent 工程","date":"2026-12-05","summary":"理解 Spec Kit 工件、官方流程、AaaS V1 项目实践、按风险裁剪及团队交接。","tags":["SDD","Spec Kit","AI Coding","Agent 工程"],"related":["spec-driven-agent-work","q-agent-sdd-deliverable","q-interview-077","q-interview-078","q-interview-079","q-sdd-speckit-artifacts","q-sdd-workflow-tailoring","q-sdd-spec-drift"],"source":"SDD规范驱动开发专题_最终整合包.zip · 02_Spec_Kit核心机制与工程实践.md"}
+{"id":"spec-kit-engineering-practice","title":"Spec Kit 核心机制、个人实践与工作流裁剪","type":"knowledge","category":"Agent 工程","date":"2026-12-05","summary":"理解 Spec Kit 工件、官方流程、AaaS V1 项目实践、按风险裁剪及团队交接。","tags":["SDD","Spec Kit","AI Coding","Agent 工程"],"related":["spec-driven-agent-work","q-agent-sdd-deliverable","q-sdd-speckit-artifacts","q-sdd-workflow-tailoring","q-sdd-spec-drift"],"source":"SDD规范驱动开发专题_最终整合包.zip · 02_Spec_Kit核心机制与工程实践.md"}
 
 > **专题定位**：从 GitHub Spec Kit 的官方工作流出发，理解规范工件、阶段命令和质量门禁，再结合 Agent 平台 AaaS V1 的实际经历，分析如何在保留需求、设计、任务和进度管理价值的同时，避免把完整流程和测试要求无差别施加到每一个开发任务。
 >

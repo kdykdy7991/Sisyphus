@@ -1,4 +1,4 @@
-{"id":"q-multi-agent-architecture-patterns","title":"Multi-Agent 有哪些典型架构？分别适合什么场景？","type":"question","category":"Agent 工程","date":"2026-12-05","summary":"对比 SAS、Independent、Centralized、Decentralized、Hybrid 的交互方式、复杂度、错误放大和适用场景。","tags":["Multi-Agent","架构选型","技术对比"],"related":["agent-architecture-selection","q-interview-072"],"stage":"技术对比","status":"initial","source":"用户提供的第 8 章 Multi-Agent 架构截图与笔记；arXiv:2512.08296v3；算筹新语手绘图为辅助参考；Multi-Agent与A2A专题资料包_20261205.zip","factStatus":"论文数据；场景判断为工程整理","updatedAt":"2026-12-05T03:53:15.116Z"}
+{"id":"q-multi-agent-architecture-patterns","title":"Multi-Agent 有哪些典型架构？分别适合什么场景？","type":"question","category":"Agent 工程","date":"2026-12-05","summary":"对比 SAS、Independent、Centralized、Decentralized、Hybrid 的交互方式、复杂度、错误放大和适用场景。","tags":["Multi-Agent","架构选型","技术对比"],"related":["agent-architecture-selection"],"stage":"技术对比","status":"initial","source":"用户提供的第 8 章 Multi-Agent 架构截图与笔记；arXiv:2512.08296v3；算筹新语手绘图为辅助参考；Multi-Agent与A2A专题资料包_20261205.zip","factStatus":"论文数据；场景判断为工程整理","updatedAt":"2026-12-24T06:17:18.470Z"}
 
 ## 参考回答
 
@@ -71,7 +71,7 @@
 - [Towards a Science of Scaling Agent Systems, arXiv:2512.08296v3](https://arxiv.org/abs/2512.08296)
 - [论文 HTML 版](https://arxiv.org/html/2512.08296v3)
 - [Multi-Agent Collaboration 中译参考章节](https://github.com/fzy2012/rhzl-Agentic-Design-Patterns-cn/blob/feature/interactive-website/13-Chapter-07-Multi-Agent-Collaboration.md)
-- [q-interview-072：多 Agent 系统如何进行任务分解、通信、协作与验证](#/doc/q-interview-072)
+- q-interview-072：多 Agent 系统如何进行任务分解、通信、协作与验证
 
 ## 来源与边界
 

@@ -1,4 +1,4 @@
-{"id":"q-pi-session-tree-recovery-compaction","title":"Pi 会话树、Compaction 与 Harness 恢复：模型到底能看到哪些历史？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"以卫星终端回传异常为场景，讲清 Pi 的 JSONL 会话树、父链投影、Compaction 切点与提交、证据回读，以及 Harness 的 ReFold、Handoff 和任务恢复边界。","tags":["Pi Agent","会话树","上下文压缩","ReFold","Handoff","证据回读"],"related":["q-pi-session-recovery-compaction","q-pi-session-recovery-compaction-failure","ctx-compaction","archive-satellite-agent","agent-framework-evaluation","q-ctx-handoff","q-interview-030-1"],"stage":"实现机制","status":"initial","source":"基于 q-pi-session-recovery-compaction 及其四个追问重写；Pi 机制按项目内置 0.83.0 源码和官方会话/压缩文档核对，项目事实来自 Harness 平台档案","factStatus":"Pi 机制与项目配置按引用资料核对；外部副作用幂等协议和故障注入方案为设计建议，实验数字仅在对应条件下成立","updatedAt":"2026-12-04T13:09:36.672Z","followups":["q-pi-session-recovery-compaction-failure"]}
+{"id":"q-pi-session-tree-recovery-compaction","title":"Pi 会话树、Compaction 与 Harness 恢复：模型到底能看到哪些历史？","type":"question","category":"Agent 工程","date":"2026-12-03","summary":"以卫星终端回传异常为场景，讲清 Pi 的 JSONL 会话树、父链投影、Compaction 切点与提交、证据回读，以及 Harness 的 ReFold、Handoff 和任务恢复边界。","tags":["Pi Agent","会话树","上下文压缩","ReFold","Handoff","证据回读"],"related":["q-pi-session-recovery-compaction","q-pi-session-recovery-compaction-failure","ctx-compaction","archive-satellite-agent","agent-framework-evaluation","q-ctx-handoff"],"stage":"实现机制","status":"initial","source":"基于 q-pi-session-recovery-compaction 及其四个追问重写；Pi 机制按项目内置 0.83.0 源码和官方会话/压缩文档核对，项目事实来自 Harness 平台档案","factStatus":"Pi 机制与项目配置按引用资料核对；外部副作用幂等协议和故障注入方案为设计建议，实验数字仅在对应条件下成立","updatedAt":"2026-12-24T06:17:17.987Z","followups":["q-pi-session-recovery-compaction-failure"]}
 
 ## 参考回答
 
@@ -123,7 +123,7 @@ ReFold 的模型输出只提供折叠候选，运行时检查 Step 完整性、�
 
 成功 Operation 的 Handoff 随终稿一起提交。下一轮先校验归属、终稿一致性、引用顺序和显式字段，再决定带入完整交接、索引或原始历史。模型如需复核某条证据，通过 `restore_history` 读已存档结果，而不是重跑业务工具。这里的权限也不自动继承：后续 Operation 可以拥有不同能力，不会因为同属一个 Task 就沿用上一轮的工具授权。
 
-完整架构和实验条件见 [Harness 平台项目档案](#/doc/archive-satellite-agent)。跨轮校验见 [Handoff 的实现](#/doc/q-ctx-handoff)，前缀缓存与局部折叠的设计见 [长工具输出与证据保留](#/doc/q-interview-030-1)。
+完整架构和实验条件见 [Harness 平台项目档案](#/doc/archive-satellite-agent)。跨轮校验见 [Handoff 的实现](#/doc/q-ctx-handoff)，前缀缓存与局部折叠的设计见 长工具输出与证据保留。
 
 ## 验证：机制正确、任务连续、成本合算
 

@@ -1,4 +1,4 @@
-{"id":"q-pred-project-intro","title":"【简历预测·必考】请用 2 分钟介绍一下你简历上的 Harness 平台与卫星物联网故障诊断 Agent", "type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-06T12:00:00.000Z","summary":"从简历第一个项目反推的必考题：按背景—痛点—做了什么—结果组织口述，边界讲清复用与自研。","tags":["简历预测","必考","项目介绍","Harness"],"related":["q-interview-002","q-interview-272","q-agent-platform-build-or-extend","archive-satellite-agent"],"stage":"个人项目","status":"initial","source":"用户真实简历（简历v1.pdf / 简历v1_1页.pdf）项目一「Harness 平台与卫星物联网故障诊断 Agent」；前辈经验 3.3.4.1.1 必考问题；事实口径核对 archive-satellite-agent","factStatus":"数值与架构来自简历及既有项目档案；个人职责需以本人确认的团队分工为准"}
+{"id":"q-pred-project-intro","title":"【简历预测·必考】请用 2 分钟介绍一下你简历上的 Harness 平台与卫星物联网故障诊断 Agent","type":"question","category":"求职与项目经历","date":"2026-12-06","updatedAt":"2026-12-24T06:17:21.664Z","summary":"从简历第一个项目反推的必考题：按背景—痛点—做了什么—结果组织口述，边界讲清复用与自研。","tags":["简历预测","必考","项目介绍","Harness"],"related":["q-agent-platform-build-or-extend","archive-satellite-agent"],"stage":"个人项目","status":"initial","source":"用户真实简历（简历v1.pdf / 简历v1_1页.pdf）项目一「Harness 平台与卫星物联网故障诊断 Agent」；前辈经验 3.3.4.1.1 必考问题；事实口径核对 archive-satellite-agent","factStatus":"数值与架构来自简历及既有项目档案；个人职责需以本人确认的团队分工为准"}
 
 ## 简历线索
 
@@ -22,7 +22,7 @@
 
 ## 深入展开：怎么组织这段回答
 
-按「痛点—功能—架构—结果」四段走，与 [q-interview-002](#/doc/q-interview-002) 的定稿答法一致，这里不重复正文。关键取舍：
+按「痛点—功能—架构—结果」四段走，与 q-interview-002 的定稿答法一致，这里不重复正文。关键取舍：
 
 - **先讲痛点再讲架构**。直接抛「Pi Agent / vLLM / MCP」会把对话带成技术栈盘点；先讲「多源告警靠人肉跨系统查」才立得住「为什么需要」。
 - **主动划边界**。平台是团队协作，你的贡献要落到「Agent Harness 与本地模型适配」这类你能讲透的部分，见 [个人职责边界](#/doc/q-pred-role-boundary)。
@@ -36,4 +36,4 @@
 
 ## 事实边界
 
-团队人数、个人分工占项目的具体比例，简历里没有写，回答时按本人真实情况说明；不要把团队成果整体算成个人贡献。项目阶段（研发 / 影子评测 / 试运行）的区分见 [q-interview-272](#/doc/q-interview-272)。
+团队人数、个人分工占项目的具体比例，简历里没有写，回答时按本人真实情况说明；不要把团队成果整体算成个人贡献。项目阶段（研发 / 影子评测 / 试运行）的区分见 q-interview-272。

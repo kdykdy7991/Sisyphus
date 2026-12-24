@@ -1,4 +1,4 @@
-{"id":"agent-eval-lifecycle","title":"Agent 评测体系：从业务成功到发布门禁","type":"knowledge","category":"评测与可观测性","date":"2026-12-02","summary":"用组件、轨迹、终态三层评测定位错误，再把生产坏例回灌回归集。","tags":["EDD","轨迹评测","发布门禁"],"related":["agent-eval-dataset-judge","q-interview-065","q-tool-call-eval","q-agent-eval-gate"]}
+{"id":"agent-eval-lifecycle","title":"Agent 评测体系：从业务成功到发布门禁","type":"knowledge","category":"评测与可观测性","date":"2026-12-02","summary":"用组件、轨迹、终态三层评测定位错误，再把生产坏例回灌回归集。","tags":["EDD","轨迹评测","发布门禁"],"related":["agent-eval-dataset-judge","q-tool-call-eval","q-agent-eval-gate"]}
 
 ## 先定义任务成功
 
