@@ -424,7 +424,8 @@
     "hint": "后续录入的面经问答按来源或主题顺序追加到这里。",
     "questions": [
       "q-agent-system-core-modules",
-      "q-harness-understanding"
+      "q-harness-understanding",
+      "q-react-vs-plan-and-execute"
     ]
   },
   "agent-context": {

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img">
+  <title>ReAct 与 Plan-and-Execute 的执行模式对比及结合方式</title>
+  <desc>左侧为 ReAct 的推理、行动、观察循环，适合探索性强、路径不确定的任务；右侧为 Plan-and-Execute 的先规划后分步执行、必要时重新规划，适合目标明确、依赖清晰的复杂任务；底部为两者结合：任务层整体规划、执行层 ReAct 动态调查、依据新信息调整计划。</desc>
+  <defs>
+    <marker id="re-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+    <marker id="re-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="520" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">ReAct 与 Plan-and-Execute：怎么选</text>
+    <text x="36" y="72" font-size="16" fill="#475569">按任务确定性、复杂度与对外部反馈的依赖程度选择，也可分层结合</text>
+
+    <!-- 左栏：ReAct -->
+    <rect x="32" y="96" width="440" height="272" rx="12" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="32" y="96" width="440" height="46" rx="12" fill="#eff6ff" />
+    <rect x="32" y="128" width="440" height="14" fill="#eff6ff" />
+    <text x="52" y="126" font-size="20" fill="#1d4ed8" font-weight="700">ReAct</text>
+    <text x="452" y="125" font-size="13" fill="#64748b" text-anchor="end">推理 → 行动 → 观察循环</text>
+
+    <rect x="52" y="166" width="112" height="64" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="108" y="192" font-size="16" fill="#1e3a8a" font-weight="700" text-anchor="middle">推理</text>
+    <text x="108" y="214" font-size="12" fill="#475569" text-anchor="middle">Thought</text>
+
+    <line x1="164" y1="198" x2="184" y2="198" stroke="#64748b" stroke-width="1.6" marker-end="url(#re-arrow)" />
+
+    <rect x="188" y="166" width="112" height="64" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="244" y="192" font-size="16" fill="#1e3a8a" font-weight="700" text-anchor="middle">行动</text>
+    <text x="244" y="214" font-size="12" fill="#475569" text-anchor="middle">Action</text>
+
+    <line x1="300" y1="198" x2="320" y2="198" stroke="#64748b" stroke-width="1.6" marker-end="url(#re-arrow)" />
+
+    <rect x="324" y="166" width="112" height="64" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="380" y="192" font-size="16" fill="#1e3a8a" font-weight="700" text-anchor="middle">观察</text>
+    <text x="380" y="214" font-size="12" fill="#475569" text-anchor="middle">Observation</text>
+
+    <path d="M380,230 L380,258 L108,258 L108,232" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#re-arrow)" />
+    <text x="244" y="280" font-size="13" fill="#64748b" text-anchor="middle">按观察结果动态决定下一步</text>
+
+    <rect x="48" y="296" width="408" height="58" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="64" y="320" font-size="14" fill="#1e3a8a" font-weight="700">适合：探索性强、执行路径不确定的任务</text>
+    <text x="64" y="341" font-size="13" fill="#475569">下一步检查什么，往往取决于上一步获取的证据</text>
+
+    <!-- 右栏：Plan-and-Execute -->
+    <rect x="488" y="96" width="440" height="272" rx="12" fill="#ffffff" stroke="#c7d2fe" />
+    <rect x="488" y="96" width="440" height="46" rx="12" fill="#eef2ff" />
+    <rect x="488" y="128" width="440" height="14" fill="#eef2ff" />
+    <text x="508" y="126" font-size="20" fill="#3730a3" font-weight="700">Plan-and-Execute</text>
+    <text x="908" y="125" font-size="13" fill="#64748b" text-anchor="end">先规划 → 分步执行 → 必要时重规划</text>
+
+    <rect x="508" y="166" width="170" height="64" rx="10" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="593" y="192" font-size="16" fill="#1e1b4b" font-weight="700" text-anchor="middle">制定整体计划</text>
+    <text x="593" y="214" font-size="12" fill="#475569" text-anchor="middle">拆解目标与依赖</text>
+
+    <line x1="678" y1="198" x2="698" y2="198" stroke="#64748b" stroke-width="1.6" marker-end="url(#re-arrow)" />
+
+    <rect x="702" y="166" width="206" height="64" rx="10" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="805" y="192" font-size="16" fill="#1e1b4b" font-weight="700" text-anchor="middle">分步执行计划</text>
+    <text x="805" y="214" font-size="12" fill="#475569" text-anchor="middle">按步骤调用工具并汇总结果</text>
+
+    <path d="M805,230 L805,258 L593,258 L593,232" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#re-arrow)" />
+    <text x="699" y="280" font-size="13" fill="#64748b" text-anchor="middle">必要时重新规划</text>
+
+    <rect x="504" y="296" width="408" height="58" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="520" y="320" font-size="14" fill="#1e1b4b" font-weight="700">适合：目标明确、依赖关系清晰的复杂任务</text>
+    <text x="520" y="341" font-size="13" fill="#475569">整体路径可预先编排，便于对齐目标与控进度</text>
+
+    <!-- 底部：结合使用 -->
+    <rect x="32" y="388" width="896" height="108" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="418" font-size="18" fill="#172338" font-weight="700">结合使用：任务层规划 + 执行层 ReAct</text>
+
+    <rect x="52" y="436" width="236" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="170" y="462" font-size="13" fill="#172338" font-weight="700" text-anchor="middle">任务层：整体规划，定方向</text>
+
+    <line x1="288" y1="457" x2="318" y2="457" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#re-arrow-blue)" />
+
+    <rect x="324" y="436" width="266" height="42" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="457" y="462" font-size="13" fill="#1e3a8a" font-weight="700" text-anchor="middle">执行层：ReAct 按证据动态调查</text>
+
+    <line x1="590" y1="457" x2="620" y2="457" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#re-arrow-blue)" />
+
+    <rect x="626" y="436" width="280" height="42" rx="8" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="766" y="462" font-size="13" fill="#1e1b4b" font-weight="700" text-anchor="middle">反馈层：依新信息调整计划</text>
+  </g>
+</svg>
