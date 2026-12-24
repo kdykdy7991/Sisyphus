@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img">
+  <title>Attention 除以 √d_k 的推导、三种缩放对比与 Softmax 数值问题</title>
+  <desc>上方为点积方差随维度增长及除以 √d_k 稳定方差的推导；中部以 d_k=64、原始点积 [-8,0,8,16] 对比不缩放、除以 √d_k、除以 d_k 三种情况；下方区分梯度饱和与指数溢出两类问题及各自对策。</desc>
+  <defs>
+    <marker id="as-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="660" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="26" fill="#172338" font-weight="700">Attention 为什么要除以 √dₖ？Softmax 有什么数值问题？</text>
+    <text x="36" y="72" font-size="16" fill="#475569">第 11、12 题合并：点积的数值尺度决定 Softmax 的输出分布与梯度</text>
+
+    <!-- 推导 -->
+    <rect x="32" y="96" width="896" height="122" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="126" font-size="17" fill="#172338" font-weight="700">√dₖ 的来源：点积方差随维度线性增长</text>
+
+    <rect x="52" y="142" width="390" height="60" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="68" y="166" font-size="13" fill="#334155">Q、K 各分量独立，均值 0、方差 1</text>
+    <text x="68" y="190" font-size="13" fill="#334155">q·k = Σ qᵢkᵢ → 均值 0、方差 dₖ、标准差 √dₖ</text>
+
+    <line x1="442" y1="172" x2="486" y2="172" stroke="#64748b" stroke-width="1.6" marker-end="url(#as-arrow)" />
+
+    <rect x="488" y="142" width="420" height="60" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="504" y="166" font-size="13" fill="#15803d" font-weight="700">除以 √dₖ → 方差稳定在 1 附近</text>
+    <text x="504" y="190" font-size="13" fill="#334155">避免 Attention logits 尺度随维度增长</text>
+
+    <!-- 三种缩放对比 -->
+    <rect x="32" y="234" width="896" height="256" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="264" font-size="17" fill="#172338" font-weight="700">三种缩放对 Softmax 的影响（dₖ = 64，原始点积 [-8, 0, 8, 16]）</text>
+
+    <rect x="52" y="280" width="280" height="190" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="68" y="308" font-size="15" fill="#b91c1c" font-weight="700">不缩放</text>
+    <text x="68" y="332" font-size="12" fill="#334155">点积方差：dₖ = 64</text>
+    <text x="68" y="358" font-size="12" fill="#334155">logits：[-8, 0, 8, 16]</text>
+    <text x="68" y="384" font-size="12" fill="#991b1b">Softmax 容易饱和，</text>
+    <text x="68" y="402" font-size="12" fill="#991b1b">输出接近 0 或 1</text>
+    <text x="68" y="434" font-size="12" fill="#b91c1c" font-weight="700">梯度趋近于零</text>
+    <text x="68" y="454" font-size="11" fill="#64748b">训练受影响</text>
+
+    <rect x="340" y="280" width="280" height="190" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="356" y="308" font-size="15" fill="#15803d" font-weight="700">除以 √dₖ = 8</text>
+    <text x="356" y="332" font-size="12" fill="#334155">点积方差：1</text>
+    <text x="356" y="358" font-size="12" fill="#334155">logits：[-1, 0, 1, 2]</text>
+    <text x="356" y="384" font-size="12" fill="#15803d">数值尺度相对稳定，</text>
+    <text x="356" y="402" font-size="12" fill="#15803d">区分度与梯度兼顾</text>
+    <text x="356" y="434" font-size="12" fill="#15803d" font-weight="700">标准 Scaled 做法</text>
+    <text x="356" y="454" font-size="11" fill="#64748b">方差不随维度增长</text>
+
+    <rect x="628" y="280" width="280" height="190" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="644" y="308" font-size="15" fill="#1d4ed8" font-weight="700">除以 dₖ = 64</text>
+    <text x="644" y="332" font-size="12" fill="#334155">点积方差：1/dₖ</text>
+    <text x="644" y="358" font-size="12" fill="#334155">logits 差距被过度压缩</text>
+    <text x="644" y="384" font-size="12" fill="#1e3a8a">注意力分布过于平坦，</text>
+    <text x="644" y="402" font-size="12" fill="#1e3a8a">Token 相关性差异被削弱</text>
+    <text x="644" y="434" font-size="12" fill="#1d4ed8" font-weight="700">缩放过度</text>
+    <text x="644" y="454" font-size="11" fill="#64748b">高分 Token 不突出</text>
+
+    <!-- 两类数值问题 -->
+    <rect x="32" y="506" width="440" height="130" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="536" font-size="16" fill="#172338" font-weight="700">问题一：梯度饱和</text>
+    <text x="52" y="562" font-size="12" fill="#334155">logits 差距过大 → Softmax 输出接近 0 或 1</text>
+    <text x="52" y="582" font-size="12" fill="#334155">→ 梯度趋近于零，影响训练</text>
+    <text x="52" y="612" font-size="13" fill="#15803d" font-weight="700">对策：Attention 缩放（除以 √dₖ）</text>
+
+    <rect x="488" y="506" width="440" height="130" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="508" y="536" font-size="16" fill="#172338" font-weight="700">问题二：数值溢出</text>
+    <text x="508" y="562" font-size="12" fill="#334155">指数运算：过大上溢、过小下溢</text>
+    <text x="508" y="582" font-size="12" fill="#334155">FP16 等低精度计算下尤其需要注意</text>
+    <text x="508" y="612" font-size="13" fill="#1d4ed8" font-weight="700">对策：计算指数前减去最大值（结果不变）</text>
+  </g>
+</svg>

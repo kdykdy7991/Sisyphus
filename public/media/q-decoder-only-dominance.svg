@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img">
+  <title>为什么主流大模型选择 Decoder-only 架构</title>
+  <desc>上方为训练目标、任务形式、工程架构三个统一及成熟推理生态；中部为 Encoder-only、Decoder-only、Encoder-Decoder 三类架构对比；底部为 Decoder-only 并非全场景最优的边界说明。</desc>
+  <rect x="0" y="0" width="960" height="640" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="28" fill="#172338" font-weight="700">为什么现在很多模型都选 Decoder-only？</text>
+    <text x="36" y="72" font-size="16" fill="#475569">训练目标、任务形式、工程架构三层统一，叠加成熟推理优化生态</text>
+
+    <!-- 三个统一 -->
+    <rect x="32" y="96" width="290" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="32" y="96" width="290" height="42" rx="12" fill="#eff6ff" />
+    <rect x="32" y="126" width="290" height="12" fill="#eff6ff" />
+    <text x="52" y="124" font-size="16" fill="#1d4ed8" font-weight="700">① 训练目标统一</text>
+    <text x="52" y="162" font-size="13" fill="#172338" font-weight="700">Next Token Prediction</text>
+    <text x="52" y="188" font-size="12" fill="#334155">直接利用大规模无标注文本</text>
+    <text x="52" y="208" font-size="12" fill="#334155">进行自监督学习</text>
+    <text x="52" y="242" font-size="12" fill="#64748b">数据组织与训练目标都简单</text>
+
+    <rect x="335" y="96" width="290" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="335" y="96" width="290" height="42" rx="12" fill="#eef2ff" />
+    <rect x="335" y="126" width="290" height="12" fill="#eef2ff" />
+    <text x="355" y="124" font-size="16" fill="#3730a3" font-weight="700">② 任务形式统一</text>
+    <text x="355" y="162" font-size="13" fill="#172338" font-weight="700">统一为续写后续 Token</text>
+    <text x="355" y="188" font-size="12" fill="#334155">问答、翻译、代码生成、</text>
+    <text x="355" y="208" font-size="12" fill="#334155">文本分类均可归入同一形式</text>
+    <text x="355" y="242" font-size="12" fill="#64748b">根据已有上下文生成后续</text>
+
+    <rect x="638" y="96" width="290" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="638" y="96" width="290" height="42" rx="12" fill="#f0fdf4" />
+    <rect x="638" y="126" width="290" height="12" fill="#f0fdf4" />
+    <text x="658" y="124" font-size="16" fill="#15803d" font-weight="700">③ 工程架构统一</text>
+    <text x="658" y="162" font-size="13" fill="#172338" font-weight="700">输入输出共享同一套层</text>
+    <text x="658" y="188" font-size="12" fill="#334155">便于规模化训练与推理优化</text>
+    <text x="658" y="212" font-size="11" fill="#64748b">KV Cache · PagedAttention</text>
+    <text x="658" y="230" font-size="11" fill="#64748b">连续批处理 · 投机解码</text>
+    <text x="658" y="254" font-size="12" fill="#15803d" font-weight="700">推理生态成熟</text>
+
+    <!-- 三种架构对比 -->
+    <rect x="32" y="302" width="896" height="192" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="332" font-size="17" fill="#172338" font-weight="700">三种架构对比</text>
+
+    <rect x="52" y="346" width="856" height="32" rx="6" fill="#f1f5f9" />
+    <text x="70" y="367" font-size="13" fill="#475569" font-weight="700">架构</text>
+    <text x="270" y="367" font-size="13" fill="#475569" font-weight="700">代表模型</text>
+    <text x="490" y="367" font-size="13" fill="#475569" font-weight="700">典型任务</text>
+
+    <rect x="52" y="384" width="856" height="32" rx="6" fill="#f8fafc" />
+    <text x="70" y="405" font-size="13" fill="#334155">Encoder-only</text>
+    <text x="270" y="405" font-size="13" fill="#334155">BERT</text>
+    <text x="490" y="405" font-size="13" fill="#334155">理解、分类、Embedding</text>
+
+    <rect x="52" y="422" width="856" height="32" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="70" y="443" font-size="13" fill="#1d4ed8" font-weight="700">Decoder-only</text>
+    <text x="270" y="443" font-size="13" fill="#1d4ed8" font-weight="700">GPT、Qwen、Llama</text>
+    <text x="490" y="443" font-size="13" fill="#1d4ed8" font-weight="700">通用生成任务</text>
+
+    <rect x="52" y="460" width="856" height="26" rx="6" fill="#f8fafc" />
+    <text x="70" y="478" font-size="13" fill="#334155">Encoder-Decoder</text>
+    <text x="270" y="478" font-size="13" fill="#334155">T5、BART</text>
+    <text x="490" y="478" font-size="13" fill="#334155">翻译、序列转换</text>
+
+    <!-- 边界与结论 -->
+    <rect x="32" y="510" width="896" height="106" rx="12" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="52" y="540" font-size="15" fill="#3730a3" font-weight="700">并非所有任务都有优势</text>
+    <text x="52" y="566" font-size="13" fill="#1e3a8a">Embedding、文本分类：Encoder-only 仍有很好的效率与效果；输入输出边界明确的序列转换：Encoder-Decoder 仍有优势</text>
+    <text x="52" y="592" font-size="13" fill="#1e3a8a" font-weight="700">主流结论：训练目标、任务形式与工程生态三层统一，使 Decoder-only 成为通用大语言模型的主流架构</text>
+  </g>
+</svg>

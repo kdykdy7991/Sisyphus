@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img">
+  <title>权重量化与 KV Cache 量化的风险对比</title>
+  <desc>左侧为权重量化：针对静态模型参数，可提前校准，影响模型整体计算，显存收益不随上下文增长；右侧为 KV Cache 量化：针对动态生成的 K/V，Key 误差影响注意力分数、Value 误差影响历史信息提取，长上下文检索更敏感，显存收益随上下文增长；底部为项目口径 NVFP4 权重 + FP8 KV 与证据边界。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="660" rx="16" fill="#f8fafc" />
+    <text x="36" y="44" font-size="24" fill="#172338" font-weight="700">权重量化 vs KV Cache 量化：哪个风险大？</text>
+    <text x="36" y="72" font-size="14" fill="#475569">风险取决于量化精度、方法与模型架构；长上下文 Agent 更关注 KV Cache 量化的影响</text>
+    <rect x="32" y="96" width="434" height="332" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="32" y="96" width="434" height="42" rx="12" fill="#eff6ff" />
+    <rect x="32" y="126" width="434" height="12" fill="#eff6ff" />
+    <text x="52" y="124" font-size="16" fill="#1e3a8a" font-weight="700">权重量化（静态参数）</text>
+    <text x="52" y="164" font-size="12" fill="#334155">量化对象：模型权重 W，数据静态、可提前校准与误差补偿</text>
+    <rect x="52" y="180" width="394" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="68" y="204" font-size="13" fill="#1d4ed8" font-weight="700">主要收益：降低模型权重显存</text>
+    <text x="68" y="226" font-size="12" fill="#334155">显存收益固定，不随上下文长度增长</text>
+    <rect x="52" y="252" width="394" height="70" rx="8" fill="#fef2f2" stroke="#fecaca" />
+    <text x="68" y="276" font-size="13" fill="#b91c1c" font-weight="700">影响范围：模型整体计算</text>
+    <text x="68" y="298" font-size="12" fill="#334155">语言理解、推理与生成能力均受影响，</text>
+    <text x="68" y="315" font-size="12" fill="#334155">但可离线评估与补偿</text>
+    <text x="52" y="352" font-size="12" fill="#475569">常见精度：INT8、INT4、FP8、FP4</text>
+    <text x="52" y="390" font-size="12" fill="#64748b">风险特征：影响面广但静态可控</text>
+    <rect x="494" y="96" width="434" height="332" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="494" y="96" width="434" height="42" rx="12" fill="#fef2f2" />
+    <rect x="494" y="126" width="434" height="12" fill="#fef2f2" />
+    <text x="514" y="124" font-size="16" fill="#b91c1c" font-weight="700">KV Cache 量化（动态生成）</text>
+    <text x="514" y="164" font-size="12" fill="#334155">量化对象：历史 Token 的 K、V，推理中动态产生</text>
+    <rect x="514" y="180" width="394" height="60" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="530" y="204" font-size="13" fill="#15803d" font-weight="700">主要收益：降低上下文显存</text>
+    <text x="530" y="226" font-size="12" fill="#334155">显存收益随上下文长度增长，支持更长上下文与高并发</text>
+    <rect x="514" y="252" width="394" height="98" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="530" y="276" font-size="13" fill="#b91c1c" font-weight="700">影响范围：注意力计算与历史信息读取</text>
+    <text x="530" y="300" font-size="12" fill="#334155">Key 误差 → 注意力分数偏移 → 关注错误历史</text>
+    <text x="530" y="322" font-size="12" fill="#334155">Value 误差 → 从历史上下文提取的信息内容失真</text>
+    <text x="530" y="342" font-size="12" fill="#b91c1c" font-weight="700">长上下文检索对注意力精度更敏感</text>
+    <text x="514" y="376" font-size="12" fill="#475569">常见精度：FP8、INT8、INT4</text>
+    <text x="514" y="408" font-size="12" fill="#64748b">风险特征：随上下文放大，长距检索与多轮推理更敏感</text>
+    <rect x="32" y="444" width="896" height="128" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="472" font-size="15" fill="#172338" font-weight="700">对比维度</text>
+    <rect x="52" y="482" width="856" height="26" rx="6" fill="#f1f5f9" />
+    <text x="68" y="500" font-size="12" fill="#475569" font-weight="700">维度</text>
+    <text x="300" y="500" font-size="12" fill="#475569" font-weight="700">权重量化</text>
+    <text x="600" y="500" font-size="12" fill="#475569" font-weight="700">KV Cache 量化</text>
+    <rect x="52" y="510" width="856" height="28" rx="4" fill="#f8fafc" />
+    <text x="68" y="529" font-size="12" fill="#334155">数据特征 / 收益是否随上下文增长</text>
+    <text x="300" y="529" font-size="12" fill="#334155">静态 / 否</text>
+    <text x="600" y="529" font-size="12" fill="#334155">动态生成 / 是</text>
+    <rect x="52" y="540" width="856" height="28" rx="4" fill="#ffffff" />
+    <text x="68" y="559" font-size="12" fill="#334155">评估重点</text>
+    <text x="300" y="559" font-size="12" fill="#334155">整体语言理解与推理</text>
+    <text x="600" y="559" font-size="12" fill="#334155">长上下文检索、工具调用准确性、任务完成率</text>
+    <rect x="32" y="588" width="896" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="52" y="611" font-size="12" fill="#1e3a8a" font-weight="700">项目口径：NVFP4 权重量化 + FP8 KV Cache；多轮工具调用需从历史提取证据，故 KV 采用相对保守的 FP8</text>
+    <text x="52" y="632" font-size="12" fill="#334155">不直接断言 KV 量化风险必然更大，也不将模型异常归因于量化——目前无独立消融实验支持</text>
+  </g>
+</svg>

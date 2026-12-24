@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 710" width="960" height="710" role="img">
+  <title>RoPE 的绝对旋转与相对生效、长度外推局限及改善方案</title>
+  <desc>上方为 RoPE 的绝对位置旋转与点积相对位置推导；中部说明数学上可外推但模型理解受训练分布限制，4K 到 32K 会改变 Attention 分布；下方列出位置插值、NTK-aware Scaling、YaRN 与长上下文继续训练四类改善方案。</desc>
+  <defs>
+    <marker id="rp-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="710" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="26" fill="#172338" font-weight="700">RoPE：绝对位置编码，相对位置生效</text>
+    <text x="36" y="72" font-size="16" fill="#475569">第 16、17 题合并：点积只依赖相对位置差；能算更长位置 ≠ 能理解更长上下文</text>
+
+    <!-- 编码原理 -->
+    <rect x="32" y="96" width="560" height="204" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="126" font-size="17" fill="#172338" font-weight="700">① 编码原理与推导</text>
+
+    <rect x="52" y="142" width="520" height="50" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="68" y="172" font-size="13" fill="#1e3a8a">qₘ = Rₘ q，kₙ = Rₙ k　（按绝对位置与频率旋转两两分组的维度）</text>
+
+    <rect x="52" y="202" width="520" height="60" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="68" y="228" font-size="13" fill="#15803d" font-weight="700">qₘᵀ kₙ = (Rₘ q)ᵀ (Rₙ k) = qᵀ Rₘᵀ Rₙ k</text>
+    <text x="68" y="250" font-size="13" fill="#15803d" font-weight="700">= qᵀ R₍ₙ₋ₘ₎ k</text>
+
+    <text x="52" y="286" font-size="12" fill="#64748b">位置对点积的影响只取决于相对位置 n − m</text>
+
+    <rect x="608" y="96" width="320" height="204" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="628" y="126" font-size="17" fill="#172338" font-weight="700">二维旋转示意</text>
+    <text x="628" y="162" font-size="13" fill="#334155">以每位置旋转 30° 为例</text>
+    <text x="628" y="192" font-size="13" fill="#334155">位置 m 旋转 mθ，位置 n 旋转 nθ</text>
+    <text x="628" y="222" font-size="13" fill="#1d4ed8" font-weight="700">相对旋转角 (n − m)θ</text>
+    <text x="628" y="250" font-size="13" fill="#334155">只由位置差决定</text>
+    <text x="628" y="280" font-size="12" fill="#64748b">多组频率覆盖不同距离尺度</text>
+
+    <!-- 外推局限 -->
+    <rect x="32" y="316" width="896" height="170" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="346" font-size="17" fill="#172338" font-weight="700">② 外推能力：能计算 ≠ 能有效理解</text>
+
+    <rect x="52" y="362" width="400" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="68" y="390" font-size="14" fill="#15803d" font-weight="700">数学上具备外推能力</text>
+    <text x="68" y="416" font-size="12" fill="#334155">旋转角由位置与频率计算得出，</text>
+    <text x="68" y="436" font-size="12" fill="#334155">不受固定位置编码表大小限制，</text>
+    <text x="68" y="456" font-size="12" fill="#334155">可直接计算训练长度之外的位置</text>
+
+    <line x1="452" y1="415" x2="488" y2="415" stroke="#64748b" stroke-width="1.6" marker-end="url(#rp-arrow)" />
+
+    <rect x="490" y="362" width="418" height="106" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="506" y="390" font-size="14" fill="#b91c1c" font-weight="700">但理解能力受训练分布限制</text>
+    <text x="506" y="416" font-size="12" fill="#334155">4K → 32K 出现大量未见过的相对距离</text>
+    <text x="506" y="436" font-size="12" fill="#334155">与位置旋转组合，Attention 分布改变，</text>
+    <text x="506" y="456" font-size="12" fill="#334155">远距离关联与理解能力下降</text>
+
+    <!-- 改善方案 -->
+    <rect x="32" y="502" width="896" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="532" font-size="17" fill="#172338" font-weight="700">③ 改善 RoPE 长度外推的常见方案</text>
+
+    <rect x="52" y="542" width="856" height="28" rx="6" fill="#f1f5f9" />
+    <text x="68" y="561" font-size="12" fill="#475569" font-weight="700">方法</text>
+    <text x="310" y="561" font-size="12" fill="#475569" font-weight="700">核心思路</text>
+
+    <rect x="52" y="574" width="856" height="26" rx="4" fill="#f8fafc" />
+    <text x="68" y="592" font-size="12" fill="#1d4ed8" font-weight="700">Position Interpolation（位置插值）</text>
+    <text x="310" y="592" font-size="12" fill="#334155">压缩位置索引，将更长范围映射回训练长度（如 32K ÷ 8 → 4K）</text>
+
+    <rect x="52" y="602" width="856" height="26" rx="4" fill="#ffffff" />
+    <text x="68" y="620" font-size="12" fill="#1d4ed8" font-weight="700">NTK-aware Scaling</text>
+    <text x="310" y="620" font-size="12" fill="#334155">调整 RoPE 频率分布，减缓部分维度的旋转速度</text>
+
+    <rect x="52" y="630" width="856" height="26" rx="4" fill="#f8fafc" />
+    <text x="68" y="648" font-size="12" fill="#1d4ed8" font-weight="700">YaRN</text>
+    <text x="310" y="648" font-size="12" fill="#334155">对不同频率分量采用不同缩放策略，并调整 Attention 尺度</text>
+
+    <rect x="52" y="658" width="856" height="26" rx="4" fill="#ffffff" />
+    <text x="68" y="676" font-size="12" fill="#1d4ed8" font-weight="700">长上下文继续训练</text>
+    <text x="310" y="676" font-size="12" fill="#334155">让模型实际学习更长上下文中的位置关系和信息关联</text>
+  </g>
+</svg>

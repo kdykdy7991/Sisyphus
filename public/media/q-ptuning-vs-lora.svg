@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img">
+  <title>P-tuning 与 LoRA 的参数注入方式对比</title>
+  <desc>左侧为输入层 P-tuning 简化示意：两个橙色 Soft Prompt 向量 P1、P2 与四个蓝色用户输入向量 X1 至 X4 拼接，共同输入冻结的 Transformer 层，得到输出；右侧为 LoRA：输入 x 分两条路径，一条经过冻结权重 W，另一条依次经过可训练低秩矩阵 A、B，两路结果相加输出。蓝色为原始输入与冻结部分，橙色为可训练参数，右图省略缩放系数。</desc>
+  <defs><marker id="pt-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#64748b" /></marker></defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="660" rx="16" fill="#f8fafc" />
+    <text x="36" y="44" font-size="24" fill="#172338" font-weight="700">P-tuning 与 LoRA 差在哪？</text>
+    <text x="36" y="72" font-size="14" fill="#475569">同为 PEFT：冻结原始权重，P-tuning 注入可训练提示信息，LoRA 注入可训练权重增量</text>
+    <rect x="36" y="86" width="14" height="14" rx="2" fill="#3b82f6" /><text x="56" y="98" font-size="12" fill="#334155">原始输入与冻结部分</text>
+    <rect x="212" y="86" width="14" height="14" rx="2" fill="#f97316" /><text x="232" y="98" font-size="12" fill="#334155">可训练参数</text>
+    <rect x="32" y="116" width="434" height="356" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="32" y="116" width="434" height="42" rx="12" fill="#fff7ed" />
+    <rect x="32" y="146" width="434" height="12" fill="#fff7ed" />
+    <text x="52" y="144" font-size="16" fill="#c2410c" font-weight="700">P-tuning：增加可训练提示信息</text>
+    <rect x="96" y="186" width="42" height="46" rx="5" fill="#f97316" />
+    <text x="117" y="215" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">P₁</text>
+    <rect x="146" y="186" width="42" height="46" rx="5" fill="#f97316" />
+    <text x="167" y="215" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">P₂</text>
+    <rect x="206" y="186" width="42" height="46" rx="5" fill="#3b82f6" />
+    <text x="227" y="215" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">X₁</text>
+    <rect x="256" y="186" width="42" height="46" rx="5" fill="#3b82f6" />
+    <text x="277" y="215" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">X₂</text>
+    <rect x="306" y="186" width="42" height="46" rx="5" fill="#3b82f6" />
+    <text x="327" y="215" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">X₃</text>
+    <rect x="356" y="186" width="42" height="46" rx="5" fill="#3b82f6" />
+    <text x="377" y="215" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">X₄</text>
+    <text x="147" y="252" font-size="11" fill="#c2410c" text-anchor="middle">Soft Prompt（可训练）</text>
+    <text x="306" y="252" font-size="11" fill="#1d4ed8" text-anchor="middle">用户输入（冻结）</text>
+    <line x1="249" y1="258" x2="249" y2="286" stroke="#64748b" stroke-width="1.6" marker-end="url(#pt-arrow)" />
+    <rect x="96" y="292" width="304" height="66" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="248" y="320" font-size="14" fill="#1e3a8a" font-weight="700" text-anchor="middle">冻结的 Transformer 层</text>
+    <text x="248" y="342" font-size="11" fill="#475569" text-anchor="middle">提示向量与输入一同参与 Attention 计算</text>
+    <line x1="249" y1="358" x2="249" y2="386" stroke="#64748b" stroke-width="1.6" marker-end="url(#pt-arrow)" />
+    <rect x="176" y="392" width="144" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="248" y="420" font-size="14" fill="#172338" font-weight="700" text-anchor="middle">模型输出</text>
+    <text x="52" y="458" font-size="11" fill="#64748b">P-tuning v2 进一步在多层引入可训练前缀</text>
+    <rect x="494" y="116" width="434" height="356" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="494" y="116" width="434" height="42" rx="12" fill="#eff6ff" />
+    <rect x="494" y="146" width="434" height="12" fill="#eff6ff" />
+    <text x="514" y="144" font-size="16" fill="#1e3a8a" font-weight="700">LoRA：增加可训练权重增量</text>
+    <rect x="514" y="258" width="46" height="44" rx="6" fill="#3b82f6" />
+    <text x="537" y="286" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">x</text>
+    <line x1="560" y1="280" x2="590" y2="280" stroke="#64748b" stroke-width="1.6" />
+    <line x1="590" y1="280" x2="590" y2="200" stroke="#64748b" stroke-width="1.6" />
+    <line x1="590" y1="280" x2="590" y2="340" stroke="#64748b" stroke-width="1.6" />
+    <line x1="590" y1="200" x2="616" y2="200" stroke="#64748b" stroke-width="1.6" marker-end="url(#pt-arrow)" />
+    <line x1="590" y1="340" x2="616" y2="340" stroke="#64748b" stroke-width="1.6" marker-end="url(#pt-arrow)" />
+    <rect x="622" y="178" width="104" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+    <text x="674" y="206" font-size="14" fill="#1e3a8a" font-weight="700" text-anchor="middle">W（冻结）</text>
+    <rect x="622" y="318" width="60" height="44" rx="6" fill="#f97316" />
+    <text x="652" y="346" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+    <line x1="682" y1="340" x2="702" y2="340" stroke="#64748b" stroke-width="1.6" marker-end="url(#pt-arrow)" />
+    <rect x="708" y="318" width="60" height="44" rx="6" fill="#f97316" />
+    <text x="738" y="346" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+    <text x="695" y="382" font-size="11" fill="#c2410c" text-anchor="middle">低秩矩阵 A、B（可训练）</text>
+    <line x1="726" y1="200" x2="800" y2="200" stroke="#64748b" stroke-width="1.6" />
+    <line x1="800" y1="200" x2="800" y2="264" stroke="#64748b" stroke-width="1.6" />
+    <line x1="768" y1="340" x2="800" y2="340" stroke="#64748b" stroke-width="1.6" />
+    <line x1="800" y1="340" x2="800" y2="300" stroke="#64748b" stroke-width="1.6" />
+    <circle cx="800" cy="282" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+    <text x="800" y="289" font-size="18" fill="#172338" font-weight="700" text-anchor="middle">+</text>
+    <line x1="818" y1="282" x2="846" y2="282" stroke="#64748b" stroke-width="1.6" marker-end="url(#pt-arrow)" />
+    <rect x="852" y="260" width="58" height="44" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="881" y="288" font-size="14" fill="#172338" font-weight="700" text-anchor="middle">输出</text>
+    <text x="514" y="458" font-size="11" fill="#64748b">y = Wx + (α/r)BAx = W′x，合并后消除额外低秩计算</text>
+    <rect x="32" y="488" width="896" height="152" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="518" font-size="16" fill="#172338" font-weight="700">关键区别：能否合并进原始权重</text>
+    <rect x="52" y="532" width="856" height="48" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="68" y="553" font-size="13" fill="#15803d" font-weight="700">LoRA 可合并：固定权重增量满足分配律</text>
+    <text x="68" y="572" font-size="12" fill="#334155">y = Wx + (α/r)BAx = (W + (α/r)BA)x = W′x，推理前预先合并，无额外计算</text>
+    <rect x="52" y="588" width="856" height="44" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="68" y="608" font-size="13" fill="#b91c1c" font-weight="700">P-tuning 通常不可合并：提示向量需与不同输入做 Attention 交互，依赖 Softmax 非线性</text>
+    <text x="68" y="625" font-size="12" fill="#334155">不同输入产生不同注意力权重，无法等价转换为固定权重增量，且会占用额外上下文</text>
+    <text x="52" y="652" font-size="11" fill="#64748b">图注：左图为输入层 P-tuning 简化示意，右图省略 LoRA 缩放系数；蓝色为原始输入与冻结部分，橙色为可训练参数。</text>
+  </g>
+</svg>

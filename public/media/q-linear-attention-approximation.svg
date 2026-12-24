@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" role="img">
+  <title>Linear Attention 与标准 Attention 的计算顺序对比</title>
+  <desc>上组为标准 Softmax Attention：Q(N×d) 与 Kᵀ(d×N) 相乘生成橙色 N×N 注意力矩阵，经 Softmax 后与 V(N×d) 相乘；下组为 Linear Attention：先算 φ(K)ᵀ(r×N) 与 V(N×d) 得绿色 r×d 聚合状态，再由 φ(Q)(N×r) 左乘。省略归一化项，N 远大于 r 与 d。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="700" rx="16" fill="#f8fafc" />
+    <text x="36" y="44" font-size="24" fill="#172338" font-weight="700">Linear Attention 近似了什么？代价是什么？</text>
+    <text x="36" y="72" font-size="14" fill="#475569">用特征映射 φ 换掉 Softmax 相似度，靠矩阵乘法结合律避开 N×N 矩阵（省略归一化项）</text>
+    <rect x="32" y="96" width="580" height="248" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="126" font-size="16" fill="#172338" font-weight="700">标准 Softmax Attention：先算 QKᵀ，产生 N×N 矩阵</text>
+    <rect x="58" y="176" width="22" height="120" rx="2" fill="#3b82f6" />
+    <text x="69.0" y="316" font-size="12" fill="#334155" text-anchor="middle">Q (N×d)</text>
+    <text x="90" y="238" font-size="16" fill="#64748b" font-weight="700">×</text>
+    <rect x="112" y="274" width="120" height="22" rx="2" fill="#3b82f6" />
+    <text x="172.0" y="316" font-size="12" fill="#334155" text-anchor="middle">Kᵀ (d×N)</text>
+    <text x="242" y="238" font-size="16" fill="#64748b" font-weight="700">=</text>
+    <rect x="264" y="176" width="120" height="120" rx="2" fill="#f97316" fill-opacity="0.85" />
+    <text x="324.0" y="240.0" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">N×N</text>
+    <text x="324.0" y="316" font-size="12" fill="#b45309" font-weight="700" text-anchor="middle">Softmax(QKᵀ/√d)</text>
+    <text x="398" y="238" font-size="16" fill="#64748b" font-weight="700">×</text>
+    <rect x="420" y="176" width="22" height="120" rx="2" fill="#3b82f6" />
+    <text x="431.0" y="316" font-size="12" fill="#334155" text-anchor="middle">V (N×d)</text>
+    <text x="454" y="238" font-size="16" fill="#64748b" font-weight="700">=</text>
+    <rect x="476" y="176" width="22" height="120" rx="2" fill="#f97316" fill-opacity="0.55" />
+    <text x="487.0" y="316" font-size="12" fill="#334155" text-anchor="middle">输出</text>
+    <text x="52" y="332" font-size="12" fill="#b45309">中间注意力矩阵随序列长度平方增长，且 Softmax 非线性阻断结合律</text>
+    <rect x="32" y="360" width="580" height="252" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="390" font-size="16" fill="#172338" font-weight="700">Linear Attention：先算 φ(K)ᵀV，聚合为 r×d 状态</text>
+    <rect x="58" y="538" width="120" height="22" rx="2" fill="#3b82f6" />
+    <text x="118.0" y="580" font-size="12" fill="#334155" text-anchor="middle">φ(K)ᵀ (r×N)</text>
+    <text x="188" y="502" font-size="16" fill="#64748b" font-weight="700">×</text>
+    <rect x="210" y="440" width="22" height="120" rx="2" fill="#3b82f6" />
+    <text x="221.0" y="580" font-size="12" fill="#334155" text-anchor="middle">V (N×d)</text>
+    <text x="244" y="502" font-size="16" fill="#64748b" font-weight="700">=</text>
+    <rect x="264" y="538" width="22" height="22" rx="2" fill="#22c55e" />
+    <text x="275.0" y="580" font-size="12" fill="#15803d" font-weight="700" text-anchor="middle">S (r×d)</text>
+    <text x="310" y="470" font-size="13" fill="#64748b" font-weight="700">再由 φ(Q) 左乘：</text>
+    <text x="310" y="492" font-size="13" fill="#15803d" font-weight="700">φ(Q)(N×r) · S(r×d) = 输出(N×d)</text>
+    <text x="52" y="596" font-size="12" fill="#15803d">中间状态固定为 r×d，不随 N 增长；复杂度 O(Nrd)，r=d 时为 O(Nd²)</text>
+    <rect x="628" y="96" width="300" height="248" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="648" y="126" font-size="16" fill="#172338" font-weight="700">关键对比</text>
+    <rect x="648" y="140" width="260" height="26" rx="6" fill="#f1f5f9" />
+    <text x="660" y="158" font-size="11" fill="#475569" font-weight="700">维度</text>
+    <text x="744" y="158" font-size="11" fill="#475569" font-weight="700">Full</text>
+    <text x="828" y="158" font-size="11" fill="#475569" font-weight="700">Linear</text>
+    <rect x="648" y="168" width="260" height="38" rx="4" fill="#f8fafc" />
+    <text x="660" y="192" font-size="11" fill="#334155">计算复杂度</text>
+    <text x="744" y="192" font-size="11" fill="#334155">O(N²d)</text>
+    <text x="828" y="192" font-size="11" fill="#15803d" font-weight="700">O(Nrd)</text>
+    <rect x="648" y="208" width="260" height="38" rx="4" fill="#ffffff" />
+    <text x="660" y="232" font-size="11" fill="#334155">历史信息</text>
+    <text x="744" y="232" font-size="11" fill="#334155">独立 K、V</text>
+    <text x="828" y="232" font-size="11" fill="#15803d" font-weight="700">固定状态</text>
+    <rect x="648" y="248" width="260" height="38" rx="4" fill="#f8fafc" />
+    <text x="660" y="272" font-size="11" fill="#334155">单步 Decode</text>
+    <text x="744" y="272" font-size="11" fill="#334155">O(Nd)</text>
+    <text x="828" y="272" font-size="11" fill="#15803d" font-weight="700">O(rd)</text>
+    <rect x="648" y="288" width="260" height="38" rx="4" fill="#ffffff" />
+    <text x="660" y="312" font-size="11" fill="#334155">精确检索</text>
+    <text x="744" y="312" font-size="11" fill="#334155">较强</text>
+    <text x="828" y="312" font-size="11" fill="#15803d" font-weight="700">可能受限</text>
+    <rect x="628" y="360" width="300" height="252" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="648" y="390" font-size="16" fill="#172338" font-weight="700">主要代价</text>
+    <rect x="648" y="406" width="260" height="54" rx="8" fill="#fef2f2" stroke="#fecaca" />
+    <text x="662" y="428" font-size="12" fill="#b91c1c" font-weight="700">表达能力受限</text>
+    <text x="662" y="448" font-size="11" fill="#334155">φ 难以完整保留 Softmax 相似度分布</text>
+    <rect x="648" y="468" width="260" height="54" rx="8" fill="#fef2f2" stroke="#fecaca" />
+    <text x="662" y="490" font-size="12" fill="#b91c1c" font-weight="700">历史信息压缩</text>
+    <text x="662" y="510" font-size="11" fill="#334155">K、V 聚合进固定状态，细节可能丢失</text>
+    <rect x="648" y="530" width="260" height="54" rx="8" fill="#fef2f2" stroke="#fecaca" />
+    <text x="662" y="552" font-size="12" fill="#b91c1c" font-weight="700">精确检索下降</text>
+    <text x="662" y="572" font-size="11" fill="#334155">从大量历史中定位特定信息弱于 Full Attention</text>
+    <rect x="32" y="628" width="896" height="52" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="52" y="650" font-size="12" fill="#1e3a8a" font-weight="700">图注：蓝色为输入矩阵，橙色为 N×N 注意力矩阵，绿色为 r×d 聚合状态（N ≫ r, d）</text>
+    <text x="52" y="670" font-size="12" fill="#334155">省略归一化项；因果 Linear Attention 需使用前缀累积状态 Sₜ = Sₜ₋₁ + φ(kₜ)vₜᵀ</text>
+  </g>
+</svg>

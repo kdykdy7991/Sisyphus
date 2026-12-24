@@ -438,7 +438,23 @@
       "q-prompt-injection-defense",
       "q-agent-eval-system-metrics",
       "q-react-agent-core-flow",
-      "q-tool-result-message-structure"
+      "q-tool-result-message-structure",
+      "q-harness-model-compensation-vs-infra",
+      "q-skill-domain-expert-case",
+      "q-rag-least-useful-component-rerank",
+      "q-attention-scaling-softmax-numerics",
+      "q-decoder-only-dominance",
+      "q-rope-relative-position-extrapolation",
+      "q-sparse-attention-complexity",
+      "q-linear-attention-approximation",
+      "q-weight-vs-kvcache-quantization",
+      "q-lora-zero-init-gradients",
+      "q-ptuning-vs-lora",
+      "q-kv-cache-memory-formula",
+      "q-paged-attention-block-mapping",
+      "q-continuous-batching-chunked-prefill",
+      "q-speculative-decoding-acceptance-cost",
+      "q-minimal-inference-service-evolution"
     ]
   },
   "agent-context": {

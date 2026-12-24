@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img">
+  <title>通信异常分析 Skill：领域经验沉淀、标准组织与对照验证</title>
+  <desc>展示基座模型缺乏领域经验带来的问题、Skill 的四部分业务内容、标准目录结构与渐进式披露流程，以及同模型同工具环境下的有无 Skill 对照实验三维度和结果边界。</desc>
+  <rect x="0" y="0" width="960" height="660" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="27" fill="#172338" font-weight="700">把领域专家经验沉淀为 Skill：通信异常分析案例</text>
+    <text x="36" y="72" font-size="16" fill="#475569">从排查缺口到四部分内容、标准组织与渐进式披露，再到有无对照验证</text>
+
+    <!-- 背景 -->
+    <rect x="32" y="96" width="896" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="124" font-size="16" fill="#172338" font-weight="700">为什么要做成 Skill</text>
+    <text x="52" y="150" font-size="13" fill="#334155">基座模型未做领域微调，对卫星通信异常排查缺乏专业经验，不清楚哪些信息应优先获取、哪些需要结合分析；</text>
+    <text x="52" y="172" font-size="13" fill="#334155">容易出现调查方向偏差、遍历式工具调用等问题，导致排查时间较长。</text>
+
+    <!-- 左：四部分业务内容 -->
+    <rect x="32" y="204" width="440" height="260" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="32" y="204" width="440" height="42" rx="12" fill="#eff6ff" />
+    <rect x="32" y="234" width="440" height="12" fill="#eff6ff" />
+    <text x="52" y="232" font-size="17" fill="#1d4ed8" font-weight="700">Skill 的四部分业务内容</text>
+
+    <rect x="52" y="258" width="400" height="42" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="66" y="284" font-size="13" fill="#334155"><tspan fill="#1d4ed8" font-weight="700">适用场景：</tspan>覆盖的常见异常类型及适用范围</text>
+
+    <rect x="52" y="306" width="400" height="42" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="66" y="332" font-size="13" fill="#334155"><tspan fill="#1d4ed8" font-weight="700">排查思路：</tspan>专家关注点、排查优先级与后续调查</text>
+
+    <rect x="52" y="354" width="400" height="42" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="66" y="380" font-size="13" fill="#334155"><tspan fill="#1d4ed8" font-weight="700">辅助脚本：</tspan>与公司业务高度耦合的数据处理脚本</text>
+
+    <rect x="52" y="402" width="400" height="46" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="66" y="430" font-size="13" fill="#334155"><tspan fill="#1d4ed8" font-weight="700">证据要求：</tspan>归因结论所需支撑，避免过早下结论</text>
+
+    <!-- 右：标准组织 + 渐进式披露 -->
+    <rect x="488" y="204" width="440" height="260" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="488" y="204" width="440" height="42" rx="12" fill="#eef2ff" />
+    <rect x="488" y="234" width="440" height="12" fill="#eef2ff" />
+    <text x="508" y="232" font-size="17" fill="#3730a3" font-weight="700">Agent Skills 标准组织结构</text>
+
+    <rect x="508" y="258" width="400" height="112" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="522" y="280" font-size="12" fill="#334155"><tspan fill="#3730a3" font-weight="700">SKILL.md — name</tspan>　Skill 名称</text>
+    <text x="522" y="302" font-size="12" fill="#334155"><tspan fill="#3730a3" font-weight="700">SKILL.md — description</tspan>　适用场景与范围</text>
+    <text x="522" y="324" font-size="12" fill="#334155"><tspan fill="#3730a3" font-weight="700">SKILL.md — 正文</tspan>　排查思路、优先级、脚本与证据要求</text>
+    <text x="522" y="346" font-size="12" fill="#334155"><tspan fill="#3730a3" font-weight="700">references/</tspan>　业务规则、日志字段、领域知识</text>
+    <text x="522" y="368" font-size="12" fill="#334155"><tspan fill="#3730a3" font-weight="700">scripts/</tspan>　专家常用脚本　<tspan fill="#64748b">assets/ 可选，本案例不涉及</tspan></text>
+
+    <rect x="508" y="382" width="400" height="70" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="522" y="402" font-size="13" fill="#15803d" font-weight="700">渐进式披露（Progressive Disclosure）</text>
+    <text x="522" y="422" font-size="12" fill="#334155">① 元数据判断是否适用 → ② 加载完整 SKILL.md</text>
+    <text x="522" y="440" font-size="12" fill="#334155">③ 按调查需要读取参考资料或执行辅助脚本</text>
+
+    <!-- 底部：对照验证 -->
+    <rect x="32" y="480" width="896" height="156" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="508" font-size="16" fill="#172338" font-weight="700">如何验证有效：历史告警样本、同模型同工具环境的有无 Skill 对照实验</text>
+
+    <rect x="52" y="522" width="270" height="50" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="66" y="543" font-size="13" fill="#1d4ed8" font-weight="700">准确性</text>
+    <text x="66" y="562" font-size="12" fill="#334155">故障归因准确率</text>
+
+    <rect x="338" y="522" width="270" height="50" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="352" y="543" font-size="13" fill="#1d4ed8" font-weight="700">执行效率</text>
+    <text x="352" y="562" font-size="12" fill="#334155">平均排查时长、Token 消耗</text>
+
+    <rect x="624" y="522" width="284" height="50" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="638" y="543" font-size="13" fill="#1d4ed8" font-weight="700">执行过程</text>
+    <text x="638" y="562" font-size="12" fill="#334155">无效与重复工具调用次数</text>
+
+    <rect x="52" y="582" width="856" height="42" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="66" y="600" font-size="12" fill="#1e3a8a" font-weight="700">结果：故障归因准确率小幅提升，平均排查时长明显下降；价值：让通用模型复用专家经验，降低陌生领域探索成本</text>
+    <text x="66" y="616" font-size="11" fill="#1e3a8a">边界：仅覆盖部分常见异常，未覆盖的故障类型仍需 Agent 结合实际情况自主调查</text>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" role="img">
+  <title>RoPE 长度外推的定量拆解：为什么能算、为什么用不了</title>
+  <desc>左侧给出旋转角公式与频率 0.001 下位置到角度的对照表说明数学上可外推；右侧对比高频 0.001 与低频 0.0001 两组在不同相对距离下的旋转角及训练是否见过；底部说明关键信息距离拉远导致 Attention 分数错配，近距关系仍一致，本质是训练分布外的 OOD 泛化问题。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="700" rx="16" fill="#f8fafc" />
+    <text x="36" y="44" font-size="24" fill="#172338" font-weight="700">RoPE 长度外推的定量拆解</text>
+    <text x="36" y="70" font-size="14" fill="#475569">旋转角可直接计算 ≠ 模型能有效理解：频率组合越出训练分布（OOD）</text>
+
+    <!-- ① 数学上为何可外推 -->
+    <rect x="32" y="96" width="436" height="296" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="126" font-size="16" fill="#172338" font-weight="700">① 为什么数学上可以外推</text>
+    <rect x="52" y="140" width="396" height="40" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="68" y="166" font-size="13" fill="#1e3a8a" font-weight="700">αₘ,ᵢ = m · θᵢ　频率预定义，无需学习新参数</text>
+    <text x="52" y="204" font-size="12" fill="#334155">以某组频率 θ = 0.001 为例，旋转角随位置线性增长：</text>
+
+    <rect x="52" y="216" width="396" height="26" rx="6" fill="#f1f5f9" />
+    <text x="68" y="234" font-size="12" fill="#475569" font-weight="700">Token 位置</text>
+    <text x="288" y="234" font-size="12" fill="#475569" font-weight="700">旋转角度</text>
+
+    <rect x="52" y="244" width="396" height="24" rx="4" fill="#f8fafc" />
+    <text x="68" y="261" font-size="12" fill="#334155">1,000</text>
+    <text x="288" y="261" font-size="12" fill="#334155">1 rad</text>
+    <rect x="52" y="268" width="396" height="24" rx="4" fill="#ffffff" />
+    <text x="68" y="285" font-size="12" fill="#334155">2,000</text>
+    <text x="288" y="285" font-size="12" fill="#334155">2 rad</text>
+    <rect x="52" y="292" width="396" height="24" rx="4" fill="#f8fafc" />
+    <text x="68" y="309" font-size="12" fill="#334155">4,000（训练上限）</text>
+    <text x="288" y="309" font-size="12" fill="#334155">4 rad</text>
+    <rect x="52" y="316" width="396" height="24" rx="4" fill="#ffffff" />
+    <text x="68" y="333" font-size="12" fill="#334155">8,000</text>
+    <text x="288" y="333" font-size="12" fill="#334155">8 rad</text>
+    <rect x="52" y="340" width="396" height="24" rx="4" fill="#f8fafc" />
+    <text x="68" y="357" font-size="12" fill="#334155">32,000</text>
+    <text x="288" y="357" font-size="12" fill="#334155">32 rad</text>
+    <text x="52" y="382" font-size="12" fill="#15803d" font-weight="700">位置 32,000 的旋转角照样能直接算出</text>
+
+    <!-- ② 为什么模型难直接外推 -->
+    <rect x="484" y="96" width="444" height="296" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="504" y="126" font-size="16" fill="#172338" font-weight="700">② 为什么模型很难直接外推</text>
+    <text x="504" y="152" font-size="12" fill="#334155">高频组 θ = 0.001　低频组 θ = 0.0001</text>
+    <text x="504" y="172" font-size="12" fill="#64748b">点积 qᵢᵀ R₍ₙ₋ₘ₎θᵢ kᵢ 依赖各频率组的旋转组合</text>
+
+    <rect x="504" y="184" width="404" height="26" rx="6" fill="#f1f5f9" />
+    <text x="516" y="202" font-size="12" fill="#475569" font-weight="700">相对距离</text>
+    <text x="620" y="202" font-size="12" fill="#475569" font-weight="700">高频角</text>
+    <text x="720" y="202" font-size="12" fill="#475569" font-weight="700">低频角</text>
+    <text x="822" y="202" font-size="12" fill="#475569" font-weight="700">训练见过</text>
+
+    <rect x="504" y="212" width="404" height="28" rx="4" fill="#f0fdf4" />
+    <text x="516" y="231" font-size="12" fill="#334155">1,000</text>
+    <text x="620" y="231" font-size="12" fill="#334155">1 rad</text>
+    <text x="720" y="231" font-size="12" fill="#334155">0.1 rad</text>
+    <text x="822" y="231" font-size="12" fill="#15803d" font-weight="700">是</text>
+    <rect x="504" y="242" width="404" height="28" rx="4" fill="#f0fdf4" />
+    <text x="516" y="261" font-size="12" fill="#334155">3,000</text>
+    <text x="620" y="261" font-size="12" fill="#334155">3 rad</text>
+    <text x="720" y="261" font-size="12" fill="#334155">0.3 rad</text>
+    <text x="822" y="261" font-size="12" fill="#15803d" font-weight="700">是</text>
+    <rect x="504" y="272" width="404" height="28" rx="4" fill="#fef2f2" />
+    <text x="516" y="291" font-size="12" fill="#334155">8,000</text>
+    <text x="620" y="291" font-size="12" fill="#334155">8 rad</text>
+    <text x="720" y="291" font-size="12" fill="#334155">0.8 rad</text>
+    <text x="822" y="291" font-size="12" fill="#b91c1c" font-weight="700">否</text>
+    <rect x="504" y="302" width="404" height="28" rx="4" fill="#fef2f2" />
+    <text x="516" y="321" font-size="12" fill="#334155">32,000</text>
+    <text x="620" y="321" font-size="12" fill="#334155">32 rad</text>
+    <text x="720" y="321" font-size="12" fill="#334155">3.2 rad</text>
+    <text x="822" y="321" font-size="12" fill="#b91c1c" font-weight="700">否</text>
+
+    <text x="504" y="354" font-size="12" fill="#334155">低频组在 4K 内只转过很小一部分旋转周期，</text>
+    <text x="504" y="376" font-size="12" fill="#b91c1c" font-weight="700">扩到 32K 会进入模型从未经历过的旋转角度范围</text>
+
+    <!-- ③ 具体失效与本质 -->
+    <rect x="32" y="408" width="896" height="276" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="438" font-size="16" fill="#172338" font-weight="700">③ 具体会产生什么问题</text>
+
+    <rect x="52" y="454" width="410" height="56" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="68" y="477" font-size="13" fill="#1e3a8a" font-weight="700">训练时：关键信息距自己 1,000 个 Token</text>
+    <text x="68" y="497" font-size="12" fill="#334155">模型已学会对这一距离的关键信息给予高关注</text>
+
+    <rect x="478" y="454" width="430" height="56" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="494" y="477" font-size="13" fill="#b91c1c" font-weight="700">推理时：同一事实距自己 20,000 个 Token</text>
+    <text x="494" y="497" font-size="12" fill="#334155">相对距离变化 → 出现未充分学习过的旋转组合</text>
+
+    <rect x="52" y="522" width="410" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="68" y="553" font-size="12" fill="#334155">本应高 Attention 的关键信息 → 得分过低</text>
+    <rect x="478" y="522" width="430" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="494" y="553" font-size="12" fill="#334155">本应低 Attention 的无关信息 → 得分过高</text>
+
+    <rect x="52" y="588" width="856" height="34" rx="8" fill="#f1f5f9" />
+    <text x="68" y="610" font-size="12" fill="#475569">边界：32K 中相隔 100 Token 的两位置，相对旋转关系仍与 4K 一致；问题集中在超训练范围的相对距离与 Attention 竞争</text>
+
+    <rect x="52" y="632" width="856" height="38" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="68" y="656" font-size="13" fill="#15803d" font-weight="700">本质：这是训练分布之外的泛化问题（OOD），而非位置编码的计算问题</text>
+  </g>
+</svg>
