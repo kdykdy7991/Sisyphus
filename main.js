@@ -382,10 +382,10 @@ function questionIndex(title, route, materials = []) {
             ${select("favorite-filter", "收藏状态", [["", "收藏状态"], ["saved", "已收藏"], ["unsaved", "未收藏"]])}
           </div>
         </div>
-        ${isTopic ? `<section class="topic-bank-section" aria-labelledby="topic-materials-heading">
+        ${isTopic ? `${materials.length ? `<section class="topic-bank-section" aria-labelledby="topic-materials-heading">
           <div class="topic-section-heading"><h3 id="topic-materials-heading">专题资料</h3><span>${materials.length} 篇</span></div>
-          ${materialRows ? `<ul class="topic-materials">${materialRows}</ul>` : empty("暂无专题资料")}
-        </section>
+          <ul class="topic-materials">${materialRows}</ul>
+        </section>` : ""}
         <section class="topic-bank-section" aria-labelledby="topic-questions-heading">
           <div class="topic-section-heading"><h3 id="topic-questions-heading">面试问答</h3><span id="topic-question-count"></span></div>
           ${questionResults}
