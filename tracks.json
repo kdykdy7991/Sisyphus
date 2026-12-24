@@ -414,7 +414,8 @@
       "q-coding-llm-sampling",
       "q-coding-kv-cache-autoregressive",
       "q-coding-bpe-tokenizer",
-      "q-coding-lora-linear-layer"
+      "q-coding-lora-linear-layer",
+      "q-lc146-lru-cache"
     ]
   },
   "interview-prediction": {
@@ -425,7 +426,19 @@
     "questions": [
       "q-agent-system-core-modules",
       "q-harness-understanding",
-      "q-react-vs-plan-and-execute"
+      "q-react-vs-plan-and-execute",
+      "q-agent-routing-mechanism",
+      "q-multi-agent-parallel-state-aggregation",
+      "q-tool-overload-prompt-slimming",
+      "q-tool-result-offloading-truncation",
+      "q-context-length-exceeded-recovery",
+      "q-rag-full-pipeline",
+      "q-rag-chunking-strategy-semantic",
+      "q-agent-generated-code-safety-sandbox",
+      "q-prompt-injection-defense",
+      "q-agent-eval-system-metrics",
+      "q-react-agent-core-flow",
+      "q-tool-result-message-structure"
     ]
   },
   "agent-context": {

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img">
+  <title>ReAct Agent 的核心执行流程与 Thought / Action / Observation 职责</title>
+  <desc>上方展示 Thought、Action、Observation 三环节循环及模型与 Harness 的职责分工；下方以设备离线故障诊断为例展示两轮调查和最终回答。</desc>
+  <defs>
+    <marker id="raf-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+    <marker id="raf-blue-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#2563eb" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="620" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="28" fill="#172338" font-weight="700">ReAct Agent 的核心执行流程</text>
+    <text x="36" y="72" font-size="16" fill="#475569">推理与行动交替，通过环境反馈不断调整后续决策</text>
+
+    <!-- 核心循环 -->
+    <rect x="32" y="96" width="580" height="220" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="126" font-size="18" fill="#172338" font-weight="700">Thought → Action → Observation 循环</text>
+
+    <rect x="52" y="148" width="160" height="96" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="68" y="174" font-size="14" fill="#1d4ed8" font-weight="700">Thought · 推理</text>
+    <text x="68" y="198" font-size="12" fill="#334155">依据任务目标、上下文</text>
+    <text x="68" y="216" font-size="12" fill="#334155">和已有信息，判断</text>
+    <text x="68" y="234" font-size="12" fill="#334155">下一步应该做什么</text>
+
+    <line x1="212" y1="196" x2="234" y2="196" stroke="#2563eb" stroke-width="1.6" marker-end="url(#raf-blue-arrow)" />
+
+    <rect x="236" y="148" width="160" height="96" rx="8" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="252" y="174" font-size="14" fill="#3730a3" font-weight="700">Action · 行动</text>
+    <text x="252" y="198" font-size="12" fill="#334155">通过 Function Calling</text>
+    <text x="252" y="216" font-size="12" fill="#334155">选择工具并生成参数</text>
+    <text x="252" y="234" font-size="12" fill="#334155">由 Harness 执行</text>
+
+    <line x1="396" y1="196" x2="418" y2="196" stroke="#2563eb" stroke-width="1.6" marker-end="url(#raf-blue-arrow)" />
+
+    <rect x="420" y="148" width="160" height="96" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="436" y="174" font-size="14" fill="#15803d" font-weight="700">Observation · 观察</text>
+    <text x="436" y="198" font-size="12" fill="#334155">工具执行结果作为</text>
+    <text x="436" y="216" font-size="12" fill="#334155">Tool Message 加入</text>
+    <text x="436" y="234" font-size="12" fill="#334155">上下文，供下轮推理</text>
+
+    <path d="M500,244 L500,270 L132,270 L132,246" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#raf-blue-arrow)" />
+    <rect x="240" y="258" width="160" height="22" rx="6" fill="#f8fafc" />
+    <text x="320" y="274" font-size="12" fill="#1d4ed8" text-anchor="middle">新证据驱动下一轮推理</text>
+
+    <text x="52" y="304" font-size="12" fill="#64748b">终止：模型认为信息足够生成 Final Answer，或达到 Harness 设置的终止条件</text>
+
+    <!-- 职责分工 -->
+    <rect x="628" y="96" width="300" height="220" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="648" y="126" font-size="18" fill="#172338" font-weight="700">模型与 Harness 分工</text>
+
+    <rect x="648" y="144" width="260" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="664" y="170" font-size="15" fill="#1d4ed8" font-weight="700">模型</text>
+    <text x="664" y="194" font-size="13" fill="#334155">负责推理与行动决策</text>
+
+    <rect x="648" y="228" width="260" height="72" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="664" y="254" font-size="15" fill="#172338" font-weight="700">Harness</text>
+    <text x="664" y="276" font-size="12" fill="#334155">工具执行、上下文维护</text>
+    <text x="664" y="292" font-size="12" fill="#334155">异常处理与循环控制</text>
+
+    <!-- 故障诊断示例 -->
+    <rect x="32" y="332" width="580" height="264" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="362" font-size="18" fill="#172338" font-weight="700">示例：设备离线故障诊断</text>
+
+    <rect x="52" y="380" width="250" height="148" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="68" y="404" font-size="14" fill="#1d4ed8" font-weight="700">第 1 轮</text>
+    <text x="68" y="430" font-size="12" fill="#334155">Thought：设备离线，需检查网络状态</text>
+    <text x="68" y="462" font-size="12" fill="#334155">Action：调用网络状态查询工具</text>
+    <text x="68" y="494" font-size="12" fill="#334155">Observation：网络连通性正常</text>
+    <text x="68" y="516" font-size="11" fill="#64748b">→ 证据排除网络问题，调整排查方向</text>
+
+    <line x1="306" y1="454" x2="324" y2="454" stroke="#64748b" stroke-width="1.6" marker-end="url(#raf-arrow)" />
+
+    <rect x="332" y="380" width="250" height="148" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="348" y="404" font-size="14" fill="#1d4ed8" font-weight="700">第 2 轮</text>
+    <text x="348" y="430" font-size="12" fill="#334155">Thought：继续排查设备供电状态</text>
+    <text x="348" y="462" font-size="12" fill="#334155">Action：调用供电状态查询工具</text>
+    <text x="348" y="494" font-size="12" fill="#334155">Observation：UPS 输出电压为 0V</text>
+    <text x="348" y="516" font-size="11" fill="#64748b">→ 定位供电异常，信息足够</text>
+
+    <rect x="52" y="540" width="530" height="40" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="68" y="566" font-size="14" fill="#1e3a8a" font-weight="700">Final Answer：给出故障判断和处置建议</text>
+
+    <!-- 核心价值 -->
+    <rect x="628" y="332" width="300" height="264" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="648" y="362" font-size="18" fill="#172338" font-weight="700">核心价值</text>
+
+    <rect x="648" y="380" width="260" height="120" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="664" y="406" font-size="15" fill="#15803d" font-weight="700">动态决策能力</text>
+    <text x="664" y="432" font-size="13" fill="#334155">Agent 可根据每一步获取的</text>
+    <text x="664" y="454" font-size="13" fill="#334155">新信息调整调查方向，</text>
+    <text x="664" y="476" font-size="13" fill="#334155">无须提前确定完整执行路径</text>
+
+    <text x="648" y="536" font-size="12" fill="#64748b">循环由 Harness 驱动，模型每步</text>
+    <text x="648" y="556" font-size="12" fill="#64748b">只根据当前上下文产生一次响应</text>
+    <text x="648" y="576" font-size="12" fill="#64748b">而不是一次运行完整个流程</text>
+  </g>
+</svg>

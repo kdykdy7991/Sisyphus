@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img">
+  <title>工具返回数据量过大的处理：结果卸载与结果截断</title>
+  <desc>顶部展示工具执行完成后、进入模型上下文之前由 Harness 拦截并按阈值判断的处理位置；中部对比结果卸载（完整结果存外部存储，返回大小、预览和引用，支持按需回读）与结果截断（按字符或 Token 限制并告知已截断）；底部给出推荐组合：卸载加按需回读为主、截断兜底，以及数万条设备日志示例与完整存储同上下文加载解耦的核心原则。</desc>
+  <defs>
+    <marker id="to-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+    <marker id="to-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">工具返回数据量过大的处理</text>
+    <text x="36" y="72" font-size="16" fill="#475569">在结果进入模型上下文之前由 Harness 拦截处理，按需加载而非全量塞入</text>
+
+    <!-- 顶部处理位置流水线 -->
+    <rect x="32" y="96" width="196" height="62" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="130" y="123" font-size="16" fill="#172338" font-weight="700" text-anchor="middle">工具执行完成</text>
+    <text x="130" y="144" font-size="12" fill="#64748b" text-anchor="middle">返回原始结果</text>
+
+    <line x1="228" y1="127" x2="276" y2="127" stroke="#64748b" stroke-width="1.6" marker-end="url(#to-arrow)" />
+
+    <rect x="280" y="92" width="360" height="70" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="460" y="120" font-size="17" fill="#1d4ed8" font-weight="700" text-anchor="middle">Harness 拦截 · 阈值判断</text>
+    <text x="460" y="144" font-size="12" fill="#1e3a8a" text-anchor="middle">结果进入上下文前的处理位置</text>
+
+    <line x1="640" y1="127" x2="688" y2="127" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="692" y="96" width="236" height="62" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="810" y="123" font-size="16" fill="#172338" font-weight="700" text-anchor="middle">模型上下文</text>
+    <text x="810" y="144" font-size="12" fill="#64748b" text-anchor="middle">只接收受控规模的结果</text>
+
+    <!-- 分支到两种策略 -->
+    <path d="M460,162 L460,186 L252,186 L252,206" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#to-arrow)" />
+    <path d="M460,162 L460,186 L708,186 L708,206" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#to-arrow)" />
+
+    <!-- 结果卸载 -->
+    <rect x="32" y="210" width="440" height="168" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="32" y="210" width="440" height="44" rx="10" fill="#eff6ff" />
+    <rect x="32" y="240" width="440" height="14" fill="#eff6ff" />
+    <text x="52" y="239" font-size="17" fill="#1d4ed8" font-weight="700">结果卸载 Offloading</text>
+    <text x="52" y="280" font-size="13" fill="#334155">完整结果保存至文件或外部存储</text>
+    <text x="52" y="303" font-size="13" fill="#334155">向模型返回数据大小、内容预览和存储引用</text>
+    <text x="52" y="326" font-size="13" fill="#334155">模型按需用 grep、分段读取等工具回读</text>
+    <rect x="48" y="340" width="408" height="28" rx="6" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="62" y="359" font-size="12" fill="#1e3a8a">优点：保留完整信息、通用性强　缺点：增加后续读取开销</text>
+
+    <!-- 结果截断 -->
+    <rect x="488" y="210" width="440" height="168" rx="10" fill="#ffffff" stroke="#dbe3ed" />
+    <rect x="488" y="210" width="440" height="44" rx="10" fill="#f1f5f9" />
+    <rect x="488" y="240" width="440" height="14" fill="#f1f5f9" />
+    <text x="508" y="239" font-size="17" fill="#172338" font-weight="700">结果截断 Truncation</text>
+    <text x="508" y="280" font-size="13" fill="#334155">按字符数或 Token 数限制返回内容</text>
+    <text x="508" y="303" font-size="13" fill="#334155">明确告知模型结果已被截断</text>
+    <text x="508" y="326" font-size="13" fill="#334155">作为超限时的兜底保护机制</text>
+    <rect x="504" y="340" width="408" height="28" rx="6" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="518" y="359" font-size="12" fill="#475569">优点：实现简单　缺点：可能丢失关键信息</text>
+
+    <!-- 底部：推荐组合与核心原则 -->
+    <rect x="32" y="396" width="896" height="120" rx="10" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="52" y="424" font-size="16" fill="#1e1b4b" font-weight="700">推荐组合：结果卸载 + 按需回读为主，截断作兜底</text>
+    <text x="52" y="450" font-size="13" fill="#334155">示例：数万条设备日志超阈值 → 完整日志存文件，仅返回路径、大小与有限预览 → 模型按需 grep / 分段读取</text>
+    <text x="52" y="474" font-size="13" fill="#334155">优势：无需额外调用模型摘要，也不依赖为不同工具定制处理逻辑，通用性好</text>
+    <text x="52" y="500" font-size="13" fill="#1e1b4b" font-weight="700">核心原则：完整存储与上下文加载解耦，由 Harness 控制单次结果进入上下文的规模</text>
+  </g>
+</svg>

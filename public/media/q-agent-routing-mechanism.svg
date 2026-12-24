@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img">
+  <title>Agent 路由的分层决策流程与设计权衡</title>
+  <desc>左侧为分层路由流程：用户请求先经规则路由处理确定性请求，未命中再进入语义路由或模型路由，仍无合适 Agent 时走兜底机制；右侧为准确率、响应延迟、调用成本三项权衡与混合路由原则。</desc>
+  <defs>
+    <marker id="rt-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">如何决定将请求交给哪个 Agent？</text>
+    <text x="36" y="72" font-size="16" fill="#475569">规则优先、语义与模型兜复杂、无匹配再降级，在准确率、延迟与成本间权衡</text>
+
+    <!-- 左侧：分层决策流程 -->
+    <rect x="32" y="96" width="580" height="420" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="126" font-size="18" fill="#172338" font-weight="700">分层路由决策流程</text>
+
+    <rect x="52" y="144" width="540" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="322" y="172" font-size="16" fill="#172338" font-weight="700" text-anchor="middle">用户请求</text>
+
+    <line x1="322" y1="188" x2="322" y2="206" stroke="#64748b" stroke-width="1.6" marker-end="url(#rt-arrow)" />
+
+    <rect x="52" y="210" width="540" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="70" y="236" font-size="16" fill="#1d4ed8" font-weight="700">① 规则路由 · 确定性请求</text>
+    <text x="70" y="260" font-size="13" fill="#334155">业务类型 / 请求参数 / 关键词匹配 → 命中即分发，低延迟低成本</text>
+
+    <line x1="322" y1="278" x2="322" y2="296" stroke="#64748b" stroke-width="1.6" marker-end="url(#rt-arrow)" />
+    <text x="336" y="291" font-size="12" fill="#64748b">未命中</text>
+
+    <rect x="52" y="300" width="260" height="76" rx="8" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="68" y="326" font-size="16" fill="#3730a3" font-weight="700">② 语义路由</text>
+    <text x="68" y="348" font-size="13" fill="#334155">Embedding 相似度匹配</text>
+    <text x="68" y="366" font-size="12" fill="#64748b">对照各 Agent 能力描述</text>
+
+    <rect x="332" y="300" width="260" height="76" rx="8" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="348" y="326" font-size="16" fill="#3730a3" font-weight="700">③ 模型路由</text>
+    <text x="348" y="348" font-size="13" fill="#334155">LLM 理解用户意图</text>
+    <text x="348" y="366" font-size="12" fill="#64748b">适合意图复杂、边界交叉</text>
+
+    <line x1="322" y1="376" x2="322" y2="394" stroke="#64748b" stroke-width="1.6" marker-end="url(#rt-arrow)" />
+    <text x="336" y="389" font-size="12" fill="#64748b">无合适 Agent / 意图不明</text>
+
+    <rect x="52" y="398" width="540" height="68" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="70" y="424" font-size="16" fill="#172338" font-weight="700">兜底机制</text>
+    <text x="70" y="448" font-size="13" fill="#334155">要求用户补充信息，或交给通用 Agent 处理</text>
+
+    <text x="52" y="494" font-size="12" fill="#64748b">命中后交由对应 Agent 执行；三层按确定性与复杂度依次升级</text>
+
+    <!-- 右侧：设计权衡 -->
+    <rect x="628" y="96" width="300" height="420" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="648" y="126" font-size="18" fill="#172338" font-weight="700">设计权衡</text>
+
+    <rect x="648" y="144" width="260" height="76" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="664" y="170" font-size="15" fill="#1d4ed8" font-weight="700">准确率</text>
+    <text x="664" y="192" font-size="13" fill="#334155">语义 / 模型路由处理复杂意图</text>
+    <text x="664" y="210" font-size="12" fill="#64748b">需评测集持续校准</text>
+
+    <rect x="648" y="232" width="260" height="76" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="664" y="258" font-size="15" fill="#3730a3" font-weight="700">响应延迟</text>
+    <text x="664" y="280" font-size="13" fill="#334155">规则 &lt; 语义 &lt; 模型</text>
+    <text x="664" y="298" font-size="12" fill="#64748b">可缓存嵌入与能力描述</text>
+
+    <rect x="648" y="320" width="260" height="76" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="664" y="346" font-size="15" fill="#172338" font-weight="700">调用成本</text>
+    <text x="664" y="368" font-size="13" fill="#334155">规则最低，模型最高</text>
+    <text x="664" y="386" font-size="12" fill="#64748b">优先拦截确定性请求</text>
+
+    <rect x="648" y="412" width="260" height="80" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="664" y="438" font-size="14" fill="#1e3a8a" font-weight="700">混合路由原则</text>
+    <text x="664" y="460" font-size="13" fill="#1e3a8a">确定性请求走规则</text>
+    <text x="664" y="480" font-size="13" fill="#1e3a8a">复杂请求再升级判断</text>
+  </g>
+</svg>

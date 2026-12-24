@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img">
+  <title>文本切分策略选择与语义切分实现</title>
+  <desc>上半部分为组合切分方案的四类机制及其角色：文档结构切分与递归切分确定文本边界、表格保护约束特殊内容、父子分块组织不同粒度与检索关系；下半部分为语义切分五步流程：拆句成段、窗口 Embedding、计算相邻余弦距离、超阈值切分、长度约束；底部说明选型立场与语义切分的开销及验证要求。</desc>
+  <defs>
+    <marker id="to-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+    <marker id="to-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="600" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">文本切分策略怎么选？语义切分怎么实现？</text>
+    <text x="36" y="72" font-size="16" fill="#475569">在语义完整性、检索粒度与上下文成本之间取得平衡</text>
+
+    <!-- 第一部分：组合切分方案 -->
+    <text x="36" y="104" font-size="15" fill="#1d4ed8" font-weight="700">① 项目组合方案：四类机制的角色分工</text>
+
+    <rect x="32" y="118" width="440" height="92" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="32" y="118" width="440" height="32" rx="10" fill="#eff6ff" />
+    <rect x="32" y="136" width="440" height="14" fill="#eff6ff" />
+    <text x="48" y="139" font-size="14" fill="#1d4ed8" font-weight="700">文档结构切分 · 确定文本边界</text>
+    <text x="48" y="170" font-size="12" fill="#334155">设备手册按标题章节、故障工单保持单次事件完整、</text>
+    <text x="48" y="190" font-size="12" fill="#334155">接口文档按接口组织</text>
+
+    <rect x="488" y="118" width="440" height="92" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="488" y="118" width="440" height="32" rx="10" fill="#eff6ff" />
+    <rect x="488" y="136" width="440" height="14" fill="#eff6ff" />
+    <text x="504" y="139" font-size="14" fill="#1d4ed8" font-weight="700">递归切分 · 确定文本边界</text>
+    <text x="504" y="170" font-size="12" fill="#334155">对超过长度限制的文本，按段落、换行、句子等</text>
+    <text x="504" y="190" font-size="12" fill="#334155">分隔符逐级切分</text>
+
+    <rect x="32" y="222" width="440" height="92" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="48" y="248" font-size="14" fill="#172338" font-weight="700">表格保护 · 特殊内容切分约束</text>
+    <text x="48" y="274" font-size="12" fill="#334155">保留表头与数据行对应关系，避免设备参数、</text>
+    <text x="48" y="294" font-size="12" fill="#334155">告警码与解释被拆散</text>
+
+    <rect x="488" y="222" width="440" height="92" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="504" y="248" font-size="14" fill="#172338" font-weight="700">父子分块 · 组织粒度与检索关系</text>
+    <text x="504" y="274" font-size="12" fill="#334155">用较小子块检索，命中后按需回读父块，</text>
+    <text x="504" y="294" font-size="12" fill="#334155">兼顾检索精度与上下文完整性</text>
+
+    <!-- 第二部分：语义切分五步 -->
+    <text x="36" y="346" font-size="15" fill="#1d4ed8" font-weight="700">② 语义切分（Semantic Chunking）实现流程</text>
+
+    <rect x="32" y="360" width="166" height="104" rx="10" fill="#ffffff" stroke="#93c5fd" />
+    <text x="46" y="384" font-size="13" fill="#1d4ed8" font-weight="700">1 · 拆句成段</text>
+    <text x="46" y="408" font-size="11" fill="#334155">将文档拆分为</text>
+    <text x="46" y="426" font-size="11" fill="#334155">句子或小段落</text>
+
+    <line x1="198" y1="412" x2="212" y2="412" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="214" y="360" width="166" height="104" rx="10" fill="#ffffff" stroke="#93c5fd" />
+    <text x="228" y="384" font-size="13" fill="#1d4ed8" font-weight="700">2 · 窗口 Embedding</text>
+    <text x="228" y="408" font-size="11" fill="#334155">对相邻句子组成的</text>
+    <text x="228" y="426" font-size="11" fill="#334155">文本窗口向量化</text>
+
+    <line x1="380" y1="412" x2="394" y2="412" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="396" y="360" width="166" height="104" rx="10" fill="#ffffff" stroke="#93c5fd" />
+    <text x="410" y="384" font-size="13" fill="#1d4ed8" font-weight="700">3 · 余弦距离</text>
+    <text x="410" y="408" font-size="11" fill="#334155">计算相邻窗口之间</text>
+    <text x="410" y="426" font-size="11" fill="#334155">的语义距离</text>
+
+    <line x1="562" y1="412" x2="576" y2="412" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="578" y="360" width="166" height="104" rx="10" fill="#ffffff" stroke="#93c5fd" />
+    <text x="592" y="384" font-size="13" fill="#1d4ed8" font-weight="700">4 · 阈值切分</text>
+    <text x="592" y="408" font-size="11" fill="#334155">距离超过设定阈值</text>
+    <text x="592" y="426" font-size="11" fill="#334155">时在对应位置切分</text>
+
+    <line x1="744" y1="412" x2="758" y2="412" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="760" y="360" width="168" height="104" rx="10" fill="#eff6ff" stroke="#1d4ed8" />
+    <text x="774" y="384" font-size="13" fill="#1d4ed8" font-weight="700">5 · 长度约束</text>
+    <text x="774" y="408" font-size="11" fill="#1e3a8a">约束切分结果长度，</text>
+    <text x="774" y="426" font-size="11" fill="#1e3a8a">避免过大或过小</text>
+
+    <!-- 底部：选型立场与权衡 -->
+    <rect x="32" y="484" width="440" height="96" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="50" y="510" font-size="15" fill="#172338" font-weight="700">选型立场</text>
+    <text x="50" y="536" font-size="12" fill="#334155">知识库以结构明确的专业文档为主，优先结构切分 + 递归切分；</text>
+    <text x="50" y="556" font-size="12" fill="#334155">缺乏明确结构、主题变化较多的长文本再考虑语义切分。</text>
+
+    <rect x="488" y="484" width="440" height="96" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="506" y="510" font-size="15" fill="#1d4ed8" font-weight="700">语义切分的代价</text>
+    <text x="506" y="536" font-size="12" fill="#1e3a8a">增加离线向量化开销，并引入断点阈值的调优成本；</text>
+    <text x="506" y="556" font-size="12" fill="#1e3a8a">是否采用需通过实际检索效果验证。</text>
+  </g>
+</svg>

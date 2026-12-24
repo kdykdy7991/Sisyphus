@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 612" width="960" height="612" role="img">
+  <title>Prompt Injection 防范与 System Prompt 泄露应对</title>
+  <desc>上半部分区分直接注入与间接注入两类入口；中部为四类工程措施：指令与数据隔离、可信来源与访问白名单、最小权限控制、运行时强制校验；下部为 System Prompt 泄露的应对（不放凭证、不依赖其做权限校验、安全规则交由 Harness 强制执行）与核心原则：即使注入成功或 System Prompt 完整泄露，也不能突破系统安全边界。</desc>
+  <rect x="0" y="0" width="960" height="600" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">Prompt Injection 怎么防范？</text>
+    <text x="36" y="72" font-size="16" fill="#475569">降低注入成功概率，同时限制注入成功后能造成的实际影响</text>
+
+    <!-- 两类注入 -->
+    <text x="36" y="104" font-size="15" fill="#1d4ed8" font-weight="700">① 两类注入入口</text>
+
+    <rect x="32" y="118" width="440" height="88" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="50" y="144" font-size="15" fill="#172338" font-weight="700">直接注入（Direct）</text>
+    <text x="50" y="170" font-size="12" fill="#334155">用户直接输入恶意指令，诱导模型忽略系统指令</text>
+    <text x="50" y="190" font-size="12" fill="#334155">或执行越权操作</text>
+
+    <rect x="488" y="118" width="440" height="88" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="506" y="144" font-size="15" fill="#172338" font-weight="700">间接注入（Indirect）</text>
+    <text x="506" y="170" font-size="12" fill="#334155">恶意指令藏在网页、RAG 文档、邮件或工具返回中，</text>
+    <text x="506" y="190" font-size="12" fill="#334155">在 Agent 获取外部信息时进入上下文</text>
+
+    <!-- 四类工程措施 -->
+    <text x="36" y="234" font-size="15" fill="#1d4ed8" font-weight="700">② 四类工程措施</text>
+
+    <rect x="32" y="248" width="214" height="118" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="46" y="274" font-size="14" fill="#1d4ed8" font-weight="700">指令与数据隔离</text>
+    <text x="46" y="298" font-size="11" fill="#1e3a8a">区分系统指令、用户</text>
+    <text x="46" y="316" font-size="11" fill="#1e3a8a">指令与外部数据，</text>
+    <text x="46" y="334" font-size="11" fill="#1e3a8a">不把不可信内容拼进</text>
+    <text x="46" y="352" font-size="11" fill="#1e3a8a">System Prompt</text>
+
+    <rect x="266" y="248" width="214" height="118" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="280" y="274" font-size="14" fill="#1d4ed8" font-weight="700">可信来源与白名单</text>
+    <text x="280" y="298" font-size="11" fill="#334155">限制可访问域名、API</text>
+    <text x="280" y="316" font-size="11" fill="#334155">与数据源，也限制数据</text>
+    <text x="280" y="334" font-size="11" fill="#334155">外发目标，降低引入</text>
+    <text x="280" y="352" font-size="11" fill="#334155">与外泄风险</text>
+
+    <rect x="500" y="248" width="214" height="118" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="514" y="274" font-size="14" fill="#1d4ed8" font-weight="700">最小权限控制</text>
+    <text x="514" y="298" font-size="11" fill="#334155">限制可调用工具、可</text>
+    <text x="514" y="316" font-size="11" fill="#334155">访问数据与可执行操作，</text>
+    <text x="514" y="334" font-size="11" fill="#334155">高风险操作引入</text>
+    <text x="514" y="352" font-size="11" fill="#334155">人工审批</text>
+
+    <rect x="734" y="248" width="194" height="118" rx="10" fill="#eff6ff" stroke="#1d4ed8" />
+    <text x="748" y="274" font-size="14" fill="#1d4ed8" font-weight="700">运行时强制校验</text>
+    <text x="748" y="298" font-size="11" fill="#1e3a8a">Harness 独立执行</text>
+    <text x="748" y="316" font-size="11" fill="#1e3a8a">权限、参数校验与</text>
+    <text x="748" y="334" font-size="11" fill="#1e3a8a">安全策略，避免注入后</text>
+    <text x="748" y="352" font-size="11" fill="#1e3a8a">直接越权</text>
+
+    <!-- System Prompt 泄露应对 -->
+    <text x="36" y="396" font-size="15" fill="#1d4ed8" font-weight="700">③ 用户诱导泄露 System Prompt：降低概率，但无法保证永不泄露</text>
+
+    <rect x="32" y="410" width="896" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="50" y="438" font-size="12" fill="#334155">· 不在 System Prompt 中存放 API Key、密码等敏感凭证</text>
+    <text x="50" y="462" font-size="12" fill="#334155">· 不依赖 System Prompt 实现权限校验和业务安全控制</text>
+    <text x="50" y="486" font-size="12" fill="#334155">· 将真正的安全规则交由 Harness 在运行时强制执行</text>
+
+    <!-- 核心原则 -->
+    <rect x="32" y="516" width="896" height="78" rx="10" fill="#eff6ff" stroke="#1d4ed8" />
+    <text x="50" y="542" font-size="15" fill="#1d4ed8" font-weight="700">核心原则 · 安全边界独立于模型</text>
+    <text x="50" y="565" font-size="12" fill="#1e3a8a">即使模型受恶意指令影响、或 System Prompt 被完整泄露，也不能因此突破系统的安全边界；</text>
+    <text x="50" y="583" font-size="12" fill="#1e3a8a">白名单内可信数据源的返回内容也可能含恶意指令，仍须遵循指令与数据隔离原则。</text>
+  </g>
+</svg>

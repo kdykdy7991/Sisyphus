@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" width="960" height="548" role="img">
+  <title>RAG 全流程：离线索引构建与在线检索生成</title>
+  <desc>上半部分为离线索引构建四步：文档解析、文本切分、向量化、索引构建（含可选 BM25）；下半部分为在线检索生成五步：查询处理、候选召回、排序优化、上下文组装、答案生成，其中查询处理与排序优化为可选优化环节；底部说明可选环节需按检索质量、延迟与成本取舍，以及效果由检索质量与模型利用能力共同决定。</desc>
+  <defs>
+    <marker id="to-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+    <marker id="to-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="548" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">RAG 全流程</text>
+    <text x="36" y="72" font-size="16" fill="#475569">切分 · 向量检索 · 召回 · 生成，分为离线索引构建与在线检索生成两条链路</text>
+
+    <!-- 第一阶段：离线索引构建 -->
+    <text x="36" y="104" font-size="15" fill="#1d4ed8" font-weight="700">① 离线索引构建</text>
+
+    <rect x="32" y="118" width="200" height="96" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="32" y="118" width="200" height="32" rx="10" fill="#eff6ff" />
+    <rect x="32" y="136" width="200" height="14" fill="#eff6ff" />
+    <text x="48" y="139" font-size="14" fill="#1d4ed8" font-weight="700">1 · 文档解析</text>
+    <text x="48" y="170" font-size="12" fill="#334155">提取 PDF、Markdown、</text>
+    <text x="48" y="189" font-size="12" fill="#334155">网页中的文本与</text>
+    <text x="48" y="208" font-size="12" fill="#334155">结构信息</text>
+
+    <line x1="232" y1="166" x2="262" y2="166" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="264" y="118" width="200" height="96" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="264" y="118" width="200" height="32" rx="10" fill="#eff6ff" />
+    <rect x="264" y="136" width="200" height="14" fill="#eff6ff" />
+    <text x="280" y="139" font-size="14" fill="#1d4ed8" font-weight="700">2 · 文本切分 Chunking</text>
+    <text x="280" y="170" font-size="12" fill="#334155">按固定长度、文档结构</text>
+    <text x="280" y="189" font-size="12" fill="#334155">或语义边界切分，</text>
+    <text x="280" y="208" font-size="12" fill="#334155">保留必要元数据</text>
+
+    <line x1="464" y1="166" x2="494" y2="166" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="496" y="118" width="200" height="96" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="496" y="118" width="200" height="32" rx="10" fill="#eff6ff" />
+    <rect x="496" y="136" width="200" height="14" fill="#eff6ff" />
+    <text x="512" y="139" font-size="14" fill="#1d4ed8" font-weight="700">3 · 向量化 Embedding</text>
+    <text x="512" y="170" font-size="12" fill="#334155">将文本块转换为</text>
+    <text x="512" y="189" font-size="12" fill="#334155">语义向量</text>
+
+    <line x1="696" y1="166" x2="726" y2="166" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="728" y="118" width="200" height="96" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="728" y="118" width="200" height="32" rx="10" fill="#eff6ff" />
+    <rect x="728" y="136" width="200" height="14" fill="#eff6ff" />
+    <text x="744" y="139" font-size="14" fill="#1d4ed8" font-weight="700">4 · 索引构建</text>
+    <text x="744" y="170" font-size="12" fill="#334155">建立向量索引，</text>
+    <text x="744" y="189" font-size="12" fill="#334155">也可同时建 BM25</text>
+    <text x="744" y="208" font-size="12" fill="#334155">关键词检索索引</text>
+
+    <!-- 离线到在线衔接 -->
+    <line x1="480" y1="218" x2="480" y2="238" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#to-arrow)" />
+    <text x="496" y="236" font-size="12" fill="#64748b">离线产出的索引供在线召回使用</text>
+
+    <!-- 第二阶段：在线检索生成 -->
+    <text x="36" y="268" font-size="15" fill="#1d4ed8" font-weight="700">② 在线检索生成</text>
+
+    <rect x="32" y="282" width="166" height="112" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5,3" />
+    <text x="46" y="306" font-size="13" fill="#475569" font-weight="700">1 · 查询处理</text>
+    <text x="46" y="330" font-size="11" fill="#475569">Query Rewrite、</text>
+    <text x="46" y="348" font-size="11" fill="#475569">问题拆解与</text>
+    <text x="46" y="366" font-size="11" fill="#475569">查询向量化</text>
+    <text x="46" y="386" font-size="10" fill="#64748b">（可选）</text>
+
+    <line x1="198" y1="338" x2="212" y2="338" stroke="#64748b" stroke-width="1.6" marker-end="url(#to-arrow)" />
+
+    <rect x="214" y="282" width="166" height="112" rx="10" fill="#ffffff" stroke="#93c5fd" />
+    <text x="228" y="306" font-size="13" fill="#1d4ed8" font-weight="700">2 · 候选召回</text>
+    <text x="228" y="330" font-size="11" fill="#334155">向量检索、</text>
+    <text x="228" y="348" font-size="11" fill="#334155">BM25 或</text>
+    <text x="228" y="366" font-size="11" fill="#334155">混合检索获取</text>
+    <text x="228" y="384" font-size="11" fill="#334155">相关文档</text>
+
+    <line x1="380" y1="338" x2="394" y2="338" stroke="#64748b" stroke-width="1.6" marker-end="url(#to-arrow)" />
+
+    <rect x="396" y="282" width="166" height="112" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5,3" />
+    <text x="410" y="306" font-size="13" fill="#475569" font-weight="700">3 · 排序优化</text>
+    <text x="410" y="330" font-size="11" fill="#475569">多路用 RRF 融合，</text>
+    <text x="410" y="348" font-size="11" fill="#475569">必要时 Reranker</text>
+    <text x="410" y="366" font-size="11" fill="#475569">进一步精排</text>
+    <text x="410" y="386" font-size="10" fill="#64748b">（可选）</text>
+
+    <line x1="562" y1="338" x2="576" y2="338" stroke="#64748b" stroke-width="1.6" marker-end="url(#to-arrow)" />
+
+    <rect x="578" y="282" width="166" height="112" rx="10" fill="#ffffff" stroke="#93c5fd" />
+    <text x="592" y="306" font-size="13" fill="#1d4ed8" font-weight="700">4 · 上下文组装</text>
+    <text x="592" y="330" font-size="11" fill="#334155">筛选、去重并</text>
+    <text x="592" y="348" font-size="11" fill="#334155">组织检索结果，</text>
+    <text x="592" y="366" font-size="11" fill="#334155">控制上下文预算</text>
+
+    <line x1="744" y1="338" x2="758" y2="338" stroke="#64748b" stroke-width="1.6" marker-end="url(#to-arrow)" />
+
+    <rect x="760" y="282" width="168" height="112" rx="10" fill="#eff6ff" stroke="#1d4ed8" />
+    <text x="774" y="306" font-size="13" fill="#1d4ed8" font-weight="700">5 · 答案生成</text>
+    <text x="774" y="330" font-size="11" fill="#1e3a8a">用户问题 + 检索结果</text>
+    <text x="774" y="348" font-size="11" fill="#1e3a8a">交给 LLM，生成有</text>
+    <text x="774" y="366" font-size="11" fill="#1e3a8a">外部知识支撑的回答</text>
+
+    <!-- 底部：取舍与核心结论 -->
+    <rect x="32" y="414" width="440" height="114" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="50" y="440" font-size="15" fill="#172338" font-weight="700">可选优化环节的取舍</text>
+    <text x="50" y="466" font-size="12" fill="#334155">查询改写、混合检索、重排序均为可选环节，</text>
+    <text x="50" y="486" font-size="12" fill="#334155">需按检索质量、延迟和成本权衡，不是越多越好。</text>
+    <text x="50" y="512" font-size="11" fill="#64748b">虚线框为可选环节，实线框为链路主干</text>
+
+    <rect x="488" y="414" width="440" height="114" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="506" y="440" font-size="15" fill="#1d4ed8" font-weight="700">核心原则</text>
+    <text x="506" y="466" font-size="13" fill="#1e3a8a">RAG 通过外部知识检索增强模型生成能力，</text>
+    <text x="506" y="488" font-size="13" fill="#1e3a8a">最终效果同时取决于检索质量</text>
+    <text x="506" y="510" font-size="13" fill="#1e3a8a">与模型对检索结果的利用能力。</text>
+  </g>
+</svg>

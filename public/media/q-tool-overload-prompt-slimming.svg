@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img">
+  <title>大量工具时避免 Prompt 过长的四类方案</title>
+  <desc>顶部对比全量加载工具定义与按需暴露工具能力；中间以四宫格列出工具分组、工具检索、渐进式发现、工具描述精简四种方案的实现机制与适用场景；底部说明工具检索可作为渐进式发现的底层实现（如 Claude Tool Search 延迟加载），以及上下文消耗、工具选择准确率与执行效率三者的权衡。</desc>
+  <defs>
+    <marker id="tl-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">大量工具时如何避免 Prompt 过长</text>
+    <text x="36" y="72" font-size="16" fill="#475569">核心思路：按需暴露工具能力，减少无关工具对上下文与决策的干扰</text>
+
+    <!-- 顶部问题对比 -->
+    <rect x="32" y="92" width="430" height="62" rx="10" fill="#fef2f2" stroke="#fecaca" />
+    <text x="52" y="118" font-size="16" fill="#b91c1c" font-weight="700">全量加载</text>
+    <text x="52" y="140" font-size="13" fill="#7f1d1d">每次调用传入全部工具名称、描述与参数 Schema</text>
+    <text x="492" y="128" font-size="22" fill="#64748b" text-anchor="middle">→</text>
+    <rect x="498" y="92" width="430" height="62" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="518" y="118" font-size="16" fill="#1d4ed8" font-weight="700">按需暴露</text>
+    <text x="518" y="140" font-size="13" fill="#1e3a8a">只加载当前任务所需工具，降低上下文占用与选错概率</text>
+
+    <!-- 四宫格方案 -->
+    <rect x="32" y="172" width="440" height="124" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="52" y="201" font-size="18" fill="#1d4ed8" font-weight="700">工具分组 Tool Grouping</text>
+    <text x="52" y="228" font-size="13" fill="#334155">按业务领域或功能划分工具集，按当前任务加载对应组</text>
+    <text x="52" y="256" font-size="12" fill="#64748b">适用场景：业务边界明确</text>
+    <text x="52" y="280" font-size="12" fill="#64748b">代价：分组划分需维护，跨组任务不便</text>
+
+    <rect x="488" y="172" width="440" height="124" rx="10" fill="#ffffff" stroke="#c7d2fe" />
+    <text x="508" y="201" font-size="18" fill="#3730a3" font-weight="700">工具检索 Tool Retrieval</text>
+    <text x="508" y="228" font-size="13" fill="#334155">关键词 / Embedding / 混合检索召回相关工具，再加载完整 Schema</text>
+    <text x="508" y="256" font-size="12" fill="#64748b">适用场景：工具数量庞大</text>
+    <text x="508" y="280" font-size="12" fill="#64748b">代价：依赖检索质量，可能召回遗漏</text>
+
+    <rect x="32" y="310" width="440" height="124" rx="10" fill="#ffffff" stroke="#c7d2fe" />
+    <text x="52" y="339" font-size="18" fill="#3730a3" font-weight="700">渐进式发现 Progressive Discovery</text>
+    <text x="52" y="366" font-size="13" fill="#334155">初始只给工具搜索 / 发现接口，按执行需要动态发现并加载</text>
+    <text x="52" y="394" font-size="12" fill="#64748b">适用场景：任务路径不确定</text>
+    <text x="52" y="418" font-size="12" fill="#64748b">代价：引入额外发现调用与延迟</text>
+
+    <rect x="488" y="310" width="440" height="124" rx="10" fill="#ffffff" stroke="#dbe3ed" />
+    <text x="508" y="339" font-size="18" fill="#172338" font-weight="700">工具描述精简</text>
+    <text x="508" y="366" font-size="13" fill="#334155">精简描述与参数说明，删除冗余信息</text>
+    <text x="508" y="394" font-size="12" fill="#64748b">适用场景：工具数量相对有限</text>
+    <text x="508" y="418" font-size="12" fill="#64748b">特点：最简单直接，但节省空间有限</text>
+
+    <!-- 底部：结合与权衡 -->
+    <rect x="32" y="452" width="896" height="84" rx="10" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="52" y="480" font-size="15" fill="#1e1b4b" font-weight="700">组合关系与权衡</text>
+    <text x="52" y="504" font-size="13" fill="#334155">工具检索可作为渐进式发现的底层实现，例如 Claude 的 Tool Search Tool 采用延迟加载，模型按需搜索并加载工具</text>
+    <text x="52" y="526" font-size="13" fill="#334155">需在上下文消耗、工具选择准确率与执行效率之间取得平衡，避免召回遗漏与额外调用开销</text>
+  </g>
+</svg>

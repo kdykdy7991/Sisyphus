@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" width="960" height="626" role="img">
+  <title>上下文已经超限时的处理：恢复流程、压缩超限方案与注意事项</title>
+  <desc>顶部是 Context Length Exceeded 后由 Harness 执行的四步恢复流程：识别原因、强制缩减、重试模型请求、Handoff 或终止兜底；中部对比压缩本身超限的四种方案（分块压缩、渐进式压缩、非模型卸载、更大上下文模型）；底部列出异常恢复的三项注意事项与核心原则。</desc>
+  <defs>
+    <marker id="to-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+    <marker id="to-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="626" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">上下文已超限时的处理</text>
+    <text x="36" y="72" font-size="16" fill="#475569">捕获 Context Length Exceeded 后由 Harness 进入受预算约束、可降级的恢复闭环</text>
+
+    <!-- 第一层：四步恢复流程 -->
+    <text x="36" y="104" font-size="15" fill="#1d4ed8" font-weight="700">① 超限恢复流程</text>
+
+    <rect x="32" y="118" width="200" height="98" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="32" y="118" width="200" height="34" rx="10" fill="#eff6ff" />
+    <rect x="32" y="138" width="200" height="14" fill="#eff6ff" />
+    <text x="48" y="140" font-size="14" fill="#1d4ed8" font-weight="700">1 · 识别超限原因</text>
+    <text x="48" y="172" font-size="12" fill="#334155">历史消息累积过多</text>
+    <text x="48" y="191" font-size="12" fill="#334155">或单次工具返回、</text>
+    <text x="48" y="210" font-size="12" fill="#334155">用户输入过大</text>
+
+    <line x1="232" y1="167" x2="262" y2="167" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="264" y="118" width="200" height="98" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="264" y="118" width="200" height="34" rx="10" fill="#eff6ff" />
+    <rect x="264" y="138" width="200" height="14" fill="#eff6ff" />
+    <text x="280" y="140" font-size="14" fill="#1d4ed8" font-weight="700">2 · 强制缩减上下文</text>
+    <text x="280" y="172" font-size="12" fill="#334155">大结果卸载到外部</text>
+    <text x="280" y="191" font-size="12" fill="#334155">压缩历史，保留目标、</text>
+    <text x="280" y="210" font-size="12" fill="#334155">关键证据与近期交互</text>
+
+    <line x1="464" y1="167" x2="494" y2="167" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="496" y="118" width="200" height="98" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="496" y="118" width="200" height="34" rx="10" fill="#eff6ff" />
+    <rect x="496" y="138" width="200" height="14" fill="#eff6ff" />
+    <text x="512" y="140" font-size="14" fill="#1d4ed8" font-weight="700">3 · 重新发起请求</text>
+    <text x="512" y="172" font-size="12" fill="#334155">重算上下文大小</text>
+    <text x="512" y="191" font-size="12" fill="#334155">确认满足模型预算后</text>
+    <text x="512" y="210" font-size="12" fill="#334155">重试本次模型调用</text>
+
+    <line x1="696" y1="167" x2="726" y2="167" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="728" y="118" width="200" height="98" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+    <rect x="728" y="118" width="200" height="34" rx="10" fill="#f1f5f9" />
+    <rect x="728" y="138" width="200" height="14" fill="#f1f5f9" />
+    <text x="744" y="140" font-size="14" fill="#172338" font-weight="700">4 · 兜底恢复</text>
+    <text x="744" y="172" font-size="12" fill="#334155">Handoff 交接到新</text>
+    <text x="744" y="191" font-size="12" fill="#334155">Session；仍不满足则</text>
+    <text x="744" y="210" font-size="12" fill="#334155">终止并返回明确异常</text>
+
+    <!-- 第二层：压缩本身超限的四种方案 -->
+    <text x="36" y="250" font-size="15" fill="#1d4ed8" font-weight="700">② 压缩本身也超限：四种方案</text>
+
+    <rect x="32" y="264" width="440" height="88" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="50" y="290" font-size="15" fill="#172338" font-weight="700">分块压缩</text>
+    <text x="50" y="313" font-size="12" fill="#334155">历史划分成满足预算的多个块，分别生成摘要，</text>
+    <text x="50" y="332" font-size="12" fill="#334155">必要时再合并压缩 · 通用性强，但增加模型调用次数</text>
+
+    <rect x="488" y="264" width="440" height="88" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="506" y="290" font-size="15" fill="#172338" font-weight="700">渐进式压缩</text>
+    <text x="506" y="313" font-size="12" fill="#334155">已有摘要与一批历史合并压缩，逐批处理剩余消息</text>
+    <text x="506" y="332" font-size="12" fill="#334155">· 控制单次输入规模，但多次压缩可能造成信息损失</text>
+
+    <rect x="32" y="364" width="440" height="88" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="50" y="390" font-size="15" fill="#1d4ed8" font-weight="700">非模型卸载（优先）</text>
+    <text x="50" y="413" font-size="12" fill="#1e3a8a">大体积工具结果或部分历史存外部，仅保留引用，</text>
+    <text x="50" y="432" font-size="12" fill="#1e3a8a">再摘要压缩 · 无需额外模型调用即可降低输入规模</text>
+
+    <rect x="488" y="364" width="440" height="88" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="506" y="390" font-size="15" fill="#172338" font-weight="700">更大上下文模型</text>
+    <text x="506" y="413" font-size="12" fill="#334155">使用上下文窗口更大的模型承担压缩任务</text>
+    <text x="506" y="432" font-size="12" fill="#334155">· 实现简单，但依赖额外模型资源</text>
+
+    <!-- 第三层：注意事项与核心原则 -->
+    <rect x="32" y="474" width="440" height="132" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="50" y="502" font-size="15" fill="#172338" font-weight="700">③ 异常恢复注意事项</text>
+    <text x="50" y="528" font-size="12" fill="#334155">· 保证消息结构完整：不拆散工具调用与对应返回</text>
+    <text x="50" y="551" font-size="12" fill="#334155">· 避免重复执行工具：只重试失败的模型调用，副作用</text>
+    <text x="66" y="569" font-size="12" fill="#334155">工具尤其不能重跑</text>
+    <text x="50" y="592" font-size="12" fill="#334155">· 限制恢复次数：避免反复压缩、重试形成死循环</text>
+
+    <rect x="488" y="474" width="440" height="132" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="506" y="502" font-size="15" fill="#1d4ed8" font-weight="700">核心原则</text>
+    <text x="506" y="530" font-size="13" fill="#1e3a8a">上下文恢复流程自身也必须受上下文预算约束，</text>
+    <text x="506" y="553" font-size="13" fill="#1e3a8a">并且具备不依赖模型的降级手段。</text>
+    <text x="506" y="584" font-size="12" fill="#475569">优先卸载大体积工具结果 → 再按压缩模型预算分块或</text>
+    <text x="506" y="601" font-size="12" fill="#475569">渐进压缩，同时保留原文回读能力</text>
+  </g>
+</svg>

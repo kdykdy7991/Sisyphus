@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552" role="img">
+  <title>多 Agent 并行执行的状态管理与结果汇总</title>
+  <desc>上半部分为中心化编排拓扑：主 Agent 分发任务给网络、供电、设备日志三个并行调查 Agent，各 Agent 保留独立执行上下文并通过 PostgreSQL 以 task_id 关联共享业务状态，最后由主 Agent 集中汇总与评审；下半部分列出聚合、投票、评审三种结果处理策略及故障诊断场景的落地方案。</desc>
+  <defs>
+    <marker id="ma-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#1d4ed8" />
+    </marker>
+    <marker id="ma-arrow-gray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="552" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">多 Agent 并行：状态管理与结果汇总</text>
+    <text x="36" y="72" font-size="16" fill="#475569">协作架构决定协调与汇总方式，共享存储支撑状态交换，结果处理策略可组合</text>
+
+    <!-- 上半：并行执行拓扑 -->
+    <rect x="32" y="96" width="896" height="256" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="124" font-size="18" fill="#172338" font-weight="700">中心化编排 + 独立执行上下文 + 按需共享状态</text>
+
+    <rect x="356" y="138" width="248" height="52" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="480" y="161" font-size="16" fill="#1d4ed8" font-weight="700" text-anchor="middle">主 Agent（编排器）</text>
+    <text x="480" y="180" font-size="12" fill="#475569" text-anchor="middle">统一分发任务 · 集中汇总与评审</text>
+
+    <!-- 分发连线 -->
+    <path d="M480,190 L480,200 L180,200 L180,212" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ma-arrow)" />
+    <line x1="480" y1="190" x2="480" y2="212" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ma-arrow)" />
+    <path d="M480,190 L480,200 L780,200 L780,212" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ma-arrow)" />
+
+    <rect x="60" y="216" width="240" height="60" rx="9" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="180" y="241" font-size="15" fill="#172338" font-weight="700" text-anchor="middle">网络调查 Agent</text>
+    <text x="180" y="262" font-size="12" fill="#64748b" text-anchor="middle">独立上下文 · 局部状态</text>
+
+    <rect x="360" y="216" width="240" height="60" rx="9" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="480" y="241" font-size="15" fill="#172338" font-weight="700" text-anchor="middle">供电调查 Agent</text>
+    <text x="480" y="262" font-size="12" fill="#64748b" text-anchor="middle">独立上下文 · 局部状态</text>
+
+    <rect x="660" y="216" width="240" height="60" rx="9" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="780" y="241" font-size="15" fill="#172338" font-weight="700" text-anchor="middle">设备日志 Agent</text>
+    <text x="780" y="262" font-size="12" fill="#64748b" text-anchor="middle">独立上下文 · 局部状态</text>
+
+    <line x1="180" y1="276" x2="180" y2="296" stroke="#64748b" stroke-width="1.5" marker-end="url(#ma-arrow-gray)" />
+    <line x1="480" y1="276" x2="480" y2="296" stroke="#64748b" stroke-width="1.5" marker-end="url(#ma-arrow-gray)" />
+    <line x1="780" y1="276" x2="780" y2="296" stroke="#64748b" stroke-width="1.5" marker-end="url(#ma-arrow-gray)" />
+
+    <rect x="60" y="300" width="840" height="40" rx="8" fill="#eef2ff" stroke="#a5b4fc" />
+    <text x="480" y="325" font-size="13" fill="#1e1b4b" font-weight="700" text-anchor="middle">共享存储 PostgreSQL：以 task_id 关联共享数据，提供统一状态读写工具，按需交换进度与关键证据</text>
+
+    <!-- 下半左：结果处理策略 -->
+    <rect x="32" y="368" width="580" height="160" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="52" y="396" font-size="18" fill="#172338" font-weight="700">结果处理策略（与架构无强绑定，可组合）</text>
+
+    <rect x="48" y="412" width="172" height="100" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="64" y="438" font-size="15" fill="#1d4ed8" font-weight="700">聚合 Aggregation</text>
+    <text x="64" y="464" font-size="12" fill="#334155">多个子任务结果</text>
+    <text x="64" y="482" font-size="12" fill="#334155">整合为完整结果</text>
+    <text x="64" y="502" font-size="11" fill="#64748b">子任务分工明确</text>
+
+    <rect x="236" y="412" width="172" height="100" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="252" y="438" font-size="15" fill="#3730a3" font-weight="700">投票 Voting</text>
+    <text x="252" y="464" font-size="12" fill="#334155">多个独立判断</text>
+    <text x="252" y="482" font-size="12" fill="#334155">多数或加权投票</text>
+    <text x="252" y="502" font-size="11" fill="#64748b">答案明确可归一化</text>
+
+    <rect x="424" y="412" width="172" height="100" rx="8" fill="#f8fafc" stroke="#dbe3ed" />
+    <text x="440" y="438" font-size="15" fill="#172338" font-weight="700">评审 Judging</text>
+    <text x="440" y="464" font-size="12" fill="#334155">独立评估器按证据</text>
+    <text x="440" y="482" font-size="12" fill="#334155">评分、筛选或提意见</text>
+    <text x="440" y="502" font-size="11" fill="#64748b">开放式任务</text>
+
+    <!-- 下半右：故障诊断落地 -->
+    <rect x="628" y="368" width="300" height="160" rx="12" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="648" y="396" font-size="18" fill="#1d4ed8" font-weight="700">故障诊断场景落地</text>
+    <text x="648" y="424" font-size="13" fill="#1e3a8a">中心化编排 + 独立执行上下文</text>
+    <text x="648" y="448" font-size="13" fill="#1e3a8a">按需共享业务状态（task_id 关联）</text>
+    <text x="648" y="472" font-size="13" fill="#1e3a8a">集中结果聚合 + 评审</text>
+    <text x="648" y="500" font-size="12" fill="#475569">主 Agent 汇总诊断报告并核查</text>
+    <text x="648" y="516" font-size="12" fill="#475569">证据完整性与结论合理性</text>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 588" width="960" height="588" role="img">
+  <title>如何保证 Agent 生成代码的安全性：分层防御与沙箱执行</title>
+  <desc>三层防御：生成约束（System Prompt，软约束）、执行前检查（参数/路径/权限校验与人工确认）、运行时隔离（bwrap 沙箱，独立于模型判断的硬边界），并说明沙箱启动失败即拒绝执行、不降级宿主机裸 Shell，以及执行前检查与人工审批属通用方案需核实落地情况。</desc>
+  <defs>
+    <marker id="to-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#64748b" />
+    </marker>
+    <marker id="to-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="588" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">如何保证 Agent 生成代码的安全性？</text>
+    <text x="36" y="72" font-size="16" fill="#475569">分层防御：生成时约束 · 执行前拦截 · 执行时隔离</text>
+
+    <!-- 三层防御横向流水线 -->
+    <text x="36" y="104" font-size="15" fill="#1d4ed8" font-weight="700">① 三层防御</text>
+
+    <rect x="32" y="118" width="276" height="164" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+    <rect x="32" y="118" width="276" height="38" rx="10" fill="#e2e8f0" />
+    <rect x="32" y="142" width="276" height="14" fill="#e2e8f0" />
+    <text x="48" y="143" font-size="15" fill="#334155" font-weight="700">第 1 层 · 生成约束</text>
+    <text x="48" y="178" font-size="12" fill="#334155">System Prompt 明确代码执行规范、</text>
+    <text x="48" y="198" font-size="12" fill="#334155">允许的操作范围与禁止的高风险行为</text>
+    <rect x="48" y="222" width="118" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" />
+    <text x="107" y="242" font-size="12" fill="#475569" font-weight="700" text-anchor="middle">软约束</text>
+    <text x="176" y="242" font-size="11" fill="#64748b">可被绕过</text>
+
+    <line x1="308" y1="200" x2="336" y2="200" stroke="#64748b" stroke-width="1.6" marker-end="url(#to-arrow)" />
+
+    <rect x="338" y="118" width="276" height="164" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="338" y="118" width="276" height="38" rx="10" fill="#eff6ff" />
+    <rect x="338" y="142" width="276" height="14" fill="#eff6ff" />
+    <text x="354" y="143" font-size="15" fill="#1d4ed8" font-weight="700">第 2 层 · 执行前检查</text>
+    <text x="354" y="178" font-size="12" fill="#334155">工具调用层做参数校验、路径校验、</text>
+    <text x="354" y="198" font-size="12" fill="#334155">权限检查，高风险操作拦截或人工确认</text>
+    <rect x="354" y="222" width="118" height="30" rx="6" fill="#f8fafc" stroke="#93c5fd" />
+    <text x="413" y="242" font-size="12" fill="#1d4ed8" font-weight="700" text-anchor="middle">仍可能被绕过</text>
+    <text x="482" y="242" font-size="11" fill="#64748b">通用方案</text>
+
+    <line x1="614" y1="200" x2="642" y2="200" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#to-arrow-blue)" />
+
+    <rect x="644" y="118" width="284" height="164" rx="10" fill="#eff6ff" stroke="#1d4ed8" />
+    <rect x="644" y="118" width="284" height="38" rx="10" fill="#1d4ed8" />
+    <rect x="644" y="142" width="284" height="14" fill="#1d4ed8" />
+    <text x="660" y="143" font-size="15" fill="#ffffff" font-weight="700">第 3 层 · 运行时隔离（Sandbox）</text>
+    <text x="660" y="178" font-size="12" fill="#1e3a8a">基于 Linux Bubblewrap（bwrap）轻量沙箱</text>
+    <text x="660" y="198" font-size="12" fill="#1e3a8a">隔离文件系统、网络、进程与环境变量</text>
+    <rect x="660" y="222" width="130" height="30" rx="6" fill="#ffffff" stroke="#1d4ed8" />
+    <text x="725" y="242" font-size="12" fill="#1d4ed8" font-weight="700" text-anchor="middle">硬边界</text>
+    <text x="800" y="242" font-size="11" fill="#1e3a8a">独立于模型判断</text>
+
+    <!-- 第二部分：为何必须依赖运行时隔离 -->
+    <text x="36" y="318" font-size="15" fill="#1d4ed8" font-weight="700">② 为什么最终要依赖运行时隔离</text>
+
+    <rect x="32" y="332" width="440" height="104" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="50" y="358" font-size="14" fill="#172338" font-weight="700">前两层减少危险产生与执行</text>
+    <text x="50" y="384" font-size="12" fill="#334155">System Prompt 属于软约束，危险命令检测也可能被绕过；</text>
+    <text x="50" y="406" font-size="12" fill="#334155">二者都不能作为最终安全保证。</text>
+
+    <rect x="488" y="332" width="440" height="104" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="506" y="358" font-size="14" fill="#1d4ed8" font-weight="700">Sandbox 限制影响范围</text>
+    <text x="506" y="384" font-size="12" fill="#1e3a8a">即使前面检查存在遗漏，也能限制代码造成的影响，</text>
+    <text x="506" y="406" font-size="12" fill="#1e3a8a">提供独立于模型判断的安全边界。</text>
+
+    <!-- 第三部分：失败即拒绝 + 事实边界 -->
+    <rect x="32" y="454" width="440" height="114" rx="10" fill="#eff6ff" stroke="#1d4ed8" />
+    <text x="50" y="480" font-size="15" fill="#1d4ed8" font-weight="700">沙箱启动失败：拒绝执行（Fail-Closed）</text>
+    <text x="50" y="506" font-size="12" fill="#1e3a8a">沙箱不可用时直接拒绝代码执行，</text>
+    <text x="50" y="526" font-size="12" fill="#1e3a8a">避免降级到宿主机裸 Shell 执行不可信代码。</text>
+    <text x="50" y="550" font-size="11" fill="#475569">核心原则：分层防御，不因隔离失效而放宽边界</text>
+
+    <rect x="488" y="454" width="440" height="114" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="506" y="480" font-size="15" fill="#172338" font-weight="700">证据边界</text>
+    <text x="506" y="506" font-size="12" fill="#334155">bwrap 沙箱隔离为平台已引入实践；</text>
+    <text x="506" y="526" font-size="12" fill="#334155">执行前检查、人工审批属通用设计方案，</text>
+    <text x="506" y="546" font-size="12" fill="#334155">具体哪些已在平台落地还需核实。</text>
+  </g>
+</svg>

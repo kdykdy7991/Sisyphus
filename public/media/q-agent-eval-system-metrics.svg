@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 784" width="960" height="784" role="img">
+  <title>如何评测 Agent 系统：评测体系、四维指标与端到端结果</title>
+  <desc>展示覆盖评测数据集、四维指标（端到端效果、执行轨迹、执行可靠性、运行效率）、三类评测方法（程序化、规则、人工）与 Operation 级 Trace、持续优化闭环、以及 200 条影子评测优化前后对照结果的完整 Agent 评测体系。</desc>
+  <defs>
+    <marker id="to-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="700" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36" y="44" font-size="29" fill="#172338" font-weight="700">如何评测你的 Agent 系统？</text>
+    <text x="36" y="72" font-size="16" fill="#475569">评测数据集 + 指标 + 方法 + 持续优化闭环，既衡量端到端效果，也定位具体问题</text>
+
+    <!-- ① 评测数据集 -->
+    <text x="36" y="102" font-size="15" fill="#1d4ed8" font-weight="700">① 评测数据集</text>
+    <rect x="32" y="112" width="896" height="52" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="50" y="135" font-size="13" fill="#334155">基于真实历史运维工单构建，覆盖不同故障类型、任务复杂度与异常场景；</text>
+    <text x="50" y="155" font-size="13" fill="#334155">每个样本含任务输入、参考结论、必要证据与评测标准（Rubric）。</text>
+
+    <!-- ② 四维指标 -->
+    <text x="36" y="192" font-size="15" fill="#1d4ed8" font-weight="700">② 评测指标（四维）</text>
+
+    <rect x="32" y="202" width="214" height="108" rx="10" fill="#eff6ff" stroke="#1d4ed8" />
+    <text x="46" y="228" font-size="14" fill="#1d4ed8" font-weight="700">端到端效果</text>
+    <text x="46" y="252" font-size="11" fill="#1e3a8a">任务完成率、报告可用率</text>
+    <text x="46" y="270" font-size="11" fill="#1e3a8a">结论正确性、证据完整性</text>
+    <text x="46" y="294" font-size="11" fill="#475569">衡量整体交付效果</text>
+
+    <rect x="266" y="202" width="214" height="108" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="280" y="228" font-size="14" fill="#1d4ed8" font-weight="700">执行轨迹</text>
+    <text x="280" y="252" font-size="11" fill="#334155">工具选择正确性、</text>
+    <text x="280" y="270" font-size="11" fill="#334155">参数正确性、</text>
+    <text x="280" y="288" font-size="11" fill="#334155">必要证据获取情况</text>
+
+    <rect x="500" y="202" width="214" height="108" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="514" y="228" font-size="14" fill="#1d4ed8" font-weight="700">执行可靠性</text>
+    <text x="514" y="252" font-size="11" fill="#334155">工具调用失败率、</text>
+    <text x="514" y="270" font-size="11" fill="#334155">异常终止率、</text>
+    <text x="514" y="288" font-size="11" fill="#334155">重复调用及无效循环</text>
+
+    <rect x="734" y="202" width="194" height="108" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="748" y="228" font-size="14" fill="#1d4ed8" font-weight="700">运行效率</text>
+    <text x="748" y="252" font-size="11" fill="#334155">平均执行时长、</text>
+    <text x="748" y="270" font-size="11" fill="#334155">Token 消耗、</text>
+    <text x="748" y="288" font-size="11" fill="#334155">工具调用次数</text>
+
+    <!-- ③ 三类评测方法 -->
+    <text x="36" y="338" font-size="15" fill="#1d4ed8" font-weight="700">③ 评测方法（三类 + Trace 追溯）</text>
+
+    <rect x="32" y="348" width="288" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="48" y="374" font-size="14" fill="#172338" font-weight="700">程序化评测</text>
+    <text x="48" y="398" font-size="11" fill="#334155">完成状态、Token、时长、</text>
+    <text x="48" y="416" font-size="11" fill="#334155">调用次数、异常记录等客观指标</text>
+
+    <rect x="336" y="348" width="288" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="352" y="374" font-size="14" fill="#172338" font-weight="700">规则评测</text>
+    <text x="352" y="398" font-size="11" fill="#334155">参数合法性、必要证据获取、</text>
+    <text x="352" y="416" font-size="11" fill="#334155">重复调用等可明确判定行为</text>
+
+    <rect x="640" y="348" width="288" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+    <text x="656" y="374" font-size="14" fill="#172338" font-weight="700">人工评审</text>
+    <text x="656" y="398" font-size="11" fill="#334155">按统一 Rubric 判断结论、</text>
+    <text x="656" y="416" font-size="11" fill="#334155">证据充分性与报告可用性</text>
+
+    <rect x="32" y="442" width="896" height="40" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="50" y="467" font-size="12" fill="#475569">Operation 级 Trace 记录完整执行轨迹，使评测结果能追溯到具体的模型调用、工具调用与异常节点。</text>
+
+    <!-- ④ 持续优化闭环 -->
+    <text x="36" y="512" font-size="15" fill="#1d4ed8" font-weight="700">④ 持续优化闭环</text>
+    <rect x="32" y="522" width="896" height="48" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="50" y="545" font-size="12" fill="#1e3a8a">失败原因归纳到模型决策、工具调用、上下文管理、运行时机制 → 针对性优化 → 固定评测集回归，验证收益与新问题</text>
+    <text x="50" y="562" font-size="11" fill="#475569">端到端评测衡量效果，轨迹与可靠性评测定位问题，效率评测衡量优化收益</text>
+
+    <!-- ⑤ 实际评测结果 -->
+    <text x="36" y="598" font-size="15" fill="#1d4ed8" font-weight="700">⑤ 200 条影子评测：优化前后对照</text>
+
+    <rect x="32" y="608" width="896" height="156" rx="10" fill="#ffffff" stroke="#bfdbfe" />
+    <rect x="32" y="608" width="896" height="28" rx="10" fill="#eff6ff" />
+    <rect x="32" y="624" width="896" height="12" fill="#eff6ff" />
+    <text x="50" y="627" font-size="12" fill="#1d4ed8" font-weight="700">指标</text>
+    <text x="420" y="627" font-size="12" fill="#1d4ed8" font-weight="700">优化前</text>
+    <text x="620" y="627" font-size="12" fill="#1d4ed8" font-weight="700">优化后</text>
+
+    <line x1="32" y1="636" x2="928" y2="636" stroke="#dbeafe" />
+    <text x="50" y="657" font-size="12" fill="#334155">任务完成率</text>
+    <text x="420" y="657" font-size="12" fill="#334155">74%</text>
+    <text x="620" y="657" font-size="12" fill="#1d4ed8" font-weight="700">98%</text>
+
+    <line x1="32" y1="666" x2="928" y2="666" stroke="#dbeafe" />
+    <text x="50" y="687" font-size="12" fill="#334155">平均执行时长</text>
+    <text x="420" y="687" font-size="12" fill="#334155">31.4 分钟</text>
+    <text x="620" y="687" font-size="12" fill="#1d4ed8" font-weight="700">17.1 分钟</text>
+
+    <line x1="32" y1="696" x2="928" y2="696" stroke="#dbeafe" />
+    <text x="50" y="717" font-size="12" fill="#334155">长工具轨迹累计 Token 消耗</text>
+    <text x="420" y="717" font-size="12" fill="#334155">基线</text>
+    <text x="620" y="717" font-size="12" fill="#1d4ed8" font-weight="700">降低约 66%～68%</text>
+
+    <line x1="32" y1="726" x2="928" y2="726" stroke="#dbeafe" />
+    <text x="50" y="747" font-size="12" fill="#334155">报告可用率</text>
+    <text x="420" y="747" font-size="12" fill="#334155">—</text>
+    <text x="620" y="747" font-size="12" fill="#1d4ed8" font-weight="700">78.3%</text>
+    <text x="36" y="780" font-size="10" fill="#64748b">任务完成率衡量是否正常完成执行，报告可用率衡量结果是否满足实际业务需求（经领域专家评审）。</text>
+  </g>
+</svg>
