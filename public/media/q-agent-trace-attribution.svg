@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="870" viewBox="0 0 1100 870" role="img">
+<title>Agent 输出错误后怎么查</title><desc>从评分、指令、工具、数据、上下文到推理依次判断。异常时单独替换相应因素并重放。</desc>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:20px;text-anchor:middle;dominant-baseline:central}.bold{font-size:22px;font-weight:bold}</style>
+<rect width="1100" height="870" fill="#f6f9fd" rx="20"/>
+<marker id="m3466ac" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3466ac"/></marker>
+<marker id="mbc571c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#bc571c"/></marker>
+<marker id="m087766" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#087766"/></marker>
+<rect x="110.0" y="20.0" width="300" height="56" rx="15" fill="#3466ac"/>
+<text x="260" y="46" fill="white" class="bold">Agent 输出错误</text>
+<text x="813" y="47" fill="#bc571c" class="bold">发现异常后，每次只改一个因素</text>
+<path d="M260 76V119" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<rect x="29.0" y="121.0" width="462" height="66" rx="15" fill="#e2edff"/>
+<text x="260" y="152" fill="#3466ac" class="bold">参考答案与评分标准合理吗？</text>
+<path d="M491 154H584" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="538" y="135" fill="#bc571c" class="label">否</text>
+<rect x="586.0" y="111.0" width="484" height="86" rx="15" fill="#ffeddc"/>
+<text x="828" y="136" fill="#bc571c" class="bold">评测标准</text>
+<text x="828" y="169" fill="#223750" class="label">保留原回答，请专家复核依据</text>
+<path d="M260 187v43" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="292" y="208" fill="#3466ac" class="label">是</text>
+<rect x="29.0" y="232.0" width="462" height="66" rx="15" fill="#e2edff"/>
+<text x="260" y="263" fill="#3466ac" class="bold">任务目标和执行约束清楚吗？</text>
+<path d="M491 265H584" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="538" y="246" fill="#bc571c" class="label">否</text>
+<rect x="586.0" y="222.0" width="484" height="86" rx="15" fill="#ffeddc"/>
+<text x="828" y="247" fill="#bc571c" class="bold">Prompt 设计</text>
+<text x="828" y="280" fill="#223750" class="label">只澄清指令，复测同类样本</text>
+<path d="M260 298v43" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="292" y="319" fill="#3466ac" class="label">是</text>
+<rect x="29.0" y="343.0" width="462" height="66" rx="15" fill="#e2edff"/>
+<text x="260" y="374" fill="#3466ac" class="bold">工具选择、参数和时间窗正确吗？</text>
+<path d="M491 376H584" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="538" y="357" fill="#bc571c" class="label">否</text>
+<rect x="586.0" y="333.0" width="484" height="86" rx="15" fill="#ffeddc"/>
+<text x="828" y="358" fill="#bc571c" class="bold">工具调用</text>
+<text x="828" y="391" fill="#223750" class="label">单独纠正工具或参数后重放</text>
+<path d="M260 409v43" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="292" y="430" fill="#3466ac" class="label">是</text>
+<rect x="29.0" y="454.0" width="462" height="66" rx="15" fill="#e2edff"/>
+<text x="260" y="485" fill="#3466ac" class="bold">工具返回的数据完整、正确吗？</text>
+<path d="M491 487H584" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="538" y="468" fill="#bc571c" class="label">否</text>
+<rect x="586.0" y="444.0" width="484" height="86" rx="15" fill="#ffeddc"/>
+<text x="828" y="469" fill="#bc571c" class="bold">工具质量</text>
+<text x="828" y="502" fill="#223750" class="label">注入同一时点的正确返回值</text>
+<path d="M260 520v43" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="292" y="541" fill="#3466ac" class="label">是</text>
+<rect x="29.0" y="565.0" width="462" height="66" rx="15" fill="#e2edff"/>
+<text x="260" y="596" fill="#3466ac" class="bold">做决策时模型能看到关键证据吗？</text>
+<path d="M491 598H584" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="538" y="579" fill="#bc571c" class="label">否</text>
+<rect x="586.0" y="555.0" width="484" height="86" rx="15" fill="#ffeddc"/>
+<text x="828" y="580" fill="#bc571c" class="bold">上下文管理</text>
+<text x="828" y="613" fill="#223750" class="label">补回缺失的证据，比较下一步</text>
+<path d="M260 631v43" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="292" y="652" fill="#3466ac" class="label">是</text>
+<rect x="29.0" y="676.0" width="462" height="66" rx="15" fill="#e2edff"/>
+<text x="260" y="707" fill="#3466ac" class="bold">模型正确理解并使用了证据吗？</text>
+<path d="M491 709H584" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="538" y="690" fill="#bc571c" class="label">否</text>
+<rect x="586.0" y="666.0" width="484" height="86" rx="15" fill="#ffeddc"/>
+<text x="828" y="691" fill="#bc571c" class="bold">模型能力</text>
+<text x="828" y="724" fill="#223750" class="label">固定输入，换模型多次对照</text>
+<path d="M260 742v43" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="292" y="763" fill="#3466ac" class="label">是</text>
+<rect x="29.0" y="787.5" width="462" height="65" rx="15" fill="#d9f3eb"/>
+<text x="260" y="818" fill="#087766" class="bold">复核报告生成与交付环节</text>
+<text x="823" y="802" fill="#223750" class="label">若单项改动不能稳定复现改善，</text>
+<text x="823" y="832" fill="#223750" class="label">继续检查其他环节或因素间的相互影响。</text>
+</svg>

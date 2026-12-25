@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img">
+<title>上下文质量配对评测</title><desc>在同一决策点分叉，比较可见证据、下一步行动和最终报告。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#526b80"/></marker></defs>
+<style>
+text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#21354b;font-size:20px}
+.head{font-weight:700;font-size:25px}.teal{fill:#087563;font-weight:700}.blue{fill:#305999;font-weight:700}.note{font-size:18px;fill:#57687b}
+path.link{fill:none;stroke:#526b80;stroke-width:2.5;marker-end:url(#tip)}
+</style>
+<rect x="0" y="0" width="1080" height="520" rx="14" fill="#f6f8fb"/>
+<text x="540" y="46" class="head">同一决策点分叉 · 只改变历史上下文</text>
+<rect x="15" y="128" width="180" height="257" rx="14" fill="#fff"/>
+<text x="105" y="181" class="blue">共同输入</text>
+<text x="105" y="235" class="note">同一任务</text>
+<text x="105" y="289" class="note">模型与采样配置</text>
+<text x="105" y="343" class="note">冻结的工具数据</text>
+<path class="link" d="M195 256H213V148H230"/>
+<rect x="232" y="93" width="178" height="110" rx="14" fill="#e3edff"/>
+<text x="321" y="136" class="blue">完整上下文</text>
+<text x="321" y="175" class="note">可见证据</text>
+<path class="link" d="M410 148h35"/>
+<rect x="447" y="93" width="178" height="110" rx="14" fill="#e3edff"/>
+<text x="536" y="136" class="blue">模型推理</text>
+<text x="536" y="175" class="note">选择并调用工具</text>
+<path class="link" d="M625 148h35"/>
+<rect x="662" y="93" width="178" height="110" rx="14" fill="#e3edff"/>
+<text x="751" y="136" class="blue">最终回答</text>
+<text x="751" y="175" class="note">报告与引用</text>
+<path class="link" d="M840 148H866V220H888"/>
+<path class="link" d="M195 256H213V388H230"/>
+<rect x="232" y="333" width="178" height="110" rx="14" fill="#dcf4ed"/>
+<text x="321" y="376" class="teal">压缩上下文</text>
+<text x="321" y="415" class="note">可见证据</text>
+<path class="link" d="M410 388h35"/>
+<rect x="447" y="333" width="178" height="110" rx="14" fill="#dcf4ed"/>
+<text x="536" y="376" class="teal">模型推理</text>
+<text x="536" y="415" class="note">选择并调用工具</text>
+<path class="link" d="M625 388h35"/>
+<rect x="662" y="333" width="178" height="110" rx="14" fill="#dcf4ed"/>
+<text x="751" y="376" class="teal">最终回答</text>
+<text x="751" y="415" class="note">报告与引用</text>
+<path class="link" d="M840 388H866V295H888"/>
+<path d="M321 203V333" stroke="#8196ac" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="240" y="244" width="162" height="45" rx="14" fill="#fff"/>
+<text x="321" y="273" class="">信息保留</text>
+<path d="M536 203V333" stroke="#8196ac" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="455" y="244" width="162" height="45" rx="14" fill="#fff"/>
+<text x="536" y="273" class="">决策一致性</text>
+<path d="M751 203V333" stroke="#8196ac" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="670" y="244" width="162" height="45" rx="14" fill="#fff"/>
+<text x="751" y="273" class="">最终答案质量</text>
+<rect x="890" y="128" width="175" height="257" rx="14" fill="#fff0cf"/>
+<text x="977" y="173" class="blue">配对比较</text>
+<text x="977" y="218" class="note">任务完成率</text>
+<text x="977" y="263" class="note">报告可用率</text>
+<text x="977" y="308" class="note">累计 Token</text>
+<text x="977" y="353" class="note">端到端耗时</text>
+<text x="540" y="492" class="note">允许两组选择不同的工具，按实际请求参数返回同一环境中的数据。</text>
+</svg>

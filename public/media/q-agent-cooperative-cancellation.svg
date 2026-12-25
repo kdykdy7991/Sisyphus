@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="860" viewBox="0 0 1160 860" role="img">
+<title>单轮 Operation 取消时序 · 设计方案</title>
+<desc>先持久化取消意图，再回应用户。工具可能停止，也可能迟到。Worker 隔离迟到结果并清理，最后按执行权提交取消终态。</desc>
+<style>text{font:19px "Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#20354e}.bold{font-weight:700}.orange{fill:#ad4807}.green{fill:#06715e}.gray{fill:#53647a}</style>
+<rect width="1160" height="860" rx="22" fill="#f7f9fc"/>
+<marker id="orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#d86614"/></marker>
+<marker id="green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#06806b"/></marker>
+<marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#778393"/></marker>
+<text x="580" y="35" class="bold">单轮 Operation 取消  /  设计方案</text>
+<rect x="672" y="437" width="456" height="95" rx="10" fill="#e2f5ef"/>
+<rect x="672" y="540" width="456" height="122" rx="10" fill="#edf0f5"/>
+<rect x="16" y="58" width="176" height="47" rx="10" fill="#e1eafa"/>
+<text x="104" y="89" class="bold">User</text>
+<path d="M104 105V834" stroke="#afbecf" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="242" y="58" width="176" height="47" rx="10" fill="#e1eafa"/>
+<text x="330" y="89" class="bold">Router</text>
+<path d="M330 105V834" stroke="#afbecf" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="474" y="58" width="176" height="47" rx="10" fill="#e1eafa"/>
+<text x="562" y="89" class="bold">PostgreSQL</text>
+<path d="M562 105V834" stroke="#afbecf" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="708" y="58" width="176" height="47" rx="10" fill="#e1eafa"/>
+<text x="796" y="89" class="bold">Worker</text>
+<path d="M796 105V834" stroke="#afbecf" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="962" y="58" width="176" height="47" rx="10" fill="#e1eafa"/>
+<text x="1050" y="89" class="bold">Tool Server</text>
+<path d="M1050 105V834" stroke="#afbecf" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="217" y="142" class="orange">取消指定 Operation</text>
+<path d="M104 152H330" stroke="#d86614" stroke-width="2.5"  marker-end="url(#orange)"/>
+<text x="446" y="191" class="orange">写入 cancelling</text>
+<path d="M330 201H562" stroke="#d86614" stroke-width="2.5"  marker-end="url(#orange)"/>
+<text x="446" y="238" class="gray">事务已提交</text>
+<path d="M562 248H330" stroke="#778393" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#gray)"/>
+<text x="217" y="284" class="orange">已受理 · 正在取消</text>
+<path d="M330 294H104" stroke="#d86614" stroke-width="2.5"  marker-end="url(#orange)"/>
+<text x="563" y="332" class="orange">通知执行者 · AbortController</text>
+<path d="M330 342H796" stroke="#d86614" stroke-width="2.5"  marker-end="url(#orange)"/>
+<rect x="678" y="354" width="236" height="36" rx="10" fill="#ffead7"/>
+<text x="796" y="379" class="orange">停止循环与新调用</text>
+<text x="923" y="412" class="orange">尝试取消在途请求</text>
+<path d="M796 422H1050" stroke="#d86614" stroke-width="2.5"  marker-end="url(#orange)"/>
+<text x="734" y="466" class="green">分支 A</text>
+<text x="923" y="501" class="green">工具已停止¹</text>
+<path d="M1050 511H796" stroke="#06806b" stroke-width="2.5"  marker-end="url(#green)"/>
+<text x="734" y="570" class="gray">分支 B</text>
+<text x="923" y="596" class="gray">迟到的工具结果</text>
+<path d="M1050 606H796" stroke="#778393" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#gray)"/>
+<text x="905" y="643" class="gray">隔离迟到结果 · 另行核对写操作</text>
+<rect x="678" y="678" width="236" height="36" rx="10" fill="#d9f3eb"/>
+<text x="796" y="703" class="green">清理资源 · 核验执行权</text>
+<text x="679" y="747" class="green">cancelled · 释放占用</text>
+<path d="M796 757H562" stroke="#06806b" stroke-width="2.5"  marker-end="url(#green)"/>
+<text x="446" y="799" class="green">查询时读取终态</text>
+<path d="M562 809H330" stroke="#06806b" stroke-width="2.5"  marker-end="url(#green)"/>
+<text x="217" y="799" class="green">本轮已取消</text>
+<path d="M330 809H104" stroke="#06806b" stroke-width="2.5"  marker-end="url(#green)"/>
+<text x="303" y="509" class="gray">¹ 仅在工具能确认停止时适用。</text>
+<text x="303" y="543" class="gray">MCP 取消通知本身没有回执。</text>
+</svg>

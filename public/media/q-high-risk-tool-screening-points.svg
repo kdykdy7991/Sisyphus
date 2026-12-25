@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 730" width="960" height="730" role="img">
+  <title>Agent 数据流中的安全检查位置</title>
+  <desc>纵向数据流：外部数据 / MCP 工具结果（日志、网页、RAG 文档）→ Input Screening 输入过滤（青绿色）→ LLM / Agent（理解任务、生成操作意图）→ Action / Output Screening 操作与输出检查（青绿色）→ 业务系统 / 用户 / 外部服务（实际执行或信息输出）。两处检查节点位于数据流必经路径，底部说明执行结果再次进入模型时重新进行输入检查。</desc>
+  <defs>
+    <marker id="a-gray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+    <marker id="a-teal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#0d9488"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="730" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="480" y="46" font-size="27" fill="#172338" font-weight="700" text-anchor="middle">Agent 数据流中的安全检查位置</text>
+    <text x="480" y="74" font-size="15" fill="#475569" text-anchor="middle">输入、操作与输出三处检查均位于数据流的必经路径</text>
+
+    <!-- 1 外部数据 / MCP 工具结果 -->
+    <rect x="200" y="104" width="560" height="88" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="480" y="138" font-size="16" fill="#172338" font-weight="700" text-anchor="middle">外部数据 / MCP 工具结果</text>
+    <text x="480" y="166" font-size="12" fill="#475569" text-anchor="middle">日志、网页、RAG 文档</text>
+    <line x1="480" y1="192" x2="480" y2="220" stroke="#64748b" stroke-width="2" marker-end="url(#a-gray)"/>
+
+    <!-- Input Screening -->
+    <rect x="270" y="224" width="420" height="60" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="480" y="250" font-size="14" fill="#115e59" font-weight="700" text-anchor="middle">Input Screening · 输入过滤</text>
+    <text x="480" y="271" font-size="11" fill="#0f766e" text-anchor="middle">来源标记 · 注入检测 · 结构化提取 · 敏感信息脱敏</text>
+    <line x1="480" y1="284" x2="480" y2="312" stroke="#0d9488" stroke-width="2" marker-end="url(#a-teal)"/>
+
+    <!-- 2 LLM / Agent -->
+    <rect x="200" y="316" width="560" height="88" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="480" y="350" font-size="16" fill="#172338" font-weight="700" text-anchor="middle">LLM / Agent</text>
+    <text x="480" y="378" font-size="12" fill="#475569" text-anchor="middle">理解任务、生成操作意图</text>
+    <line x1="480" y1="404" x2="480" y2="432" stroke="#64748b" stroke-width="2" marker-end="url(#a-gray)"/>
+
+    <!-- Action / Output Screening -->
+    <rect x="270" y="436" width="420" height="60" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="480" y="462" font-size="14" fill="#115e59" font-weight="700" text-anchor="middle">Action / Output Screening · 操作与输出检查</text>
+    <text x="480" y="483" font-size="11" fill="#0f766e" text-anchor="middle">工具与参数授权仲裁 · 敏感信息与非法外传检查</text>
+    <line x1="480" y1="496" x2="480" y2="524" stroke="#0d9488" stroke-width="2" marker-end="url(#a-teal)"/>
+
+    <!-- 3 业务系统 / 用户 / 外部服务 -->
+    <rect x="200" y="528" width="560" height="88" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="480" y="562" font-size="16" fill="#172338" font-weight="700" text-anchor="middle">业务系统 / 用户 / 外部服务</text>
+    <text x="480" y="590" font-size="12" fill="#475569" text-anchor="middle">实际执行或信息输出</text>
+
+    <!-- 结果回流：重新输入检查 -->
+    <path d="M760 572 L845 572 Q865 572 865 552 L865 168 Q865 148 845 148 L766 148" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a-teal)"/>
+    <text x="888" y="360" font-size="12" fill="#115e59" font-weight="600" text-anchor="middle" transform="rotate(90 888 360)">执行结果回流 · 重新输入检查</text>
+
+    <!-- 底部说明 -->
+    <rect x="90" y="650" width="780" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="480" y="684" font-size="13" fill="#1e3a8a" font-weight="600" text-anchor="middle">执行结果再次进入模型时，重新进行输入检查。</text>
+  </g>
+</svg>

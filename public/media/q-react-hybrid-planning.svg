@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img">
+<title>分层规划与动态执行 · 演进方案</title><desc>三个阶段按依赖推进，局部观察驱动行动，阶段结果写入共享状态，必要时重规划。</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#526b80"/></marker></defs>
+<style>
+text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#21354b;font-size:20px}
+.head{font-weight:700;font-size:25px}.teal{fill:#087563;font-weight:700}.blue{fill:#305999;font-weight:700}.note{font-size:18px;fill:#57687b}
+path.link{fill:none;stroke:#526b80;stroke-width:2.5;marker-end:url(#tip)}
+</style>
+<rect x="0" y="0" width="1080" height="520" rx="14" fill="#f6f8fb"/>
+<rect x="30" y="22" width="786" height="84" rx="14" fill="#e3edff"/>
+<text x="423" y="56" class="blue">Planner · 明确阶段目标和完成条件</text>
+<text x="423" y="89" class="note">按依赖推进，阶段内按证据选工具</text>
+<path class="link" d="M423 106V158"/>
+<path d="M153 132H693" stroke="#526b80" stroke-width="2.5"/>
+<path class="link" d="M153 132V158"/>
+<rect x="30" y="160" width="246" height="194" rx="14" fill="#dcf4ed"/>
+<text x="153" y="197" class="teal">A　确认异常范围</text>
+<text x="153" y="238" class="">推理</text>
+<text x="88" y="322" class="">观察</text>
+<text x="218" y="322" class="">行动</text>
+<path class="link" d="M182 231Q221 233 218 290"/>
+<path class="link" d="M189 315h-71"/>
+<path class="link" d="M88 292Q84 234 124 231"/>
+<text x="153" y="277" class="teal">ReAct</text>
+<path class="link" d="M153 354v48"/>
+<rect x="300" y="160" width="246" height="194" rx="14" fill="#dcf4ed"/>
+<text x="423" y="197" class="teal">B　定位故障环节</text>
+<text x="423" y="238" class="">推理</text>
+<text x="358" y="322" class="">观察</text>
+<text x="488" y="322" class="">行动</text>
+<path class="link" d="M452 231Q491 233 488 290"/>
+<path class="link" d="M459 315h-71"/>
+<path class="link" d="M358 292Q354 234 394 231"/>
+<text x="423" y="277" class="teal">ReAct</text>
+<path class="link" d="M423 354v48"/>
+<path class="link" d="M693 132V158"/>
+<rect x="570" y="160" width="246" height="194" rx="14" fill="#dcf4ed"/>
+<text x="693" y="197" class="teal">C　验证结论</text>
+<text x="693" y="238" class="">推理</text>
+<text x="628" y="322" class="">观察</text>
+<text x="758" y="322" class="">行动</text>
+<path class="link" d="M722 231Q761 233 758 290"/>
+<path class="link" d="M729 315h-71"/>
+<path class="link" d="M628 292Q624 234 664 231"/>
+<text x="693" y="277" class="teal">ReAct</text>
+<path class="link" d="M693 354v48"/>
+<rect x="30" y="404" width="786" height="93" rx="14" fill="#fff0cf"/>
+<text x="423" y="439" class="head">共享检查点 · Task 级状态</text>
+<text x="423" y="477" class="">已完成事项　 /　 关键证据　 /　 阶段结论　 /　 剩余计划与预算</text>
+<rect x="855" y="160" width="200" height="194" rx="14" fill="#eee8fc"/>
+<text x="955" y="204" class="head">Replanner</text>
+<text x="955" y="247" class="">假设被推翻</text>
+<text x="955" y="282" class="">阶段失败</text>
+<text x="955" y="317" class="">依赖变化</text>
+<path class="link" d="M816 450H955V356"/>
+<text x="890" y="430" class="note">反馈</text>
+<path class="link" d="M955 160V64H818"/>
+<text x="951" y="47" class="note">调整剩余阶段</text>
+</svg>

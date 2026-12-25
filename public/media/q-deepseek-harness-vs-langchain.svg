@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img">
+  <title>LangChain 与 DeepSeek-Harness 的默认架构及扩展机制对比</title>
+  <desc>左侧蓝色为 LangChain：以 LangGraph 为底层运行基础，上方是由 Model、Tools、State 构成的环形 Agent Loop，外围标注 Middleware 扩展点；底部总结「标准化执行流程与中间件扩展」。右侧紫色为 DeepSeek-Harness：以 Cordis Plugin Runtime 为底层基础，上方是独立可拆卸的 Agent Loop、Session、System Prompt、Tool Registry、Model Provider 插件，通过连接线体现服务依赖与组合，Agent Loop 用虚线轮廓与替换箭头突出其本身也可替换；底部总结「插件化组合与核心机制替换」。</desc>
+  <defs>
+    <marker id="a-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker>
+    <marker id="a-purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/></marker>
+    <marker id="a-gray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" rx="12" fill="#ffffff"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="480" y="38" font-size="24" fill="#172338" font-weight="700" text-anchor="middle">LangChain 与 DeepSeek-Harness 架构对比</text>
+    <text x="480" y="62" font-size="13" fill="#475569" text-anchor="middle">默认运行基础、扩展机制与核心循环的可替换粒度</text>
+    <line x1="30" y1="78" x2="930" y2="78" stroke="#e2e8f0" stroke-width="1.5"/>
+
+    <!-- 左栏：LangChain -->
+    <text x="240" y="106" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">LangChain</text>
+    <text x="240" y="126" font-size="12" fill="#475569" text-anchor="middle">标准化抽象与流程编排</text>
+
+    <!-- Middleware 扩展点外围虚线框 -->
+    <rect x="48" y="142" width="384" height="222" rx="12" fill="#eff6ff" fill-opacity="0.35" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <rect x="150" y="132" width="180" height="22" rx="11" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="240" y="147" font-size="11" fill="#1d4ed8" font-weight="700" text-anchor="middle">Middleware 扩展点</text>
+
+    <!-- Agent Loop 三节点环形 -->
+    <rect x="180" y="184" width="120" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="240" y="214" font-size="14" fill="#1e3a8a" font-weight="700" text-anchor="middle">Model</text>
+
+    <rect x="70" y="282" width="120" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="130" y="312" font-size="14" fill="#1e3a8a" font-weight="700" text-anchor="middle">Tools</text>
+
+    <rect x="290" y="282" width="120" height="50" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="350" y="312" font-size="14" fill="#1e3a8a" font-weight="700" text-anchor="middle">State</text>
+
+    <text x="240" y="258" font-size="13" fill="#1d4ed8" font-weight="700" text-anchor="middle">Agent Loop</text>
+    <text x="240" y="275" font-size="10" fill="#475569" text-anchor="middle">默认提供标准循环</text>
+
+    <!-- 环形箭头 Model -> Tools -> State -> Model -->
+    <path d="M180 210 Q145 228 130 278" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a-blue)"/>
+    <line x1="190" y1="307" x2="286" y2="307" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a-blue)"/>
+    <path d="M350 282 Q335 232 302 214" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a-blue)"/>
+
+    <!-- 运行基础连接 -->
+    <line x1="240" y1="364" x2="240" y2="390" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)"/>
+    <text x="252" y="382" font-size="10" fill="#64748b">运行基础</text>
+
+    <rect x="48" y="394" width="384" height="62" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="240" y="420" font-size="14" fill="#1e3a8a" font-weight="700" text-anchor="middle">LangGraph 运行时</text>
+    <text x="240" y="442" font-size="11" fill="#475569" text-anchor="middle">StateGraph · 状态流转 / 检查点 / 流式 / 中断</text>
+
+    <!-- 右栏：DeepSeek-Harness -->
+    <text x="720" y="106" font-size="18" fill="#6d28d9" font-weight="700" text-anchor="middle">DeepSeek-Harness</text>
+    <text x="720" y="126" font-size="12" fill="#475569" text-anchor="middle">万物皆插件 · 运行环境可组合</text>
+
+    <!-- 五个独立可拆卸插件 -->
+    <rect x="528" y="162" width="120" height="56" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="588" y="187" font-size="12" fill="#4c1d95" font-weight="700" text-anchor="middle">Agent Loop</text>
+    <text x="588" y="206" font-size="10" fill="#7c3aed" text-anchor="middle">⇄ 可替换</text>
+
+    <rect x="660" y="162" width="120" height="56" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="720" y="195" font-size="12" fill="#4c1d95" font-weight="700" text-anchor="middle">Session</text>
+
+    <rect x="792" y="162" width="120" height="56" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="852" y="195" font-size="12" fill="#4c1d95" font-weight="700" text-anchor="middle">System Prompt</text>
+
+    <rect x="594" y="262" width="144" height="56" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="666" y="295" font-size="12" fill="#4c1d95" font-weight="700" text-anchor="middle">Tool Registry</text>
+
+    <rect x="750" y="262" width="144" height="56" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="822" y="295" font-size="12" fill="#4c1d95" font-weight="700" text-anchor="middle">Model Provider</text>
+
+    <!-- 服务依赖与组合连线 -->
+    <path d="M588 218 L646 258" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#a-purple)"/>
+    <line x1="720" y1="218" x2="720" y2="258" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#a-purple)"/>
+    <path d="M852 218 L824 258" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#a-purple)"/>
+    <line x1="666" y1="318" x2="666" y2="350" stroke="#7c3aed" stroke-width="1.5"/>
+    <line x1="822" y1="318" x2="822" y2="350" stroke="#7c3aed" stroke-width="1.5"/>
+    <line x1="552" y1="218" x2="552" y2="350" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="552" y1="350" x2="900" y2="350" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="900" y="366" font-size="10" fill="#6d28d9" text-anchor="end">服务与事件总线</text>
+
+    <!-- 运行基础连接 -->
+    <line x1="720" y1="350" x2="720" y2="390" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)"/>
+    <text x="732" y="382" font-size="10" fill="#64748b">运行基础</text>
+
+    <rect x="510" y="394" width="384" height="62" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="720" y="420" font-size="14" fill="#4c1d95" font-weight="700" text-anchor="middle">Cordis Plugin Runtime</text>
+    <text x="720" y="442" font-size="11" fill="#475569" text-anchor="middle">插件注册 · 依赖注入 · 生命周期管理</text>
+
+    <!-- 底部总结 -->
+    <rect x="48" y="480" width="384" height="54" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="240" y="513" font-size="14" fill="#1e3a8a" font-weight="700" text-anchor="middle">标准化执行流程与中间件扩展</text>
+
+    <rect x="510" y="480" width="384" height="54" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="720" y="513" font-size="14" fill="#4c1d95" font-weight="700" text-anchor="middle">插件化组合与核心机制替换</text>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="585" viewBox="0 0 1100 585" role="img">
+<title>Agent 有限状态机</title><desc>初始状态 INIT 经规划、执行和检查到达完成状态。重试是执行自环，检查可回到执行或规划，四个非终态均可失败。</desc>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:20px;text-anchor:middle;dominant-baseline:central}.bold{font-size:22px;font-weight:bold}</style>
+<rect width="1100" height="585" fill="#f6f9fd" rx="20"/>
+<marker id="m3466ac" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3466ac"/></marker>
+<marker id="mbc571c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#bc571c"/></marker>
+<marker id="m087766" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#087766"/></marker>
+<marker id="mb73141" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b73141"/></marker>
+<rect x="24.0" y="199.0" width="116" height="76" rx="15" fill="#dfebff"/>
+<text x="82" y="236" fill="#3466ac" class="bold">INIT</text>
+<rect x="208.0" y="199.0" width="160" height="76" rx="15" fill="#dfebff"/>
+<text x="288" y="236" fill="#3466ac" class="bold">PLANNING</text>
+<rect x="440.0" y="199.0" width="166" height="76" rx="15" fill="#dfebff"/>
+<text x="523" y="236" fill="#3466ac" class="bold">EXECUTING</text>
+<rect x="683.0" y="199.0" width="154" height="76" rx="15" fill="#dfebff"/>
+<text x="760" y="236" fill="#3466ac" class="bold">CHECKING</text>
+<rect x="888.0" y="199.0" width="192" height="76" rx="15" fill="#dff3ea"/>
+<text x="984" y="236" fill="#087766" class="bold">COMPLETED</text>
+<path d="M140 237H206" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="174.0" y="302" fill="#3466ac" class="label">ready</text>
+<path d="M368 237H438" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="404.0" y="302" fill="#3466ac" class="label">plan_done</text>
+<path d="M606 237H681" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="644.5" y="302" fill="#3466ac" class="label">execute_done</text>
+<path d="M837 237H886" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<text x="862.5" y="302" fill="#087766" class="label">success</text>
+<path d="M796 199V52H288V197" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="542" y="26" fill="#bc571c" class="label">replan · 重新规划</text>
+<path d="M487 199V120Q487 101 505 101H541Q559 101 559 120V197" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="523" y="145" fill="#bc571c" class="label">retry</text>
+<path d="M717 199V117H592V197" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="680" y="91" fill="#3466ac" class="label">continue · 继续</text>
+<rect x="335.0" y="477.0" width="190" height="74" rx="15" fill="#ffe6e9"/>
+<text x="430" y="513" fill="#b73141" class="bold">FAILED</text>
+<rect x="888.0" y="199.0" width="192" height="76" rx="13" fill="none" stroke="#087766" stroke-width="2"/>
+<rect x="894.0" y="205.0" width="180" height="64" rx="13" fill="none" stroke="#087766" stroke-width="2"/>
+<rect x="335.0" y="477.0" width="190" height="74" rx="13" fill="none" stroke="#b73141" stroke-width="2"/>
+<rect x="341.0" y="483.0" width="178" height="62" rx="13" fill="none" stroke="#b73141" stroke-width="2"/>
+<text x="82" y="362" fill="#b73141" class="bold">fail</text>
+<text x="82" y="395" fill="#b73141" class="label">初始化失败</text>
+<path d="M82 275V337" stroke="#b73141" stroke-width="3"/>
+<path d="M82 416V514H333" fill="none" stroke="#b73141" stroke-width="3" marker-end="url(#mb73141)"/>
+<text x="288" y="362" fill="#b73141" class="bold">fail</text>
+<text x="288" y="395" fill="#b73141" class="label">规划失败或预算不足</text>
+<path d="M288 275V337" stroke="#b73141" stroke-width="3"/>
+<path d="M288 416V445H373V475" fill="none" stroke="#b73141" stroke-width="3" marker-end="url(#mb73141)"/>
+<text x="523" y="362" fill="#b73141" class="bold">fail</text>
+<text x="523" y="395" fill="#b73141" class="label">执行失败或重试受限</text>
+<path d="M523 275V337" stroke="#b73141" stroke-width="3"/>
+<path d="M523 416V445H487V475" fill="none" stroke="#b73141" stroke-width="3" marker-end="url(#mb73141)"/>
+<text x="760" y="362" fill="#b73141" class="bold">fail</text>
+<text x="760" y="395" fill="#b73141" class="label">无法继续或预算不足</text>
+<path d="M760 275V337" stroke="#b73141" stroke-width="3"/>
+<path d="M760 416V514H527" fill="none" stroke="#b73141" stroke-width="3" marker-end="url(#mb73141)"/>
+<text x="973" y="362" fill="#223750" class="label">双边框表示终态</text>
+<text x="973" y="401" fill="#223750" class="label">预算不足时</text>
+<text x="973" y="431" fill="#223750" class="label">守卫直接转入失败</text>
+</svg>

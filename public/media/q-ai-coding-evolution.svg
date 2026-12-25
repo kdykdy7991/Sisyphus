@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img">
+<title>AI Coding 的能力演进</title><desc>从光标补全到多文件修改，再到测试反馈驱动的自主迭代。</desc>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:20px;text-anchor:middle;dominant-baseline:central}.bold{font-size:22px;font-weight:bold}</style>
+<rect width="1100" height="510" fill="#f6f9fd" rx="20"/>
+<marker id="m3466ac" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3466ac"/></marker>
+<marker id="mbc571c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#bc571c"/></marker>
+<marker id="m087766" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#087766"/></marker>
+<rect x="17.0" y="174.0" width="266" height="238" rx="15" fill="#fff"/>
+<text x="150" y="205" fill="#3466ac" class="bold">Copilot</text>
+<rect x="300.0" y="112.0" width="310" height="300" rx="15" fill="#fff"/>
+<text x="455" y="143" fill="#3466ac" class="bold">Coding Assistant</text>
+<rect x="633.0" y="38.0" width="450" height="374" rx="15" fill="#fff"/>
+<text x="858" y="69" fill="#3466ac" class="bold">Coding Agent</text>
+<rect x="30.0" y="237.0" width="240" height="138" rx="15" fill="#1c314c"/>
+<circle cx="49" cy="255" r="5" fill="#ef9572"/>
+<circle cx="65" cy="255" r="5" fill="#eac05e"/>
+<circle cx="81" cy="255" r="5" fill="#80cba9"/>
+<path stroke="#89a3ba" d="M31 271H269"/>
+<text x="88" y="302" fill="#fdfefe" class="label">return</text>
+<text x="187" y="302" fill="#a1acbc" class="label">orders</text>
+<path stroke="#60edd3" stroke-width="3" d="M133 284v37"/>
+<text x="150" y="345" fill="#b3c3d6" class="label">光标处补全</text>
+<rect x="320.0" y="171.0" width="270" height="54" rx="15" fill="#e2edff"/>
+<text x="455" y="198" fill="#3466ac" class="label">“把导出改成跨页查询”</text>
+<path d="M455 225V248H355V274" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M321 277h50l18 18v72h-68Z" fill="#edf3ff" stroke="#90abce"/><path d="M371 277v18h18" fill="#bfd1f3"/>
+<text x="355" y="314" fill="#223750" class="label">页面</text>
+<path stroke="#238674" stroke-width="4" d="M332 337h46m-46 13h30"/>
+<path d="M455 225V248H455V274" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M421 277h50l18 18v72h-68Z" fill="#edf3ff" stroke="#90abce"/><path d="M471 277v18h18" fill="#bfd1f3"/>
+<text x="455" y="314" fill="#223750" class="label">接口</text>
+<path stroke="#238674" stroke-width="4" d="M432 337h46m-46 13h30"/>
+<path d="M455 225V248H555V274" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M521 277h50l18 18v72h-68Z" fill="#edf3ff" stroke="#90abce"/><path d="M571 277v18h18" fill="#bfd1f3"/>
+<text x="555" y="314" fill="#223750" class="label">测试</text>
+<path stroke="#238674" stroke-width="4" d="M532 337h46m-46 13h30"/>
+<rect x="756.0" y="101.5" width="204" height="45" rx="15" fill="#e2edff"/>
+<text x="858" y="124" fill="#3466ac" class="label">需求与约束</text>
+<path d="M858 147V161H752V184" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<rect x="677.0" y="186.0" width="150" height="52" rx="15" fill="#ddf4ee"/>
+<text x="752" y="212" fill="#087766" class="label">探索仓库</text>
+<rect x="884.0" y="186.0" width="150" height="52" rx="15" fill="#ddf4ee"/>
+<text x="959" y="212" fill="#087766" class="label">规划</text>
+<rect x="884.0" y="275.0" width="150" height="52" rx="15" fill="#ddf4ee"/>
+<text x="959" y="301" fill="#087766" class="label">编码</text>
+<rect x="677.0" y="275.0" width="150" height="52" rx="15" fill="#ddf4ee"/>
+<text x="752" y="301" fill="#087766" class="label">运行测试</text>
+<path d="M827 212H881" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<path d="M959 238V272" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<path d="M884 301H829" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<path d="M752 275V240" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="810" y="256" fill="#bc571c" class="label">反馈</text>
+<path d="M752 327V372H810" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<text x="912" y="372" fill="#087766" class="label">通过后交付</text>
+<defs><linearGradient id="g"><stop stop-color="#d2e5fc"/><stop offset="1" stop-color="#3466ac"/></linearGradient></defs><path d="M20 444H1030V431L1084 455L1030 479V466H20Z" fill="url(#g)"/>
+<text x="550" y="484" fill="#3466ac" class="label">任务自主性逐步提高</text>
+</svg>

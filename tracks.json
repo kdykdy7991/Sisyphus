@@ -93,13 +93,15 @@
       "q-ctx-prefix-fold",
       "q-prompt-compression-cache",
       "q-ctx-eval",
+      "q-refold-loss-evaluation",
       "q-prompt-task-contract",
       "q-import-83d52a1ccb54808c",
       "q-alert-agent-sampling-config",
       "q-agent-workflow-boundary",
       "q-agent-sandbox-permission-layers",
       "q-agent-router-model-compat",
-      "q-agent-sdd-deliverable"
+      "q-agent-sdd-deliverable",
+      "q-ai-coding-agent-reliability"
     ],
     "related": [
       "cache",
@@ -242,7 +244,9 @@
     "questions": [
       "q-multi-agent-architecture-patterns",
       "q-agent-project-architecture",
-      "q-agent-harness-runtime-architecture"
+      "q-agent-harness-runtime-architecture",
+      "q-agent-harness-future",
+      "q-multi-user-agent-platform"
     ],
     "related": [
       "agent-architecture-selection",
@@ -266,7 +270,9 @@
     "title": "Agent 评测",
     "section": "生产级工程建设",
     "questions": [
-      "q-agent-project-evaluation"
+      "q-agent-project-evaluation",
+      "q-agent-trace-attribution",
+      "q-agent-badcase-feedback-loop"
     ],
     "related": [
       "agent-assessment-00"
@@ -307,6 +313,7 @@
       "q-agent-model-quality-degradation",
       "q-agent-fallback-permission-tiering",
       "q-agent-loop-stop",
+      "q-agent-fsm-transitions",
       "q-agent-router-model-compat",
       "q-tool-call-eval"
     ],
@@ -454,7 +461,19 @@
       "q-paged-attention-block-mapping",
       "q-continuous-batching-chunked-prefill",
       "q-speculative-decoding-acceptance-cost",
-      "q-minimal-inference-service-evolution"
+      "q-minimal-inference-service-evolution",
+      "q-high-risk-write-tool-prompt-injection",
+      "q-deepseek-harness-vs-langchain",
+      "q-agent-loop-core-design",
+      "q-agent-cooperative-cancellation",
+      "q-refold-loss-evaluation",
+      "q-agent-eval-framework-subjective",
+      "q-agent-trace-attribution",
+      "q-agent-badcase-feedback-loop",
+      "q-ai-coding-agent-reliability",
+      "q-agent-harness-future",
+      "q-multi-user-agent-platform",
+      "q-agent-fsm-transitions"
     ]
   },
   "agent-context": {

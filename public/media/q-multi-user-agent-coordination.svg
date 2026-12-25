@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="840" viewBox="0 0 1100 840" role="img">
+<title>协调器管理跨用户协作</title><desc>张三和李四参加同一任务。需求、开发完成后审查和测试并行。失败后另开修复轮，成功后汇总同版本结果。</desc>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:20px;text-anchor:middle;dominant-baseline:central}.bold{font-size:22px;font-weight:bold}</style>
+<rect width="1100" height="840" fill="#f6f9fd" rx="20"/>
+<marker id="m3466ac" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3466ac"/></marker>
+<marker id="mbc571c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#bc571c"/></marker>
+<marker id="m087766" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#087766"/></marker>
+<rect x="15.0" y="121.0" width="1070" height="704" rx="15" fill="#e8eff7"/>
+<rect x="169.0" y="22.0" width="202" height="64" rx="15" fill="#3466ac"/>
+<text x="270" y="53" fill="white" class="bold">张三</text>
+<path d="M270 86v56H350v29" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<rect x="713.0" y="22.0" width="202" height="64" rx="15" fill="#7344ad"/>
+<text x="814" y="53" fill="white" class="bold">李四</text>
+<path d="M814 86v56H710v29" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<text x="542" y="108" fill="#087766" class="bold">共享 Workspace</text>
+<rect x="218.0" y="172.0" width="624" height="66" rx="15" fill="#caeee6"/>
+<text x="530" y="205" fill="#087766" class="bold">Coordinator · 分配任务、检查依赖、控制预算</text>
+<path d="M399 238V283" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<rect x="236.0" y="285.0" width="326" height="68" rx="15" fill="#d4e5ff"/>
+<text x="399" y="319" fill="#3466ac" class="bold">需求分析 Agent</text>
+<rect x="236.0" y="414.0" width="326" height="68" rx="15" fill="#d4e5ff"/>
+<text x="399" y="448" fill="#3466ac" class="bold">代码开发 Agent</text>
+<rect x="78.5" y="577.0" width="279" height="68" rx="15" fill="#efe7fc"/>
+<text x="218" y="611" fill="#7344ad" class="bold">代码审查 Agent</text>
+<rect x="435.5" y="577.0" width="279" height="68" rx="15" fill="#efe7fc"/>
+<text x="575" y="611" fill="#7344ad" class="bold">自动化测试 Agent</text>
+<rect x="117.5" y="729.0" width="563" height="68" rx="15" fill="#caeee6"/>
+<text x="399" y="763" fill="#087766" class="bold">协调器汇总 · 同一版本审查与测试通过</text>
+<path d="M399 353V412" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<text x="483" y="380" fill="#3466ac" class="label">确认规格</text>
+<path d="M399 482V537" fill="none" stroke="#3466ac" stroke-width="3"/>
+<text x="399" y="510" fill="#3466ac" class="label">固定代码版本</text>
+<path d="M399 537H218V575" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M218 645V727" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<path d="M399 537H575V575" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M575 645V727" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<text x="399" y="605" fill="#7344ad" class="label">并行</text>
+<text x="396" y="688" fill="#087766" class="label">校验版本与结果</text>
+<path d="M715 611H748V448H564" fill="none" stroke="#bc571c" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#mbc571c)"/>
+<text x="657" y="408" fill="#bc571c" class="bold">测试失败</text>
+<text x="657" y="432" fill="#bc571c" class="label">另开修复轮</text>
+<rect x="790.0" y="266.0" width="268" height="536" rx="15" fill="#fff"/>
+<text x="924" y="304" fill="#087766" class="bold">共享产物</text>
+<rect x="808.5" y="334.0" width="231" height="92" rx="15" fill="#edf4fa"/>
+<text x="924" y="362" fill="#3466ac" class="bold">需求规格</text>
+<text x="924" y="396" fill="#223750" class="label">验收条件</text>
+<rect x="808.5" y="447.0" width="231" height="92" rx="15" fill="#edf4fa"/>
+<text x="924" y="475" fill="#3466ac" class="bold">代码版本</text>
+<text x="924" y="509" fill="#223750" class="label">v1 → v2</text>
+<rect x="808.5" y="560.0" width="231" height="92" rx="15" fill="#edf4fa"/>
+<text x="924" y="588" fill="#3466ac" class="bold">审查意见</text>
+<text x="924" y="622" fill="#223750" class="label">绑定提交版本</text>
+<rect x="808.5" y="673.0" width="231" height="92" rx="15" fill="#edf4fa"/>
+<text x="924" y="701" fill="#3466ac" class="bold">测试报告</text>
+<text x="924" y="735" fill="#223750" class="label">附失败复现信息</text>
+<path d="M842 205H924V264" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+</svg>

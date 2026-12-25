@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img">
+  <title>Agent Loop 的核心执行流程、异常反馈与运行时控制机制</title>
+  <desc>以中心 Context 与外围五步闭环展示 Agent Loop：上下文组装、模型推理、工具校验、工具执行、结果反馈；模型推理分出 Final Answer 正常结束分支，工具校验失败以橙色虚线回灌 Error Feedback，工具执行结果经长度控制与上下文管理写回 Context，最外层为 Runtime 控制区域。</desc>
+  <defs>
+    <marker id="ald-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#2563eb" />
+    </marker>
+    <marker id="ald-orange" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#ea580c" />
+    </marker>
+    <marker id="ald-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#16a34a" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="720" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="32" y="42" font-size="26" fill="#172338" font-weight="700">Agent Loop 核心执行机制</text>
+    <text x="32" y="68" font-size="14" fill="#475569">模型负责决策，Runtime 负责执行、状态管理与边界控制</text>
+
+    <!-- 最外层 Runtime 控制区域 -->
+    <rect x="28" y="88" width="904" height="612" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 5" />
+    <rect x="48" y="102" width="252" height="28" rx="14" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="174" y="121" font-size="13" fill="#334155" font-weight="700" text-anchor="middle">Runtime 控制区域 · 执行边界</text>
+
+    <!-- 图例 -->
+    <g font-size="11" fill="#475569">
+      <line x1="580" y1="116" x2="606" y2="116" stroke="#2563eb" stroke-width="2" marker-end="url(#ald-blue)" />
+      <text x="612" y="120">正常执行</text>
+      <line x1="704" y1="116" x2="730" y2="116" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ald-orange)" />
+      <text x="736" y="120">异常反馈</text>
+      <line x1="828" y1="116" x2="854" y2="116" stroke="#16a34a" stroke-width="2" marker-end="url(#ald-green)" />
+      <text x="860" y="120">正常结束</text>
+    </g>
+
+    <!-- Final Answer 分支 -->
+    <rect x="382" y="146" width="236" height="50" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6" />
+    <text x="500" y="168" font-size="14" fill="#15803d" font-weight="700" text-anchor="middle">Final Answer · 循环结束</text>
+    <text x="500" y="186" font-size="11" fill="#475569" text-anchor="middle">模型判断信息足够，输出最终回答</text>
+
+    <!-- ① 上下文组装 -->
+    <rect x="88" y="220" width="192" height="74" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+    <text x="104" y="246" font-size="14" fill="#1d4ed8" font-weight="700">① 上下文组装</text>
+    <text x="104" y="268" font-size="11" fill="#334155">系统提示词 · 历史消息</text>
+    <text x="104" y="284" font-size="11" fill="#334155">可用工具 · 外部信息</text>
+
+    <!-- ② 模型推理 -->
+    <rect x="680" y="220" width="192" height="74" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+    <text x="696" y="246" font-size="14" fill="#1d4ed8" font-weight="700">② 模型推理</text>
+    <text x="696" y="268" font-size="11" fill="#334155">输出 ToolCall 请求</text>
+    <text x="696" y="284" font-size="11" fill="#334155">或最终文本回答</text>
+
+    <!-- ③ 工具校验 -->
+    <rect x="680" y="330" width="192" height="72" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+    <text x="696" y="355" font-size="14" fill="#1d4ed8" font-weight="700">③ 工具校验</text>
+    <text x="696" y="377" font-size="11" fill="#334155">工具名 · 参数 Schema</text>
+    <text x="696" y="392" font-size="11" fill="#334155">业务约束 · 权限</text>
+
+    <!-- ④ 工具执行 -->
+    <rect x="680" y="450" width="192" height="72" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+    <text x="696" y="475" font-size="14" fill="#1d4ed8" font-weight="700">④ 工具执行</text>
+    <text x="696" y="497" font-size="11" fill="#334155">Runtime 执行并封装</text>
+    <text x="696" y="512" font-size="11" fill="#334155">ToolResult（按 ID 关联）</text>
+
+    <!-- 长度控制与上下文管理 -->
+    <rect x="370" y="545" width="220" height="66" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+    <text x="480" y="570" font-size="14" fill="#1d4ed8" font-weight="700" text-anchor="middle">长度控制与上下文管理</text>
+    <text x="480" y="591" font-size="11" fill="#334155" text-anchor="middle">单次裁剪 / 卸载 · 多轮 Refold 折叠</text>
+
+    <!-- ⑤ 结果反馈 -->
+    <rect x="88" y="450" width="192" height="72" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+    <text x="104" y="475" font-size="14" fill="#1d4ed8" font-weight="700">⑤ 结果反馈</text>
+    <text x="104" y="497" font-size="11" fill="#334155">ToolResult 加入上下文</text>
+    <text x="104" y="512" font-size="11" fill="#334155">进入下一轮推理</text>
+
+    <!-- 中心 Context -->
+    <rect x="370" y="306" width="220" height="150" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+    <text x="480" y="332" font-size="16" fill="#1e3a8a" font-weight="700" text-anchor="middle">Context</text>
+    <rect x="388" y="344" width="184" height="28" rx="6" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="400" y="363" font-size="11" fill="#334155">System Prompt</text>
+    <rect x="388" y="378" width="184" height="28" rx="6" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="400" y="397" font-size="11" fill="#334155">Messages（含 ToolResult）</text>
+    <rect x="388" y="412" width="184" height="28" rx="6" fill="#ffffff" stroke="#bfdbfe" />
+    <text x="400" y="431" font-size="11" fill="#334155">Tools（定义与 Schema）</text>
+
+    <!-- 正常闭环连线 -->
+    <path d="M280,256 L330,256 L330,381 L366,381" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ald-blue)" />
+    <path d="M480,306 L480,257 L676,257" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ald-blue)" />
+    <line x1="776" y1="294" x2="776" y2="326" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ald-blue)" />
+    <line x1="776" y1="402" x2="776" y2="446" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ald-blue)" />
+    <text x="790" y="428" font-size="10" fill="#1d4ed8">校验通过</text>
+    <path d="M776,522 L776,578 L594,578" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ald-blue)" />
+    <line x1="480" y1="545" x2="480" y2="460" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ald-blue)" />
+    <text x="492" y="506" font-size="10" fill="#1d4ed8">写回 Context</text>
+    <path d="M370,578 L184,578 L184,526" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ald-blue)" />
+    <line x1="184" y1="450" x2="184" y2="298" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ald-blue)" />
+    <text x="196" y="378" font-size="10" fill="#1d4ed8">下一轮</text>
+
+    <!-- Final Answer 绿色分支 -->
+    <path d="M776,220 L776,171 L622,171" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ald-green)" />
+    <text x="788" y="200" font-size="10" fill="#15803d">信息足够</text>
+
+    <!-- 校验失败橙色异常反馈 -->
+    <rect x="594" y="374" width="82" height="34" rx="6" fill="#fff7ed" stroke="#fdba74" />
+    <text x="635" y="388" font-size="10" fill="#c2410c" font-weight="700" text-anchor="middle">Error Feedback</text>
+    <text x="635" y="402" font-size="9" fill="#9a3412" text-anchor="middle">isError: true</text>
+    <line x1="680" y1="366" x2="591" y2="366" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ald-orange)" />
+    <text x="596" y="357" font-size="10" fill="#c2410c">校验失败</text>
+
+    <!-- 底部 Runtime 控制条 -->
+    <line x1="60" y1="632" x2="900" y2="632" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+    <text x="60" y="658" font-size="12" fill="#475569" font-weight="700">运行时硬约束</text>
+    <g font-size="11" fill="#334155">
+      <rect x="152" y="640" width="168" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+      <text x="236" y="661" text-anchor="middle">调用预算（如 30 次）</text>
+      <rect x="332" y="640" width="146" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+      <text x="405" y="661" text-anchor="middle">超时控制</text>
+      <rect x="490" y="640" width="146" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+      <text x="563" y="661" text-anchor="middle">循环检测</text>
+      <rect x="648" y="640" width="146" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+      <text x="721" y="661" text-anchor="middle">用户取消</text>
+    </g>
+    <text x="60" y="686" font-size="11" fill="#64748b">异常反馈须设纠错上限，授权失败由独立权限控制面直接拒绝；达到预算或取消条件时以部分结果终止，不计为任务成功。</text>
+  </g>
+</svg>

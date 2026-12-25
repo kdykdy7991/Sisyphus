@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img">
+<title>多人协作的授权边界</title><desc>实线表示所有权，虚线表示授权。两位成员共享四个 Agent 的调用能力，不开放私人资源。</desc>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:20px;text-anchor:middle;dominant-baseline:central}.bold{font-size:22px;font-weight:bold}</style>
+<rect width="1100" height="700" fill="#f6f9fd" rx="20"/>
+<marker id="m3466ac" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3466ac"/></marker>
+<marker id="mbc571c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#bc571c"/></marker>
+<marker id="m087766" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#087766"/></marker>
+<rect x="12.0" y="14.0" width="1076" height="552" rx="15" fill="#e7eef7"/>
+<text x="162" y="48" fill="#3466ac" class="bold">Tenant A · 企业租户</text>
+<path d="M500 49h60" fill="none" stroke="#384968" stroke-width="3"/>
+<text x="624" y="48" fill="#223750" class="label">所有权</text>
+<path d="M737 49h60" fill="none" stroke="#087766" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#m087766)"/>
+<text x="888" y="48" fill="#223750" class="label">调用授权</text>
+<rect x="387.0" y="106.0" width="326" height="390" rx="15" fill="#fff"/>
+<text x="550" y="144" fill="#087766" class="bold">共享 Workspace</text>
+<rect x="401.0" y="173.0" width="298" height="68" rx="15" fill="#def4ef"/>
+<text x="550" y="192" fill="#087766" class="bold">协作成员</text>
+<text x="550" y="220" fill="#223750" class="label">张三 · 李四</text>
+<rect x="401.0" y="250.0" width="298" height="68" rx="15" fill="#def4ef"/>
+<text x="550" y="269" fill="#087766" class="bold">授权能力</text>
+<text x="550" y="297" fill="#223750" class="label">四个 Agent 的调用权</text>
+<rect x="401.0" y="327.0" width="298" height="68" rx="15" fill="#def4ef"/>
+<text x="550" y="346" fill="#087766" class="bold">共享任务</text>
+<text x="550" y="374" fill="#223750" class="label">软件开发与验收</text>
+<rect x="401.0" y="404.0" width="298" height="68" rx="15" fill="#def4ef"/>
+<text x="550" y="423" fill="#087766" class="bold">共享产物</text>
+<text x="550" y="451" fill="#223750" class="label">规格 · 代码 · 审查 · 测试</text>
+<rect x="32.0" y="76.0" width="300" height="470" rx="15" fill="white"/>
+<rect x="76.0" y="94.0" width="212" height="58" rx="15" fill="#3466ac"/>
+<text x="182" y="122" fill="white" class="bold">张三的个人空间</text>
+<path d="M182 152v23h-120v136h26M62 222h26" fill="none" stroke="#3466ac" stroke-width="3"/>
+<rect x="88.0" y="191.0" width="224" height="62" rx="15" fill="#e3edff"/>
+<text x="200" y="222" fill="#3466ac" class="label">需求分析 Agent</text>
+<path d="M312 222h46V263H399" fill="none" stroke="#087766" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#m087766)"/>
+<rect x="88.0" y="280.0" width="224" height="62" rx="15" fill="#e3edff"/>
+<text x="200" y="311" fill="#3466ac" class="label">代码开发 Agent</text>
+<path d="M312 311h46V303H399" fill="none" stroke="#087766" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#m087766)"/>
+<rect x="47.0" y="368.0" width="270" height="156" rx="15" fill="#f2f4f8"/>
+<text x="182" y="402" fill="#425470" class="bold">仅本人可用</text>
+<text x="182" y="447" fill="#223750" class="label">私人记忆 · 文件 · 凭证</text>
+<text x="182" y="487" fill="#223750" class="label">共享调用权时不开放</text>
+<rect x="768.0" y="76.0" width="300" height="470" rx="15" fill="white"/>
+<rect x="812.0" y="94.0" width="212" height="58" rx="15" fill="#7344ad"/>
+<text x="918" y="122" fill="white" class="bold">李四的个人空间</text>
+<path d="M918 152v23h120v136h-26M1038 222h-26" fill="none" stroke="#7344ad" stroke-width="3"/>
+<rect x="788.0" y="191.0" width="224" height="62" rx="15" fill="#efe7fc"/>
+<text x="900" y="222" fill="#7344ad" class="label">代码审查 Agent</text>
+<path d="M788 222h-46V263H701" fill="none" stroke="#087766" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#m087766)"/>
+<rect x="788.0" y="280.0" width="224" height="62" rx="15" fill="#efe7fc"/>
+<text x="900" y="311" fill="#7344ad" class="label">自动化测试 Agent</text>
+<path d="M788 311h-46V303H701" fill="none" stroke="#087766" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#m087766)"/>
+<rect x="783.0" y="368.0" width="270" height="156" rx="15" fill="#f2f4f8"/>
+<text x="918" y="402" fill="#425470" class="bold">仅本人可用</text>
+<text x="918" y="447" fill="#223750" class="label">私人记忆 · 文件 · 凭证</text>
+<text x="918" y="487" fill="#223750" class="label">共享调用权时不开放</text>
+<path d="M30 593H413M687 593H1070" fill="none" stroke="#6e8196" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="550" y="592" fill="#475b76" class="bold">租户间默认拒绝访问</text>
+<rect x="12.0" y="612.0" width="1076" height="72" rx="15" fill="#344863"/>
+<text x="550" y="647" fill="white" class="bold">Tenant B　 ·　独立的成员、协作空间与资源</text>
+</svg>

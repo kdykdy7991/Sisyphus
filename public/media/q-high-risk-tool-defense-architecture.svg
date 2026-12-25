@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1120" width="960" height="1120" role="img">
+  <title>Agent 工具调用纵深防御架构（正常放行路径）</title>
+  <desc>自上而下五个区域：①用户请求与身份认证（User Identity / Task Scope）；②灰色虚线包裹的模型决策域（非可信执行主体，含工具可见性与上下文隔离、LLM 生成操作意图）；③青绿色实线包裹的可信控制域（Runtime / Tool Gateway，含 Policy Engine 权限校验、高风险操作人工审批、最小权限执行与沙箱隔离）；④MCP Server / 业务系统；⑤结果过滤与安全审计（Output Validation / Audit Trace）。模型决策域与可信控制域之间保留明显信任边界，只展示正常放行路径。</desc>
+  <defs>
+    <marker id="a-gray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+    <marker id="a-teal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#0d9488"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="1120" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="480" y="46" font-size="27" fill="#172338" font-weight="700" text-anchor="middle">Agent 工具调用的纵深防御架构</text>
+    <text x="480" y="74" font-size="15" fill="#475569" text-anchor="middle">正常放行路径示意 · 突出模型决策域与可信控制域之间的安全边界</text>
+
+    <!-- 区域一：用户请求与身份认证 -->
+    <rect x="220" y="100" width="520" height="78" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="480" y="130" font-size="15" fill="#172338" font-weight="700" text-anchor="middle">用户请求与身份认证</text>
+    <text x="480" y="157" font-size="12" fill="#475569" text-anchor="middle">User Identity / Task Scope · 认证用户身份并建立任务授权边界</text>
+    <line x1="480" y1="178" x2="480" y2="206" stroke="#64748b" stroke-width="2" marker-end="url(#a-gray)"/>
+
+    <!-- 区域二：模型决策域（灰色虚线大边框） -->
+    <rect x="90" y="210" width="780" height="252" rx="14" fill="#f1f5f9" fill-opacity="0.55" stroke="#94a3b8" stroke-width="2" stroke-dasharray="9 6"/>
+    <text x="480" y="240" font-size="16" fill="#475569" font-weight="700" text-anchor="middle">模型决策域 · 非可信执行主体</text>
+
+    <rect x="180" y="258" width="600" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="480" y="286" font-size="15" fill="#334155" font-weight="700" text-anchor="middle">① 工具可见性与上下文隔离</text>
+    <text x="480" y="310" font-size="12" fill="#64748b" text-anchor="middle">T_visible = T_authorized ∩ T_relevant · 外部数据标记为不可信</text>
+    <line x1="480" y1="330" x2="480" y2="354" stroke="#64748b" stroke-width="2" marker-end="url(#a-gray)"/>
+
+    <rect x="180" y="358" width="600" height="78" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="480" y="386" font-size="15" fill="#334155" font-weight="700" text-anchor="middle">② LLM 生成操作意图</text>
+    <text x="480" y="410" font-size="12" fill="#64748b" text-anchor="middle">只输出结构化 Tool Call，不直接触达业务系统</text>
+
+    <!-- 信任边界：明显间距 + 虚线 -->
+    <line x1="90" y1="504" x2="870" y2="504" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 5"/>
+    <rect x="545" y="486" width="310" height="34" rx="17" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="700" y="508" font-size="13" fill="#115e59" font-weight="700" text-anchor="middle">信任边界 · 意图须经独立仲裁</text>
+    <line x1="480" y1="436" x2="480" y2="546" stroke="#0d9488" stroke-width="2" marker-end="url(#a-teal)"/>
+
+    <!-- 区域三：可信控制域（青绿色实线大边框） -->
+    <rect x="90" y="550" width="780" height="374" rx="14" fill="#f0fdfa" fill-opacity="0.75" stroke="#0d9488" stroke-width="2.5"/>
+    <text x="480" y="580" font-size="16" fill="#115e59" font-weight="700" text-anchor="middle">可信控制域 · Runtime / Tool Gateway</text>
+
+    <!-- ③ Policy Engine 适当加高 -->
+    <rect x="180" y="598" width="600" height="108" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="480" y="630" font-size="16" fill="#115e59" font-weight="700" text-anchor="middle">③ Policy Engine 权限校验（核心）</text>
+    <text x="480" y="657" font-size="12" fill="#0f766e" text-anchor="middle">身份 · 任务范围 · 参数 · 风险等级</text>
+    <text x="480" y="683" font-size="12" fill="#0f766e" text-anchor="middle">PDP 作出判定，PEP 拦截并强制执行；失败默认拒绝</text>
+    <line x1="480" y1="706" x2="480" y2="730" stroke="#0d9488" stroke-width="2" marker-end="url(#a-teal)"/>
+
+    <rect x="180" y="734" width="600" height="72" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="480" y="762" font-size="15" fill="#115e59" font-weight="700" text-anchor="middle">④ 高风险操作人工审批</text>
+    <text x="480" y="786" font-size="12" fill="#0f766e" text-anchor="middle">Human-in-the-Loop · 绑定操作指纹与有效期，执行前重校验</text>
+    <line x1="480" y1="806" x2="480" y2="830" stroke="#0d9488" stroke-width="2" marker-end="url(#a-teal)"/>
+
+    <rect x="180" y="834" width="600" height="72" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="480" y="862" font-size="15" fill="#115e59" font-weight="700" text-anchor="middle">⑤ 最小权限执行与沙箱隔离</text>
+    <text x="480" y="886" font-size="12" fill="#0f766e" text-anchor="middle">最小权限凭证 · Sandbox · 网络出口与资源范围限制</text>
+
+    <line x1="480" y1="924" x2="480" y2="952" stroke="#0d9488" stroke-width="2" marker-end="url(#a-teal)"/>
+
+    <!-- 区域四：MCP Server / 业务系统 -->
+    <rect x="220" y="956" width="520" height="72" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="480" y="986" font-size="15" fill="#172338" font-weight="700" text-anchor="middle">MCP Server / 业务系统</text>
+    <text x="480" y="1010" font-size="12" fill="#475569" text-anchor="middle">只读数据库、设备接口、外部服务等实际执行端</text>
+    <line x1="480" y1="1028" x2="480" y2="1056" stroke="#64748b" stroke-width="2" marker-end="url(#a-gray)"/>
+
+    <!-- 区域五：结果过滤与安全审计 -->
+    <rect x="220" y="1060" width="520" height="48" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="480" y="1080" font-size="13" fill="#334155" font-weight="700" text-anchor="middle">⑥ 结果过滤与安全审计</text>
+    <text x="480" y="1099" font-size="11" fill="#64748b" text-anchor="middle">Output Validation / Audit Trace · 脱敏与来源标记后回流模型</text>
+  </g>
+</svg>

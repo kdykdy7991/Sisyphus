@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" role="img">
+<title>Badcase 持续优化闭环</title><desc>从线上运行到收集、归因、优化和回归，通过后上线验证，失败则返回优化。</desc>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:20px;text-anchor:middle;dominant-baseline:central}.bold{font-size:22px;font-weight:bold}</style>
+<rect width="1100" height="720" fill="#f6f9fd" rx="20"/>
+<marker id="m3466ac" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#3466ac"/></marker>
+<marker id="mbc571c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#bc571c"/></marker>
+<marker id="m087766" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#087766"/></marker>
+<path d="M494 75Q664 75 664 173" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M664 248V444" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M664 519Q664 623 495 623" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M294 623Q127 623 127 520" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M127 174Q127 75 293 75" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<path d="M127 445V249" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<text x="167" y="345" fill="#087766" class="bold">通过</text>
+<path d="M201 519Q244 571 351 585" fill="none" stroke="#bc571c" stroke-width="3" marker-end="url(#mbc571c)"/>
+<text x="302" y="544" fill="#bc571c" class="label">失败 · 再优化</text>
+<rect x="295.0" y="39.0" width="198" height="72" rx="15" fill="#3466ac"/>
+<text x="394" y="73" fill="white" class="bold">线上运行</text>
+<rect x="565.0" y="175.0" width="198" height="72" rx="15" fill="#dfebfe"/>
+<text x="664" y="209" fill="#3466ac" class="bold">样本收集</text>
+<rect x="565.0" y="446.0" width="198" height="72" rx="15" fill="#dfebfe"/>
+<text x="664" y="480" fill="#3466ac" class="bold">问题归因</text>
+<rect x="295.0" y="587.0" width="198" height="72" rx="15" fill="#3466ac"/>
+<text x="394" y="621" fill="white" class="bold">针对性优化</text>
+<rect x="28.0" y="446.0" width="198" height="72" rx="15" fill="#dfebfe"/>
+<text x="127" y="480" fill="#3466ac" class="bold">回归评测</text>
+<rect x="28.0" y="175.0" width="198" height="72" rx="15" fill="#dfebfe"/>
+<text x="127" y="209" fill="#3466ac" class="bold">上线验证</text>
+<rect x="240.0" y="242.0" width="310" height="204" rx="15" fill="#d9f3eb"/>
+<text x="395" y="285" fill="#087766" class="bold">Badcase 样本库</text>
+<text x="395" y="320" fill="#223750" class="label">现场记录 · 根因 · 修复版本</text>
+<path d="M395 344v29" fill="none" stroke="#087766" stroke-width="3" marker-end="url(#m087766)"/>
+<text x="395" y="402" fill="#087766" class="bold">回归评测集</text>
+<text x="950" y="73" fill="#3466ac" class="bold">按根因选择改动</text>
+<path d="M494 623H798V139" stroke="#3466ac" stroke-width="3" fill="none"/>
+<path d="M798 139h39" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<rect x="839.0" y="108.0" width="230" height="62" rx="15" fill="#e2edff"/>
+<text x="954" y="138" fill="#3466ac" class="label">Prompt · 指令</text>
+<path d="M798 233h39" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<rect x="839.0" y="202.0" width="230" height="62" rx="15" fill="#e2edff"/>
+<text x="954" y="232" fill="#3466ac" class="label">RAG · 知识检索</text>
+<path d="M798 327h39" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<rect x="839.0" y="296.0" width="230" height="62" rx="15" fill="#e2edff"/>
+<text x="954" y="326" fill="#3466ac" class="label">Tools · 工具</text>
+<path d="M798 421h39" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<rect x="839.0" y="390.0" width="230" height="62" rx="15" fill="#e2edff"/>
+<text x="954" y="420" fill="#3466ac" class="label">Skill · 流程</text>
+<path d="M798 515h39" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<rect x="839.0" y="484.0" width="230" height="62" rx="15" fill="#e2edff"/>
+<text x="954" y="514" fill="#3466ac" class="label">Memory · 记忆</text>
+<path d="M798 609h39" fill="none" stroke="#3466ac" stroke-width="3" marker-end="url(#m3466ac)"/>
+<rect x="839.0" y="578.0" width="230" height="62" rx="15" fill="#e2edff"/>
+<text x="954" y="608" fill="#3466ac" class="label">Model · 模型</text>
+</svg>

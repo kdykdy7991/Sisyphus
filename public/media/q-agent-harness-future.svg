@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="590" viewBox="0 0 1080 590" role="img" aria-labelledby="title desc">
+<title id="title">模型能力与工程职责的动态边界</title>
+<desc id="desc">从当前、过渡阶段到未来，模型逐步接手任务拆解、工具选择和策略调整。为弥补能力不足编写的工程逻辑减少，基础保障仍由工程系统承担。</desc>
+<style>
+text{font:21px "Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#243850}
+.heading{font-size:24px;font-weight:700}
+.model text{fill:#144f98}.support text{fill:#994313}.base text{fill:white}
+</style>
+<rect width="1080" height="590" rx="22" fill="#f7f9fc"/>
+<g class="heading"><text x="196" y="49">当前</text><text x="540" y="49">过渡阶段</text><text x="884" y="49">未来</text></g>
+<path d="M284 40H420l-10-7m10 7-10 7M660 40H796l-10-7m10 7-10 7" fill="none" stroke="#8499ae" stroke-width="3"/>
+<clipPath id="panel"><rect x="24" y="80" width="1032" height="488" rx="18"/></clipPath>
+<g clip-path="url(#panel)">
+<rect x="24" y="80" width="1032" height="352" fill="#ffead2"/>
+<path d="M24 80H1056V336C580 336 510 205 24 205Z" fill="#dcecff"/>
+<path d="M24 205C510 205 580 336 1056 336" stroke="#fff" stroke-width="6" fill="none"/>
+<path d="M368 80V432M712 80V432" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="24" y="432" width="1032" height="136" fill="#293b50"/>
+</g>
+<g class="model">
+<text x="196" y="132" class="heading">模型原生能力</text>
+<text x="196" y="176">理解意图 · 推理</text>
+<text x="540" y="157" class="heading">自主拆解子任务</text>
+<text x="540" y="201">选择工具 · 调整顺序</text>
+<text x="884" y="175" class="heading">动态规划与纠错</text>
+<text x="884" y="220">按需回读 · 组合工具</text>
+<text x="884" y="258">根据执行反馈切换策略</text>
+</g>
+<g class="support">
+<text x="196" y="273" class="heading">能力补偿型工程</text>
+<text x="196" y="317">复杂提示词 · 固定任务拆解</text>
+<text x="196" y="357">人工路由 · 启发式纠错</text>
+<text x="540" y="342">部分路由规则</text>
+<text x="540" y="381">特定场景的纠错策略</text>
+<text x="884" y="393">少量专项补偿逻辑</text>
+</g>
+<g class="base">
+<text x="540" y="482" class="heading">基础保障型工程 · 持续保留</text>
+<text x="540" y="530">身份与权限　 /　 安全隔离　 /　 调度与持久化　 /　 资源管理　 /　 可观测性　 /　 独立验证</text>
+</g>
+</svg>

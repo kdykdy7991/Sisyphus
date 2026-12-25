@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 740" width="960" height="740" role="img">
+  <title>基于确定性规则与模型评判的混合评测机制</title>
+  <desc>评测集向下分为 70% 客观样本与 30% 主观样本：左侧客观样本经确定性规则校验直接生成客观通过率，右侧主观样本经 Rubric 评分标准、LLM Judge 逐项评分、争议样本人工复核，两路汇聚到统一评测报告；人工复核以虚线反馈校准 Rubric 与裁判模型。</desc>
+  <defs>
+    <marker id="a3h-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#2563eb" />
+    </marker>
+    <marker id="a3h-teal" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#0d9488" />
+    </marker>
+    <marker id="a3h-orange" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,1 L6,4 L0,7 Z" fill="#ea580c" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="740" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="32" y="42" font-size="26" fill="#172338" font-weight="700">客观与主观混合评测流程</text>
+    <text x="32" y="68" font-size="14" fill="#475569">客观样本走确定性规则，主观样本走 Rubric + 模型评判 + 人工复核校准</text>
+
+    <!-- 顶部评测集 -->
+    <rect x="370" y="100" width="220" height="54" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6" />
+    <text x="480" y="132" font-size="16" fill="#172338" font-weight="700" text-anchor="middle">评测集</text>
+
+    <!-- 分叉 -->
+    <path d="M480,154 L480,180 L230,180 L230,204" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a3h-blue)" />
+    <path d="M480,180 L730,180 L730,204" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#a3h-teal)" />
+    <rect x="286" y="162" width="78" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="325" y="179" font-size="11" fill="#1d4ed8" font-weight="700" text-anchor="middle">70% 客观</text>
+    <rect x="596" y="162" width="78" height="24" rx="6" fill="#f0fdfa" stroke="#5eead4" />
+    <text x="635" y="179" font-size="11" fill="#0f766e" font-weight="700" text-anchor="middle">30% 主观</text>
+
+    <!-- 左侧：客观评测路径 -->
+    <rect x="100" y="206" width="260" height="52" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+    <text x="230" y="238" font-size="14" fill="#1d4ed8" font-weight="700" text-anchor="middle">70% 客观样本</text>
+
+    <line x1="230" y1="258" x2="230" y2="294" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a3h-blue)" />
+
+    <rect x="100" y="296" width="260" height="80" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+    <text x="230" y="324" font-size="14" fill="#1d4ed8" font-weight="700" text-anchor="middle">确定性规则校验</text>
+    <text x="230" y="347" font-size="11" fill="#334155" text-anchor="middle">字段匹配 · 数值校验</text>
+    <text x="230" y="363" font-size="11" fill="#334155" text-anchor="middle">工具参数校验 · 最终状态检查</text>
+
+    <line x1="230" y1="376" x2="230" y2="412" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a3h-blue)" />
+
+    <rect x="100" y="414" width="260" height="58" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6" />
+    <text x="230" y="448" font-size="14" fill="#1d4ed8" font-weight="700" text-anchor="middle">客观通过率</text>
+
+    <!-- 右侧：主观评测路径 -->
+    <rect x="600" y="206" width="260" height="52" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6" />
+    <text x="730" y="238" font-size="14" fill="#0f766e" font-weight="700" text-anchor="middle">30% 主观样本</text>
+
+    <line x1="730" y1="258" x2="730" y2="294" stroke="#0d9488" stroke-width="1.8" marker-end="url(#a3h-teal)" />
+
+    <rect x="600" y="296" width="260" height="64" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6" />
+    <text x="730" y="322" font-size="14" fill="#0f766e" font-weight="700" text-anchor="middle">Rubric 评分标准</text>
+    <text x="730" y="344" font-size="11" fill="#334155" text-anchor="middle">拆解可独立判断的评分维度与权重</text>
+
+    <line x1="730" y1="360" x2="730" y2="390" stroke="#0d9488" stroke-width="1.8" marker-end="url(#a3h-teal)" />
+
+    <rect x="600" y="392" width="260" height="64" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6" />
+    <text x="730" y="418" font-size="14" fill="#0f766e" font-weight="700" text-anchor="middle">LLM Judge 逐项评分</text>
+    <text x="730" y="440" font-size="11" fill="#334155" text-anchor="middle">输出分项得分、评分依据与对应证据</text>
+
+    <line x1="730" y1="456" x2="730" y2="486" stroke="#0d9488" stroke-width="1.8" marker-end="url(#a3h-teal)" />
+
+    <rect x="600" y="488" width="260" height="64" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.6" />
+    <text x="730" y="514" font-size="14" fill="#c2410c" font-weight="700" text-anchor="middle">争议样本人工复核</text>
+    <text x="730" y="536" font-size="11" fill="#334155" text-anchor="middle">低置信度 · 分歧较大 · 临近阈值</text>
+
+    <!-- 汇聚到统一评测报告 -->
+    <path d="M230,472 L230,622 L326,622" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#a3h-blue)" />
+    <path d="M730,552 L730,622 L634,622" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#a3h-teal)" />
+
+    <rect x="330" y="586" width="300" height="76" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+    <text x="480" y="614" font-size="15" fill="#172338" font-weight="700" text-anchor="middle">统一评测报告</text>
+    <text x="480" y="638" font-size="11" fill="#334155" text-anchor="middle">客观通过率 · 主观评分 · 综合结果</text>
+
+    <!-- 人工复核反馈虚线，持续校准 Rubric 与裁判模型 -->
+    <path d="M860,520 L908,520 L908,328 L864,328" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a3h-orange)" />
+    <path d="M908,424 L864,424" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a3h-orange)" />
+    <text x="928" y="456" font-size="11" fill="#c2410c" font-weight="700" text-anchor="middle" transform="rotate(-90 928 456)">人工复核反馈 · 持续校准</text>
+
+    <text x="60" y="704" font-size="11" fill="#64748b">关键事实错误、伪造证据等严重问题可设一票否决，避免其他维度高分掩盖核心错误。</text>
+  </g>
+</svg>
