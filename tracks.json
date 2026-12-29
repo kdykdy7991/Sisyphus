@@ -476,7 +476,9 @@
       "q-agent-fsm-transitions",
       "q-codex-steering-followup",
       "q-agent-cross-machine-state-sharing",
-      "q-trip-planner-agent-design"
+      "q-trip-planner-agent-design",
+      "q-self-built-vs-langchain-selection",
+      "q-function-calling-chain-and-fallback"
     ]
   },
   "agent-context": {
