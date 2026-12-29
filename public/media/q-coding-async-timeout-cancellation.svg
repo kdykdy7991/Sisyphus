@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img">
+  <title>asyncio.wait_for 的超时与取消过程</title>
+  <desc>三张卡片展示：任务在超时前完成时 wait_for 直接返回结果；超时则给任务发 cancel 信号，任务在 await 点抛出 CancelledError；finally 清理执行完，wait_for 才把 TimeoutError 抛给调用方。底部强调不能吞掉 CancelledError。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="520" rx="16" fill="#f8fafc" />
+    <text x="32" y="42" font-size="22" fill="#172338" font-weight="700">超时即取消：wait_for 等清理完再抛 TimeoutError</text>
+    <text x="32" y="68" font-size="13" fill="#475569">timeout = 1 秒；协程只能在 await 点交出控制权，所以超时是通过发取消信号实现的</text>
+
+    <!-- 卡片 1：正常完成 -->
+    <rect x="40" y="100" width="280" height="290" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="132" font-size="14" fill="#172338" font-weight="700">① 任务按时完成</text>
+    <text x="60" y="156" font-size="12" fill="#64748b">0.1 秒返回，远小于 1 秒</text>
+    <rect x="60" y="172" width="240" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="180" y="201" font-size="13" fill="#334155" text-anchor="middle">await asyncio.sleep(0.1)</text>
+    <rect x="60" y="232" width="240" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3" />
+    <text x="180" y="257" font-size="12" fill="#94a3b8" text-anchor="middle">定时器未触发</text>
+    <rect x="60" y="284" width="240" height="40" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="180" y="309" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">返回任务结果</text>
+    <rect x="60" y="336" width="240" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="180" y="358" font-size="12" fill="#475569" text-anchor="middle">未发送取消信号</text>
+
+    <!-- 卡片 2：超时发取消 -->
+    <rect x="340" y="100" width="280" height="290" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="360" y="132" font-size="14" fill="#172338" font-weight="700">② 超时，发 cancel 信号</text>
+    <text x="360" y="156" font-size="12" fill="#64748b">1 秒到点，任务仍在 sleep(10)</text>
+    <rect x="360" y="172" width="240" height="46" rx="8" fill="#fffbeb" stroke="#fcd34d" />
+    <text x="480" y="201" font-size="13" fill="#b45309" font-weight="700" text-anchor="middle">task.cancel()</text>
+    <rect x="360" y="232" width="240" height="40" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="480" y="257" font-size="13" fill="#b91c1c" font-weight="700" text-anchor="middle">在 await 点抛 CancelledError</text>
+    <rect x="360" y="284" width="240" height="40" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="480" y="309" font-size="12" fill="#1d4ed8" text-anchor="middle">异常沿调用栈向上传播</text>
+    <rect x="360" y="336" width="240" height="34" rx="8" fill="#fffbeb" stroke="#fcd34d" />
+    <text x="480" y="358" font-size="12" fill="#b45309" font-weight="700" text-anchor="middle">wait_for 仍在等待</text>
+
+    <!-- 卡片 3：清理后抛出 -->
+    <rect x="640" y="100" width="280" height="290" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="660" y="132" font-size="14" fill="#172338" font-weight="700">③ 清理完成，才抛超时</text>
+    <text x="660" y="156" font-size="12" fill="#64748b">finally 先跑完，资源已释放</text>
+    <rect x="660" y="172" width="240" height="46" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="780" y="201" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">finally: 关闭连接</text>
+    <rect x="660" y="232" width="240" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="780" y="257" font-size="13" fill="#475569" text-anchor="middle">任务真正结束</text>
+    <rect x="660" y="284" width="240" height="40" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="780" y="309" font-size="13" fill="#b91c1c" font-weight="700" text-anchor="middle">抛出 TimeoutError</text>
+    <rect x="660" y="336" width="240" height="34" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="780" y="358" font-size="12" fill="#047857" font-weight="700" text-anchor="middle">可立即发起下一个任务</text>
+
+    <!-- 底部说明 -->
+    <rect x="40" y="410" width="880" height="90" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="440" font-size="13" fill="#334155">CancelledError 继承 BaseException；捕获后必须重新抛出，吞掉会让 wait_for 永远等不到任务结束。</text>
+    <text x="60" y="466" font-size="13" fill="#334155">清理写在 finally 里，可以是异步操作；但要注意预算——超时返回会被清理耗时推迟。</text>
+  </g>
+</svg>

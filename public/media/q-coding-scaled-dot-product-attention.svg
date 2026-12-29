@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrSDP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#f8fafc"/>
+  <text x="32" y="40" font-size="21" font-weight="700" fill="#0f172a">Scaled Dot-Product Attention 与因果掩码</text>
+  <text x="32" y="64" font-size="13" fill="#475569">Q [Lq, dk] · Kᵀ [dk, Lk] ÷ √dk → 掩码填 −∞ → 逐行 Softmax → 乘 V [Lk, dv] 得 [Lq, dv]</text>
+
+  <!-- 顶部四个流程块 -->
+  <rect x="32" y="84" width="204" height="86" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="134" y="112" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">① QKᵀ 算相似度</text>
+  <text x="134" y="136" font-size="12" fill="#1e3a8a" text-anchor="middle">点积衡量方向接近程度</text>
+  <text x="134" y="158" font-size="11" fill="#475569" text-anchor="middle">形状 [Lq, Lk]</text>
+
+  <line x1="238" y1="127" x2="260" y2="127" stroke="#475569" stroke-width="2" marker-end="url(#arrSDP)"/>
+
+  <rect x="264" y="84" width="204" height="86" rx="10" fill="#fefce8" stroke="#fde047"/>
+  <text x="366" y="112" font-size="14" font-weight="700" fill="#a16207" text-anchor="middle">② ÷ √dk 缩放</text>
+  <text x="366" y="136" font-size="12" fill="#713f12" text-anchor="middle">点积方差是 dk，除后拉回 1</text>
+  <text x="366" y="158" font-size="11" fill="#475569" text-anchor="middle">防 Softmax 饱和梯度消失</text>
+
+  <line x1="470" y1="127" x2="492" y2="127" stroke="#475569" stroke-width="2" marker-end="url(#arrSDP)"/>
+
+  <rect x="496" y="84" width="204" height="86" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="598" y="112" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="middle">③ 填掩码 −∞</text>
+  <text x="598" y="136" font-size="12" fill="#7f1d1d" text-anchor="middle">未来位置 j &gt; i 置 −inf</text>
+  <text x="598" y="158" font-size="11" fill="#475569" text-anchor="middle">可叠加外部 padding mask</text>
+
+  <line x1="702" y1="127" x2="724" y2="127" stroke="#475569" stroke-width="2" marker-end="url(#arrSDP)"/>
+
+  <rect x="728" y="84" width="200" height="86" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="828" y="112" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">④ Softmax × V</text>
+  <text x="828" y="136" font-size="12" fill="#065f46" text-anchor="middle">行概率和为 1，−∞ 变 0</text>
+  <text x="828" y="158" font-size="11" fill="#475569" text-anchor="middle">输出 [Lq, dv]</text>
+
+  <!-- 下方矩阵实例 -->
+  <rect x="32" y="190" width="896" height="306" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="220" font-size="15" font-weight="700" fill="#1e293b">方阵自注意力实例（Lq = Lk = 3，causal=True）</text>
+
+  <!-- 矩阵 1: 原始缩放分数 -->
+  <text x="120" y="250" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">缩放后分数 S</text>
+  <text x="120" y="268" font-size="11" fill="#64748b" text-anchor="middle">（任意数值）</text>
+  <rect x="48" y="280" width="144" height="48" fill="#f1f5f9" stroke="#94a3b8"/>
+  <rect x="48" y="328" width="144" height="48" fill="#f1f5f9" stroke="#94a3b8"/>
+  <rect x="48" y="376" width="144" height="48" fill="#f1f5f9" stroke="#94a3b8"/>
+  <line x1="96" y1="280" x2="96" y2="424" stroke="#cbd5e1"/>
+  <line x1="144" y1="280" x2="144" y2="424" stroke="#cbd5e1"/>
+  <line x1="48" y1="328" x2="192" y2="328" stroke="#cbd5e1"/>
+  <line x1="48" y1="376" x2="192" y2="376" stroke="#cbd5e1"/>
+  <text x="72" y="310" font-size="12" fill="#1e293b" text-anchor="middle">s₀₀</text>
+  <text x="120" y="310" font-size="12" fill="#64748b" text-anchor="middle">s₀₁</text>
+  <text x="168" y="310" font-size="12" fill="#64748b" text-anchor="middle">s₀₂</text>
+  <text x="72" y="358" font-size="12" fill="#1e293b" text-anchor="middle">s₁₀</text>
+  <text x="120" y="358" font-size="12" fill="#1e293b" text-anchor="middle">s₁₁</text>
+  <text x="168" y="358" font-size="12" fill="#64748b" text-anchor="middle">s₁₂</text>
+  <text x="72" y="406" font-size="12" fill="#1e293b" text-anchor="middle">s₂₀</text>
+  <text x="120" y="406" font-size="12" fill="#1e293b" text-anchor="middle">s₂₁</text>
+  <text x="168" y="406" font-size="12" fill="#1e293b" text-anchor="middle">s₂₂</text>
+
+  <line x1="204" y1="352" x2="256" y2="352" stroke="#475569" stroke-width="2" marker-end="url(#arrSDP)"/>
+
+  <!-- 矩阵 2: 掩码后 -->
+  <text x="356" y="250" font-size="13" font-weight="700" fill="#b91c1c" text-anchor="middle">填 −inf 掩码</text>
+  <text x="356" y="268" font-size="11" fill="#64748b" text-anchor="middle">（上三角未来位置）</text>
+  <rect x="284" y="280" width="144" height="48" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <rect x="332" y="328" width="96" height="96" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <rect x="332" y="280" width="96" height="96" fill="#fee2e2" stroke="#fca5a5"/>
+  <rect x="380" y="280" width="48" height="48" fill="#fee2e2" stroke="#fca5a5"/>
+  <rect x="284" y="328" width="48" height="96" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <line x1="284" y1="328" x2="428" y2="328" stroke="#cbd5e1"/>
+  <line x1="284" y1="376" x2="428" y2="376" stroke="#cbd5e1"/>
+  <line x1="332" y1="280" x2="332" y2="424" stroke="#cbd5e1"/>
+  <line x1="380" y1="280" x2="380" y2="424" stroke="#cbd5e1"/>
+  <text x="308" y="310" font-size="12" fill="#065f46" text-anchor="middle">s₀₀</text>
+  <text x="356" y="310" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">−∞</text>
+  <text x="404" y="310" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">−∞</text>
+  <text x="308" y="358" font-size="12" fill="#065f46" text-anchor="middle">s₁₀</text>
+  <text x="356" y="358" font-size="12" fill="#065f46" text-anchor="middle">s₁₁</text>
+  <text x="404" y="358" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">−∞</text>
+  <text x="308" y="406" font-size="12" fill="#065f46" text-anchor="middle">s₂₀</text>
+  <text x="356" y="406" font-size="12" fill="#065f46" text-anchor="middle">s₂₁</text>
+  <text x="404" y="406" font-size="12" fill="#065f46" text-anchor="middle">s₂₂</text>
+
+  <line x1="440" y1="352" x2="492" y2="352" stroke="#475569" stroke-width="2" marker-end="url(#arrSDP)"/>
+
+  <!-- 矩阵 3: Softmax 后 -->
+  <text x="592" y="250" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">逐行 Softmax 后</text>
+  <text x="592" y="268" font-size="11" fill="#64748b" text-anchor="middle">（每行概率和 = 1）</text>
+  <rect x="520" y="280" width="144" height="144" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <rect x="616" y="280" width="48" height="48" fill="#f1f5f9"/>
+  <rect x="616" y="328" width="48" height="48" fill="#f1f5f9"/>
+  <rect x="568" y="280" width="48" height="48" fill="#f1f5f9"/>
+  <line x1="520" y1="328" x2="664" y2="328" stroke="#cbd5e1"/>
+  <line x1="520" y1="376" x2="664" y2="376" stroke="#cbd5e1"/>
+  <line x1="568" y1="280" x2="568" y2="424" stroke="#cbd5e1"/>
+  <line x1="616" y1="280" x2="616" y2="424" stroke="#cbd5e1"/>
+  <text x="544" y="310" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">1.00</text>
+  <text x="592" y="310" font-size="13" fill="#94a3b8" text-anchor="middle">0</text>
+  <text x="640" y="310" font-size="13" fill="#94a3b8" text-anchor="middle">0</text>
+  <text x="544" y="358" font-size="12" fill="#047857" text-anchor="middle">0.33</text>
+  <text x="592" y="358" font-size="12" fill="#047857" text-anchor="middle">0.67</text>
+  <text x="640" y="358" font-size="13" fill="#94a3b8" text-anchor="middle">0</text>
+  <text x="544" y="406" font-size="12" fill="#047857" text-anchor="middle">0.2</text>
+  <text x="592" y="406" font-size="12" fill="#047857" text-anchor="middle">0.3</text>
+  <text x="640" y="406" font-size="12" fill="#047857" text-anchor="middle">0.5</text>
+
+  <!-- 右侧要点 -->
+  <rect x="694" y="250" width="216" height="226" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="708" y="276" font-size="12" font-weight="700" fill="#1e293b">三个记忆点</text>
+  <text x="708" y="304" font-size="11" fill="#334155">1. 行 0 概率 100% 在 V[0]</text>
+  <text x="708" y="326" font-size="11" fill="#334155">2. exp(−∞) = 0，自动清零</text>
+  <text x="708" y="348" font-size="11" fill="#334155">3. 每行权重和仍为 1</text>
+  <line x1="708" y1="362" x2="896" y2="362" stroke="#cbd5e1"/>
+  <text x="708" y="386" font-size="11" font-weight="700" fill="#1d4ed8">增量解码 Lq &lt; Lk 时</text>
+  <text x="708" y="408" font-size="11" fill="#475569">用 j ≤ i + (Lk − Lq)</text>
+  <text x="708" y="430" font-size="11" fill="#475569">右下对齐可见上界</text>
+  <text x="708" y="456" font-size="11" fill="#b91c1c">整行全 −∞ → 该行输出 0</text>
+</svg>

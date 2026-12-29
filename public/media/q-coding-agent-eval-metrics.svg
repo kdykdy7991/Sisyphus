@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img">
+  <title>EM、Token F1 与 Pass@K 指标口径</title>
+  <desc>三栏分别展示：EM 经归一化后完全相等才得 1 分，举例 The cat. 对 cat 得 1、cats 对 cat 得 0；Token F1 举例预测 quick brown fox jumps（4 词）与答案去冠词后 quick brown fox（3 词）交集 3 词，F1=2*3/(3+4)=0.857，强调 Counter 按最小次数相交；Pass@k 展示 n=5、c=2（2 绿 3 红）用 1-C(n-c,k)/C(n,k) 算出 pass@1=0.4、pass@2=0.7、pass@5=1.0。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="480" rx="16" fill="#f8fafc"/>
+    <text x="32" y="40" font-size="21" fill="#172338" font-weight="700">三个指标三种口径：全对、重合度、k 次至少一次成功</text>
+    <text x="32" y="64" font-size="13" fill="#475569">比对前先固定口径：归一化规则、分词方式、采样次数 n、解码温度与判定器版本</text>
+
+    <!-- 栏 1：EM -->
+    <rect x="28" y="86" width="288" height="326" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="28" y="86" width="288" height="38" rx="12" fill="#dbeafe"/>
+    <text x="44" y="111" font-size="14" fill="#1e40af" font-weight="700">① EM 精确匹配（0 或 1）</text>
+
+    <text x="44" y="148" font-size="12" fill="#172338" font-weight="700">归一化 4 步（顺序固定）：</text>
+    <text x="44" y="170" font-size="11" fill="#475569">1. 转小写 lowercase</text>
+    <text x="44" y="190" font-size="11" fill="#475569">2. 标点换成空格（防单词粘连）</text>
+    <text x="44" y="210" font-size="11" fill="#475569">3. 去独立冠词 a / an / the</text>
+    <text x="44" y="230" font-size="11" fill="#475569">4. 连续空白压成 1 个空格</text>
+
+    <rect x="44" y="248" width="256" height="68" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="56" y="272" font-size="12" fill="#166534">"The cat." vs "cat"</text>
+    <text x="56" y="298" font-size="12" fill="#047857" font-weight="700">归一化后都是 "cat" → EM = 1</text>
+
+    <rect x="44" y="326" width="256" height="68" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="56" y="350" font-size="12" fill="#991b1b">"cats" vs "cat"</text>
+    <text x="56" y="376" font-size="12" fill="#b91c1c" font-weight="700">单复数不同 → EM = 0（不容忍词形）</text>
+
+    <text x="44" y="404" font-size="11" fill="#64748b">多参考答案：命中任意一个即记 1</text>
+
+    <!-- 栏 2：Token F1 -->
+    <rect x="336" y="86" width="288" height="326" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="336" y="86" width="288" height="38" rx="12" fill="#dcfce7"/>
+    <text x="352" y="111" font-size="14" fill="#15803d" font-weight="700">② Token F1（词袋重合度）</text>
+
+    <!-- 对齐芯片示意重叠：预测 4 词在上一行，答案 3 词在下一行右对齐到共同词 -->
+    <text x="352" y="146" font-size="11" fill="#1d4ed8" font-weight="700">预测 N=4</text>
+    <rect x="424" y="130" width="44" height="24" rx="4" fill="#dbeafe"/>
+    <text x="446" y="146" font-size="10" fill="#1e40af" text-anchor="middle">quick</text>
+    <rect x="472" y="130" width="44" height="24" rx="4" fill="#dbeafe"/>
+    <text x="494" y="146" font-size="10" fill="#1e40af" text-anchor="middle">brown</text>
+    <rect x="520" y="130" width="36" height="24" rx="4" fill="#dbeafe"/>
+    <text x="538" y="146" font-size="10" fill="#1e40af" text-anchor="middle">fox</text>
+    <rect x="560" y="130" width="44" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="582" y="146" font-size="10" fill="#64748b" text-anchor="middle">jumps</text>
+
+    <text x="352" y="180" font-size="11" fill="#047857" font-weight="700">答案 M=3</text>
+    <rect x="424" y="164" width="44" height="24" rx="4" fill="#dcfce7"/>
+    <text x="446" y="180" font-size="10" fill="#15803d" text-anchor="middle">quick</text>
+    <rect x="472" y="164" width="44" height="24" rx="4" fill="#dcfce7"/>
+    <text x="494" y="180" font-size="10" fill="#15803d" text-anchor="middle">brown</text>
+    <rect x="520" y="164" width="36" height="24" rx="4" fill="#dcfce7"/>
+    <text x="538" y="180" font-size="10" fill="#15803d" text-anchor="middle">fox</text>
+    <text x="500" y="202" font-size="10" fill="#047857" text-anchor="middle">↑ 上下对齐的共同词 c = 3（右侧 jumps 未命中）</text>
+
+    <text x="352" y="224" font-size="12" fill="#334155">P = c/N = 3/4 = 0.75</text>
+    <text x="352" y="240" font-size="12" fill="#334155">R = c/M = 3/3 = 1.0</text>
+    <text x="352" y="268" font-size="14" fill="#047857" font-weight="700">F1 = 2c / (N + M) = 6/7 ≈ 0.857</text>
+
+    <rect x="352" y="284" width="256" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="362" y="308" font-size="11" fill="#334155" font-weight="700">Counter &amp; 按 min 次数取交集</text>
+    <text x="362" y="330" font-size="11" fill="#475569">反复刷同一个词不能多拿分子</text>
+
+    <rect x="352" y="356" width="256" height="42" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="362" y="374" font-size="11" fill="#b91c1c" font-weight="700">盲区：完全不看词序！</text>
+    <text x="362" y="390" font-size="11" fill="#991b1b">「猫吃鱼」与「鱼吃猫」F1=1.0</text>
+
+    <!-- 栏 3：pass@k -->
+    <rect x="644" y="86" width="288" height="326" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="644" y="86" width="288" height="38" rx="12" fill="#fef3c7"/>
+    <text x="660" y="111" font-size="14" fill="#b45309" font-weight="700">③ Pass@K（k 次至少过一次）</text>
+
+    <text x="660" y="148" font-size="12" fill="#334155">例：n = 5 次采样，c = 2 次通过</text>
+    <circle cx="676" cy="174" r="12" fill="#10b981"/>
+    <circle cx="708" cy="174" r="12" fill="#10b981"/>
+    <circle cx="740" cy="174" r="12" fill="#ef4444"/>
+    <circle cx="772" cy="174" r="12" fill="#ef4444"/>
+    <circle cx="804" cy="174" r="12" fill="#ef4444"/>
+    <text x="824" y="179" font-size="11" fill="#64748b">绿=过，红=错</text>
+
+    <text x="660" y="214" font-size="13" fill="#1e40af" font-weight="700">无偏估计 = 1 - C(n-c,k)/C(n,k)</text>
+    <text x="660" y="236" font-size="11" fill="#475569">含义：1 - 「不放回抽 k 个全错」的概率</text>
+
+    <rect x="660" y="248" width="256" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="672" y="272" font-size="12" fill="#334155">pass@1 = 1 - 3/5 = 0.40</text>
+    <text x="672" y="294" font-size="12" fill="#334155">pass@2 = 1 - 3/10 = 0.70</text>
+    <text x="672" y="316" font-size="12" fill="#047857" font-weight="700">pass@5 = 1.0（错样不够抽满 5 个）</text>
+
+    <text x="660" y="354" font-size="11" fill="#334155">数据集级：各题先算再取平均（宏平均）</text>
+    <text x="660" y="374" font-size="11" fill="#b91c1c">硬约束：必须 n ≥ k，不足要报错别偷改 k</text>
+    <text x="660" y="398" font-size="11" fill="#64748b">区分：pass@k（至少一次过）≠ pass^k</text>
+
+    <!-- 底部口径条 -->
+    <rect x="28" y="426" width="904" height="38" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="44" y="450" font-size="12" fill="#1e40af" font-weight="700">报告必写口径：测试集版本与题数 N ｜ 每题采样 n 与温度 temperature ｜ 归一化/分词规则 ｜ pass/fail 判定器版本</text>
+  </g>
+</svg>

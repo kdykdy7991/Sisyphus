@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img">
+  <title>RRF 多路检索排序融合示例</title>
+  <desc>左侧两路排序列表：向量检索 A、B、C、E 与 BM25 检索 D、A、F、C；中间给出 RRF 公式 k=60 与累加规则；右侧条形图显示融合结果 A 0.03252、C 0.03150、D 0.01639、B 0.01613、F 0.01587、E 0.01563。底部说明两路共识使 C 反超单路第一 D。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="480" rx="16" fill="#f8fafc"/>
+    <text x="32" y="40" font-size="21" fill="#172338" font-weight="700">RRF 融合：不看原始分，只按名次累加</text>
+    <text x="32" y="64" font-size="13" fill="#475569">每一路每个名次贡献 1 / (k + rank)，同一文档在不同路的名次分相加</text>
+
+    <!-- 面板 1：两路输入 -->
+    <rect x="32" y="86" width="370" height="326" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="52" y="114" font-size="14" fill="#172338" font-weight="700">输入：两路各自排好序的文档 ID</text>
+
+    <text x="52" y="142" font-size="13" fill="#1d4ed8" font-weight="700">向量检索路</text>
+    <rect x="48" y="154" width="158" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="62" y="176" font-size="12" fill="#64748b">1</text>
+    <text x="92" y="176" font-size="14" fill="#1e3a8a" font-weight="700">A</text>
+    <rect x="48" y="194" width="158" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="62" y="216" font-size="12" fill="#64748b">2</text>
+    <text x="92" y="216" font-size="14" fill="#1e3a8a" font-weight="700">B</text>
+    <rect x="48" y="234" width="158" height="34" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="62" y="256" font-size="12" fill="#64748b">3</text>
+    <text x="92" y="256" font-size="14" fill="#047857" font-weight="700">C（两路都有）</text>
+    <rect x="48" y="274" width="158" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="62" y="296" font-size="12" fill="#64748b">4</text>
+    <text x="92" y="296" font-size="14" fill="#1e3a8a" font-weight="700">E</text>
+
+    <text x="220" y="142" font-size="13" fill="#b45309" font-weight="700">BM25 检索路</text>
+    <rect x="216" y="154" width="170" height="34" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="230" y="176" font-size="12" fill="#64748b">1</text>
+    <text x="260" y="176" font-size="14" fill="#92400e" font-weight="700">D</text>
+    <rect x="216" y="194" width="170" height="34" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="230" y="216" font-size="12" fill="#64748b">2</text>
+    <text x="260" y="216" font-size="14" fill="#92400e" font-weight="700">A</text>
+    <rect x="216" y="234" width="170" height="34" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="230" y="256" font-size="12" fill="#64748b">3</text>
+    <text x="260" y="256" font-size="14" fill="#92400e" font-weight="700">F</text>
+    <rect x="216" y="274" width="170" height="34" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="230" y="296" font-size="12" fill="#64748b">4</text>
+    <text x="260" y="296" font-size="14" fill="#047857" font-weight="700">C</text>
+
+    <text x="48" y="336" font-size="12" fill="#475569">原始分不可比：余弦 0.78 与 BM25 12.4 差太多</text>
+    <text x="48" y="362" font-size="12" fill="#475569">RRF 把它们都换成「第几名」再相加</text>
+    <text x="48" y="392" font-size="12" fill="#047857" font-weight="700">A 两路都召回（第 1 名 + 第 2 名），分数最高</text>
+
+    <!-- 面板 2：公式与规则 -->
+    <rect x="418" y="86" width="196" height="326" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="434" y="114" font-size="14" fill="#172338" font-weight="700">公式与规则</text>
+    <rect x="432" y="128" width="168" height="66" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="516" y="155" font-size="14" fill="#1e40af" font-weight="700" text-anchor="middle">RRF(d) = Σ</text>
+    <text x="516" y="180" font-size="14" fill="#1e40af" font-weight="700" text-anchor="middle">1 / (k + rank)</text>
+
+    <text x="434" y="220" font-size="12" fill="#334155">· k = 60（默认平滑参数）</text>
+    <text x="434" y="244" font-size="12" fill="#334155">· rank 从 1 开始数</text>
+    <text x="434" y="268" font-size="12" fill="#334155">· 跨列表同名累加</text>
+    <text x="434" y="292" font-size="12" fill="#334155">· 某路缺席贡献 0</text>
+    <text x="434" y="316" font-size="12" fill="#334155">· 同路重复只认首次</text>
+
+    <text x="434" y="352" font-size="12" fill="#047857" font-weight="700">例：A 的得分</text>
+    <text x="434" y="374" font-size="12" fill="#334155">1/61 + 1/62</text>
+    <text x="434" y="396" font-size="12" fill="#047857" font-weight="700">= 0.03252</text>
+
+    <!-- 面板 3：融合结果 -->
+    <rect x="630" y="86" width="298" height="326" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="650" y="114" font-size="14" fill="#172338" font-weight="700">融合输出（降序）</text>
+
+    <!-- 条形最大宽 130 对应 0.03252 -->
+    <text x="650" y="152" font-size="13" fill="#047857" font-weight="700">A</text>
+    <rect x="676" y="138" width="130" height="20" rx="4" fill="#10b981"/>
+    <text x="814" y="153" font-size="12" fill="#047857" font-weight="700">0.03252</text>
+
+    <text x="650" y="196" font-size="13" fill="#047857" font-weight="700">C</text>
+    <rect x="676" y="182" width="126" height="20" rx="4" fill="#10b981"/>
+    <text x="814" y="197" font-size="12" fill="#047857" font-weight="700">0.03150</text>
+
+    <text x="650" y="240" font-size="13" fill="#1e3a8a" font-weight="700">D</text>
+    <rect x="676" y="226" width="66" height="20" rx="4" fill="#3b82f6"/>
+    <text x="814" y="241" font-size="12" fill="#334155">0.01639</text>
+
+    <text x="650" y="284" font-size="13" fill="#1e3a8a" font-weight="700">B</text>
+    <rect x="676" y="270" width="64" height="20" rx="4" fill="#3b82f6"/>
+    <text x="814" y="285" font-size="12" fill="#334155">0.01613</text>
+
+    <text x="650" y="328" font-size="13" fill="#1e3a8a" font-weight="700">F</text>
+    <rect x="676" y="314" width="63" height="20" rx="4" fill="#3b82f6"/>
+    <text x="814" y="329" font-size="12" fill="#334155">0.01587</text>
+
+    <text x="650" y="372" font-size="13" fill="#1e3a8a" font-weight="700">E</text>
+    <rect x="676" y="358" width="62" height="20" rx="4" fill="#3b82f6"/>
+    <text x="814" y="373" font-size="12" fill="#334155">0.01563</text>
+
+    <text x="650" y="398" font-size="12" fill="#047857">绿色 = 两路都召回；蓝色 = 单路召回</text>
+
+    <!-- 底部洞察 -->
+    <rect x="32" y="426" width="896" height="36" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="52" y="449" font-size="13" fill="#065f46" font-weight="700">关键现象：D 是 BM25 单路第 1（0.01639），却输给两路都进前 4 的 C（0.03150）—— RRF 奖励多路共识。</text>
+  </g>
+</svg>

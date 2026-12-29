@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img">
+  <title>余弦相似度方向示意与三个工程要点</title>
+  <desc>左侧二维坐标系展示查询向量 q 与四个候选向量的夹角关系：方向一致的 d0 余弦值接近 1，夹角较大的 d1 余弦值中等，垂直的 d2 余弦值为 0，反向的 d3 余弦值为负。右侧卡片列出余弦公式、零向量除零保护和预归一化后用点积加速三个要点。</desc>
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="450" rx="16" fill="#f8fafc"/>
+    <text x="32" y="40" font-size="21" fill="#172338" font-weight="700">余弦相似度：比方向，不比长度</text>
+    <text x="32" y="64" font-size="13" fill="#475569">所有向量起点都放在原点，看箭头之间的夹角 θ</text>
+
+    <!-- 左：坐标图 -->
+    <rect x="32" y="82" width="420" height="340" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <line x1="70" y1="255" x2="420" y2="255" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="235" y1="95" x2="235" y2="405" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="235" cy="255" r="4" fill="#334155"/>
+
+    <!-- q 向量：沿 45 度向右下（屏幕坐标 y 向下，取右上方更直观） -->
+    <!-- 设 q 方向为右上 30 度 -->
+    <line x1="235" y1="255" x2="365" y2="180" marker-end="url(#arrowBlue)" stroke="#2563eb" stroke-width="4"/>
+    <text x="372" y="178" font-size="14" fill="#1d4ed8" font-weight="700">q（查询）</text>
+
+    <!-- d0：同方向略偏 -->
+    <line x1="235" y1="255" x2="325" y2="143" marker-end="url(#arrowGreen)" stroke="#059669" stroke-width="3"/>
+    <text x="292" y="134" font-size="13" fill="#047857" font-weight="700">d0：cos ≈ 1</text>
+
+    <!-- d1：与 q 夹角 60 度，cos = 0.5 -->
+    <line x1="235" y1="255" x2="348" y2="320" marker-end="url(#arrowAmber)" stroke="#d97706" stroke-width="3"/>
+    <text x="334" y="344" font-size="13" fill="#b45309" font-weight="700">d1：cos = 0.5</text>
+
+    <!-- d2：与 q 垂直（120° 方向） -->
+    <line x1="235" y1="255" x2="175" y2="151" marker-end="url(#arrowPurple)" stroke="#7c3aed" stroke-width="3"/>
+    <text x="118" y="140" font-size="13" fill="#6d28d9" font-weight="700">d2：cos = 0</text>
+
+    <!-- d3：与 q 反向（210° 方向） -->
+    <line x1="235" y1="255" x2="140" y2="310" marker-end="url(#arrowRed)" stroke="#dc2626" stroke-width="3"/>
+    <text x="64" y="332" font-size="13" fill="#b91c1c" font-weight="700">d3：cos &lt; 0</text>
+
+    <text x="52" y="408" font-size="12" fill="#64748b">零向量 [0, 0] 画不出箭头，约定余弦值直接取 0</text>
+
+    <!-- 右：三张要点卡 -->
+    <rect x="472" y="82" width="456" height="100" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="492" y="110" font-size="14" fill="#172338" font-weight="700">① 公式：点积 ÷ 模长乘积</text>
+    <text x="492" y="138" font-size="14" fill="#1e40af">cos(q, d) = (q · d) / (||q|| × ||d||)</text>
+    <text x="492" y="164" font-size="12" fill="#475569">范围 [-1, 1]：1 同向，0 垂直，-1 反向</text>
+
+    <rect x="472" y="196" width="456" height="100" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="492" y="224" font-size="14" fill="#172338" font-weight="700">② 零向量保护</text>
+    <text x="492" y="252" font-size="13" fill="#334155">||q|| = 0 或 ||d|| = 0 时分母为 0</text>
+    <text x="492" y="276" font-size="12" fill="#475569">实现：检查模长平方是否为 0，是则返回 0.0</text>
+
+    <rect x="472" y="310" width="456" height="112" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="492" y="338" font-size="14" fill="#172338" font-weight="700">③ 预归一化：把余弦变成点积</text>
+    <text x="492" y="366" font-size="13" fill="#334155">建索引时先算 d / ||d||，查询只算单位向量点积</text>
+    <text x="492" y="390" font-size="12" fill="#475569">省掉每条文档的模长累加与开根号</text>
+    <text x="492" y="410" font-size="12" fill="#475569">k 越界：k ≤ 0 返回 []；k &gt; n 自动截断</text>
+  </g>
+</svg>

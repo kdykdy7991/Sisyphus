@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img">
+  <title>Tool Calling Agent Loop 流程</title>
+  <desc>流程从写入用户消息开始，进入 for 循环调用 llm_fn，追加 assistant 消息后判断是否含 tool_calls：无则正常结束返回 content；有则逐个执行白名单检查、JSON 解析与参数校验、调用工具函数并 try-except 捕获异常，将结果或错误以 role=tool 消息写回 messages 后回到循环下一轮；跑满 max_turns 则强制返回 max_turns。</desc>
+  <defs>
+    <marker id="arrowMain" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#059669"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="560" rx="16" fill="#f8fafc"/>
+    <text x="32" y="40" font-size="21" fill="#172338" font-weight="700">Tool Calling Agent Loop：模型决策，代码执行，结果回喂</text>
+    <text x="32" y="64" font-size="13" fill="#475569">关键协议：assistant 消息原样入历史；每个 tool_call（哪怕失败）都要有一条对应 tool_call_id 的 tool 消息</text>
+
+    <!-- 主回路左列 -->
+    <rect x="60" y="86" width="260" height="40" rx="20" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="190" y="111" font-size="13" fill="#1e40af" font-weight="700" text-anchor="middle">messages = [user 问题]</text>
+    <line x1="190" y1="126" x2="190" y2="150" stroke="#475569" stroke-width="2" marker-end="url(#arrowMain)"/>
+
+    <rect x="60" y="152" width="260" height="44" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="190" y="180" font-size="13" fill="#1e3a8a" font-weight="700" text-anchor="middle">进入 for turn in 1..max_turns</text>
+    <line x1="190" y1="196" x2="190" y2="220" stroke="#475569" stroke-width="2" marker-end="url(#arrowMain)"/>
+
+    <rect x="60" y="222" width="260" height="52" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="190" y="244" font-size="13" fill="#172338" font-weight="700" text-anchor="middle">reply = llm_fn(messages)</text>
+    <text x="190" y="264" font-size="11" fill="#64748b" text-anchor="middle">把 reply 原样追加进 messages</text>
+    <line x1="190" y1="274" x2="190" y2="298" stroke="#475569" stroke-width="2" marker-end="url(#arrowMain)"/>
+
+    <!-- 判断菱形 -->
+    <polygon points="190,300 320,344 190,388 60,344" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="190" y="340" font-size="13" fill="#92400e" font-weight="700" text-anchor="middle">有 tool_calls</text>
+    <text x="190" y="358" font-size="12" fill="#92400e" text-anchor="middle">且非空？</text>
+
+    <!-- 右侧：无 tool_calls 出口 -->
+    <line x1="320" y1="344" x2="560" y2="344" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <text x="390" y="334" font-size="12" fill="#059669" font-weight="700">否：模型已给最终回答</text>
+    <rect x="562" y="318" width="356" height="54" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="740" y="341" font-size="13" fill="#065f46" font-weight="700" text-anchor="middle">正常结束 reason = "finished"</text>
+    <text x="740" y="360" font-size="12" fill="#047857" text-anchor="middle">返回 answer = reply["content"]</text>
+
+    <!-- 下方：有 tool_calls 处理流水线 -->
+    <line x1="190" y1="388" x2="190" y2="412" stroke="#475569" stroke-width="2" marker-end="url(#arrowMain)"/>
+    <text x="200" y="406" font-size="12" fill="#92400e" font-weight="700">是：for call in tool_calls（逐个处理）</text>
+
+    <rect x="60" y="416" width="858" height="86" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="74" y="432" width="188" height="54" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="168" y="454" font-size="12" fill="#b91c1c" font-weight="700" text-anchor="middle">① 白名单与工具表检查</text>
+    <text x="168" y="474" font-size="11" fill="#991b1b" text-anchor="middle">name in whitelist and tools</text>
+
+    <text x="270" y="463" font-size="16" fill="#64748b">→</text>
+    <rect x="286" y="432" width="196" height="54" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="384" y="454" font-size="12" fill="#1d4ed8" font-weight="700" text-anchor="middle">② 解析与参数校验</text>
+    <text x="384" y="474" font-size="11" fill="#1e40af" text-anchor="middle">json.loads + validate_args</text>
+
+    <text x="490" y="463" font-size="16" fill="#64748b">→</text>
+    <rect x="506" y="432" width="190" height="54" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="601" y="454" font-size="12" fill="#15803d" font-weight="700" text-anchor="middle">③ 执行 fn(**args)</text>
+    <text x="601" y="474" font-size="11" fill="#166534" text-anchor="middle">外包 try...except Exception</text>
+
+    <text x="704" y="463" font-size="16" fill="#64748b">→</text>
+    <rect x="720" y="432" width="186" height="54" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="813" y="452" font-size="11" fill="#334155" font-weight="700" text-anchor="middle">结果或 error 写入</text>
+    <text x="813" y="471" font-size="11" fill="#334155" text-anchor="middle">role=tool + tool_call_id</text>
+
+    <!-- 回到循环顶部的回路线 -->
+    <path d="M 60 459 L 42 459 L 42 174 L 58 174" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowMain)"/>
+    <text x="24" y="316" font-size="11" fill="#2563eb" font-weight="700" transform="rotate(-90 24 316)" text-anchor="middle">消息已回喂，进入下一轮</text>
+
+    <!-- 超轮次终止 -->
+    <line x1="320" y1="166" x2="560" y2="150" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowRed)"/>
+    <text x="434" y="148" font-size="11" fill="#b91c1c" font-weight="700" text-anchor="middle">轮次耗尽</text>
+    <rect x="562" y="128" width="356" height="46" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="740" y="149" font-size="13" fill="#b91c1c" font-weight="700" text-anchor="middle">跑满 max_turns 仍在调工具 → 强制熔断</text>
+    <text x="740" y="167" font-size="11" fill="#991b1b" text-anchor="middle">返回 reason = "max_turns"，answer = None，不再调 llm_fn</text>
+
+    <text x="32" y="538" font-size="12" fill="#475569">错误策略：白名单拦截、参数错、JSON 错、工具抛异常都回喂给模型自行纠正；只有轮次/预算/超时这类系统上限才由循环硬切断。</text>
+  </g>
+</svg>

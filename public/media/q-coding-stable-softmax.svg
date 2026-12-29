@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#f8fafc"/>
+  <text x="32" y="42" font-size="21" font-weight="700" fill="#0f172a">数值稳定 Softmax：把指数平移到 ≤ 0，溢出自然消失</text>
+  <text x="32" y="68" font-size="13" fill="#475569">恒等式：softmax(z) = softmax(z − c)，取 c = max(z) 后所有 exp 值落在 (0, 1]，分母至少为 1</text>
+
+  <!-- 左栏：两条路径对比 -->
+  <rect x="32" y="92" width="448" height="384" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="124" font-size="15" font-weight="700" fill="#1e293b">例：极端 logits z = [1000, 1001, 1002]</text>
+
+  <!-- 红：错误路径 -->
+  <rect x="52" y="140" width="408" height="146" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="68" y="166" font-size="13" font-weight="700" fill="#b91c1c">✗ 朴素写法：先 exp 再相除</text>
+  <text x="68" y="192" font-size="12" fill="#7f1d1d">exp(1000) ≈ 10^434 ＞ float64 上限 1.8×10^308</text>
+  <line x1="252" y1="200" x2="252" y2="218" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="68" y="236" font-size="13" font-weight="700" fill="#b91c1c">Python：抛 OverflowError</text>
+  <text x="68" y="262" font-size="13" font-weight="700" fill="#b91c1c">C++ / GPU：inf ÷ inf → NaN</text>
+
+  <!-- 绿：正确路径 -->
+  <rect x="52" y="302" width="408" height="158" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="68" y="328" font-size="13" font-weight="700" fill="#047857">✓ 稳定写法：先减 max(z) = 1002</text>
+  <text x="68" y="354" font-size="12" fill="#065f46">平移后 logits：[-2, -1, 0]</text>
+  <text x="68" y="378" font-size="12" fill="#065f46">取指数 exp：  [0.1353, 0.3679, 1.0000]（≤ 1 不溢出）</text>
+  <text x="68" y="402" font-size="12" fill="#065f46">求和：         1.5032（≥ 1，分母不为 0）</text>
+  <line x1="252" y1="408" x2="252" y2="422" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="68" y="444" font-size="13" font-weight="700" fill="#047857">结果：[0.0900, 0.2447, 0.6652]，和 = 1.0</text>
+
+  <!-- 右栏：axis 含义 -->
+  <rect x="500" y="92" width="428" height="384" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="520" y="124" font-size="15" font-weight="700" fill="#1e293b">axis 决定「沿哪一维加起来等于 1」</text>
+
+  <!-- axis=-1 -->
+  <rect x="520" y="140" width="388" height="154" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="536" y="166" font-size="13" font-weight="700" fill="#1d4ed8">axis=-1 / axis=1（最后一维，默认推荐）</text>
+  <rect x="536" y="180" width="210" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="640" y="208" font-size="13" fill="#1e3a8a" text-anchor="middle">[1000, 1001, 1002]</text>
+  <rect x="536" y="232" width="210" height="44" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="640" y="260" font-size="13" fill="#1e3a8a" text-anchor="middle">[1000, 1001, 1002]</text>
+  <text x="760" y="208" font-size="12" fill="#1d4ed8">→ 行内和 = 1</text>
+  <text x="760" y="260" font-size="12" fill="#1d4ed8">→ 行内和 = 1</text>
+  <text x="536" y="290" font-size="11" fill="#475569">语义：每个位置（行）对各类别 / Key 的概率分布</text>
+
+  <!-- axis=0 -->
+  <rect x="520" y="308" width="388" height="152" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="536" y="334" font-size="13" font-weight="700" fill="#6d28d9">axis=0（第 0 维，跨行对每列归一化）</text>
+  <rect x="536" y="348" width="82" height="44" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <rect x="618" y="348" width="82" height="44" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <rect x="700" y="348" width="82" height="44" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="577" y="375" font-size="12" fill="#4c1d95" text-anchor="middle">1000</text>
+  <text x="659" y="375" font-size="12" fill="#4c1d95" text-anchor="middle">1001</text>
+  <text x="741" y="375" font-size="12" fill="#4c1d95" text-anchor="middle">1002</text>
+  <rect x="536" y="398" width="82" height="44" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <rect x="618" y="398" width="82" height="44" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <rect x="700" y="398" width="82" height="44" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="577" y="425" font-size="12" fill="#4c1d95" text-anchor="middle">1000</text>
+  <text x="659" y="425" font-size="12" fill="#4c1d95" text-anchor="middle">1001</text>
+  <text x="741" y="425" font-size="12" fill="#4c1d95" text-anchor="middle">1002</text>
+  <text x="659" y="456" font-size="11" fill="#6d28d9" text-anchor="middle">↑ 每一列内部和 = 1（每格为 0.5，两格加起来为 1）</text>
+</svg>

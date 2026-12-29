@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img">
+  <title>BM25 的 TF 饱和曲线与三个核心因子</title>
+  <desc>左侧折线图展示 k1=1.5 时 TF 因子 f*(k1+1)/(f+k1) 随词频 f 增长迅速饱和并逼近上限 2.5，而线性词频虚线持续直线上升。右侧三张卡片解释 Robertson IDF、长度归一化因子 b 和完整打分公式。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="460" rx="16" fill="#f8fafc"/>
+    <text x="32" y="40" font-size="21" fill="#172338" font-weight="700">BM25：词频会饱和，稀有词更值钱，长文要打折</text>
+    <text x="32" y="64" font-size="13" fill="#475569">k1 = 1.5 时：词出现 5 次 TF 因子为 1.92，继续堆到 10 次也只有 2.17（逼近上限 2.5）</text>
+
+    <!-- 左：TF 饱和曲线 -->
+    <rect x="32" y="82" width="508" height="350" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="52" y="110" font-size="14" fill="#172338" font-weight="700">TF 因子 = f(k1 + 1) / (f + k1)，随词频 f 的变化</text>
+
+    <!-- 坐标轴：原点 (110, 350)，x 到 500 (f=12)，y 到 140 (v=2.75) -->
+    <line x1="110" y1="140" x2="110" y2="350" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="110" y1="350" x2="505" y2="350" stroke="#64748b" stroke-width="1.5"/>
+
+    <!-- 网格与刻度 -->
+    <line x1="110" y1="277.3" x2="500" y2="277.3" stroke="#f1f5f9" stroke-width="1"/>
+    <line x1="110" y1="204.5" x2="500" y2="204.5" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="100" y="354" font-size="11" fill="#64748b" text-anchor="end">0</text>
+    <text x="100" y="281" font-size="11" fill="#64748b" text-anchor="end">1.0</text>
+    <text x="100" y="208" font-size="11" fill="#64748b" text-anchor="end">2.0</text>
+
+    <text x="110" y="368" font-size="11" fill="#64748b" text-anchor="middle">0</text>
+    <text x="207.5" y="368" font-size="11" fill="#64748b" text-anchor="middle">3</text>
+    <text x="305" y="368" font-size="11" fill="#64748b" text-anchor="middle">6</text>
+    <text x="402.5" y="368" font-size="11" fill="#64748b" text-anchor="middle">9</text>
+    <text x="500" y="368" font-size="11" fill="#64748b" text-anchor="middle">12</text>
+    <text x="305" y="392" font-size="12" fill="#475569" text-anchor="middle">词频 f（词在文档中出现次数）</text>
+
+    <!-- 渐近线 v=2.5 -> y=168.2 -->
+    <line x1="110" y1="168.2" x2="500" y2="168.2" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="496" y="161" font-size="11" fill="#047857" text-anchor="end">饱和上限 k1 + 1 = 2.5</text>
+
+    <!-- 线性对比线（未归一化的原始 f）：画到 f=3 处出界前截断到 y=145 -->
+    <line x1="110" y1="350" x2="212.8" y2="140" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="214" y="135" font-size="11" fill="#64748b">原始 TF = f（线性无上限）</text>
+
+    <!-- TF 饱和曲线 -->
+    <polyline fill="none" stroke="#2563eb" stroke-width="3" points="110.0,350.0 126.2,304.5 142.5,277.3 158.8,259.1 175.0,246.1 191.2,236.4 207.5,228.8 223.8,222.7 240.0,217.8 256.2,213.6 272.5,210.1 288.8,207.1 305.0,204.5 321.2,202.3 337.5,200.3 353.8,198.5 370.0,196.9 386.2,195.5 402.5,194.2 418.8,193.0 435.0,191.9 451.2,190.9 467.5,190.0 483.8,189.2 500.0,188.4"/>
+
+    <circle cx="126.2" cy="304.5" r="4.5" fill="#2563eb"/>
+    <text x="133" y="310" font-size="11" fill="#1d4ed8">f=1：1.00</text>
+    <circle cx="175" cy="246.1" r="4.5" fill="#2563eb"/>
+    <text x="182" y="252" font-size="11" fill="#1d4ed8">f=2：1.43</text>
+    <circle cx="272.5" cy="210.1" r="4.5" fill="#2563eb"/>
+    <text x="280" y="222" font-size="11" fill="#1d4ed8">f=5：1.92（继续堆词收益很小）</text>
+
+    <!-- 右：三张卡片 -->
+    <rect x="556" y="82" width="372" height="108" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="576" y="110" font-size="14" fill="#172338" font-weight="700">① IDF：稀有词权重高</text>
+    <text x="576" y="136" font-size="13" fill="#1e40af">IDF = ln(1 + (N - df + 0.5)/(df + 0.5))</text>
+    <text x="576" y="160" font-size="12" fill="#475569">df 是「包含该词的文档篇数」，不是总词频</text>
+    <text x="576" y="180" font-size="12" fill="#475569">ln(1 + ...) 保证词出现在多数文档时 IDF 仍为正</text>
+
+    <rect x="556" y="202" width="372" height="104" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="576" y="230" font-size="14" fill="#172338" font-weight="700">② 长度归一化：b 控制惩罚力度</text>
+    <text x="576" y="256" font-size="13" fill="#334155">分母含 k1 × (1 - b + b × |d| / avgdl)</text>
+    <text x="576" y="280" font-size="12" fill="#475569">|d| &gt; avgdl 时分母变大 → 长文档得分被压低</text>
+    <text x="576" y="296" font-size="12" fill="#475569">b=0 不惩罚长度，b=1 完全按长度归一化</text>
+
+    <rect x="556" y="318" width="372" height="114" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="576" y="346" font-size="14" fill="#172338" font-weight="700">③ 总分 = 查询各词贡献之和</text>
+    <text x="576" y="372" font-size="13" fill="#1e40af">score(q,d) = Σ IDF(t) × TF因子(t, d)</text>
+    <text x="576" y="396" font-size="12" fill="#475569">某词不在该文档出现（f = 0）则该项为 0</text>
+    <text x="576" y="418" font-size="12" fill="#475569">代码里先判 f == 0 跳过，就不会查到未登录词的 idf</text>
+  </g>
+</svg>

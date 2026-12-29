@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrKV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#f8fafc"/>
+  <text x="32" y="40" font-size="21" font-weight="700" fill="#0f172a">KV Cache 自回归：Prefill 建缓存，Decode 每步只算 1 个新 token</text>
+  <text x="32" y="64" font-size="13" fill="#475569">实例：prompt 长 P = 4（t₁ t₂ t₃ t₄），共生成 N = 6 个新 token；两种模式生成的 token 序列完全相同</text>
+
+  <!-- 上半：无缓存 -->
+  <rect x="32" y="86" width="896" height="206" rx="14" fill="#ffffff" stroke="#fca5a5"/>
+  <rect x="32" y="86" width="896" height="38" rx="14" fill="#fef2f2"/>
+  <text x="52" y="111" font-size="14" font-weight="700" fill="#b91c1c">方案 A：无缓存（每步把整段历史从头重算）</text>
+
+  <!-- 步骤 1 -->
+  <rect x="52" y="138" width="256" height="102" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="64" y="160" font-size="12" font-weight="700" fill="#1e293b">生成第 1 个新 token（t = 4）</text>
+  <rect x="64" y="172" width="36" height="26" rx="4" fill="#cbd5e1"/><rect x="104" y="172" width="36" height="26" rx="4" fill="#cbd5e1"/>
+  <rect x="144" y="172" width="36" height="26" rx="4" fill="#cbd5e1"/><rect x="184" y="172" width="36" height="26" rx="4" fill="#cbd5e1"/>
+  <text x="82" y="190" font-size="11" fill="#1e293b" text-anchor="middle">t₁</text>
+  <text x="122" y="190" font-size="11" fill="#1e293b" text-anchor="middle">t₂</text>
+  <text x="162" y="190" font-size="11" fill="#1e293b" text-anchor="middle">t₃</text>
+  <text x="202" y="190" font-size="11" fill="#1e293b" text-anchor="middle">t₄</text>
+  <text x="234" y="190" font-size="12" fill="#475569">→ 4×4 注意力</text>
+  <text x="64" y="226" font-size="11" fill="#475569">算 4 份 QKV，输出 y₁</text>
+
+  <line x1="312" y1="189" x2="344" y2="189" stroke="#475569" stroke-width="2" marker-end="url(#arrKV)"/>
+
+  <!-- 步骤 2 -->
+  <rect x="350" y="138" width="272" height="102" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="362" y="160" font-size="12" font-weight="700" fill="#1e293b">生成第 2 个新 token（t = 5）</text>
+  <rect x="362" y="172" width="36" height="26" rx="4" fill="#fecaca"/><rect x="402" y="172" width="36" height="26" rx="4" fill="#fecaca"/>
+  <rect x="442" y="172" width="36" height="26" rx="4" fill="#fecaca"/><rect x="482" y="172" width="36" height="26" rx="4" fill="#fecaca"/>
+  <rect x="522" y="172" width="34" height="26" rx="4" fill="#fde047"/>
+  <text x="380" y="190" font-size="11" fill="#7f1d1d" text-anchor="middle">t₁</text>
+  <text x="420" y="190" font-size="11" fill="#7f1d1d" text-anchor="middle">t₂</text>
+  <text x="460" y="190" font-size="11" fill="#7f1d1d" text-anchor="middle">t₃</text>
+  <text x="500" y="190" font-size="11" fill="#7f1d1d" text-anchor="middle">t₄</text>
+  <text x="539" y="190" font-size="11" fill="#713f12" text-anchor="middle">y₁</text>
+  <text x="364" y="226" font-size="11" fill="#b91c1c">红格 t₁~t₄ 的 K/V 被白白重算一遍！</text>
+
+  <line x1="626" y1="189" x2="656" y2="189" stroke="#475569" stroke-width="2" marker-end="url(#arrKV)"/>
+  <text x="680" y="166" font-size="13" font-weight="700" fill="#b91c1c">… 一路重算到 t = 9</text>
+  <text x="680" y="192" font-size="13" font-weight="700" fill="#b91c1c">QK 点积：271 次</text>
+  <text x="680" y="216" font-size="13" font-weight="700" fill="#b91c1c">QKV 投影：39 个 token</text>
+
+  <text x="52" y="270" font-size="11" fill="#64748b">无缓存总投影 token 数 = 4+5+6+7+8+9 = 39；总 QK 矩阵大小和 = 16+25+36+49+64+81 = 271。序列越长浪费越严重。</text>
+
+  <!-- 下半：有缓存 -->
+  <rect x="32" y="308" width="896" height="232" rx="14" fill="#ffffff" stroke="#6ee7b7"/>
+  <rect x="32" y="308" width="896" height="38" rx="14" fill="#ecfdf5"/>
+  <text x="52" y="333" font-size="14" font-weight="700" fill="#047857">方案 B：KV Cache（Prefill 一次 + Decode 每步增量 1 个）</text>
+
+  <!-- Prefill -->
+  <rect x="52" y="360" width="276" height="126" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="64" y="382" font-size="12" font-weight="700" fill="#047857">Prefill：输入全部 prompt [t₁,t₂,t₃,t₄]</text>
+  <rect x="64" y="394" width="52" height="28" rx="4" fill="#93c5fd"/><rect x="120" y="394" width="52" height="28" rx="4" fill="#93c5fd"/>
+  <rect x="176" y="394" width="52" height="28" rx="4" fill="#93c5fd"/><rect x="232" y="394" width="52" height="28" rx="4" fill="#93c5fd"/>
+  <text x="90" y="412" font-size="11" fill="#1e3a8a" text-anchor="middle">K₁V₁</text>
+  <text x="146" y="412" font-size="11" fill="#1e3a8a" text-anchor="middle">K₂V₂</text>
+  <text x="202" y="412" font-size="11" fill="#1e3a8a" text-anchor="middle">K₃V₃</text>
+  <text x="258" y="412" font-size="11" fill="#1e3a8a" text-anchor="middle">K₄V₄</text>
+  <text x="64" y="446" font-size="11" fill="#065f46">4 份 K/V 全部写入缓存（蓝格）</text>
+  <text x="64" y="470" font-size="11" fill="#065f46">用最后位置输出选出 y₁</text>
+
+  <line x1="332" y1="423" x2="362" y2="423" stroke="#475569" stroke-width="2" marker-end="url(#arrKV)"/>
+
+  <!-- Decode -->
+  <rect x="368" y="360" width="300" height="126" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="380" y="382" font-size="12" font-weight="700" fill="#047857">Decode 第 1 步：只输入新 token y₁</text>
+  <rect x="380" y="394" width="40" height="28" rx="4" fill="#bfdbfe" stroke="#93c5fd"/>
+  <rect x="424" y="394" width="40" height="28" rx="4" fill="#bfdbfe" stroke="#93c5fd"/>
+  <rect x="468" y="394" width="40" height="28" rx="4" fill="#bfdbfe" stroke="#93c5fd"/>
+  <rect x="512" y="394" width="40" height="28" rx="4" fill="#bfdbfe" stroke="#93c5fd"/>
+  <rect x="562" y="394" width="40" height="28" rx="4" fill="#86efac" stroke="#059669" stroke-width="2"/>
+  <text x="582" y="412" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">新KV</text>
+  <text x="380" y="444" font-size="11" fill="#065f46">只为 y₁ 算 1 份 K/V（绿格）追加到末尾</text>
+  <text x="380" y="468" font-size="11" fill="#065f46">用 1 个新 Q 去查全部 5 个缓存 K/V → 得 y₂</text>
+
+  <line x1="672" y1="423" x2="702" y2="423" stroke="#475569" stroke-width="2" marker-end="url(#arrKV)"/>
+
+  <text x="714" y="384" font-size="13" font-weight="700" fill="#047857">Decode 循环 5 次（共出 6 个）</text>
+  <text x="714" y="412" font-size="13" font-weight="700" fill="#047857">QK 点积：16+35 = 51 次</text>
+  <text x="714" y="438" font-size="13" font-weight="700" fill="#047857">QKV 投影：仅 9 个 token</text>
+  <text x="714" y="466" font-size="11" fill="#64748b">输出序列与左侧完全一致</text>
+
+  <text x="52" y="518" font-size="11" fill="#475569">为什么只存 K/V 不存 Q？未来 token 只拿自己的 Q 去查历史 K/V，过去的 Q 算完当步输出后再也不会被用到。</text>
+</svg>

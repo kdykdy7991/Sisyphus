@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrLoRA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#f8fafc"/>
+  <text x="32" y="40" font-size="21" font-weight="700" fill="#0f172a">LoRA Linear：冻结 W 主干 + 低秩旁路 A、B，y = xWᵀ + (α/r)·xAᵀBᵀ</text>
+  <text x="32" y="64" font-size="13" fill="#475569">权重形状 W:[d_out, d_in]，A:[r, d_in]，B:[d_out, r]；前向算 (x·Aᵀ)·Bᵀ 先压窄再升维，不直接构造巨型 BA</text>
+
+  <!-- 左：双分支结构图 -->
+  <rect x="32" y="90" width="520" height="404" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+
+  <!-- 输入 x -->
+  <rect x="52" y="270" width="100" height="56" rx="10" fill="#0f172a"/>
+  <text x="102" y="303" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">输入 x</text>
+
+  <!-- 上分叉到主路 W -->
+  <path d="M 152 298 L 195 298 L 195 172 L 224 172" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrLoRA)"/>
+  <!-- 下分叉到旁路 A -->
+  <path d="M 152 298 L 195 298 L 195 400 L 214 400" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrLoRA)"/>
+
+  <!-- 主路 W -->
+  <rect x="228" y="136" width="136" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="296" y="164" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">主路 Wᵀ（冻结）</text>
+  <text x="296" y="190" font-size="12" fill="#1e3a8a" text-anchor="middle">蓝色矩阵不更新参数</text>
+
+  <path d="M 364 172 L 404 172 L 404 272 L 428 272" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrLoRA)"/>
+
+  <!-- 旁路 A -> B -> scale -->
+  <rect x="218" y="366" width="86" height="66" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="261" y="392" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">乘 Aᵀ</text>
+  <text x="261" y="414" font-size="11" fill="#065f46" text-anchor="middle">随机初始化</text>
+
+  <line x1="306" y1="399" x2="328" y2="399" stroke="#475569" stroke-width="2" marker-end="url(#arrLoRA)"/>
+
+  <rect x="332" y="366" width="86" height="66" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="375" y="392" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">乘 Bᵀ</text>
+  <text x="375" y="414" font-size="11" fill="#065f46" text-anchor="middle">初始全为 0</text>
+
+  <line x1="420" y1="399" x2="442" y2="399" stroke="#475569" stroke-width="2" marker-end="url(#arrLoRA)"/>
+
+  <rect x="446" y="366" width="94" height="66" rx="10" fill="#fefce8" stroke="#eab308"/>
+  <text x="493" y="392" font-size="13" font-weight="700" fill="#a16207" text-anchor="middle">× α / r</text>
+  <text x="493" y="414" font-size="11" fill="#713f12" text-anchor="middle">缩放系数</text>
+
+  <path d="M 480 366 L 456 308" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrLoRA)"/>
+
+  <!-- 求和圆 -->
+  <circle cx="450" cy="286" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="450" y="292" font-size="20" font-weight="700" fill="#b45309" text-anchor="middle">+</text>
+
+  <line x1="468" y1="286" x2="490" y2="286" stroke="#475569" stroke-width="2" marker-end="url(#arrLoRA)"/>
+
+  <!-- 输出 y 标签 -->
+  <rect x="494" y="268" width="46" height="36" rx="8" fill="#0f172a"/>
+  <text x="517" y="292" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">y</text>
+  <text x="52" y="122" font-size="12" fill="#64748b">初始 B = 0 ⇒ 旁路输出为 0，训练起点不扰动原模型</text>
+  <text x="52" y="466" font-size="12" fill="#475569">bias 加在主路结果上（代码里在主路 y_base 中直接加 b）</text>
+
+  <!-- 右：数字卡片 -->
+  <rect x="572" y="90" width="356" height="404" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="592" y="120" font-size="14" font-weight="700" fill="#1e293b">参数量与合并验证</text>
+
+  <rect x="592" y="136" width="316" height="104" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="606" y="160" font-size="12" font-weight="700" fill="#1d4ed8">可训练参数：r·(d_in + d_out)</text>
+  <text x="606" y="184" font-size="12" fill="#1e3a8a">例 d=4096, r=8：</text>
+  <text x="606" y="206" font-size="12" fill="#1e3a8a">全量 W = 1678 万 vs LoRA = 6.55 万</text>
+  <text x="606" y="228" font-size="12" font-weight="700" fill="#1d4ed8">占比约 0.39%，优化器状态省两个量级</text>
+
+  <rect x="592" y="254" width="316" height="106" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="606" y="278" font-size="12" font-weight="700" fill="#047857">merge()：把增量一次性加回权重副本</text>
+  <text x="606" y="302" font-size="12" font-weight="700" fill="#065f46">W_merged = W + (α / r) · B @ A</text>
+  <text x="606" y="326" font-size="11" fill="#475569">• 不修改冻结的 self.weight（返回新矩阵）</text>
+  <text x="606" y="348" font-size="11" fill="#475569">• 合并后单次矩阵乘，推理零额外延迟</text>
+
+  <rect x="592" y="374" width="316" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="606" y="398" font-size="12" font-weight="700" fill="#1e293b">为什么验证误差 &lt; 1e-12</text>
+  <text x="606" y="422" font-size="11" fill="#475569">线性分配律：xWᵀ + s·x(BA)ᵀ = x(W + s·BA)ᵀ</text>
+  <text x="606" y="444" font-size="11" fill="#475569">两者只差浮点运算先后顺序的舍入误差</text>
+  <text x="606" y="466" font-size="11" fill="#475569">QLoRA 的 4-bit 基座不宜直接 merge/unmerge</text>
+</svg>

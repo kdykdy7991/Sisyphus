@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img">
+<title>跨 BU 页面行为转化为用户 Memory 的完整流程</title>
+<desc>酒店、机票、景点页面的用户行为按统一 user_id 汇聚为行为事件，经频率、明确程度、适用范围判断提取偏好，分流到当前行程状态与长期 Memory，最后按需注入上下文。</desc>
+<style>
+text{font:15px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#1e293b}
+.h{font-size:16px;font-weight:700}
+.sub{font-size:13px;fill:#475569}
+.arr{stroke:#64748b;stroke-width:1.8;fill:none;marker-end:url(#mGray)}
+.arrB{stroke:#2563eb;stroke-width:2;fill:none;marker-end:url(#mBlue)}
+</style>
+<defs>
+  <marker id="mGray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  <marker id="mBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker>
+</defs>
+<rect width="1120" height="720" rx="22" fill="#f7f9fc"/>
+<text x="32" y="40" style="font-size:22px;font-weight:700">跨 BU 页面偏好如何转化为 Memory</text>
+<text x="32" y="66" class="sub" style="font-size:13.5px">不是把每次浏览都当成偏好，而是经过频率、明确程度和适用范围筛选后再沉淀</text>
+
+<rect x="50" y="88" width="310" height="98" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="205" y="116" text-anchor="middle" class="h" style="fill:#1d4ed8">酒店业务页面</text>
+<text x="205" y="144" text-anchor="middle" class="sub">筛选价格区间（max_price ≤ 500）</text>
+<text x="205" y="168" text-anchor="middle" class="sub">偶尔浏览一次五星酒店（弱信号）</text>
+
+<rect x="405" y="88" width="310" height="98" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="560" y="116" text-anchor="middle" class="h" style="fill:#1d4ed8">机票业务页面</text>
+<text x="560" y="144" text-anchor="middle" class="sub">多次筛选「只看直飞」航班</text>
+<text x="560" y="168" text-anchor="middle" class="sub">比价、收藏或实际预订</text>
+
+<rect x="760" y="88" width="310" height="98" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="915" y="116" text-anchor="middle" class="h" style="fill:#1d4ed8">景点 / 详情页面</text>
+<text x="915" y="144" text-anchor="middle" class="sub">收藏自然景观类 POI</text>
+<text x="915" y="168" text-anchor="middle" class="sub">查看美食榜单与详情页</text>
+
+<path d="M205 188 L205 214 L360 214 L360 226" class="arr"/>
+<path d="M560 188 L560 226" class="arr"/>
+<path d="M915 188 L915 214 L760 214 L760 226" class="arr"/>
+
+<rect x="120" y="230" width="880" height="76" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="560" y="260" text-anchor="middle" class="h">统一用户行为事件层（按 user_id 跨 BU 关联）</text>
+<text x="560" y="288" text-anchor="middle" class="sub" style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px">event_type · domain · value · trip_id · timestamp</text>
+
+<path d="M560 308 L560 334" class="arrB"/>
+
+<rect x="120" y="338" width="880" height="88" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="560" y="368" text-anchor="middle" class="h" style="fill:#1d4ed8">偏好提取（规则 + 大模型：归纳、去重、冲突判断）</text>
+<text x="560" y="400" text-anchor="middle" style="font-size:13.5px;fill:#334155">行为频率（偶尔 vs 反复） ｜ 明确程度（显式表达 &gt; 隐式筛选 &gt; 单次浏览） ｜ 适用范围</text>
+
+<path d="M420 428 L420 464 L295 464 L295 486" class="arr"/>
+<path d="M700 428 L700 464 L825 464 L825 486" class="arr"/>
+
+<rect x="60" y="490" width="470" height="104" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="295" y="520" text-anchor="middle" class="h" style="fill:#92400e">当前行程偏好（短期状态）</text>
+<text x="295" y="548" text-anchor="middle" class="sub">例如：本次旅行酒店预算 500 元</text>
+<text x="295" y="574" text-anchor="middle" class="sub">绑定当前 trip_id，不直接改写长期画像</text>
+
+<rect x="590" y="490" width="470" height="104" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<text x="825" y="520" text-anchor="middle" class="h" style="fill:#065f46">长期用户 Memory</text>
+<text x="825" y="548" text-anchor="middle" class="sub">如 prefer_direct_flight（source / confidence）</text>
+<text x="825" y="574" text-anchor="middle" class="sub">支持更新、删除、时效管理与冲突处理</text>
+
+<path d="M295 596 L295 616 L430 616 L430 634" class="arr"/>
+<path d="M825 596 L825 616 L690 616 L690 634" class="arr"/>
+
+<rect x="80" y="638" width="960" height="62" rx="10" fill="#1d4ed8"/>
+<text x="560" y="664" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#ffffff">按需检索注入 Agent 上下文</text>
+<text x="560" y="688" text-anchor="middle" style="font-size:12.5px;fill:#dbeafe">结构化偏好按 user_id + 业务类别查询；非结构化经验走向量检索；冲突时当前明确要求优先</text>
+</svg>

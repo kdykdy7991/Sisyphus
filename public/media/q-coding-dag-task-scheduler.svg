@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img">
+  <title>DAG 任务调度器：入度归零即进入下一批</title>
+  <desc>左侧是菱形依赖图：A 无依赖，B 和 C 都依赖 A，D 依赖 B 和 C，节点下方标注入度。右侧三批调度结果：第 1 批只有 A，第 2 批 B 与 C 并发执行，第 3 批 D。底部说明环检测与依赖失败传播的做法。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="540" rx="16" fill="#f8fafc" />
+    <text x="32" y="42" font-size="22" fill="#172338" font-weight="700">DAG 调度：入度归零就进下一批</text>
+    <text x="32" y="68" font-size="13" fill="#475569">入度 = 还缺几个前置任务没完成；入度为 0 即可执行，同批任务互不依赖可并发</text>
+
+    <!-- 左：依赖图 -->
+    <rect x="40" y="92" width="440" height="310" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="122" font-size="14" fill="#172338" font-weight="700">依赖图</text>
+
+    <!-- 边 -->
+    <line x1="180" y1="176" x2="150" y2="236" stroke="#94a3b8" stroke-width="2" />
+    <polygon points="150,236 146,226 156,228" fill="#94a3b8" />
+    <line x1="200" y1="176" x2="230" y2="236" stroke="#94a3b8" stroke-width="2" />
+    <polygon points="230,236 226,228 236,226" fill="#94a3b8" />
+    <line x1="150" y1="288" x2="180" y2="340" stroke="#94a3b8" stroke-width="2" />
+    <polygon points="180,340 170,336 178,328" fill="#94a3b8" />
+    <line x1="230" y1="288" x2="200" y2="340" stroke="#94a3b8" stroke-width="2" />
+    <polygon points="200,340 202,328 210,336" fill="#94a3b8" />
+
+    <!-- 节点 -->
+    <circle cx="190" cy="156" r="26" fill="#2563eb" />
+    <text x="190" y="163" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+    <text x="240" y="152" font-size="12" fill="#1d4ed8">入度 0</text>
+    <text x="240" y="168" font-size="11" fill="#64748b">无依赖</text>
+
+    <circle cx="140" cy="258" r="26" fill="#10b981" />
+    <text x="140" y="265" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+    <text x="90" y="256" font-size="12" fill="#047857" text-anchor="end">入度 1</text>
+    <text x="90" y="272" font-size="11" fill="#64748b" text-anchor="end">等 A</text>
+
+    <circle cx="240" cy="258" r="26" fill="#10b981" />
+    <text x="240" y="265" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
+    <text x="290" y="256" font-size="12" fill="#047857">入度 1</text>
+    <text x="290" y="272" font-size="11" fill="#64748b">等 A</text>
+
+    <circle cx="190" cy="362" r="26" fill="#f59e0b" />
+    <text x="190" y="369" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">D</text>
+    <text x="240" y="358" font-size="12" fill="#b45309">入度 2</text>
+    <text x="240" y="374" font-size="11" fill="#64748b">等 B 和 C</text>
+
+    <!-- 右：三批调度 -->
+    <rect x="500" y="92" width="420" height="310" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="520" y="122" font-size="14" fill="#172338" font-weight="700">分批调度结果</text>
+
+    <rect x="520" y="140" width="380" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="540" y="166" font-size="13" fill="#1d4ed8" font-weight="700">第 1 批</text>
+    <rect x="620" y="152" width="56" height="40" rx="8" fill="#2563eb" />
+    <text x="648" y="178" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+    <text x="700" y="166" font-size="12" fill="#334155">入度 0，直接就绪</text>
+    <text x="700" y="184" font-size="11" fill="#64748b">完成后 B、C 入度各减 1</text>
+
+    <rect x="520" y="220" width="380" height="68" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="540" y="246" font-size="13" fill="#047857" font-weight="700">第 2 批</text>
+    <rect x="620" y="232" width="56" height="40" rx="8" fill="#10b981" />
+    <text x="648" y="258" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+    <rect x="686" y="232" width="56" height="40" rx="8" fill="#10b981" />
+    <text x="714" y="258" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
+    <text x="760" y="246" font-size="12" fill="#334155">入度同时归零</text>
+    <text x="760" y="264" font-size="11" fill="#64748b">互不依赖，并发执行</text>
+
+    <rect x="520" y="300" width="380" height="68" rx="8" fill="#fffbeb" stroke="#fcd34d" />
+    <text x="540" y="326" font-size="13" fill="#b45309" font-weight="700">第 3 批</text>
+    <rect x="620" y="312" width="56" height="40" rx="8" fill="#f59e0b" />
+    <text x="648" y="338" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">D</text>
+    <text x="700" y="326" font-size="12" fill="#334155">B、C 都完成才归零</text>
+    <text x="700" y="344" font-size="11" fill="#64748b">入度 2 → 1 → 0</text>
+
+    <!-- 底部说明 -->
+    <rect x="40" y="414" width="880" height="106" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="444" font-size="13" fill="#334155">环检测：调度结束后若还有任务的入度不为 0，说明它们互相等待，这部分就是成环的任务。</text>
+    <text x="60" y="470" font-size="13" fill="#334155">依赖失败传播：上游失败的任务直接标进 failed 集合、不执行，但它的入度更新照常传给后继。</text>
+    <text x="60" y="496" font-size="13" fill="#334155">关键路径（最长依赖链）决定理论最短耗时：A → B → D 共 3 批，加机器也压不下去。</text>
+  </g>
+</svg>

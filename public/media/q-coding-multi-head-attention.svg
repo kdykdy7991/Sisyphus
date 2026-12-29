@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrMHA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#f8fafc"/>
+  <text x="32" y="40" font-size="21" font-weight="700" fill="#0f172a">Multi-Head Attention：d_model = 8，H = 2，head_dim = 4</text>
+  <text x="32" y="64" font-size="13" fill="#475569">蓝色列段 = 头 0（列 0~3），紫色列段 = 头 1（列 4~7）；按列切分等价于 view(T, H, dk) 后 transpose</text>
+
+  <!-- 左侧主干：输入与投影 -->
+  <rect x="32" y="92" width="250" height="422" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="48" y="120" font-size="14" font-weight="700" fill="#1e293b">① 投影生成 Q, K, V</text>
+
+  <rect x="64" y="138" width="186" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="157" y="162" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">输入 X</text>
+  <text x="157" y="182" font-size="12" fill="#475569" text-anchor="middle">[T, 8]（每行 8 个数）</text>
+
+  <line x1="157" y1="194" x2="157" y2="224" stroke="#334155" stroke-width="2" marker-end="url(#arrMHA)"/>
+
+  <rect x="64" y="228" width="186" height="250" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="78" y="254" font-size="12" fill="#334155" font-weight="700">Q = X @ W_Q + b_Q</text>
+  <text x="78" y="278" font-size="12" fill="#334155" font-weight="700">K = X @ W_K + b_K</text>
+  <text x="78" y="302" font-size="12" fill="#334155" font-weight="700">V = X @ W_V + b_V</text>
+
+  <!-- QKV 8 列示意色带 -->
+  <rect x="76" y="322" width="76" height="30" fill="#bfdbfe" stroke="#3b82f6"/>
+  <rect x="152" y="322" width="76" height="30" fill="#ddd6fe" stroke="#8b5cf6"/>
+  <text x="114" y="342" font-size="11" fill="#1e3a8a" text-anchor="middle">0..3 列</text>
+  <text x="190" y="342" font-size="11" fill="#4c1d95" text-anchor="middle">4..7 列</text>
+
+  <rect x="76" y="360" width="76" height="30" fill="#bfdbfe" stroke="#3b82f6"/>
+  <rect x="152" y="360" width="76" height="30" fill="#ddd6fe" stroke="#8b5cf6"/>
+  <text x="114" y="380" font-size="11" fill="#1e3a8a" text-anchor="middle">Q/K/V</text>
+  <text x="190" y="380" font-size="11" fill="#4c1d95" text-anchor="middle">同切分</text>
+
+  <text x="78" y="418" font-size="11" fill="#475569">三组矩阵各 [T, 8]</text>
+  <text x="78" y="440" font-size="11" fill="#475569">W_Q/K/V/O 均为 [8, 8]</text>
+  <text x="78" y="464" font-size="11" fill="#64748b">每个头只分到自己那 4 列</text>
+
+  <!-- 箭头到双头 -->
+  <line x1="284" y1="210" x2="326" y2="210" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrMHA)"/>
+  <line x1="284" y1="370" x2="326" y2="370" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#arrMHA)"/>
+
+  <!-- 中间：两个头并排 -->
+  <rect x="330" y="92" width="296" height="422" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="346" y="120" font-size="14" font-weight="700" fill="#1e293b">② 分头做注意力</text>
+
+  <!-- 头 0 -->
+  <rect x="346" y="136" width="264" height="166" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="362" y="162" font-size="13" font-weight="700" fill="#1d4ed8">头 0（蓝色列 0..3）</text>
+  <rect x="362" y="176" width="230" height="38" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="477" y="200" font-size="12" fill="#1e3a8a" text-anchor="middle">Q₀, K₀, V₀：各 [T, 4]</text>
+  <text x="362" y="238" font-size="12" fill="#1e3a8a">Attention(Q₀, K₀, V₀) ÷ √4</text>
+  <rect x="362" y="250" width="230" height="36" rx="6" fill="#dbeafe"/>
+  <text x="477" y="273" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">out₀ [T, 4]</text>
+
+  <!-- 头 1 -->
+  <rect x="346" y="316" width="264" height="182" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="362" y="342" font-size="13" font-weight="700" fill="#6d28d9">头 1（紫色列 4..7）</text>
+  <rect x="362" y="356" width="230" height="38" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="477" y="380" font-size="12" fill="#4c1d95" text-anchor="middle">Q₁, K₁, V₁：各 [T, 4]</text>
+  <text x="362" y="418" font-size="12" fill="#4c1d95">Attention(Q₁, K₁, V₁) ÷ √4</text>
+  <rect x="362" y="430" width="230" height="36" rx="6" fill="#ede9fe"/>
+  <text x="477" y="453" font-size="12" font-weight="700" fill="#6d28d9" text-anchor="middle">out₁ [T, 4]</text>
+
+  <line x1="628" y1="219" x2="658" y2="268" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrMHA)"/>
+  <line x1="628" y1="407" x2="658" y2="358" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrMHA)"/>
+
+  <!-- 右侧：合头与输出投影 -->
+  <rect x="664" y="92" width="264" height="422" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="680" y="120" font-size="14" font-weight="700" fill="#1e293b">③ 合头 + ④ 输出投影</text>
+
+  <rect x="680" y="150" width="232" height="74" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="688" y="160" width="104" height="26" fill="#bfdbfe" stroke="#3b82f6"/>
+  <rect x="792" y="160" width="112" height="26" fill="#ddd6fe" stroke="#8b5cf6"/>
+  <rect x="688" y="192" width="104" height="24" fill="#bfdbfe" stroke="#3b82f6"/>
+  <rect x="792" y="192" width="112" height="24" fill="#ddd6fe" stroke="#8b5cf6"/>
+  <text x="796" y="238" font-size="11" fill="#475569" text-anchor="middle">concat 后 [T, 8]</text>
+
+  <line x1="796" y1="246" x2="796" y2="280" stroke="#334155" stroke-width="2" marker-end="url(#arrMHA)"/>
+
+  <rect x="680" y="286" width="232" height="80" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="796" y="316" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">乘 W_O [8, 8] + b_O</text>
+  <text x="796" y="340" font-size="12" fill="#065f46" text-anchor="middle">把各头的观察结果混合起来</text>
+
+  <line x1="796" y1="366" x2="796" y2="398" stroke="#334155" stroke-width="2" marker-end="url(#arrMHA)"/>
+
+  <rect x="680" y="404" width="232" height="72" rx="8" fill="#0f172a"/>
+  <text x="796" y="434" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">最终输出 [T, 8]</text>
+  <text x="796" y="458" font-size="11" fill="#cbd5e1" text-anchor="middle">参数量 4·D²，与头数 H 无关</text>
+
+  <!-- 底部总结 -->
+  <text x="32" y="540" font-size="12" fill="#475569">记忆口诀：投影出 QKV → 按列分头（各自算缩放注意力）→ 按行拼回 → 乘 W_O。因果掩码加在每个头内部的 QKᵀ/√dₖ 上。</text>
+</svg>

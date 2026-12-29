@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="756" viewBox="0 0 1160 756" role="img">
+<title>跨机器多轮请求的 Agent 上下文与执行状态共享架构</title>
+<desc>无状态 Worker 可部署在多台机器，会话事件与任务状态统一持久化到 PostgreSQL；通过租约与递增 Fencing Token 控制同一会话串行执行；RabbitMQ 与 Celery 负责任务分发，外部工具按幂等键去重。</desc>
+<style>
+text{font:15px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#1e293b}
+.title{font-size:23px;font-weight:700}
+.sub{font-size:13.5px;fill:#64748b}
+.h16{font-size:16px;font-weight:700}
+.h17{font-size:17px;font-weight:700}
+.body{font-size:14px;fill:#334155}
+.note{font-size:13px;fill:#64748b}
+.line{stroke:#64748b;stroke-width:1.8;fill:none;marker-end:url(#arrGray)}
+.bi{stroke:#2563eb;stroke-width:1.8;fill:none;marker-end:url(#arrBlue)}
+</style>
+<defs>
+  <marker id="arrGray" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+    <path d="M0,0 L9,4.5 L0,9 Z" fill="#64748b"/>
+  </marker>
+  <marker id="arrBlue" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+    <path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/>
+  </marker>
+</defs>
+<rect width="1160" height="756" rx="22" fill="#f7f9fc"/>
+
+<text x="36" y="44" class="title">跨机器多轮请求：上下文与执行状态如何共享</text>
+<text x="36" y="70" class="sub">核心思路：Agent 执行服务做成无状态 Worker，会话上下文、任务状态与工具记录统一持久化到 PostgreSQL</text>
+
+<!-- Worker A -->
+<rect x="40" y="96" width="340" height="150" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="58" y="124" class="h16" style="fill:#1d4ed8">机器 A · Worker A</text>
+<text x="58" y="152" class="body">第 1 轮请求：分析设备离线原因</text>
+<text x="58" y="178" class="body">已写入 Tool Call / Result 事件 1–5</text>
+<text x="58" y="212" style="font-size:13.5px;font-weight:700;fill:#c2410c">中途崩溃：租约到期，旧 Token 失效</text>
+<text x="58" y="234" class="note">本地内存状态不跨机器共享</text>
+
+<!-- LB -->
+<rect x="430" y="104" width="300" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="580" y="130" text-anchor="middle" class="h16">负载均衡 / API 接入</text>
+<text x="580" y="154" text-anchor="middle" class="note">按普通负载分配，请求可落到任意机器</text>
+
+<path d="M428 136 L384 136" class="line"/>
+<path d="M732 136 L776 136" class="line"/>
+<text x="406" y="126" text-anchor="middle" class="note">Turn 1</text>
+<text x="754" y="126" text-anchor="middle" class="note">Turn 2</text>
+<text x="580" y="202" text-anchor="middle" style="font-size:13.5px;fill:#475569;font-weight:700">同一用户、同一 session_id，落到不同机器</text>
+<text x="580" y="228" text-anchor="middle" class="note">Worker 重启或崩溃不影响会话可恢复性</text>
+
+<!-- Worker B -->
+<rect x="780" y="96" width="340" height="150" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.4"/>
+<text x="798" y="124" class="h16" style="fill:#0f766e">机器 B · Worker B</text>
+<text x="798" y="152" class="body">第 2 轮请求（或故障接管）落到 B</text>
+<text x="798" y="178" class="body">按 session_id 与 Sequence 重建上下文</text>
+<text x="798" y="212" style="font-size:13.5px;font-weight:700;fill:#047857">获取新租约与递增后的 Fencing Token</text>
+<text x="798" y="234" class="note">基于历史事件继续推理，而非依赖 A 的内存</text>
+
+<!-- A / B 与 PG 连线 -->
+<path d="M210 250 L210 278" class="bi"/>
+<path d="M950 250 L950 278" class="bi"/>
+<text x="224" y="270" class="note">读写事件与租约</text>
+<text x="964" y="270" class="note">加载历史 / 条件写入</text>
+
+<!-- PostgreSQL -->
+<rect x="40" y="282" width="1080" height="158" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="60" y="312" class="h17" style="fill:#1d4ed8">PostgreSQL · 共享状态与事件日志（统一事实源）</text>
+
+<rect x="60" y="326" width="246" height="74" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="74" y="350" class="bold" style="font-weight:700;font-size:14px">Session 会话表</text>
+<text x="74" y="374" class="note">会话 ID、用户 ID、状态、版本</text>
+<text x="74" y="391" class="note">标记会话当前生命周期</text>
+
+<rect x="320" y="326" width="246" height="74" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="334" y="350" class="bold" style="font-weight:700;font-size:14px">Task 任务表</text>
+<text x="334" y="374" class="note">执行状态、执行节点</text>
+<text x="334" y="391" class="note">租约到期时间、Fencing Token</text>
+
+<rect x="580" y="326" width="246" height="74" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="594" y="350" class="bold" style="font-weight:700;font-size:14px">Message 消息表</text>
+<text x="594" y="374" class="note">User / Model / Tool Call / Result</text>
+<text x="594" y="391" class="note">按 Sequence 顺序持久化</text>
+
+<rect x="840" y="326" width="264" height="74" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="854" y="350" class="bold" style="font-weight:700;font-size:14px">Tool Execution 工具执行表</text>
+<text x="854" y="374" class="note">调用 ID（call_xxx）、参数、结果</text>
+<text x="854" y="391" class="note">RUNNING / SUCCESS 状态、幂等键</text>
+
+<text x="60" y="426" style="font-size:13.5px;fill:#1e293b;font-weight:700">并发控制：原子领取 + 定期续约 + 版本校验；同一会话串行、不同会话并行，旧 Worker 迟到写入被拒绝</text>
+
+<!-- 下方左：MQ + Celery -->
+<rect x="40" y="468" width="450" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="58" y="498" class="h16">RabbitMQ + Celery · 异步任务分发</text>
+<text x="58" y="528" class="body">• RabbitMQ：任务投递、消息确认、重新投递</text>
+<text x="58" y="554" class="body">• Celery：Worker 管理、任务执行、重试控制</text>
+<text x="58" y="580" class="note">解决「任务怎么被不同机器上的 Worker 领走执行」</text>
+
+<rect x="56" y="594" width="418" height="58" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="68" y="618" style="font-size:13.5px;font-weight:700;fill:#92400e">Outbox 事务消息表防任务丢失</text>
+<text x="68" y="640" style="font-size:13px;fill:#78350f">与业务同事务写入待投递消息，后台再可靠投递 MQ</text>
+
+<!-- 下方右：幂等 -->
+<rect x="510" y="468" width="610" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="528" y="498" class="h16">外部工具服务端 · 按幂等键去重</text>
+<text x="528" y="528" class="body">① A 先落库 call_005（RUNNING），携带该 ID 调用设备重启</text>
+<text x="528" y="554" class="body">② 工具执行成功并保存 call_005 结果；A 未存结果就崩溃</text>
+<text x="528" y="580" class="body">③ B 接管后携带原 ID（call_005）重试 → 返回已有成功结果</text>
+
+<rect x="526" y="594" width="578" height="58" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="538" y="618" style="font-size:13.5px;font-weight:700;fill:#065f46">重试复用旧 ID，新操作生成新 ID（如模型再次决定重启 → call_008）</text>
+<text x="538" y="640" style="font-size:13px;fill:#047857">若工具端不支持幂等键，先查下游执行记录；仍无法确认则转人工，不盲目重试</text>
+
+<!-- 底部记忆条 -->
+<rect x="24" y="690" width="1112" height="46" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="580" y="719" text-anchor="middle" style="font-size:14.5px;font-weight:700;fill:#1e293b">记忆口诀：PG 存状态、事件日志溯历史、MQ/Celery 管调度、租约+Token 控并发、幂等防重、检查点与补偿做恢复</text>
+</svg>

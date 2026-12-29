@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img">
+  <title>LeetCode 215：维护大小为 k 的小顶堆求第 k 个最大元素</title>
+  <desc>三张卡片依次展示：堆还没满时读入 3 和 2 直接压入，堆变为 [2, 3]；堆满后读入 5，5 比堆顶 2 大，弹出 2 压入 5，堆变为 [3, 5]；堆满后读入 1，1 比堆顶 3 小，直接跳过，堆不变。底部说明遍历结束后堆里是最大的 k 个，堆顶就是第 k 大。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="500" rx="16" fill="#f8fafc" />
+    <text x="32" y="42" font-size="22" fill="#172338" font-weight="700">小顶堆：只留最大的 k 个，堆顶就是第 k 大</text>
+    <text x="32" y="68" font-size="13" fill="#475569">nums = [3, 2, 1, 5, 6, 4]，k = 2；heapq 默认就是小顶堆，堆顶是堆里最小的</text>
+
+    <!-- 卡片 1：堆没满 -->
+    <rect x="40" y="100" width="280" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="132" font-size="14" fill="#172338" font-weight="700">① 堆没满：直接压入</text>
+    <text x="60" y="160" font-size="13" fill="#334155">读入 3 → heap = [3]</text>
+    <text x="60" y="182" font-size="13" fill="#334155">读入 2 → heap = [2, 3]</text>
+    <rect x="60" y="200" width="240" height="72" rx="8" fill="#f8fafc" stroke="#93c5fd" />
+    <rect x="84" y="214" width="70" height="40" rx="6" fill="#2563eb" />
+    <text x="119" y="240" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+    <rect x="206" y="214" width="70" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" />
+    <text x="241" y="240" font-size="16" fill="#1d4ed8" font-weight="700" text-anchor="middle">3</text>
+    <text x="119" y="266" font-size="11" fill="#64748b" text-anchor="middle">堆顶</text>
+    <rect x="60" y="292" width="240" height="34" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="180" y="314" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">堆里是已见元素中最大的 2 个</text>
+
+    <!-- 卡片 2：堆满，新的更大 -->
+    <rect x="340" y="100" width="280" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="360" y="132" font-size="14" fill="#172338" font-weight="700">② 堆满了，5 比堆顶大：替换</text>
+    <text x="360" y="160" font-size="13" fill="#334155">5 &gt; 2 → 弹出 2，压入 5</text>
+    <text x="360" y="182" font-size="13" fill="#334155">heap 从 [2, 3] 变成 [3, 5]</text>
+    <rect x="360" y="200" width="240" height="72" rx="8" fill="#f8fafc" stroke="#93c5fd" />
+    <rect x="384" y="214" width="70" height="40" rx="6" fill="#2563eb" />
+    <text x="419" y="240" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+    <rect x="506" y="214" width="70" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+    <text x="541" y="240" font-size="16" fill="#047857" font-weight="700" text-anchor="middle">5</text>
+    <text x="419" y="266" font-size="11" fill="#64748b" text-anchor="middle">堆顶</text>
+    <text x="541" y="266" font-size="11" fill="#047857" text-anchor="middle">新压入</text>
+    <rect x="360" y="292" width="240" height="34" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="480" y="314" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">更大的元素把堆顶挤出去</text>
+
+    <!-- 卡片 3：堆满，新的更小 -->
+    <rect x="640" y="100" width="280" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="660" y="132" font-size="14" fill="#172338" font-weight="700">③ 堆满了，1 比堆顶小：跳过</text>
+    <text x="660" y="160" font-size="13" fill="#334155">1 &lt; 3 → 什么都不做</text>
+    <text x="660" y="182" font-size="13" fill="#334155">1 根本进不了前 2 大</text>
+    <rect x="660" y="200" width="240" height="72" rx="8" fill="#f8fafc" stroke="#93c5fd" />
+    <rect x="684" y="214" width="70" height="40" rx="6" fill="#2563eb" />
+    <text x="719" y="240" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+    <rect x="806" y="214" width="70" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" />
+    <text x="841" y="240" font-size="16" fill="#1d4ed8" font-weight="700" text-anchor="middle">5</text>
+    <text x="719" y="266" font-size="11" fill="#64748b" text-anchor="middle">堆顶</text>
+    <text x="841" y="266" font-size="11" fill="#94a3b8" text-anchor="middle">不变</text>
+    <rect x="660" y="292" width="240" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="780" y="314" font-size="13" fill="#475569" font-weight="700" text-anchor="middle">堆不变，仍是 [3, 5]</text>
+
+    <!-- 底部说明 -->
+    <rect x="40" y="372" width="880" height="104" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="404" font-size="13" fill="#334155">遍历结束时堆里恰好是整个数组最大的 k 个，堆顶是其中最小的那个，也就是第 k 大。</text>
+    <text x="60" y="430" font-size="13" fill="#334155">本例读完 6 之后 heap = [5, 6]，堆顶 5 就是第 2 大；堆大小始终不超过 k，所以空间 O(k)。</text>
+    <text x="60" y="456" font-size="13" fill="#334155">每个元素最多入堆、出堆各一次，总时间 O(n log k)；不需要把整个数组排序。</text>
+  </g>
+</svg>

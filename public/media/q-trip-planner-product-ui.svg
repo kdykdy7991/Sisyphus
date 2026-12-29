@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="920" viewBox="0 0 1080 920" role="img">
+<title>行程规划 Agent 移动端产品界面示意</title>
+<desc>以结构化行程列表为中心的移动端界面：顶部显示目的地、人数、预算与预计费用，主体为可编辑的五日行程卡片，下方有天气变化主动提醒与自然语言输入框；右侧列出旅行前中后三阶段设计要点。</desc>
+<style>
+text{font:15px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#1e293b}
+.sub{font-size:12.5px;fill:#64748b}
+.h{font-size:17px;font-weight:700}
+.body{font-size:13.5px;fill:#334155}
+</style>
+<rect width="1080" height="920" rx="22" fill="#f7f9fc"/>
+
+<!-- 手机外框 -->
+<rect x="64" y="28" width="436" height="864" rx="38" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<rect x="220" y="40" width="124" height="18" rx="9" fill="#0f172a"/>
+
+<!-- 顶部状态栏 -->
+<text x="96" y="54" style="font-size:12px;font-weight:700;fill:#334155">9:41</text>
+<text x="440" y="54" style="font-size:11px;fill:#334155">5G</text>
+
+<!-- 头部青色卡片 -->
+<rect x="84" y="74" width="396" height="166" rx="20" fill="#0f766e"/>
+<text x="104" y="114" style="font-size:23px;font-weight:700;fill:#ffffff">成都 · 5 日旅行</text>
+<text x="104" y="140" style="font-size:13px;fill:#ccfbf1">上海出发 · 2 人 · 预算 ¥8,000</text>
+
+<rect x="100" y="158" width="176" height="66" rx="12" fill="#f0fdfa"/>
+<text x="114" y="180" style="font-size:12px;fill:#0f766e">预计总费用</text>
+<text x="114" y="212" style="font-size:23px;font-weight:700;fill:#0f766e">¥7,280</text>
+
+<rect x="288" y="158" width="176" height="66" rx="12" fill="#f0fdfa"/>
+<text x="302" y="180" style="font-size:12px;fill:#0f766e">剩余预算</text>
+<text x="302" y="212" style="font-size:23px;font-weight:700;fill:#0f766e">¥720</text>
+
+<!-- 行程标题 -->
+<text x="92" y="268" style="font-size:16px;font-weight:700">行程安排</text>
+<text x="476" y="268" text-anchor="end" class="sub" style="font-size:12px">可直接编辑 / 拖动调整</text>
+
+<!-- 5 天卡片 -->
+<g>
+  <rect x="84" y="282" width="396" height="74" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="84" y="282" width="68" height="74" rx="12" fill="#f0fdfa"/>
+  <text x="118" y="312" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0f766e">DAY</text>
+  <text x="118" y="338" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#0f766e">01</text>
+  <text x="166" y="312" style="font-size:15px;font-weight:700">上海 → 成都</text>
+  <text x="166" y="338" class="body" style="font-size:12.5px">航班 · 酒店入住 · 春熙路</text>
+  <rect x="414" y="296" width="56" height="22" rx="11" fill="#e2e8f0"/>
+  <text x="442" y="311" text-anchor="middle" style="font-size:11px;fill:#475569">已锁定</text>
+
+  <rect x="84" y="364" width="396" height="74" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="84" y="364" width="68" height="74" rx="12" fill="#f0fdfa"/>
+  <text x="118" y="394" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0f766e">DAY</text>
+  <text x="118" y="420" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#0f766e">02</text>
+  <text x="166" y="394" style="font-size:15px;font-weight:700">成都市区</text>
+  <text x="166" y="420" class="body" style="font-size:12.5px">熊猫基地 · 宽窄巷子</text>
+  <text x="456" y="406" text-anchor="end" style="font-size:12px;fill:#0f766e">编辑</text>
+
+  <rect x="84" y="446" width="396" height="74" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="84" y="446" width="68" height="74" rx="12" fill="#f0fdfa"/>
+  <text x="118" y="476" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0f766e">DAY</text>
+  <text x="118" y="502" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#0f766e">03</text>
+  <text x="166" y="476" style="font-size:15px;font-weight:700">都江堰 · 青城山</text>
+  <text x="166" y="502" class="body" style="font-size:12.5px">自然景观 · 休闲游览</text>
+  <text x="456" y="488" text-anchor="end" style="font-size:12px;fill:#0f766e">编辑</text>
+
+  <rect x="84" y="528" width="396" height="74" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="84" y="528" width="68" height="74" rx="12" fill="#f0fdfa"/>
+  <text x="118" y="558" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0f766e">DAY</text>
+  <text x="118" y="584" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#0f766e">04</text>
+  <text x="166" y="558" style="font-size:15px;font-weight:700">成都休闲游</text>
+  <text x="166" y="584" class="body" style="font-size:12.5px">美食 · 博物馆</text>
+  <text x="456" y="570" text-anchor="end" style="font-size:12px;fill:#0f766e">编辑</text>
+
+  <rect x="84" y="610" width="396" height="74" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="84" y="610" width="68" height="74" rx="12" fill="#f0fdfa"/>
+  <text x="118" y="640" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0f766e">DAY</text>
+  <text x="118" y="666" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#0f766e">05</text>
+  <text x="166" y="640" style="font-size:15px;font-weight:700">成都 → 上海</text>
+  <text x="166" y="666" class="body" style="font-size:12.5px">酒店退房 · 返程</text>
+  <text x="456" y="652" text-anchor="end" style="font-size:12px;fill:#0f766e">编辑</text>
+</g>
+
+<!-- 主动提醒 -->
+<rect x="84" y="700" width="396" height="76" rx="14" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.3"/>
+<circle cx="106" cy="722" r="5" fill="#f59e0b"/>
+<text x="118" y="727" style="font-size:13.5px;font-weight:700;fill:#92400e">行程变化提醒</text>
+<text x="100" y="756" style="font-size:12.5px;fill:#78350f">第三天可能降雨，建议调整</text>
+<rect x="362" y="718" width="106" height="38" rx="19" fill="#f59e0b"/>
+<text x="415" y="742" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#ffffff">查看建议</text>
+
+<!-- 底部输入框 -->
+<rect x="84" y="796" width="396" height="50" rx="25" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="106" y="827" style="font-size:13px;fill:#94a3b8">第三天太累了，帮我调整一下…</text>
+<circle cx="452" cy="821" r="17" fill="#0f766e"/>
+<path d="M452 830 L452 812 M446 818 L452 812 L458 818" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+<text x="282" y="876" text-anchor="middle" style="font-size:11.5px;fill:#64748b">产品界面示意（数据与天气均为虚构示例）</text>
+
+<!-- 右侧三阶段设计要点 -->
+<text x="548" y="78" style="font-size:22px;font-weight:700">产品形态：以行程为中心的智能旅行助手</text>
+<text x="548" y="106" class="sub" style="font-size:13.5px">不是满屏聊天气泡的机器人，而是对话、可视化行程与主动服务的组合</text>
+
+<rect x="548" y="132" width="492" height="196" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="548" y="132" width="8" height="196" rx="4" fill="#0f766e"/>
+<text x="574" y="168" class="h" style="color:#0f766e;fill:#0f766e">1. 旅行前：规划与决策</text>
+<text x="574" y="204" class="body">• 对话理解需求，生成完整结构化行程</text>
+<text x="574" y="234" class="body">• 可视化展示交通、住宿、景点与预算</text>
+<text x="574" y="264" class="body">• 支持自然语言修改，也支持直接编辑卡片</text>
+<text x="574" y="302" class="sub">已确认的酒店、机票可锁定，局部修改不推翻全局</text>
+
+<rect x="548" y="348" width="492" height="206" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="548" y="348" width="8" height="206" rx="4" fill="#d97706"/>
+<text x="574" y="384" class="h" style="color:#b45309;fill:#b45309">2. 旅行中：动态调整与主动服务</text>
+<text x="574" y="420" class="body">• 定时任务或业务事件触发：天气、航班延误、闭园</text>
+<text x="574" y="450" class="body">• 无需让 Agent 持续运行模型推理等待变化</text>
+<text x="574" y="480" class="body">• 主动推送调整建议，例如重排下午室外景点</text>
+<text x="574" y="518" class="sub">涉及退改、支付等副作用操作，仍需用户明确确认</text>
+
+<rect x="548" y="574" width="492" height="172" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="548" y="574" width="8" height="172" rx="4" fill="#2563eb"/>
+<text x="574" y="610" class="h" style="color:#1d4ed8;fill:#1d4ed8">3. 旅行后：偏好沉淀</text>
+<text x="574" y="646" class="body">• 根据实际选择、行程修改和主动反馈更新偏好</text>
+<text x="574" y="676" class="body">• 区分本次特定要求与长期稳定偏好</text>
+<text x="574" y="714" class="sub">为下一次旅行减少重复询问、提高个性化程度</text>
+
+<rect x="548" y="770" width="492" height="62" rx="12" fill="#0f766e"/>
+<text x="794" y="808" text-anchor="middle" style="font-size:14.5px;font-weight:700;fill:#ffffff">对话负责理解沟通，行程承载结果，主动服务应对变化</text>
+</svg>

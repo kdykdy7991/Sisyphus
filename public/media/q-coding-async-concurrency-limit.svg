@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img">
+  <title>asyncio.Semaphore 并发控制：许可数决定谁能运行</title>
+  <desc>三张卡片展示并发上限为 2 时的运行过程：初始 2 个许可，A 和 B 各取一个同时运行；C 和 D 到来时许可为 0，进入等待队列挂起；A 完成后归还许可，C 被唤醒接手。底部说明计数器加减与等待队列的关系。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="520" rx="16" fill="#f8fafc" />
+    <text x="32" y="42" font-size="22" fill="#172338" font-weight="700">信号量：许可数决定谁能运行</text>
+    <text x="32" y="68" font-size="13" fill="#475569">limit = 2，4 个任务；计数器为 0 时新任务挂起等待，release 时唤醒队首</text>
+
+    <!-- 卡片 1：A、B 取得许可 -->
+    <rect x="40" y="100" width="280" height="290" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="132" font-size="14" fill="#172338" font-weight="700">① A、B 各取一个许可</text>
+    <text x="60" y="156" font-size="12" fill="#64748b">acquire() → 计数器减 1</text>
+    <rect x="60" y="172" width="240" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" />
+    <text x="180" y="201" font-size="13" fill="#1d4ed8" font-weight="700" text-anchor="middle">计数器 2 → 1 → 0</text>
+    <rect x="60" y="232" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="116" y="259" font-size="14" fill="#047857" font-weight="700" text-anchor="middle">A 运行中</text>
+    <rect x="188" y="232" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="244" y="259" font-size="14" fill="#047857" font-weight="700" text-anchor="middle">B 运行中</text>
+    <rect x="60" y="290" width="240" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3" />
+    <text x="180" y="315" font-size="12" fill="#94a3b8" text-anchor="middle">等待队列：空</text>
+    <rect x="60" y="342" width="240" height="32" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="180" y="363" font-size="12" fill="#047857" font-weight="700" text-anchor="middle">已用满上限 2</text>
+
+    <!-- 卡片 2：C、D 挂起 -->
+    <rect x="340" y="100" width="280" height="290" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="360" y="132" font-size="14" fill="#172338" font-weight="700">② C、D 到来，许可为 0</text>
+    <text x="360" y="156" font-size="12" fill="#64748b">计数器不足 → 挂起，不阻塞事件循环</text>
+    <rect x="360" y="172" width="240" height="46" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="480" y="201" font-size="13" fill="#475569" font-weight="700" text-anchor="middle">计数器 0</text>
+    <rect x="360" y="232" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="416" y="259" font-size="14" fill="#047857" font-weight="700" text-anchor="middle">A 运行中</text>
+    <rect x="488" y="232" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="544" y="259" font-size="14" fill="#047857" font-weight="700" text-anchor="middle">B 运行中</text>
+    <rect x="360" y="290" width="240" height="40" rx="8" fill="#fffbeb" stroke="#fcd34d" />
+    <text x="480" y="315" font-size="12" fill="#b45309" font-weight="700" text-anchor="middle">等待队列：C → D（先进先出）</text>
+    <rect x="360" y="342" width="240" height="32" rx="8" fill="#fffbeb" stroke="#fcd34d" />
+    <text x="480" y="363" font-size="12" fill="#b45309" font-weight="700" text-anchor="middle">C、D 排队，许可未归还</text>
+
+    <!-- 卡片 3：A 完成，归还许可 -->
+    <rect x="640" y="100" width="280" height="290" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="660" y="132" font-size="14" fill="#172338" font-weight="700">③ A 完成，归还许可</text>
+    <text x="660" y="156" font-size="12" fill="#64748b">release() → 唤醒队首 C</text>
+    <rect x="660" y="172" width="240" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" />
+    <text x="780" y="201" font-size="13" fill="#1d4ed8" font-weight="700" text-anchor="middle">许可直接交给 C</text>
+    <rect x="660" y="232" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+    <text x="716" y="259" font-size="14" fill="#047857" font-weight="700" text-anchor="middle">C 运行中</text>
+    <rect x="788" y="232" width="112" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="844" y="259" font-size="14" fill="#047857" font-weight="700" text-anchor="middle">B 运行中</text>
+    <rect x="660" y="290" width="240" height="40" rx="8" fill="#fffbeb" stroke="#fcd34d" />
+    <text x="780" y="315" font-size="12" fill="#b45309" font-weight="700" text-anchor="middle">等待队列：D</text>
+    <rect x="660" y="342" width="240" height="32" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="780" y="363" font-size="12" fill="#047857" font-weight="700" text-anchor="middle">始终保持最多 2 个在跑</text>
+
+    <!-- 底部说明 -->
+    <rect x="40" y="410" width="880" height="90" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="440" font-size="13" fill="#334155">acquire()：计数器减 1；减不动就把当前协程挂进等待队列，控制权交还事件循环。</text>
+    <text x="60" y="466" font-size="13" fill="#334155">release()：计数器加 1；若还有等待者，许可直接交给队首。用 async with 包裹，异常和取消也归还许可。</text>
+  </g>
+</svg>

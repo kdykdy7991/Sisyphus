@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img">
+  <title>令牌桶限流器：按经过的时间补令牌，补到容量为止</title>
+  <desc>三张卡片依次展示：初始满桶时请求放行并扣走一个令牌；经过 0.5 秒后按速率补充 2 个但被容量封顶为 4；桶被取空后下一个请求被拒绝。底部说明惰性补充的公式，以及补充和扣减必须在同一把锁内完成。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="500" rx="16" fill="#f8fafc" />
+    <text x="32" y="42" font-size="22" fill="#172338" font-weight="700">令牌桶：按经过的时间补令牌，补到容量为止</text>
+    <text x="32" y="68" font-size="13" fill="#475569">rate = 4 个/秒，capacity = 4；不靠后台线程定时补，而是在每次请求到来时现算</text>
+
+    <!-- 卡片 1 -->
+    <rect x="40" y="100" width="280" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="132" font-size="14" fill="#172338" font-weight="700">① t = 0，桶是满的</text>
+    <rect x="60" y="148" width="240" height="70" rx="8" fill="#f8fafc" stroke="#93c5fd" />
+    <circle cx="90" cy="183" r="16" fill="#2563eb" />
+    <circle cx="150" cy="183" r="16" fill="#2563eb" />
+    <circle cx="210" cy="183" r="16" fill="#2563eb" />
+    <circle cx="270" cy="183" r="16" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4 3" />
+    <text x="60" y="246" font-size="13" fill="#334155">tokens = 3</text>
+    <rect x="60" y="260" width="240" height="34" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="180" y="282" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">请求放行</text>
+    <text x="60" y="322" font-size="12" fill="#64748b">满桶 4 个，取走 1 个</text>
+
+    <!-- 卡片 2 -->
+    <rect x="340" y="100" width="280" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="360" y="132" font-size="14" fill="#172338" font-weight="700">② t = 0.5 s，补充令牌</text>
+    <rect x="360" y="148" width="240" height="70" rx="8" fill="#f8fafc" stroke="#93c5fd" />
+    <circle cx="390" cy="183" r="16" fill="#2563eb" />
+    <circle cx="450" cy="183" r="16" fill="#2563eb" />
+    <circle cx="510" cy="183" r="16" fill="#2563eb" />
+    <circle cx="570" cy="183" r="16" fill="#2563eb" />
+    <text x="360" y="246" font-size="13" fill="#334155">tokens = 4</text>
+    <rect x="360" y="260" width="240" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="480" y="282" font-size="13" fill="#475569" font-weight="700" text-anchor="middle">补充 +2 后封顶</text>
+    <text x="360" y="322" font-size="12" fill="#64748b">min(4, 3 + 0.5 × 4) = 4</text>
+
+    <!-- 卡片 3 -->
+    <rect x="640" y="100" width="280" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="660" y="132" font-size="14" fill="#172338" font-weight="700">③ 桶被取空之后</text>
+    <rect x="660" y="148" width="240" height="70" rx="8" fill="#f8fafc" stroke="#93c5fd" />
+    <circle cx="690" cy="183" r="16" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4 3" />
+    <circle cx="750" cy="183" r="16" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4 3" />
+    <circle cx="810" cy="183" r="16" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4 3" />
+    <circle cx="870" cy="183" r="16" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4 3" />
+    <text x="660" y="246" font-size="13" fill="#334155">tokens = 0</text>
+    <rect x="660" y="260" width="240" height="34" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="780" y="282" font-size="13" fill="#b91c1c" font-weight="700" text-anchor="middle">下一个请求被拒绝</text>
+    <text x="660" y="322" font-size="12" fill="#64748b">不足 1 个，一个都不扣</text>
+
+    <!-- 说明 -->
+    <rect x="40" y="380" width="880" height="90" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="412" font-size="14" fill="#172338" font-weight="700">惰性补充</text>
+    <text x="60" y="438" font-size="13" fill="#334155">elapsed = now − last　→　tokens = min(capacity, tokens + elapsed × rate)</text>
+    <text x="60" y="460" font-size="12" fill="#64748b">补充和扣减放在同一把锁里，保证「检查令牌够不够」和「扣令牌」之间不会被别的线程插队。</text>
+  </g>
+</svg>

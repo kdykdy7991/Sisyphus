@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="730" viewBox="0 0 1120 730" role="img">
+<title>跨机器跨请求的行程规划 Agent 状态协同架构</title>
+<desc>顶部用户多轮请求进入不同 API 实例；中间通过 RabbitMQ 统一分发任务，由不同机器的 Celery Worker 执行；底部共享 PostgreSQL，API 和 Worker 均可访问，计算与状态存储分离。</desc>
+<style>
+text{font:15px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#1e293b}
+.h{font-size:16px;font-weight:700}
+.sub{font-size:12.5px;fill:#475569}
+.arr{stroke:#64748b;stroke-width:1.8;fill:none;marker-end:url(#rGray)}
+.arrB{stroke:#2563eb;stroke-width:2;fill:none;marker-end:url(#rBlue)}
+</style>
+<defs>
+  <marker id="rGray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+  <marker id="rBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker>
+</defs>
+<rect width="1120" height="730" rx="22" fill="#f7f9fc"/>
+<text x="32" y="40" style="font-size:22px;font-weight:700">跨机器、跨请求的状态协同：计算与状态存储分离</text>
+<text x="32" y="66" class="sub" style="font-size:13.5px">API 与 Worker 都是无状态计算单元，不把会话、行程或执行状态只存在某一台机器的内存里</text>
+
+<!-- 顶部用户多轮请求 -->
+<rect x="272" y="88" width="776" height="48" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+<text x="660" y="118" text-anchor="middle" class="h" style="font-size:15px">用户多轮请求（同一 user_id / trip_id，按负载落到任意 API 实例）</text>
+
+<path d="M390 138 L390 172" class="arr"/>
+<path d="M660 138 L660 172" class="arr"/>
+<path d="M930 138 L930 172" class="arr"/>
+
+<!-- API 实例 -->
+<rect x="272" y="176" width="236" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="390" y="206" text-anchor="middle" class="h">API 实例 1（机器 A）</text>
+<text x="390" y="232" text-anchor="middle" class="sub">无状态 · 接入与提交任务</text>
+<text x="390" y="254" text-anchor="middle" class="sub">直接读写共享库会话/行程</text>
+
+<rect x="542" y="176" width="236" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="660" y="206" text-anchor="middle" class="h">API 实例 2（机器 B）</text>
+<text x="660" y="232" text-anchor="middle" class="sub">无状态 · 接收同一会话下轮</text>
+<text x="660" y="254" text-anchor="middle" class="sub">不依赖本机内存历史</text>
+
+<rect x="812" y="176" width="236" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="930" y="206" text-anchor="middle" class="h">API 实例 N</text>
+<text x="930" y="232" text-anchor="middle" class="sub">无状态 · 水平扩容</text>
+<text x="930" y="254" text-anchor="middle" class="sub">实例重启不影响会话</text>
+
+<path d="M390 272 L390 310" class="arr"/>
+<path d="M660 272 L660 310" class="arr"/>
+<path d="M930 272 L930 310" class="arr"/>
+
+<!-- RabbitMQ -->
+<rect x="272" y="314" width="776" height="56" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="1.6"/>
+<text x="660" y="348" text-anchor="middle" class="h" style="fill:#c2410c">RabbitMQ · 异步任务统一分发（投递 / 确认 / 失败重投）</text>
+
+<path d="M390 372 L390 410" class="arr"/>
+<path d="M660 372 L660 410" class="arr"/>
+<path d="M930 372 L930 410" class="arr"/>
+
+<!-- Celery Workers -->
+<rect x="272" y="414" width="236" height="84" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="390" y="446" text-anchor="middle" class="h" style="fill:#1d4ed8">Celery Worker A</text>
+<text x="390" y="474" text-anchor="middle" class="sub">执行任务 · 写检查点</text>
+
+<rect x="542" y="414" width="236" height="84" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="660" y="446" text-anchor="middle" class="h" style="fill:#1d4ed8">Celery Worker B</text>
+<text x="660" y="474" text-anchor="middle" class="sub">跨机接管 · 重试控制</text>
+
+<rect x="812" y="414" width="236" height="84" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="930" y="446" text-anchor="middle" class="h" style="fill:#1d4ed8">Celery Worker C</text>
+<text x="930" y="474" text-anchor="middle" class="sub">租约续约 · 异常退出可替换</text>
+
+<!-- API 直连 PG 右侧通道虚线 -->
+<path d="M1048 223 L1084 223 L1084 610 L1076 610" class="arrB" stroke-dasharray="6 4"/>
+<text x="1104" y="416" style="font-size:12px;fill:#1d4ed8" transform="rotate(90 1104 416)" text-anchor="middle">API 直接读写</text>
+
+<path d="M390 500 L390 538" class="arrB"/>
+<path d="M660 500 L660 538" class="arrB"/>
+<path d="M930 500 L930 538" class="arrB"/>
+
+<!-- PostgreSQL -->
+<rect x="40" y="542" width="1032" height="140" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="60" y="572" class="h" style="font-size:17px;fill:#1d4ed8">共享 PostgreSQL（API 实例与 Celery Worker 均可直接访问）</text>
+
+<rect x="60" y="586" width="186" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="153" y="612" text-anchor="middle" class="h" style="font-size:14px">会话状态</text>
+<text x="153" y="636" text-anchor="middle" class="sub">消息与历史上下文</text>
+<text x="153" y="655" text-anchor="middle" class="sub">对话记录持久化</text>
+
+<rect x="258" y="586" width="200" height="80" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="358" y="612" text-anchor="middle" class="h" style="font-size:14px;fill:#1d4ed8">行程状态（独立结构化）</text>
+<text x="358" y="636" text-anchor="middle" class="sub">预算 / 日程 / 已锁定项</text>
+<text x="358" y="655" text-anchor="middle" class="sub">可直接查询与局部修改</text>
+
+<rect x="470" y="586" width="186" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="563" y="612" text-anchor="middle" class="h" style="font-size:14px">任务状态</text>
+<text x="563" y="636" text-anchor="middle" class="sub">进度 / 执行节点</text>
+<text x="563" y="655" text-anchor="middle" class="sub">租约与版本号</text>
+
+<rect x="668" y="586" width="192" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="764" y="612" text-anchor="middle" class="h" style="font-size:14px">工具执行状态</text>
+<text x="764" y="636" text-anchor="middle" class="sub">参数 / 调用结果</text>
+<text x="764" y="655" text-anchor="middle" class="sub">幂等键与调用 ID</text>
+
+<rect x="872" y="586" width="184" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="964" y="612" text-anchor="middle" class="h" style="font-size:14px">用户 Memory</text>
+<text x="964" y="636" text-anchor="middle" class="sub">长期偏好</text>
+<text x="964" y="655" text-anchor="middle" class="sub">来源与置信度</text>
+
+<text x="36" y="712" style="font-size:13px;fill:#334155;font-weight:700">协同保障：同一行程修改串行（原子操作 + 租约 + 版本校验）；检查点恢复执行；副作用工具复用原操作 ID 并查询状态，不盲目重订。</text>
+</svg>

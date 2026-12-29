@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img">
+  <title>最小 RAG Pipeline 四个阶段</title>
+  <desc>四个串联的阶段卡片：1 索引，文档分块后经 embed_fn 转向量并连同 doc_id 与 source 存入索引；2 召回，query 经同一 embed_fn 转向量，与库中向量算余弦相似度取 TopK；3 上下文组装，把 TopK 块按编号与来源拼进带约束指令的 Prompt；4 生成，llm_fn(prompt) 生成答案，返回 answer、sources、prompt 保留溯源映射。</desc>
+  <defs>
+    <marker id="flowArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="450" rx="16" fill="#f8fafc"/>
+    <text x="32" y="40" font-size="21" fill="#172338" font-weight="700">最小 RAG：先查资料，再照资料回答，并留下出处</text>
+    <text x="32" y="64" font-size="13" fill="#475569">核心结构：索引与召回存好来源元数据，组装时给编号，生成后按编号映射回出处</text>
+
+    <!-- 卡片 1：索引 -->
+    <rect x="28" y="88" width="208" height="262" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="28" y="88" width="208" height="38" rx="12" fill="#dbeafe"/>
+    <text x="44" y="113" font-size="14" fill="#1e40af" font-weight="700">① 索引 add_documents</text>
+    <text x="44" y="152" font-size="12" fill="#334155">输入：docs 列表</text>
+    <text x="44" y="172" font-size="11" fill="#64748b">{"id", "text", "source"}</text>
+
+    <rect x="44" y="186" width="176" height="42" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="132" y="212" font-size="12" fill="#1e293b" text-anchor="middle">chunk_text 分块</text>
+
+    <rect x="44" y="238" width="176" height="42" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="132" y="264" font-size="12" fill="#1e293b" text-anchor="middle">embed_fn 算块向量</text>
+
+    <rect x="44" y="290" width="176" height="44" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="132" y="308" font-size="11" fill="#1e40af" text-anchor="middle">存 records</text>
+    <text x="132" y="326" font-size="11" fill="#1e40af" text-anchor="middle">向量 + 原文 + source</text>
+
+    <!-- 箭头 1 -->
+    <line x1="238" y1="219" x2="254" y2="219" stroke="#475569" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- 卡片 2：召回 -->
+    <rect x="256" y="88" width="208" height="262" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="256" y="88" width="208" height="38" rx="12" fill="#dcfce7"/>
+    <text x="272" y="113" font-size="14" fill="#15803d" font-weight="700">② 召回 retrieve</text>
+    <text x="272" y="152" font-size="12" fill="#334155">输入：用户问题 query</text>
+    <text x="272" y="172" font-size="11" fill="#64748b">top_k = 3（可配）</text>
+
+    <rect x="272" y="186" width="176" height="42" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="360" y="212" font-size="12" fill="#1e293b" text-anchor="middle">query → 同一个 embed_fn</text>
+
+    <rect x="272" y="238" width="176" height="42" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="360" y="264" font-size="12" fill="#1e293b" text-anchor="middle">与 M 块算余弦相似度</text>
+
+    <rect x="272" y="290" width="176" height="44" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="360" y="308" font-size="11" fill="#15803d" text-anchor="middle">按分数降序取前 top_k</text>
+    <text x="360" y="326" font-size="11" fill="#15803d" text-anchor="middle">hits（文本/来源/分数）</text>
+
+    <!-- 箭头 2 -->
+    <line x1="466" y1="219" x2="482" y2="219" stroke="#475569" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- 卡片 3：上下文组装 -->
+    <rect x="484" y="88" width="208" height="262" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="484" y="88" width="208" height="38" rx="12" fill="#fef3c7"/>
+    <text x="500" y="113" font-size="14" fill="#b45309" font-weight="700">③ 组装 build_prompt</text>
+    <text x="500" y="152" font-size="12" fill="#334155">把 TopK 块拼成编号段落</text>
+
+    <rect x="500" y="164" width="176" height="96" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="510" y="186" font-size="11" fill="#92400e">[1] 来源：支付设计.md</text>
+    <text x="510" y="206" font-size="11" fill="#334155">幂等键保证重复提交……</text>
+    <text x="510" y="230" font-size="11" fill="#92400e">[2] 来源：接口规范.md</text>
+    <text x="510" y="250" font-size="11" fill="#334155">超时重试要带唯一 ID……</text>
+
+    <text x="500" y="282" font-size="11" fill="#475569">指令：只用资料作答；</text>
+    <text x="500" y="300" font-size="11" fill="#475569">不足就说不知道；引用标 [编号]</text>
+
+    <rect x="500" y="314" width="176" height="24" rx="6" fill="#fef3c7"/>
+    <text x="588" y="331" font-size="11" fill="#92400e" text-anchor="middle" font-weight="700">输出：完整 prompt 字符串</text>
+
+    <!-- 箭头 3 -->
+    <line x1="694" y1="219" x2="710" y2="219" stroke="#475569" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- 卡片 4：生成 -->
+    <rect x="712" y="88" width="220" height="262" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="712" y="88" width="220" height="38" rx="12" fill="#f3e8ff"/>
+    <text x="728" y="113" font-size="14" fill="#6d28d9" font-weight="700">④ 生成 ask / llm_fn</text>
+    <text x="728" y="152" font-size="12" fill="#334155">answer = llm_fn(prompt)</text>
+    <text x="728" y="174" font-size="11" fill="#64748b">模型只看到编号 [1]、[2]，</text>
+    <text x="728" y="192" font-size="11" fill="#64748b">不需要自己拼 URL</text>
+
+    <text x="728" y="222" font-size="12" fill="#6d28d9" font-weight="700">返回值（保留来源）</text>
+    <rect x="726" y="232" width="192" height="104" rx="6" fill="#faf5ff" stroke="#d8b4fe"/>
+    <text x="736" y="254" font-size="11" fill="#4c1d95">answer: "……[1]"</text>
+    <text x="736" y="276" font-size="11" fill="#4c1d95">sources: [</text>
+    <text x="744" y="295" font-size="11" fill="#4c1d95">{ref:1, source, score},</text>
+    <text x="744" y="314" font-size="11" fill="#4c1d95">{ref:2, source, score}]</text>
+    <text x="736" y="330" font-size="11" fill="#6d28d9">（另附 prompt 便于排查）</text>
+
+    <!-- 底部回溯线 -->
+    <path d="M 822 350 L 822 386 L 360 386 L 360 352" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#flowArrow)"/>
+    <rect x="450" y="372" width="292" height="26" rx="13" fill="#f3e8ff"/>
+    <text x="596" y="389" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="700">溯源闭环：答案中的 [1] → sources[0] → 原文出处</text>
+
+    <text x="32" y="430" font-size="12" fill="#475569">依赖注入：embed_fn 和 llm_fn 由构造函数传入，离线可跑，接生产 API 时只换函数不改主流程。</text>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img">
+  <title>支持 Overlap 的滑动窗口文本分块</title>
+  <desc>20 个字符 0123456789abcdefghij 排列成格子，chunk_size=8、overlap=3、步长=5。四个窗口 [0:8]、[5:13]、[10:18]、[15:20] 依次向下偏移 5 格，相邻窗口重叠 3 个字符，最后一个窗口在 start=15 处覆盖到末尾即停止。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="420" rx="16" fill="#f8fafc"/>
+    <text x="32" y="40" font-size="21" fill="#172338" font-weight="700">Overlap 滑窗分块：步长 = chunk_size - overlap</text>
+    <text x="32" y="64" font-size="13" fill="#475569">示例：text = "0123456789abcdefghij"（20 字），chunk_size = 8，overlap = 3，step = 5</text>
+
+    <!-- 原文 20 格，每格宽 40，起点 x=60 -->
+    <text x="60" y="104" font-size="12" fill="#475569" font-weight="700">原文（20 格，下方数字为下标）：</text>
+    <g font-size="14" font-weight="700" text-anchor="middle">
+      <!-- 格子底色与字符由 Python 精确坐标生成 -->
+      <rect x="60" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="80" y="138" fill="#1e293b">0</text>
+      <rect x="100" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="120" y="138" fill="#1e293b">1</text>
+      <rect x="140" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="160" y="138" fill="#1e293b">2</text>
+      <rect x="180" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="200" y="138" fill="#1e293b">3</text>
+      <rect x="220" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="240" y="138" fill="#1e293b">4</text>
+      <rect x="260" y="114" width="40" height="36" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="280" y="138" fill="#92400e">5</text>
+      <rect x="300" y="114" width="40" height="36" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="320" y="138" fill="#92400e">6</text>
+      <rect x="340" y="114" width="40" height="36" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="360" y="138" fill="#92400e">7</text>
+      <rect x="380" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="400" y="138" fill="#1e293b">8</text>
+      <rect x="420" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="440" y="138" fill="#1e293b">9</text>
+      <rect x="460" y="114" width="40" height="36" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="480" y="138" fill="#92400e">a</text>
+      <rect x="500" y="114" width="40" height="36" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="520" y="138" fill="#92400e">b</text>
+      <rect x="540" y="114" width="40" height="36" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="560" y="138" fill="#92400e">c</text>
+      <rect x="580" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="600" y="138" fill="#1e293b">d</text>
+      <rect x="620" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="640" y="138" fill="#1e293b">e</text>
+      <rect x="660" y="114" width="40" height="36" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="680" y="138" fill="#92400e">f</text>
+      <rect x="700" y="114" width="40" height="36" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="720" y="138" fill="#92400e">g</text>
+      <rect x="740" y="114" width="40" height="36" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="760" y="138" fill="#92400e">h</text>
+      <rect x="780" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="800" y="138" fill="#1e293b">i</text>
+      <rect x="820" y="114" width="40" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="840" y="138" fill="#1e293b">j</text>
+    </g>
+    <g font-size="11" fill="#64748b" text-anchor="middle">
+      <text x="80" y="166">0</text>
+      <text x="280" y="166">5</text>
+      <text x="480" y="166">10</text>
+      <text x="680" y="166">15</text>
+      <text x="840" y="166">19</text>
+    </g>
+
+    <!-- 四个窗口条 -->
+    <!-- chunk 1: [0,8) -> x=60..380 -->
+    <rect x="60" y="184" width="320" height="32" rx="6" fill="#2563eb"/>
+    <text x="220" y="205" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">块 1：text[0:8]</text>
+    <text x="392" y="205" font-size="12" fill="#1d4ed8">"01234567"（长 8）</text>
+
+    <!-- chunk 2: [5,13) -> x=260..580 -->
+    <rect x="260" y="228" width="320" height="32" rx="6" fill="#0d9488"/>
+    <text x="420" y="249" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">块 2：text[5:13]</text>
+    <text x="592" y="249" font-size="12" fill="#0f766e">"56789abc"（前 3 字重叠 567）</text>
+
+    <!-- chunk 3: [10,18) -> x=460..780 -->
+    <rect x="460" y="272" width="320" height="32" rx="6" fill="#7c3aed"/>
+    <text x="620" y="293" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">块 3：text[10:18]</text>
+    <text x="792" y="293" font-size="12" fill="#6d28d9">"abcdefgh"</text>
+
+    <!-- chunk 4: [15,20) -> x=660..860 -->
+    <rect x="660" y="316" width="200" height="32" rx="6" fill="#d97706"/>
+    <text x="760" y="337" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">块 4：[15:20]</text>
+    <text x="872" y="337" font-size="12" fill="#b45309">"fghij"</text>
+
+    <!-- 起点对齐虚线 -->
+    <line x1="260" y1="150" x2="260" y2="228" stroke="#94a3b8" stroke-dasharray="3 3"/>
+    <line x1="460" y1="150" x2="460" y2="272" stroke="#94a3b8" stroke-dasharray="3 3"/>
+    <line x1="660" y1="150" x2="660" y2="316" stroke="#94a3b8" stroke-dasharray="3 3"/>
+
+    <text x="60" y="382" font-size="12" fill="#475569">黄色格 = 相邻块重叠的 3 个字（567 / abc / fgh）。块 4 的 end = 15 + 8 = 23 ≥ 20，追加后立刻 break，不再切纯重叠尾巴。</text>
+    <text x="60" y="404" font-size="12" fill="#b91c1c">参数校验：overlap &gt;= chunk_size 会让 step ≤ 0（步长为 0 或倒退），导致死循环，必须提前抛 ValueError。</text>
+  </g>
+</svg>

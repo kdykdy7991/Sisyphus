@@ -940,6 +940,127 @@ function mountInferenceEvolutionDemo(tables) {
   render(1);
 }
 
+function mountPcqWhileIfDemo(tables) {
+  const table = [...tables].find((t) => t?.rows?.[0]?.cells?.[0]?.textContent.trim() === "while 与 if 的执行观察器");
+  if (!table) return;
+  const panel = document.createElement("div");
+  panel.className = "pcq-stepper";
+  panel.innerHTML = `<div class="pcq-stepper-head">
+      <div><strong>while 与 if 的执行观察器</strong><span class="pcq-stepper-step" data-pcq="step"></span></div>
+      <div class="pcq-stepper-modes">
+        <button type="button" data-pcq-mode="while">用 while</button>
+        <button type="button" data-pcq-mode="if">用 if</button>
+      </div>
+    </div>
+    <div class="pcq-threads">
+      <div class="pcq-thread" data-pcq-thread="A"></div>
+      <div class="pcq-thread" data-pcq-thread="P"></div>
+      <div class="pcq-thread" data-pcq-thread="B"></div>
+    </div>
+    <div class="pcq-queue-row">
+      <span>共享队列（容量 3）</span>
+      <div class="pcq-queue" data-pcq="queue"></div>
+      <span>锁持有者：<strong data-pcq="lock"></strong></span>
+    </div>
+    <p class="pcq-desc" data-pcq="desc"></p>
+    <div class="pcq-nav">
+      <button type="button" data-pcq="prev">上一步</button>
+      <button type="button" data-pcq="next">下一步</button>
+    </div>`;
+  table.before(panel);
+
+  const idle = { text: "尚未执行", kind: "idle" };
+  const wait = { text: "等待中（wait）", kind: "wait" };
+  const wake = { text: "已唤醒，待竞争锁", kind: "wake" };
+  const done = (text) => ({ text, kind: "done" });
+  const STEPS = [
+    {
+      A: wait, P: idle, B: idle, queue: [null, null, null], lock: "空闲",
+      desc: "消费者 A 尝试取数据：发现队列为空，调用 wait() 释放锁并进入等待。",
+    },
+    {
+      A: wait, P: idle, B: wait, queue: [null, null, null], lock: "空闲",
+      desc: "消费者 B 也尝试取数据：同样发现队列为空，调用 wait() 释放锁进入等待；A、B 都在 not_empty 上排队。",
+    },
+    {
+      A: wake, P: done("enqueue(10) 后释放锁"), B: wake, queue: [10, null, null], lock: "空闲",
+      desc: "生产者 P 拿到锁 append(10)，通知等待者后释放锁。notify 只负责把线程移出等待队列，并不直接把锁交给它；A 被唤醒、B 也因虚假唤醒醒来，两者一起竞争锁。",
+    },
+    {
+      A: wake, P: done("已完成"), B: done("抢到锁，取走 10"), queue: [null, null, null], lock: "空闲（B 刚释放）",
+      desc: "消费者 B 抢先获得锁，复检发现队列非空，popleft() 取走 10 并释放锁；队列重新变空。",
+    },
+    {
+      A: null, P: done("已完成"), B: done("已完成（拿到 10）"), queue: [null, null, null], lock: "A",
+      descWhile: "消费者 A 终于拿到锁，用 while 复检发现队列已空、条件仍成立 → 再次 wait() 释放锁，安全继续等待。",
+      descIf: "若写成 if：消费者 A 醒来后不复检，直接 popleft() → 空队列抛 IndexError。",
+    },
+  ];
+  const names = { A: "消费者 A", P: "生产者 P", B: "消费者 B" };
+  let step = 0, mode = "while";
+  const render = () => {
+    const s = STEPS[step];
+    panel.querySelector('[data-pcq="step"]').textContent = `步骤 ${step + 1} / ${STEPS.length}`;
+    for (const key of ["A", "P", "B"]) {
+      const st = key === "A" && step === 4
+        ? (mode === "while" ? { text: "复检为空，继续 wait", kind: "wait" } : { text: "直接 popleft → IndexError", kind: "err" })
+        : s[key];
+      const el = panel.querySelector(`[data-pcq-thread="${key}"]`);
+      el.className = "pcq-thread " + st.kind;
+      el.innerHTML = `<span class="pcq-thread-name">${names[key]}</span><span class="pcq-thread-state">${st.text}</span>`;
+    }
+    panel.querySelector('[data-pcq="queue"]').innerHTML = s.queue
+      .map((v) => `<span class="pcq-slot ${v === null ? "empty" : "full"}">${v === null ? "空" : v}</span>`).join("");
+    panel.querySelector('[data-pcq="lock"]').textContent = s.lock;
+    panel.querySelector('[data-pcq="desc"]').textContent =
+      step === 4 ? s[mode === "while" ? "descWhile" : "descIf"] : s.desc;
+    panel.querySelector('[data-pcq="prev"]').disabled = step === 0;
+    panel.querySelector('[data-pcq="next"]').disabled = step === STEPS.length - 1;
+    panel.querySelectorAll("[data-pcq-mode]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.pcqMode === mode)));
+  };
+  panel.querySelector('[data-pcq="prev"]').onclick = () => { if (step > 0) { step--; render(); } };
+  panel.querySelector('[data-pcq="next"]').onclick = () => { if (step < STEPS.length - 1) { step++; render(); } };
+  panel.querySelectorAll("[data-pcq-mode]").forEach((b) => (b.onclick = () => { mode = b.dataset.pcqMode; render(); }));
+  render();
+}
+
+function foldTestCode(root) {
+  for (const prose of root.querySelectorAll(".answer-text")) {
+    const target = [...prose.children].find(
+      (n) => n.tagName === "H2" && n.textContent.trim() === "测试代码",
+    );
+    if (!target) continue;
+    const details = document.createElement("details");
+    details.className = "r-fold";
+    details.append(document.createElement("summary"));
+    target.after(details);
+    let node = details.nextSibling;
+    while (node && !(node.nodeType === 1 && node.tagName === "H2")) {
+      const next = node.nextSibling;
+      details.append(node);
+      node = next;
+    }
+    target.classList.add("r-fold-toggle");
+    target.setAttribute("role", "button");
+    target.tabIndex = 0;
+    target.title = "点击展开或折叠测试代码";
+    const toggle = () => {
+      details.open = !details.open;
+      target.setAttribute("aria-expanded", String(details.open));
+    };
+    target.onclick = toggle;
+    target.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    };
+    target.setAttribute("aria-expanded", "false");
+    target.dataset.fold = "1";
+    details.addEventListener("toggle", () => {
+      target.setAttribute("aria-expanded", String(details.open));
+    });
+  }
+}
+
 export function mountReader(d, api, resume, nextAfterDelete) {
   const root = document.querySelector(".reader");
   const find = (sel) => root.querySelector(sel);
@@ -949,6 +1070,8 @@ export function mountReader(d, api, resume, nextAfterDelete) {
   if (d.id === "q-continuous-batching-chunked-prefill") mountBatchingDemo(root.querySelectorAll(".answer-text table"));
   if (d.id === "q-speculative-decoding-acceptance-cost") mountSpeculativeDecodingDemo(root.querySelectorAll(".answer-text table"));
   if (d.id === "q-minimal-inference-service-evolution") mountInferenceEvolutionDemo(root.querySelectorAll(".answer-text table"));
+  if (d.id === "q-coding-producer-consumer-queue") mountPcqWhileIfDemo(root.querySelectorAll(".answer-text table"));
+  foldTestCode(root);
   const favorite = find("[data-fav]");
   favorite.onclick = () => {
     api.toggle(d.id);
@@ -975,6 +1098,10 @@ export function mountReader(d, api, resume, nextAfterDelete) {
         };
       }
       button.onclick = () => {
+        if (h.dataset.fold) {
+          const fold = h.nextElementSibling;
+          if (fold?.matches("details.r-fold")) fold.open = true;
+        }
         h.tabIndex = -1;
         h.focus({ preventScroll: true });
         h.scrollIntoView();

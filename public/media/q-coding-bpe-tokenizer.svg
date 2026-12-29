@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrBPE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#f8fafc"/>
+  <text x="32" y="40" font-size="21" font-weight="700" fill="#0f172a">简化版字节级 BPE：初始 256 个字节 ID，贪心地合并最高频相邻对</text>
+  <text x="32" y="64" font-size="13" fill="#475569">基础 ID：a=97, b=98, c=99, d=100（空格为 32）；新合并 token 从 ID = 256 起编号；vocab[id] 存字节串 bytes</text>
+
+  <!-- 左：训练合并表 -->
+  <rect x="32" y="88" width="448" height="404" rx="14" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="52" y="118" font-size="15" font-weight="700" fill="#1d4ed8">① train("aaabdaaabac", vocab_size=260)</text>
+  <text x="52" y="140" font-size="12" fill="#475569">初始：aaabdaaabac（11 个字节 ID）→ 只合并 4 次</text>
+
+  <!-- 表格头 -->
+  <rect x="52" y="154" width="408" height="30" fill="#dbeafe"/>
+  <text x="70" y="175" font-size="12" font-weight="700" fill="#1e3a8a">轮次 / 新ID</text>
+  <text x="172" y="175" font-size="12" font-weight="700" fill="#1e3a8a">合并词对（频次）</text>
+  <text x="346" y="175" font-size="12" font-weight="700" fill="#1e3a8a">词表新增</text>
+
+  <line x1="52" y1="184" x2="460" y2="184" stroke="#bfdbfe"/>
+
+  <text x="62" y="208" font-size="12" fill="#1e293b" font-weight="700">1 → 256</text>
+  <text x="172" y="208" font-size="12" fill="#334155">(a, a) 频次 4</text>
+  <text x="346" y="208" font-size="12" fill="#1d4ed8" font-weight="700">256 = "aa"</text>
+  <line x1="52" y1="218" x2="460" y2="218" stroke="#f1f5f9"/>
+
+  <text x="62" y="240" font-size="12" fill="#1e293b" font-weight="700">2 → 257</text>
+  <text x="172" y="240" font-size="12" fill="#334155">(a, b) 频次 2</text>
+  <text x="346" y="240" font-size="12" fill="#1d4ed8" font-weight="700">257 = "ab"</text>
+  <line x1="52" y1="250" x2="460" y2="250" stroke="#f1f5f9"/>
+
+  <text x="62" y="272" font-size="12" fill="#1e293b" font-weight="700">3 → 258</text>
+  <text x="172" y="272" font-size="12" fill="#334155">(256, 257) 频次 2</text>
+  <text x="346" y="272" font-size="12" fill="#1d4ed8" font-weight="700">258 = "aaab"</text>
+  <line x1="52" y1="282" x2="460" y2="282" stroke="#f1f5f9"/>
+
+  <text x="62" y="304" font-size="12" fill="#1e293b" font-weight="700">4 → 259</text>
+  <text x="172" y="304" font-size="12" fill="#334155">(a, c) 频次 1（平局取最小对）</text>
+  <text x="346" y="304" font-size="12" fill="#1d4ed8" font-weight="700">259 = "ac"</text>
+
+  <rect x="52" y="326" width="408" height="70" rx="8" fill="#f0f7ff" stroke="#bfdbfe"/>
+  <text x="64" y="350" font-size="12" font-weight="700" fill="#1e3a8a">258 由「旧 token 256 + 旧 token 257」拼成：</text>
+  <text x="64" y="374" font-size="11" fill="#475569">vocab[258] = vocab[256] + vocab[257] = b"aa" + b"ab"</text>
+
+  <text x="52" y="424" font-size="12" font-weight="700" fill="#334155">训练序列最终压缩为：</text>
+  <text x="52" y="450" font-size="14" font-weight="700" fill="#1d4ed8">[258, 100, 258, 259]</text>
+  <text x="52" y="472" font-size="12" fill="#475569">对应 token：['aaab', 'd', 'aaab', 'ac']（4 个 token）</text>
+
+  <!-- 右：encode 新文本 -->
+  <rect x="500" y="88" width="428" height="404" rx="14" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="520" y="118" font-size="15" font-weight="700" fill="#047857">② encode("aaabac")：按学习顺序重放规则</text>
+  <text x="520" y="140" font-size="12" fill="#475569">初始字节 ID：[97, 97, 97, 98, 97, 99]</text>
+
+  <rect x="520" y="158" width="388" height="48" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="534" y="188" font-size="12" fill="#065f46">应用 256（合 a,a）→ [256, 97, 98, 97, 99]</text>
+  <line x1="714" y1="206" x2="714" y2="218" stroke="#475569" stroke-width="2" marker-end="url(#arrBPE)"/>
+
+  <rect x="520" y="222" width="388" height="48" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="534" y="252" font-size="12" fill="#065f46">应用 257（合 a,b）→ [256, 257, 97, 99]</text>
+  <line x1="714" y1="270" x2="714" y2="282" stroke="#475569" stroke-width="2" marker-end="url(#arrBPE)"/>
+
+  <rect x="520" y="286" width="388" height="48" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="534" y="316" font-size="12" fill="#065f46">应用 258（合 256,257）→ [258, 97, 99]</text>
+  <line x1="714" y1="334" x2="714" y2="346" stroke="#475569" stroke-width="2" marker-end="url(#arrBPE)"/>
+
+  <rect x="520" y="350" width="388" height="48" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+  <text x="534" y="380" font-size="13" font-weight="700" fill="#047857">应用 259（合 a,c）→ [258, 259]</text>
+
+  <rect x="520" y="414" width="388" height="58" rx="8" fill="#0f172a"/>
+  <text x="534" y="438" font-size="12" font-weight="700" fill="#ffffff">decode([258, 259]) = b"aaab" + b"ac"</text>
+  <text x="534" y="460" font-size="12" fill="#a7f3d0">→ UTF-8 解码还原字符串 "aaabac"</text>
+</svg>

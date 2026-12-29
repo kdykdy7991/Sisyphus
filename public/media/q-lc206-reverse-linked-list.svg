@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img">
+  <title>反转链表：prev / cur / nxt 三个指针逐轮把 next 指向反过来</title>
+  <desc>四行依次展示初始状态、第 1 轮后、第 2 轮后与全部完成。节点位置始终不变，只把每条边从指向后一个改成指向前一个；绿色表示已反转，蓝色表示未处理，None 从右侧逐步移到左侧。底部列出每轮循环的四个步骤。</desc>
+  <defs>
+    <marker id="a-gray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#64748b" /></marker>
+    <marker id="a-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#059669" /></marker>
+    <marker id="a-up-blue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0.8 L5,3.5 L0,6.2 Z" fill="#2563eb" /></marker>
+    <marker id="a-up-green" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0.8 L5,3.5 L0,6.2 Z" fill="#059669" /></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="660" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="32" y="42" font-size="22" fill="#172338" font-weight="700">反转链表：三个指针逐轮把 next 指向反过来</text>
+    <text x="32" y="68" font-size="13" fill="#475569">节点位置不变，只把每条边从「指向后一个」改成「指向前一个」；prev 始终指向已反转部分的头</text>
+
+    <rect x="716" y="30" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="737" y="42" font-size="12" fill="#475569">已反转</text>
+    <rect x="816" y="30" width="14" height="14" rx="3" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="837" y="42" font-size="12" fill="#475569">未处理</text>
+
+    <!-- 第 1 行：初始 -->
+    <text x="32" y="108" font-size="14" fill="#172338" font-weight="700">初始</text>
+    <rect x="200" y="120" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="229" y="148" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">1</text>
+    <rect x="292" y="120" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="321" y="148" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">2</text>
+    <rect x="384" y="120" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="413" y="148" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">3</text>
+    <rect x="476" y="120" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="505" y="148" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">4</text>
+    <rect x="568" y="120" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="597" y="148" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">5</text>
+    <rect x="660" y="120" width="58" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4" />
+    <text x="689" y="147" font-size="13" fill="#94a3b8" text-anchor="middle">None</text>
+    <line x1="258" y1="142" x2="288" y2="142" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="350" y1="142" x2="380" y2="142" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="442" y1="142" x2="472" y2="142" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="534" y1="142" x2="564" y2="142" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="626" y1="142" x2="656" y2="142" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <rect x="79" y="178" width="92" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="125" y="193" font-size="12" fill="#64748b" font-weight="700" text-anchor="middle">prev = None</text>
+    <line x1="229" y1="178" x2="229" y2="168" stroke="#2563eb" stroke-width="1.6" marker-end="url(#a-up-blue)" />
+    <rect x="206" y="178" width="46" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="229" y="193" font-size="12" fill="#1d4ed8" font-weight="700" text-anchor="middle">cur</text>
+
+    <!-- 第 2 行：第 1 轮后 -->
+    <text x="32" y="224" font-size="14" fill="#172338" font-weight="700">第 1 轮后</text>
+    <rect x="96" y="236" width="58" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4" />
+    <text x="125" y="263" font-size="13" fill="#94a3b8" text-anchor="middle">None</text>
+    <rect x="200" y="236" width="58" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="229" y="264" font-size="18" fill="#047857" font-weight="700" text-anchor="middle">1</text>
+    <rect x="292" y="236" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="321" y="264" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">2</text>
+    <rect x="384" y="236" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="413" y="264" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">3</text>
+    <rect x="476" y="236" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="505" y="264" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">4</text>
+    <rect x="568" y="236" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="597" y="264" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">5</text>
+    <rect x="660" y="236" width="58" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4" />
+    <text x="689" y="263" font-size="13" fill="#94a3b8" text-anchor="middle">None</text>
+    <line x1="196" y1="258" x2="158" y2="258" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+    <line x1="350" y1="258" x2="380" y2="258" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="442" y1="258" x2="472" y2="258" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="534" y1="258" x2="564" y2="258" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="626" y1="258" x2="656" y2="258" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="229" y1="294" x2="229" y2="284" stroke="#059669" stroke-width="1.6" marker-end="url(#a-up-green)" />
+    <rect x="206" y="294" width="46" height="22" rx="6" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="229" y="309" font-size="12" fill="#047857" font-weight="700" text-anchor="middle">prev</text>
+    <line x1="321" y1="294" x2="321" y2="284" stroke="#2563eb" stroke-width="1.6" marker-end="url(#a-up-blue)" />
+    <rect x="298" y="294" width="46" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="321" y="309" font-size="12" fill="#1d4ed8" font-weight="700" text-anchor="middle">cur</text>
+
+    <!-- 第 3 行：第 2 轮后 -->
+    <text x="32" y="340" font-size="14" fill="#172338" font-weight="700">第 2 轮后</text>
+    <rect x="96" y="352" width="58" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4" />
+    <text x="125" y="379" font-size="13" fill="#94a3b8" text-anchor="middle">None</text>
+    <rect x="200" y="352" width="58" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="229" y="380" font-size="18" fill="#047857" font-weight="700" text-anchor="middle">1</text>
+    <rect x="292" y="352" width="58" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="321" y="380" font-size="18" fill="#047857" font-weight="700" text-anchor="middle">2</text>
+    <rect x="384" y="352" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="413" y="380" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">3</text>
+    <rect x="476" y="352" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="505" y="380" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">4</text>
+    <rect x="568" y="352" width="58" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="597" y="380" font-size="18" fill="#1d4ed8" font-weight="700" text-anchor="middle">5</text>
+    <rect x="660" y="352" width="58" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4" />
+    <text x="689" y="379" font-size="13" fill="#94a3b8" text-anchor="middle">None</text>
+    <line x1="196" y1="374" x2="158" y2="374" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+    <line x1="288" y1="374" x2="262" y2="374" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+    <line x1="442" y1="374" x2="472" y2="374" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="534" y1="374" x2="564" y2="374" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="626" y1="374" x2="656" y2="374" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)" />
+    <line x1="321" y1="410" x2="321" y2="400" stroke="#059669" stroke-width="1.6" marker-end="url(#a-up-green)" />
+    <rect x="298" y="410" width="46" height="22" rx="6" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="321" y="425" font-size="12" fill="#047857" font-weight="700" text-anchor="middle">prev</text>
+    <line x1="413" y1="410" x2="413" y2="400" stroke="#2563eb" stroke-width="1.6" marker-end="url(#a-up-blue)" />
+    <rect x="390" y="410" width="46" height="22" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="413" y="425" font-size="12" fill="#1d4ed8" font-weight="700" text-anchor="middle">cur</text>
+
+    <!-- 第 4 行：全部完成 -->
+    <text x="32" y="456" font-size="14" fill="#172338" font-weight="700">全部完成</text>
+    <rect x="96" y="468" width="58" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4" />
+    <text x="125" y="495" font-size="13" fill="#94a3b8" text-anchor="middle">None</text>
+    <rect x="200" y="468" width="58" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="229" y="496" font-size="18" fill="#047857" font-weight="700" text-anchor="middle">1</text>
+    <rect x="292" y="468" width="58" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="321" y="496" font-size="18" fill="#047857" font-weight="700" text-anchor="middle">2</text>
+    <rect x="384" y="468" width="58" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="413" y="496" font-size="18" fill="#047857" font-weight="700" text-anchor="middle">3</text>
+    <rect x="476" y="468" width="58" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="505" y="496" font-size="18" fill="#047857" font-weight="700" text-anchor="middle">4</text>
+    <rect x="568" y="468" width="58" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="597" y="496" font-size="18" fill="#047857" font-weight="700" text-anchor="middle">5</text>
+    <line x1="196" y1="490" x2="158" y2="490" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+    <line x1="288" y1="490" x2="262" y2="490" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+    <line x1="380" y1="490" x2="350" y2="490" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+    <line x1="472" y1="490" x2="442" y2="490" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+    <line x1="564" y1="490" x2="534" y2="490" stroke="#059669" stroke-width="1.8" marker-end="url(#a-green)" />
+    <line x1="597" y1="526" x2="597" y2="516" stroke="#059669" stroke-width="1.6" marker-end="url(#a-up-green)" />
+    <rect x="550" y="526" width="94" height="22" rx="6" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="597" y="541" font-size="12" fill="#047857" font-weight="700" text-anchor="middle">prev = 新 head</text>
+    <rect x="652" y="526" width="88" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="696" y="541" font-size="12" fill="#64748b" font-weight="700" text-anchor="middle">cur = None</text>
+
+    <!-- 每轮四步 -->
+    <text x="32" y="592" font-size="13" fill="#172338" font-weight="700">每轮循环四步</text>
+    <rect x="200" y="572" width="136" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="268" y="592" font-size="13" fill="#334155" text-anchor="middle">① nxt = cur.next</text>
+    <rect x="348" y="572" width="150" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="423" y="592" font-size="13" fill="#334155" text-anchor="middle">② cur.next = prev</text>
+    <rect x="510" y="572" width="115" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="567" y="592" font-size="13" fill="#334155" text-anchor="middle">③ prev = cur</text>
+    <rect x="637" y="572" width="115" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="694" y="592" font-size="13" fill="#334155" text-anchor="middle">④ cur = nxt</text>
+
+    <text x="32" y="636" font-size="12" fill="#64748b">循环结束时 cur 为 None，说明所有节点都已处理；此时 prev 指向原来的尾节点，也就是反转后的新头节点</text>
+  </g>
+</svg>

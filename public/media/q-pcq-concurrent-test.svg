@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img">
+  <title>多线程并发测试示意：三生产者三消费者共享容量为 5 的阻塞队列</title>
+  <desc>三个生产者分别生产 0~99、100~199、200~299，经容量为 5 的共享阻塞队列，由三个消费者各取出 100 个；汇总消费结果排序后应恰好包含 0~299，无丢失、无重复、队列为空。</desc>
+  <defs>
+    <marker id="ct-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#2563eb" /></marker>
+    <marker id="ct-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#16a34a" /></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="500" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="32" y="42" font-size="24" fill="#172338" font-weight="700">多线程并发测试：3 生产者 + 3 消费者</text>
+    <text x="32" y="68" font-size="13" fill="#475569">共享阻塞队列容量为 5，每个生产者生产 100 个、每个消费者消费 100 个，验证不丢不重</text>
+
+    <text x="32" y="104" font-size="14" fill="#1d4ed8" font-weight="700">生产者（各 100 个）</text>
+    <text x="716" y="104" font-size="14" fill="#15803d" font-weight="700">消费者（各取 100 个）</text>
+
+    <rect x="32" y="118" width="206" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="48" y="141" font-size="13" fill="#1d4ed8" font-weight="700">生产者 1</text>
+    <text x="48" y="161" font-size="12" fill="#334155">enqueue 0 ～ 99</text>
+
+    <rect x="32" y="188" width="206" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="48" y="211" font-size="13" fill="#1d4ed8" font-weight="700">生产者 2</text>
+    <text x="48" y="231" font-size="12" fill="#334155">enqueue 100 ～ 199</text>
+
+    <rect x="32" y="258" width="206" height="54" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="48" y="281" font-size="13" fill="#1d4ed8" font-weight="700">生产者 3</text>
+    <text x="48" y="301" font-size="12" fill="#334155">enqueue 200 ～ 299</text>
+
+    <line x1="238" y1="145" x2="322" y2="205" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ct-blue)" />
+    <line x1="238" y1="215" x2="322" y2="215" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ct-blue)" />
+    <line x1="238" y1="285" x2="322" y2="225" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ct-blue)" />
+
+    <rect x="326" y="136" width="308" height="158" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="480" y="164" font-size="15" fill="#172338" font-weight="700" text-anchor="middle">共享阻塞队列</text>
+    <text x="480" y="184" font-size="12" fill="#475569" text-anchor="middle">容量 capacity = 5 · FIFO · 一把锁保护</text>
+    <rect x="346" y="202" width="50" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+    <rect x="402" y="202" width="50" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+    <rect x="458" y="202" width="50" height="52" rx="7" fill="#eff6ff" stroke="#93c5fd" />
+    <rect x="514" y="202" width="50" height="52" rx="7" fill="#eff6ff" stroke="#93c5fd" />
+    <rect x="570" y="202" width="50" height="52" rx="7" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="480" y="280" font-size="11" fill="#64748b" text-anchor="middle">满时 enqueue 阻塞 · 空时 dequeue 阻塞</text>
+
+    <line x1="634" y1="205" x2="716" y2="145" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ct-green)" />
+    <line x1="634" y1="215" x2="716" y2="215" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ct-green)" />
+    <line x1="634" y1="225" x2="716" y2="285" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ct-green)" />
+
+    <rect x="720" y="118" width="206" height="54" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="736" y="141" font-size="13" fill="#15803d" font-weight="700">消费者 1</text>
+    <text x="736" y="161" font-size="12" fill="#334155">dequeue × 100</text>
+
+    <rect x="720" y="188" width="206" height="54" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="736" y="211" font-size="13" fill="#15803d" font-weight="700">消费者 2</text>
+    <text x="736" y="231" font-size="12" fill="#334155">dequeue × 100</text>
+
+    <rect x="720" y="258" width="206" height="54" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="736" y="281" font-size="13" fill="#15803d" font-weight="700">消费者 3</text>
+    <text x="736" y="301" font-size="12" fill="#334155">dequeue × 100</text>
+
+    <rect x="32" y="340" width="894" height="128" rx="12" fill="#eff6ff" stroke="#bfdbfe" />
+    <text x="48" y="368" font-size="15" fill="#1e3a8a" font-weight="700">汇总消费结果（消费顺序不确定，排序后比较）</text>
+    <text x="48" y="396" font-size="13" fill="#1e293b">assert len(results) == 300</text>
+    <text x="48" y="420" font-size="13" fill="#1e293b">assert sorted(results) == list(range(300))</text>
+    <text x="48" y="444" font-size="13" fill="#15803d" font-weight="700">assert queue.size() == 0　→　无丢失 · 无重复 · 队列清空，且所有线程在超时内结束</text>
+  </g>
+</svg>

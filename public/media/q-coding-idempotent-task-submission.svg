@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img">
+  <title>幂等键的三条分支：未命中执行、命中返回、指纹不符报冲突</title>
+  <desc>三张卡片展示：首次提交时查表未命中，登记键与参数指纹并执行 handler；同键同参数重复提交时命中记录且指纹一致，直接返回首次结果不重复执行；同键不同参数时指纹不匹配，报冲突错误。底部说明检查与登记必须原子操作，以及记录需要 TTL。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="540" rx="16" fill="#f8fafc" />
+    <text x="32" y="42" font-size="22" fill="#172338" font-weight="700">幂等键：同键同参返回旧结果，参数不同报冲突</text>
+    <text x="32" y="68" font-size="13" fill="#475569">状态表记录「幂等键 → 参数指纹 + 结果」；指纹是参数排序序列化后的哈希</text>
+
+    <!-- 卡片 1：首次提交 -->
+    <rect x="40" y="92" width="280" height="306" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="122" font-size="14" fill="#172338" font-weight="700">① 首次提交 k1 {a:1}</text>
+    <rect x="60" y="138" width="240" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="180" y="167" font-size="13" fill="#334155" text-anchor="middle">查表 → 未命中</text>
+    <rect x="60" y="196" width="240" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="180" y="225" font-size="13" fill="#1d4ed8" font-weight="700" text-anchor="middle">登记 k1 + 指纹</text>
+    <rect x="60" y="254" width="240" height="46" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="180" y="283" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">执行 handler</text>
+    <rect x="60" y="312" width="240" height="40" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="180" y="337" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">返回结果 {id: 42}</text>
+    <text x="180" y="378" font-size="11" fill="#64748b" text-anchor="middle">状态表新增一条记录</text>
+
+    <!-- 卡片 2：同键同参 -->
+    <rect x="340" y="92" width="280" height="306" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="360" y="122" font-size="14" fill="#172338" font-weight="700">② 重复提交 k1 {a:1}</text>
+    <rect x="360" y="138" width="240" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="480" y="167" font-size="13" fill="#1d4ed8" font-weight="700" text-anchor="middle">查表 → 命中 k1</text>
+    <rect x="360" y="196" width="240" height="46" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="480" y="225" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">指纹一致</text>
+    <rect x="360" y="254" width="240" height="46" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3" />
+    <text x="480" y="283" font-size="13" fill="#94a3b8" font-weight="700" text-anchor="middle">不执行 handler</text>
+    <rect x="360" y="312" width="240" height="40" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+    <text x="480" y="337" font-size="13" fill="#047857" font-weight="700" text-anchor="middle">返回旧结果 {id: 42}</text>
+    <text x="480" y="378" font-size="11" fill="#64748b" text-anchor="middle">handler 只被调用一次</text>
+
+    <!-- 卡片 3：同键不同参 -->
+    <rect x="640" y="92" width="280" height="306" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="660" y="122" font-size="14" fill="#172338" font-weight="700">③ 提交 k1 {a:2}</text>
+    <rect x="660" y="138" width="240" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="780" y="167" font-size="13" fill="#1d4ed8" font-weight="700" text-anchor="middle">查表 → 命中 k1</text>
+    <rect x="660" y="196" width="240" height="46" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="780" y="225" font-size="13" fill="#b91c1c" font-weight="700" text-anchor="middle">指纹不一致</text>
+    <rect x="660" y="254" width="240" height="46" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3" />
+    <text x="780" y="283" font-size="13" fill="#94a3b8" font-weight="700" text-anchor="middle">不执行 handler</text>
+    <rect x="660" y="312" width="240" height="40" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="780" y="337" font-size="13" fill="#b91c1c" font-weight="700" text-anchor="middle">报冲突错误</text>
+    <text x="780" y="378" font-size="11" fill="#64748b" text-anchor="middle">键被复用，不静默返回旧数据</text>
+
+    <!-- 底部说明 -->
+    <rect x="40" y="410" width="880" height="110" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="440" font-size="13" fill="#334155">查表与登记必须原子：用锁包住，否则两个并发请求都会认为自己是首次，handler 被执行两次。</text>
+    <text x="60" y="466" font-size="13" fill="#334155">等待任务要在锁外，否则一个慢请求会堵住其他键；任务失败时删除记录，允许用同一个键重试。</text>
+    <text x="60" y="492" font-size="13" fill="#334155">记录要设 TTL（如 24 小时）：存太少延迟重试会被当成新请求，存太多内存撑不住。</text>
+  </g>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img">
+  <title>SSE 跨 chunk 解析与流式工具参数拼接</title>
+  <desc>上层网络 chunk 把参数 JSON 字符串和事件之间的空行 \n\n 切在不同包里；中层 SSEParser 用残片缓冲只处理以 \n 结尾的完整行，遇到空行派发事件，忽略冒号心跳；下层把 tool_calls 按 index=0 归槽，id 和 name 赋值，arguments 片段用字符串追加，收到 [DONE] 哨兵跳过，最后一次性 json.loads。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="520" rx="16" fill="#f8fafc"/>
+    <text x="32" y="40" font-size="21" fill="#172338" font-weight="700">SSE 流解析：只处理完整行，arguments 只拼字符串</text>
+    <text x="32" y="64" font-size="13" fill="#475569">网络层只保证顺序，不保证分包对齐消息边界</text>
+
+    <!-- 层 1：网络 chunks -->
+    <rect x="28" y="84" width="904" height="104" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="110" font-size="13" fill="#172338" font-weight="700">① 网络层 chunk（按任意位置切开，JSON 和 \n\n 都可能跨包）</text>
+
+    <rect x="44" y="122" width="270" height="50" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="54" y="143" font-size="12" fill="#1e40af">chunk1: ": ping\n\ndata: {\"city\""</text>
+    <text x="54" y="162" font-size="11" fill="#64748b">← 含完整心跳事件 + 半截 JSON</text>
+
+    <rect x="324" y="122" width="250" height="50" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="334" y="143" font-size="12" fill="#92400e">chunk2: ":\"北京\"}\n"</text>
+    <text x="334" y="162" font-size="11" fill="#92400e">← 末尾只有 1 个 \n，空行没到！</text>
+
+    <rect x="584" y="122" width="332" height="50" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="594" y="143" font-size="12" fill="#166534">chunk3: "\ndata: [DONE]\n\n"</text>
+    <text x="594" y="162" font-size="11" fill="#15803d">← chunk2 的 \n 与开头 \n 隔 chunk 组成空行</text>
+
+    <!-- 层 2：SSEParser -->
+    <rect x="28" y="202" width="904" height="132" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="228" font-size="13" fill="#172338" font-weight="700">② SSEParser 残片缓冲（self.buf 只留没有 \n 的尾巴）</text>
+
+    <rect x="44" y="242" width="250" height="76" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="266" font-size="12" fill="#334155" font-weight="700">拼接后按 \n split</text>
+    <text x="58" y="288" font-size="11" fill="#475569">parts.pop() 留残片进 buffer</text>
+    <text x="58" y="308" font-size="11" fill="#475569">去掉行尾 \r 兼容 \r\n</text>
+
+    <text x="302" y="285" font-size="18" fill="#64748b">→</text>
+
+    <rect x="326" y="242" width="330" height="76" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="340" y="264" font-size="11" fill="#64748b">": ping" / ":..." → 忽略（心跳）</text>
+    <text x="340" y="286" font-size="11" fill="#1d4ed8">"data: ..." → 存入 data_lines</text>
+    <text x="340" y="308" font-size="11" fill="#047857">line == "" → 派发完整事件 (event, data)</text>
+
+    <text x="664" y="285" font-size="18" fill="#64748b">→</text>
+
+    <rect x="688" y="242" width="228" height="76" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="702" y="266" font-size="12" fill="#047857" font-weight="700">完整 data 字符串事件</text>
+    <text x="702" y="288" font-size="11" fill="#065f46">多行 data 用 \n 合并</text>
+    <text x="702" y="308" font-size="11" fill="#065f46">跨 chunk 空行也不丢</text>
+
+    <!-- 层 3：工具参数拼接 -->
+    <rect x="28" y="348" width="904" height="144" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="374" font-size="13" fill="#172338" font-weight="700">③ collect_chat_stream：按 tool_calls[].index 归槽累加</text>
+
+    <rect x="44" y="388" width="200" height="88" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="58" y="412" font-size="12" fill="#b91c1c" font-weight="700">先过滤哨兵</text>
+    <text x="58" y="434" font-size="11" fill="#991b1b">data: [DONE] 非 JSON</text>
+    <text x="58" y="454" font-size="11" fill="#991b1b">遇到它绝不 json.loads</text>
+
+    <text x="250" y="437" font-size="18" fill="#64748b">→</text>
+
+    <rect x="274" y="388" width="384" height="88" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="288" y="410" font-size="12" fill="#1d4ed8" font-weight="700">槽位 index = 0（交错推送也按 index 分开攒）</text>
+    <text x="288" y="432" font-size="11" fill="#334155">id = "call_1"、name = "get_weather"（非空赋值）</text>
+    <text x="288" y="454" font-size="11" fill="#1e40af">arguments 字符串 +=："" → "{&quot;city&quot;" → "{&quot;city&quot;:&quot;北京&quot;}"</text>
+
+    <text x="664" y="437" font-size="18" fill="#64748b">→</text>
+
+    <rect x="688" y="388" width="228" height="88" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="702" y="412" font-size="12" fill="#047857" font-weight="700">流结束后统一处理</text>
+    <text x="702" y="434" font-size="11" fill="#065f46">json.loads → {"city": "北京"}</text>
+    <text x="702" y="456" font-size="11" fill="#065f46">content 列表 join 成完整文本</text>
+
+    <text x="32" y="512" font-size="12" fill="#475569">若网络层给 bytes 且汉字跨包：先经 codecs.getincrementaldecoder("utf-8")() 增量解码，再喂给 SSEParser。</text>
+  </g>
+</svg>

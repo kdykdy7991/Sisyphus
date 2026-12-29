@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img">
+  <title>为什么有了 Lock 还需要 Condition：wait 与 notify 的协作流程</title>
+  <desc>上半部分展示忙等两个问题（浪费 CPU、持锁死等），下半部分展示生产者 wait 释放锁挂起、消费者取出元素后 notify 唤醒、生产者重新拿锁复检插入的完整协作流程。</desc>
+  <defs>
+    <marker id="cf-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#2563eb" /></marker>
+    <marker id="cf-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#16a34a" /></marker>
+    <marker id="cf-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#dc2626" /></marker>
+    <marker id="cf-gray-end" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#94a3b8" /></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="600" rx="16" fill="#f8fafc" />
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="32" y="40" font-size="24" fill="#172338" font-weight="700">为什么有了 Lock 还需要 Condition？</text>
+    <text x="32" y="66" font-size="13" fill="#475569">Lock 只管「安全访问」，Condition 负责「何时等待、何时继续」——满时释放锁挂起，由对侧 notify 唤醒</text>
+
+    <rect x="32" y="86" width="896" height="116" rx="12" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="48" y="112" font-size="15" fill="#b91c1c" font-weight="700">只用 Lock + while 忙等，有两个致命问题</text>
+    <rect x="48" y="126" width="424" height="60" rx="8" fill="#ffffff" stroke="#fecaca" />
+    <text x="62" y="150" font-size="12" fill="#1e293b" font-weight="700">① 生产者不断循环检查队列，白白浪费 CPU</text>
+    <text x="62" y="172" font-size="11" fill="#64748b">while len(queue) &gt;= capacity: pass  →  空转</text>
+    <rect x="488" y="126" width="424" height="60" rx="8" fill="#ffffff" stroke="#fecaca" />
+    <text x="502" y="150" font-size="12" fill="#1e293b" font-weight="700">② 生产者一直持有锁，消费者拿不到锁，死锁</text>
+    <text x="502" y="172" font-size="11" fill="#64748b">消费者无法取出元素腾出空位，程序永远卡住</text>
+
+    <text x="32" y="234" font-size="16" fill="#1e3a8a" font-weight="700">Condition 的协作流程（wait 释放锁并挂起，notify 只负责通知）</text>
+
+    <rect x="32" y="250" width="896" height="318" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+
+    <text x="48" y="278" font-size="13" fill="#1d4ed8" font-weight="700">生产者（等待空位）</text>
+    <rect x="48" y="290" width="158" height="50" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="127" y="312" font-size="12" fill="#1d4ed8" font-weight="700" text-anchor="middle">获取锁</text>
+    <text x="127" y="330" font-size="11" fill="#334155" text-anchor="middle">with self.not_full</text>
+
+    <line x1="206" y1="315" x2="240" y2="315" stroke="#2563eb" stroke-width="1.8" marker-end="url(#cf-blue)" />
+
+    <rect x="244" y="290" width="170" height="50" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="329" y="312" font-size="12" fill="#1d4ed8" font-weight="700" text-anchor="middle">检查队列是否已满</text>
+    <text x="329" y="330" font-size="11" fill="#334155" text-anchor="middle">while len(queue)&gt;=capacity</text>
+
+    <line x1="414" y1="315" x2="448" y2="315" stroke="#2563eb" stroke-width="1.8" marker-end="url(#cf-blue)" />
+
+    <rect x="452" y="290" width="184" height="50" rx="8" fill="#fef3c7" stroke="#fbbf24" />
+    <text x="544" y="312" font-size="12" fill="#92400e" font-weight="700" text-anchor="middle">发现已满 → 调用 wait()</text>
+    <text x="544" y="330" font-size="11" fill="#334155" text-anchor="middle">释放锁并挂起，不再空转</text>
+
+    <line x1="636" y1="315" x2="670" y2="315" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#cf-gray-end)" />
+
+    <rect x="674" y="290" width="238" height="50" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4" />
+    <text x="793" y="312" font-size="12" fill="#475569" font-weight="700" text-anchor="middle">暂停执行，等待被 notify</text>
+    <text x="793" y="330" font-size="11" fill="#64748b" text-anchor="middle">此刻不持有锁，消费者可以进入</text>
+
+    <line x1="793" y1="340" x2="793" y2="430" stroke="#16a34a" stroke-width="2" marker-end="url(#cf-green)" />
+    <text x="806" y="386" font-size="11" fill="#15803d" font-weight="700">notify() 唤醒</text>
+
+    <text x="48" y="382" font-size="13" fill="#15803d" font-weight="700">消费者（取出元素，制造空位）</text>
+    <rect x="48" y="396" width="196" height="50" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="146" y="418" font-size="12" fill="#15803d" font-weight="700" text-anchor="middle">获取锁（生产者已释放）</text>
+    <text x="146" y="436" font-size="11" fill="#334155" text-anchor="middle">with self.not_empty</text>
+
+    <line x1="244" y1="421" x2="278" y2="421" stroke="#16a34a" stroke-width="1.8" marker-end="url(#cf-green)" />
+
+    <rect x="282" y="396" width="196" height="50" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="380" y="418" font-size="12" fill="#15803d" font-weight="700" text-anchor="middle">取出一个元素</text>
+    <text x="380" y="436" font-size="11" fill="#334155" text-anchor="middle">queue.popleft()，产生空位</text>
+
+    <line x1="478" y1="421" x2="512" y2="421" stroke="#16a34a" stroke-width="1.8" marker-end="url(#cf-green)" />
+
+    <rect x="516" y="396" width="214" height="50" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="623" y="418" font-size="12" fill="#15803d" font-weight="700" text-anchor="middle">调用 notify() 并释放锁</text>
+    <text x="623" y="436" font-size="11" fill="#334155" text-anchor="middle">通知等待中的生产者</text>
+
+    <rect x="48" y="480" width="864" height="70" rx="10" fill="#eff6ff" stroke="#bfdbfe" />
+    <text x="64" y="504" font-size="13" fill="#1e3a8a" font-weight="700">生产者被唤醒后：重新获取锁 → 重新检查条件（while）→ 满足条件后插入数据 → notify 通知消费者</text>
+    <text x="64" y="528" font-size="12" fill="#334155">注意：notify() 只负责通知，并不会直接把锁交给被唤醒的线程；醒来后要重新竞争锁并复检条件，所以必须用 while。</text>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrLN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#f8fafc"/>
+  <text x="32" y="40" font-size="21" font-weight="700" fill="#0f172a">LayerNorm vs RMSNorm：输入 x = [1, 2, 2, 4]</text>
+  <text x="32" y="64" font-size="13" fill="#475569">沿最后一维逐样本归一化；两者 epsilon 都放在根号内（sqrt(var + eps) 或 sqrt(ms + eps)），防方差为 0 时除零</text>
+
+  <!-- 左列 LayerNorm -->
+  <rect x="32" y="90" width="436" height="322" rx="14" fill="#ffffff" stroke="#93c5fd"/>
+  <rect x="32" y="90" width="436" height="42" rx="14" fill="#dbeafe"/>
+  <text x="52" y="117" font-size="15" font-weight="700" fill="#1d4ed8">LayerNorm：减均值中心化 + 标准差缩放</text>
+
+  <rect x="52" y="148" width="396" height="48" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="250" y="178" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">① 均值 μ = 9 / 4 = 2.25，中心化：x − μ</text>
+  <line x1="250" y1="196" x2="250" y2="210" stroke="#475569" stroke-width="2" marker-end="url(#arrLN)"/>
+  <text x="250" y="228" font-size="13" fill="#1e3a8a" text-anchor="middle">变成 [−1.25, −0.25, −0.25, 1.75]（均值为 0）</text>
+
+  <rect x="52" y="242" width="396" height="48" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="250" y="272" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">② 方差 σ² = 4.75 / 4 = 1.1875，标准差 ≈ 1.0897</text>
+  <line x1="250" y1="290" x2="250" y2="304" stroke="#475569" stroke-width="2" marker-end="url(#arrLN)"/>
+
+  <rect x="52" y="308" width="396" height="48" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="250" y="338" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">③ (x − μ) / √(σ² + ε) · γ + β</text>
+
+  <text x="250" y="384" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">输出 ≈ [−1.147, −0.229, −0.229, 1.606]</text>
+
+  <!-- 右列 RMSNorm -->
+  <rect x="492" y="90" width="436" height="322" rx="14" fill="#ffffff" stroke="#6ee7b7"/>
+  <rect x="492" y="90" width="436" height="42" rx="14" fill="#d1fae5"/>
+  <text x="512" y="117" font-size="15" font-weight="700" fill="#047857">RMSNorm：不减均值，只按均方根缩放</text>
+
+  <rect x="512" y="148" width="396" height="48" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="710" y="178" font-size="13" font-weight="700" fill="#065f46" text-anchor="middle">① 直接算平方均值 ms = (1+4+4+16)/4 = 6.25</text>
+  <text x="710" y="222" font-size="12" fill="#059669" text-anchor="middle">跳过减均值这一步（也没有 β 偏置项）</text>
+
+  <rect x="512" y="242" width="396" height="48" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="710" y="272" font-size="13" font-weight="700" fill="#065f46" text-anchor="middle">② 均方根 = √(ms + ε) ≈ √6.25 = 2.5</text>
+  <line x1="710" y1="290" x2="710" y2="304" stroke="#475569" stroke-width="2" marker-end="url(#arrLN)"/>
+
+  <rect x="512" y="308" width="396" height="48" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="710" y="338" font-size="13" font-weight="700" fill="#065f46" text-anchor="middle">③ x / √(ms + ε) · γ</text>
+
+  <text x="710" y="384" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">输出 = [0.4, 0.8, 0.8, 1.6]（均值仍是 0.8）</text>
+
+  <!-- 底部三条对比卡 -->
+  <rect x="32" y="428" width="284" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="48" y="454" font-size="12" font-weight="700" fill="#1e293b">缩放不变性：两者都有</text>
+  <text x="48" y="476" font-size="11" fill="#475569">x 整体乘正数 k，输出基本不变</text>
+  <text x="48" y="494" font-size="11" fill="#475569">（分子分母同乘 k 抵消）</text>
+
+  <rect x="338" y="428" width="284" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="354" y="454" font-size="12" font-weight="700" fill="#1e293b">平移不变性：仅 LayerNorm 有</text>
+  <text x="354" y="476" font-size="11" fill="#475569">x 整体加常数 c，LayerNorm 不变</text>
+  <text x="354" y="494" font-size="11" fill="#475569">RMSNorm 因未减均值而改变</text>
+
+  <rect x="644" y="428" width="284" height="76" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="660" y="454" font-size="12" font-weight="700" fill="#1e293b">现代大模型位置：Pre-LN 主流</text>
+  <text x="660" y="476" font-size="11" fill="#475569">y = x + Sublayer(Norm(x))</text>
+  <text x="660" y="494" font-size="11" fill="#475569">残差主干直通，深层梯度更稳</text>
+</svg>

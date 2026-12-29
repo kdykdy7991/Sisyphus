@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img">
+  <title>指数退避重试：固定间隔、指数退避、指数退避加全抖动的重试时刻分布</title>
+  <desc>三条时间轴按同一时间刻度对比 4 个客户端的重试时刻：固定间隔 0.5 秒时四个时刻各对齐 4 个请求；指数退避时重试时刻落在 0.5、1.5、3.5 秒，间隔拉开但每个时刻仍对齐 4 个请求；指数退避加全抖动后，每次等待时长在区间内随机取值，各客户端的重试时刻被打散。底部给出间隔公式与抖动区间。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="560" rx="16" fill="#f8fafc" />
+    <text x="32" y="42" font-size="22" fill="#172338" font-weight="700">退避与抖动：把重试时刻打散</text>
+    <text x="32" y="68" font-size="13" fill="#475569">4 个客户端同时失败；圆点是一次重试，竖直对齐表示同一时刻涌入</text>
+
+    <!-- 行 1：固定间隔 -->
+    <rect x="40" y="92" width="880" height="132" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="122" font-size="14" fill="#172338" font-weight="700">① 固定间隔 0.5 秒：时刻始终对齐</text>
+    <line x1="120" y1="150" x2="860" y2="150" stroke="#cbd5e1" stroke-width="2" />
+    <text x="120" y="172" font-size="11" fill="#64748b" text-anchor="middle">0</text>
+    <text x="860" y="172" font-size="11" fill="#64748b" text-anchor="middle">4 s</text>
+    <circle cx="212" cy="150" r="7" fill="#ef4444" />
+    <circle cx="212" cy="150" r="13" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 2" />
+    <circle cx="305" cy="150" r="7" fill="#ef4444" />
+    <circle cx="305" cy="150" r="13" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 2" />
+    <circle cx="397" cy="150" r="7" fill="#ef4444" />
+    <circle cx="397" cy="150" r="13" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 2" />
+    <circle cx="490" cy="150" r="7" fill="#ef4444" />
+    <circle cx="490" cy="150" r="13" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 2" />
+    <text x="212" y="192" font-size="11" fill="#b91c1c" text-anchor="middle">0.5 s</text>
+    <text x="305" y="192" font-size="11" fill="#b91c1c" text-anchor="middle">1.0 s</text>
+    <text x="397" y="192" font-size="11" fill="#b91c1c" text-anchor="middle">1.5 s</text>
+    <text x="490" y="192" font-size="11" fill="#b91c1c" text-anchor="middle">2.0 s</text>
+    <text x="120" y="212" font-size="11" fill="#64748b">每个时刻 4 个请求同时到达</text>
+
+    <!-- 行 2：指数退避 -->
+    <rect x="40" y="236" width="880" height="132" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="266" font-size="14" fill="#172338" font-weight="700">② 指数退避 0.5 / 1 / 2 秒：间隔拉开，但时刻仍对齐</text>
+    <line x1="120" y1="294" x2="860" y2="294" stroke="#cbd5e1" stroke-width="2" />
+    <text x="120" y="316" font-size="11" fill="#64748b" text-anchor="middle">0</text>
+    <text x="860" y="316" font-size="11" fill="#64748b" text-anchor="middle">4 s</text>
+    <circle cx="212" cy="294" r="7" fill="#f59e0b" />
+    <circle cx="212" cy="294" r="13" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2" />
+    <circle cx="397" cy="294" r="7" fill="#f59e0b" />
+    <circle cx="397" cy="294" r="13" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2" />
+    <circle cx="767" cy="294" r="7" fill="#f59e0b" />
+    <circle cx="767" cy="294" r="13" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2" />
+    <text x="212" y="336" font-size="11" fill="#b45309" text-anchor="middle">0.5 s</text>
+    <text x="397" y="336" font-size="11" fill="#b45309" text-anchor="middle">1.5 s</text>
+    <text x="767" y="336" font-size="11" fill="#b45309" text-anchor="middle">3.5 s</text>
+    <text x="120" y="356" font-size="11" fill="#64748b">等待时长依次为 0.5、1、2 秒，累计时刻 0.5、1.5、3.5 秒</text>
+
+    <!-- 行 3：指数退避 + 全抖动 -->
+    <rect x="40" y="380" width="880" height="132" rx="12" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="410" font-size="14" fill="#172338" font-weight="700">③ 指数退避 + 全抖动：等待时长随机，时刻被打散</text>
+    <line x1="120" y1="438" x2="860" y2="438" stroke="#cbd5e1" stroke-width="2" />
+    <text x="120" y="460" font-size="11" fill="#64748b" text-anchor="middle">0</text>
+    <text x="860" y="460" font-size="11" fill="#64748b" text-anchor="middle">4 s</text>
+    <rect x="120" y="426" width="92" height="24" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-dasharray="4 3" />
+    <circle cx="136" cy="438" r="6" fill="#10b981" />
+    <circle cx="158" cy="438" r="6" fill="#10b981" />
+    <circle cx="181" cy="438" r="6" fill="#10b981" />
+    <circle cx="203" cy="438" r="6" fill="#10b981" />
+    <rect x="212" y="426" width="185" height="24" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-dasharray="4 3" />
+    <circle cx="234" cy="438" r="6" fill="#10b981" />
+    <circle cx="287" cy="438" r="6" fill="#10b981" />
+    <circle cx="333" cy="438" r="6" fill="#10b981" />
+    <circle cx="381" cy="438" r="6" fill="#10b981" />
+    <rect x="397" y="426" width="370" height="24" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-dasharray="4 3" />
+    <circle cx="430" cy="438" r="6" fill="#10b981" />
+    <circle cx="525" cy="438" r="6" fill="#10b981" />
+    <circle cx="641" cy="438" r="6" fill="#10b981" />
+    <circle cx="731" cy="438" r="6" fill="#10b981" />
+    <text x="166" y="480" font-size="11" fill="#047857" text-anchor="middle">等 0~0.5</text>
+    <text x="304" y="480" font-size="11" fill="#047857" text-anchor="middle">再等 0~1</text>
+    <text x="582" y="480" font-size="11" fill="#047857" text-anchor="middle">再等 0~2</text>
+    <text x="120" y="500" font-size="11" fill="#64748b">每轮等待时长在 [0, interval] 内随机，4 个请求不再同时到达</text>
+
+    <!-- 底部说明 -->
+    <rect x="40" y="524" width="880" height="26" rx="8" fill="#ffffff" stroke="#cbd5e1" />
+    <text x="60" y="542" font-size="12" fill="#334155">interval = min(max_delay, base × 2^attempt)，delay = uniform(0, interval)；间隔越长，抖动区间越宽。</text>
+  </g>
+</svg>

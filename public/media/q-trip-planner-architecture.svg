@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="780" viewBox="0 0 1160 780" role="img">
+<title>跨 BU 行程规划 Agent 四层整体架构</title>
+<desc>自上而下为用户交互层、Agent Runtime（需求理解、Planner、Executor、Verifier 闭环与结构化行程状态）、工具接入层和基础设施层。</desc>
+<style>
+text{font:15px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#1e293b}
+.layer{font-size:16px;font-weight:700;fill:#334155}
+.mod{font-size:16px;font-weight:700}
+.note{font-size:13px;fill:#64748b}
+.arr{stroke:#2563eb;stroke-width:2.2;fill:none;marker-end:url(#aBlue)}
+.loop{stroke:#ea580c;stroke-width:2.2;stroke-dasharray:7 5;fill:none;marker-end:url(#aOrange)}
+.updown{stroke:#64748b;stroke-width:1.8;fill:none;marker-end:url(#aGray)}
+</style>
+<defs>
+  <marker id="aBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker>
+  <marker id="aOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker>
+  <marker id="aGray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+</defs>
+<rect width="1160" height="780" rx="22" fill="#f7f9fc"/>
+<text x="36" y="42" style="font-size:23px;font-weight:700">跨 BU 行程规划 Agent 整体架构</text>
+
+<!-- 1 用户交互层 -->
+<rect x="24" y="64" width="1112" height="88" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="40" y="116" class="layer">用户交互层</text>
+<rect x="190" y="86" width="270" height="44" rx="8" fill="#f1f5f9"/>
+<text x="325" y="113" text-anchor="middle" class="mod" style="font-size:15px">自然语言对话</text>
+<rect x="492" y="86" width="270" height="44" rx="8" fill="#f1f5f9"/>
+<text x="627" y="113" text-anchor="middle" class="mod" style="font-size:15px">可视化行程直接编辑</text>
+<rect x="794" y="86" width="320" height="44" rx="8" fill="#f1f5f9"/>
+<text x="954" y="113" text-anchor="middle" class="mod" style="font-size:15px">主动调整提醒与预订确认</text>
+
+<path d="M580 154 L580 170" class="updown"/>
+
+<!-- 2 Agent Runtime -->
+<rect x="24" y="174" width="1112" height="290" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2"/>
+<text x="42" y="206" class="layer" style="color:#1d4ed8;fill:#1d4ed8;font-size:18px">Agent Runtime</text>
+<text x="208" y="206" class="note" style="font-size:13.5px;fill:#1e40af">规划 → 执行 → 校验 → 局部重规划闭环</text>
+
+<rect x="60" y="228" width="230" height="80" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="175" y="260" text-anchor="middle" class="mod" style="fill:#1d4ed8">需求理解</text>
+<text x="175" y="288" text-anchor="middle" class="note">提取硬约束与软偏好</text>
+
+<rect x="326" y="228" width="230" height="80" rx="10" fill="#1d4ed8"/>
+<text x="441" y="260" text-anchor="middle" class="mod" style="fill:#ffffff">Planner</text>
+<text x="441" y="288" text-anchor="middle" style="font-size:13px;fill:#dbeafe">拆解子任务与依赖关系</text>
+
+<rect x="592" y="228" width="230" height="80" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="707" y="260" text-anchor="middle" class="mod" style="fill:#1d4ed8">Executor</text>
+<text x="707" y="288" text-anchor="middle" class="note">并行调用与按依赖执行</text>
+
+<rect x="858" y="228" width="258" height="80" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+<text x="987" y="260" text-anchor="middle" class="mod" style="fill:#c2410c">Verifier</text>
+<text x="987" y="288" text-anchor="middle" style="font-size:13px;fill:#9a3412">独立确定性程序约束校验</text>
+
+<path d="M292 268 L322 268" class="arr"/>
+<path d="M558 268 L588 268" class="arr"/>
+<path d="M824 268 L854 268" class="arr"/>
+
+<!-- 重规划回环 -->
+<path d="M987 310 L987 336 L441 336 L441 312" class="loop"/>
+<text x="714" y="330" text-anchor="middle" style="font-size:12.5px;font-weight:700;fill:#c2410c">校验失败：具体问题反馈局部重规划</text>
+<text x="987" y="360" text-anchor="middle" style="font-size:12.5px;font-weight:700;fill:#047857">校验通过 → 输出/更新行程</text>
+
+<text x="580" y="384" text-anchor="middle" class="note" style="font-size:13px;fill:#1e40af">四个模块共同读写同一份结构化状态，而非散落在自由对话文本里</text>
+
+<rect x="60" y="396" width="1056" height="52" rx="10" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.3"/>
+<text x="588" y="428" text-anchor="middle" style="font-size:14.5px;font-weight:700;fill:#1e3a8a">结构化行程状态（贯穿 Runtime）：日期 / 预算 / 交通 / 酒店 / 每日安排 / 软偏好 / 待确认项 / 已锁定项</text>
+
+<path d="M580 466 L580 482" class="updown"/>
+
+<!-- 3 工具接入层 -->
+<rect x="24" y="486" width="1112" height="112" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="40" y="516" class="layer">工具接入层</text>
+<text x="140" y="516" class="note" style="font-size:13px">MCP 等统一封装：参数 / 返回结构 / 权限 / 超时 / 异常；大规模工具集按 BU 分类、按需发现，不全量注入上下文</text>
+
+<rect x="60" y="532" width="194" height="48" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="157" y="561" text-anchor="middle" class="mod" style="font-size:14.5px">机票 BU 工具</text>
+<rect x="274" y="532" width="194" height="48" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="371" y="561" text-anchor="middle" class="mod" style="font-size:14.5px">铁路 BU 工具</text>
+<rect x="488" y="532" width="194" height="48" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="585" y="561" text-anchor="middle" class="mod" style="font-size:14.5px">酒店 BU 工具</text>
+<rect x="702" y="532" width="194" height="48" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="799" y="561" text-anchor="middle" class="mod" style="font-size:14.5px">景点/美食工具</text>
+<rect x="916" y="532" width="200" height="48" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="1016" y="561" text-anchor="middle" class="mod" style="font-size:14.5px">地图 / 路线工具</text>
+
+<path d="M580 600 L580 616" class="updown"/>
+
+<!-- 4 基础设施层 -->
+<rect x="24" y="620" width="1112" height="100" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="40" y="654" class="layer">基础设施层</text>
+<rect x="60" y="664" width="338" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="229" y="691" text-anchor="middle" class="mod" style="font-size:14.5px">状态存储（PostgreSQL）</text>
+<rect x="411" y="664" width="338" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="580" y="691" text-anchor="middle" class="mod" style="font-size:14.5px">用户 Memory（结构化 + 向量）</text>
+<rect x="762" y="664" width="354" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="939" y="691" text-anchor="middle" class="mod" style="font-size:14.5px">异步调度（RabbitMQ + Celery）</text>
+
+<text x="36" y="752" class="note" style="font-size:13.5px">演进节奏：第一版优先单 Agent + Planner + 多工具并行与确定性校验，验证业务价值后再逐步引入长期 Memory、主动服务与 Multi-Agent。</text>
+</svg>
