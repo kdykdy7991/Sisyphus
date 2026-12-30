@@ -1,4 +1,4 @@
-{"id":"q-pi-harness-selection","title":"为什么选择基于 Pi 建设 Agent Harness 平台？如果重新选型，你还会这样选择吗？","type":"question","category":"求职与项目经历","date":"2026-12-22","updatedAt":"2026-12-22T02:18:22.000Z","summary":"从 ReAct Loop 与调查场景契合、轻量化的底层可控性、SDK 与扩展接口三个角度说明 Pi 的选型理由，并给出重新选型时的判断。","tags":["求职与项目经历","Agent Harness","技术选型","Pi"],"related":["record-xinkailai-1","q-agent-harness-research-comparison","q-agent-project-architecture","q-agent-harness-runtime-architecture","q-pred-role-boundary"],"stage":"技术选型","status":"initial","source":"用户提供的新凯来一面参考回答 A02","factStatus":"选型理由与重新选型判断为用户本人事实"}
+{"id":"q-pi-harness-selection","title":"为什么选择基于 Pi 建设 Agent Harness 平台？如果重新选型，你还会这样选择吗？","type":"question","category":"求职与项目经历","date":"2026-12-22","updatedAt":"2026-12-22T02:18:22.000Z","summary":"从 ReAct Loop 与调查场景契合、轻量化的底层可控性、SDK 与扩展接口三个角度说明 Pi 的选型理由，并给出重新选型时的判断。","tags":["求职与项目经历","Agent Harness","技术选型","Pi"],"related":["record-company-b-1","q-agent-harness-research-comparison","q-agent-project-architecture","q-agent-harness-runtime-architecture","q-pred-role-boundary"],"stage":"技术选型","status":"initial","source":"用户提供的某公司 B 一面参考回答 A02","factStatus":"选型理由与重新选型判断为用户本人事实"}
 
 ## 考察意图
 

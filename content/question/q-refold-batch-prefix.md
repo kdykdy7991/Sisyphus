@@ -1,4 +1,4 @@
-{"id":"q-refold-batch-prefix","title":"分块压缩怎样减少前缀改写次数，降低对 Prefix Cache 的影响？","type":"question","date":"2026-12-22","updatedAt":"2026-12-22T06:24:46.890Z","category":"Prompt 与上下文工程","stage":"工程实践","summary":"从第六步到第九步，对照逐步折叠与分批折叠的请求前缀和计算代价。","tags":["Harness","Prefix Cache","分块压缩"],"related":["record-xinkailai-1","q-context","q-ctx-prefix-fold","q-refold-evidence-safety","q-prefix-rewrite-miss"],"status":"verified","source":"新凯来一面第 12 题（15:34）及 Harness refold-pi/v2 源码与性能专项评测","factStatus":"已核对项目实现与隔离评测，工单与步骤示例用于讲解"}
+{"id":"q-refold-batch-prefix","title":"分块压缩怎样减少前缀改写次数，降低对 Prefix Cache 的影响？","type":"question","date":"2026-12-22","updatedAt":"2026-12-22T06:24:46.890Z","category":"Prompt 与上下文工程","stage":"工程实践","summary":"从第六步到第九步，对照逐步折叠与分批折叠的请求前缀和计算代价。","tags":["Harness","Prefix Cache","分块压缩"],"related":["record-company-b-1","q-context","q-ctx-prefix-fold","q-refold-evidence-safety","q-prefix-rewrite-miss"],"status":"verified","source":"某公司 B 一面第 12 题（15:34）及 Harness refold-pi/v2 源码与性能专项评测","factStatus":"已核对项目实现与隔离评测，工单与步骤示例用于讲解"}
 
 ## 参考回答
 
@@ -29,4 +29,4 @@
 
 ## 延伸阅读
 
-[第 13 题，为什么前缀变化会影响后面的缓存](#/doc/q-prefix-rewrite-miss) · [ReFold 十四节实现详解](#/doc/q-context) · [新凯来一面第 12 题](#/doc/record-xinkailai-1)
+[第 13 题，为什么前缀变化会影响后面的缓存](#/doc/q-prefix-rewrite-miss) · [ReFold 十四节实现详解](#/doc/q-context) · [某公司 B 一面第 12 题](#/doc/record-company-b-1)

@@ -1,4 +1,4 @@
-{"id":"q-harness-tool-permissions","title":"工具权限是怎么控制的？如果某个工具会写数据库、会重启设备，Agent 自己决定调用，怎么保证它不出事情？","type":"question","category":"Agent 工程","stage":"个人项目","date":"2026-12-22","updatedAt":"2026-12-22T07:22:24.098Z","summary":"结合告警研判案例，从工具可见性、执行权限和高风险操作确认三层说明权限控制与审计追溯。","tags":["Harness","MCP","工具权限","最小权限"],"related":["record-xinkailai-1","archive-satellite-agent","q-agent-sandbox-permission-layers"],"status":"verified","source":"新凯来一面第 14 题（17:58）；Harness 项目档案第 5 节与 Consul 告警案例","factStatus":"区分项目现有权限控制与写库、设备重启的假设方案"}
+{"id":"q-harness-tool-permissions","title":"工具权限是怎么控制的？如果某个工具会写数据库、会重启设备，Agent 自己决定调用，怎么保证它不出事情？","type":"question","category":"Agent 工程","stage":"个人项目","date":"2026-12-22","updatedAt":"2026-12-22T07:22:24.098Z","summary":"结合告警研判案例，从工具可见性、执行权限和高风险操作确认三层说明权限控制与审计追溯。","tags":["Harness","MCP","工具权限","最小权限"],"related":["record-company-b-1","archive-satellite-agent","q-agent-sandbox-permission-layers"],"status":"verified","source":"某公司 B 一面第 14 题（17:58）；Harness 项目档案第 5 节与 Consul 告警案例","factStatus":"区分项目现有权限控制与写库、设备重启的假设方案"}
 
 ## 参考回答
 
@@ -20,4 +20,4 @@ Agent 可以自主选择工具，但它能操作哪些数据、能对哪些设�
 
 ## 关联资料
 
-[新凯来一面第 14 题](#/doc/record-xinkailai-1) · [Harness 项目档案](#/doc/archive-satellite-agent) · [沙箱、工具授权与人工审批的区别](#/doc/q-agent-sandbox-permission-layers)
+[某公司 B 一面第 14 题](#/doc/record-company-b-1) · [Harness 项目档案](#/doc/archive-satellite-agent) · [沙箱、工具授权与人工审批的区别](#/doc/q-agent-sandbox-permission-layers)

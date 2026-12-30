@@ -1,17 +1,17 @@
-{"id":"record-panfeng-1","title":"攀峰智能一面","type":"record","category":"技术一面","date":"2026-12-19","summary":"攀峰智能 Agent 开发工程师一面真实面经：Harness 平台与 MCP 工具治理、0.8B 决策模型微调、personal agent 上下文管理与故障排查、token 优化与 SDD 开发流程。","tags":["面经","AI Agent","上下文管理","决策模型","Harness"],"related":["q-context","q-ctx-handoff","q-ctx-prefix-fold","q-agent-loop-stop","q-tool-write-timeout","tool-retry-safety","q-agent-harness-runtime-architecture","q-mcp-tool-skill-design","q-tool-search-bm25","q-personal-agent-session-routing","q-task-session-decoupling","q-context-memory-layering","q-history-recall-refold-handoff","q-summary-recall-risk","q-agent-fault-triage","q-agent-infinite-loop","q-token-cost-evaluation","q-receiver-project-intro","q-receiver-why-kev","q-receiver-sqo-format","q-receiver-dataset-pipeline","q-receiver-accuracy-eval","q-receiver-strategy-labels","q-receiver-point-in-time","q-receiver-lora-hyperparams","q-receiver-small-vs-large","q-receiver-temperature-scaling","q-receiver-coverage-risk","q-receiver-action-boundary","q-pred-jev-model","archive-receiver-decision"],"answerRefs":[{"id":"q-mcp-tool-skill-design","questions":[3]},{"id":"q-receiver-project-intro","questions":[4]},{"id":"q-receiver-sqo-format","questions":[5]},{"id":"q-receiver-dataset-pipeline","questions":[6]},{"id":"q-receiver-accuracy-eval","questions":[6]},{"id":"q-personal-agent-session-routing","questions":[7]},{"id":"q-task-session-decoupling","questions":[8]},{"id":"q-context-memory-layering","questions":[9]},{"id":"q-history-recall-refold-handoff","questions":[10]},{"id":"q-summary-recall-risk","questions":[12]},{"id":"q-agent-fault-triage","questions":[13]},{"id":"q-agent-infinite-loop","questions":[14]},{"id":"q-token-cost-evaluation","questions":[15]}],"company":"攀峰智能","role":"Agent 开发工程师","round":"一面","result":"未记录","updatedAt":"2026-12-23T09:53:44.000Z"}
+{"id":"record-company-a-1","title":"某公司 A 一面","type":"record","category":"技术一面","date":"2026-12-19","summary":"某公司 A Agent 开发工程师一面真实面经：Harness 平台与 MCP 工具治理、0.8B 决策模型微调、personal agent 上下文管理与故障排查、token 优化与 SDD 开发流程。","tags":["面经","AI Agent","上下文管理","决策模型","Harness"],"related":["q-context","q-ctx-handoff","q-ctx-prefix-fold","q-agent-loop-stop","q-tool-write-timeout","tool-retry-safety","q-agent-harness-runtime-architecture","q-mcp-tool-skill-design","q-tool-search-bm25","q-personal-agent-session-routing","q-task-session-decoupling","q-context-memory-layering","q-history-recall-refold-handoff","q-summary-recall-risk","q-agent-fault-triage","q-agent-infinite-loop","q-token-cost-evaluation","q-receiver-project-intro","q-receiver-why-kev","q-receiver-sqo-format","q-receiver-dataset-pipeline","q-receiver-accuracy-eval","q-receiver-strategy-labels","q-receiver-point-in-time","q-receiver-lora-hyperparams","q-receiver-small-vs-large","q-receiver-temperature-scaling","q-receiver-coverage-risk","q-receiver-action-boundary","q-pred-jev-model","archive-receiver-decision"],"answerRefs":[{"id":"q-mcp-tool-skill-design","questions":[3]},{"id":"q-receiver-project-intro","questions":[4]},{"id":"q-receiver-sqo-format","questions":[5]},{"id":"q-receiver-dataset-pipeline","questions":[6]},{"id":"q-receiver-accuracy-eval","questions":[6]},{"id":"q-personal-agent-session-routing","questions":[7]},{"id":"q-task-session-decoupling","questions":[8]},{"id":"q-context-memory-layering","questions":[9]},{"id":"q-history-recall-refold-handoff","questions":[10]},{"id":"q-summary-recall-risk","questions":[12]},{"id":"q-agent-fault-triage","questions":[13]},{"id":"q-agent-infinite-loop","questions":[14]},{"id":"q-token-cost-evaluation","questions":[15]}],"company":"某公司 A","role":"Agent 开发工程师","round":"一面","result":"未记录","updatedAt":"2026-12-23T09:53:44.000Z"}
 
 ## 面试概况
 
-2026-12-19 攀峰智能一面，岗位为 Agent 开发工程师（personal agent 研发），面试约 39 分钟。面试围绕候选人经历、Harness 平台、地面站决策模型、personal agent 与上下文管理、故障排查、token 优化与开发流程展开，最后为反问环节。面试反馈与结果未记录。
+2026-12-19 某公司 A 一面，岗位为 Agent 开发工程师（personal agent 研发），面试约 39 分钟。面试围绕候选人经历、Harness 平台、地面站决策模型、personal agent 与上下文管理、故障排查、token 优化与开发流程展开，最后为反问环节。面试反馈与结果未记录。
 
-本篇依据飞书会议文字记录整理，问题按面试顺序编号，括号内为会议时间点；回答为当时原意的压缩归纳。
+本篇依据会议文字记录整理，问题按面试顺序编号，括号内为会议时间点；回答为当时原意的压缩归纳。
 
 ## 原始问答
 
 ### 经历与项目背景
 
 1. 先做一个自我介绍。（00:00:28）
-   - 候选人本科毕业于南通大学、硕士毕业于武汉大学，现于某卫星物联网企业负责 AI 应用开发；此前做无人机测绘、高精定位业务开发，研究生方向为跨模态学习与零样本学习。
+   - 候选人本科毕业于某高校 A、硕士毕业于某高校 B，现于某卫星物联网企业负责 AI 应用开发；此前做无人机测绘、高精定位业务开发，研究生方向为跨模态学习与零样本学习。
    - 去年年底转向 AI 应用开发，主导两个项目：内部 **Harness 平台**（先在卫星物联网故障诊断场景落地，让 Agent 根据告警自主查询、整理与分析，给出归因和处置建议；因数据安全要求采用本地部署开源千问模型）；以及针对 800 台地面站接收机运维痛点训练的 **0.8B 纯决策模型**。
 2. 之前做高精定位，为什么转向 AI 应用？刚转过去一开始做什么？（00:03:55）
    - 25 年 12 月公司架构调整、组建 AI 部门，主动申请转岗。
@@ -90,7 +90,7 @@
 ### 反问环节
 
 19. 业务是集中在一个产品上吗？（00:35:45）
-    - 面试官：目前主要做一个 Agent 产品，名为 Moras，面向海外达人；现在只推出这一款，未来可能不止一个产品。
+    - 面试官：目前主要做一个 Agent 产品，名为 [产品名已脱敏]，面向海外达人；现在只推出这一款，未来可能不止一个产品。
 20. 会上抖音吗？还是只做海外？（00:36:23）
     - 面试官：国内基本不做，主要做海外，海外也不止 TikTok 一个平台。
 21. 公司内部用什么模型、怎么使用？（00:36:39）

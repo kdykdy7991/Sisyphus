@@ -1,4 +1,4 @@
-{"id":"q-agent-completion-vs-usability","title":"简历写到可用率 78.3%、任务完成率 98%，这两个指标分别代表什么含义？为什么会有差异？","type":"question","category":"评测与可观测性","stage":"个人项目","date":"2026-12-22","updatedAt":"2026-12-22T07:31:23.754Z","summary":"区分多轮任务能否按要求执行到底和调查报告能否辅助业务初判，说明两组指标为什么不能直接相减。","tags":["Agent 评测","任务完成率","业务可用率","影子评测"],"related":["record-xinkailai-1","archive-satellite-agent","q-agent-project-evaluation","q-pred-task-completion"],"status":"verified","source":"新凯来一面第 15 题（19:57）与三次追问；Harness 项目档案的技术专项对照和业务影子评测；用户补充的评测口径与专家评分维度","factStatus":"200 条真实工单影子评测的专家评审可用率为 78.3%。多轮任务完成率 74% 至 98% 沿用简历口径，档案未列具体样本量。"}
+{"id":"q-agent-completion-vs-usability","title":"简历写到可用率 78.3%、任务完成率 98%，这两个指标分别代表什么含义？为什么会有差异？","type":"question","category":"评测与可观测性","stage":"个人项目","date":"2026-12-22","updatedAt":"2026-12-22T07:31:23.754Z","summary":"区分多轮任务能否按要求执行到底和调查报告能否辅助业务初判，说明两组指标为什么不能直接相减。","tags":["Agent 评测","任务完成率","业务可用率","影子评测"],"related":["record-company-b-1","archive-satellite-agent","q-agent-project-evaluation","q-pred-task-completion"],"status":"verified","source":"某公司 B 一面第 15 题（19:57）与三次追问；Harness 项目档案的技术专项对照和业务影子评测；用户补充的评测口径与专家评分维度","factStatus":"200 条真实工单影子评测的专家评审可用率为 78.3%。多轮任务完成率 74% 至 98% 沿用简历口径，档案未列具体样本量。"}
 
 ## 参考回答
 
@@ -28,4 +28,4 @@
 
 多轮对照实验的具体样本量在现有档案里没有列出。面试时不要用 200 条工单补这个数字，也不要从 78.3% 反推通过工单数。
 
-[新凯来一面第 15 题](#/doc/record-xinkailai-1) · [项目评测方法](#/doc/q-agent-project-evaluation) · [多轮任务完成率的判定](#/doc/q-pred-task-completion)
+[某公司 B 一面第 15 题](#/doc/record-company-b-1) · [项目评测方法](#/doc/q-agent-project-evaluation) · [多轮任务完成率的判定](#/doc/q-pred-task-completion)

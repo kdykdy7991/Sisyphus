@@ -1,4 +1,4 @@
-{"id":"q-refold-evidence-safety","title":"折叠的时候怎么保证模型不会丢失关键信息？","type":"question","date":"2026-12-22","updatedAt":"2026-12-22T06:24:46.890Z","category":"Prompt 与上下文工程","stage":"异常与边界","summary":"用工单号被折叠的例子，区分原文保留、模型可见和最终回答正确。","tags":["Harness","ReFold","证据回读"],"related":["record-xinkailai-1","q-context","q-ctx-eval","q-refold-batch-prefix","q-prefix-rewrite-miss"],"status":"verified","source":"新凯来一面第 11 题（14:29）及 Harness refold-pi/v2 源码与性能专项评测","factStatus":"已核对项目实现与隔离评测，工单与步骤示例用于讲解"}
+{"id":"q-refold-evidence-safety","title":"折叠的时候怎么保证模型不会丢失关键信息？","type":"question","date":"2026-12-22","updatedAt":"2026-12-22T06:24:46.890Z","category":"Prompt 与上下文工程","stage":"异常与边界","summary":"用工单号被折叠的例子，区分原文保留、模型可见和最终回答正确。","tags":["Harness","ReFold","证据回读"],"related":["record-company-b-1","q-context","q-ctx-eval","q-refold-batch-prefix","q-prefix-rewrite-miss"],"status":"verified","source":"某公司 B 一面第 11 题（14:29）及 Harness refold-pi/v2 源码与性能专项评测","factStatus":"已核对项目实现与隔离评测，工单与步骤示例用于讲解"}
 
 ## 参考回答
 
@@ -18,4 +18,4 @@
 
 ## 延伸阅读
 
-[ReFold 十四节实现详解](#/doc/q-context) · [上下文管理评测](#/doc/q-ctx-eval) · [新凯来一面第 11 题](#/doc/record-xinkailai-1)
+[ReFold 十四节实现详解](#/doc/q-context) · [上下文管理评测](#/doc/q-ctx-eval) · [某公司 B 一面第 11 题](#/doc/record-company-b-1)

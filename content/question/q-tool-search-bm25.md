@@ -1,4 +1,4 @@
-{"id":"q-tool-search-bm25","title":"工具搜索具体是怎么实现的？为什么选择这种检索方式？","type":"question","category":"工具调用与能力扩展","date":"2026-12-23","updatedAt":"2026-12-23T07:23:19.000Z","summary":"说明基于工具注册表与 tools/list 建 BM25 索引、初始只暴露 search_tools 入口的按需加载流程，以及百余规模下不选向量检索的理由。","tags":["Agent Harness","MCP","工具搜索","BM25","按需加载"],"related":["record-panfeng-1","q-mcp-tool-search-vs-discover","mcp-evolution-and-alternatives","tool-injection"],"stage":"实现机制","status":"initial","source":"用户提供的攀峰智能一面整理问答（引申问题）","factStatus":"工具搜索实现与规模为用户本人项目事实","parent":"q-mcp-tool-skill-design"}
+{"id":"q-tool-search-bm25","title":"工具搜索具体是怎么实现的？为什么选择这种检索方式？","type":"question","category":"工具调用与能力扩展","date":"2026-12-23","updatedAt":"2026-12-23T07:23:19.000Z","summary":"说明基于工具注册表与 tools/list 建 BM25 索引、初始只暴露 search_tools 入口的按需加载流程，以及百余规模下不选向量检索的理由。","tags":["Agent Harness","MCP","工具搜索","BM25","按需加载"],"related":["record-company-a-1","q-mcp-tool-search-vs-discover","mcp-evolution-and-alternatives","tool-injection"],"stage":"实现机制","status":"initial","source":"用户提供的某公司 A 一面整理问答（引申问题）","factStatus":"工具搜索实现与规模为用户本人项目事实","parent":"q-mcp-tool-skill-design"}
 
 ## 考察意图
 

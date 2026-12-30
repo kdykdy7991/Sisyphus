@@ -1,4 +1,4 @@
-{"id":"q-prefix-rewrite-miss","title":"为什么改写前缀会让后面的 Prefix Cache 失效？","type":"question","date":"2026-12-22","updatedAt":"2026-12-22T06:24:46.890Z","category":"模型推理与部署","stage":"核心原理","summary":"从因果注意力和 vLLM 块哈希两个层面解释后文相同为何仍需重新计算。","tags":["Harness","Prefix Cache","KV Cache"],"related":["record-xinkailai-1","q-context","q-cache","q-refold-evidence-safety","q-refold-batch-prefix"],"status":"verified","source":"新凯来一面第 13 题（17:27）及 vLLM Automatic Prefix Caching 设计文档","factStatus":"基于因果注意力和 vLLM 块缓存实现，业务例句为示意"}
+{"id":"q-prefix-rewrite-miss","title":"为什么改写前缀会让后面的 Prefix Cache 失效？","type":"question","date":"2026-12-22","updatedAt":"2026-12-22T06:24:46.890Z","category":"模型推理与部署","stage":"核心原理","summary":"从因果注意力和 vLLM 块哈希两个层面解释后文相同为何仍需重新计算。","tags":["Harness","Prefix Cache","KV Cache"],"related":["record-company-b-1","q-context","q-cache","q-refold-evidence-safety","q-refold-batch-prefix"],"status":"verified","source":"某公司 B 一面第 13 题（17:27）及 vLLM Automatic Prefix Caching 设计文档","factStatus":"基于因果注意力和 vLLM 块缓存实现，业务例句为示意"}
 
 ## 参考回答
 
@@ -30,4 +30,4 @@ vLLM 的做法是按块缓存 KV。每个完整块的缓存键既取决于本块
 
 ## 延伸阅读
 
-[vLLM 官方 Automatic Prefix Caching 设计说明](https://docs.vllm.ai/en/latest/design/prefix_caching/) · [KV Cache 与 Prefix Cache 基础](#/doc/q-cache) · [新凯来一面第 13 题](#/doc/record-xinkailai-1)
+[vLLM 官方 Automatic Prefix Caching 设计说明](https://docs.vllm.ai/en/latest/design/prefix_caching/) · [KV Cache 与 Prefix Cache 基础](#/doc/q-cache) · [某公司 B 一面第 13 题](#/doc/record-company-b-1)

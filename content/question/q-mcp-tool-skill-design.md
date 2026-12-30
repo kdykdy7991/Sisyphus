@@ -1,4 +1,4 @@
-{"id":"q-mcp-tool-skill-design","title":"平台里的 MCP、工具、Skill 是怎么设计的？工具或 MCP 太多会不会影响使用？","type":"question","category":"工具调用与能力扩展","date":"2026-12-23","updatedAt":"2026-12-23T07:23:19.000Z","summary":"从职责、结构、流程、权衡说明平台如何组织 MCP、Tool、Skill 三类能力，重点展开工具过多时的业务侧精简与平台侧按需发现。","tags":["Agent Harness","MCP","Tool","Skill","工具搜索"],"related":["record-panfeng-1","q-agent-skill-boundaries","q-mcp-role","q-ctx-tool-bloat","mcp-evolution-and-alternatives"],"stage":"个人项目","status":"initial","source":"用户提供的攀峰智能一面整理问答","factStatus":"平台设计与工具规模为用户本人项目事实","followups":["q-tool-search-bm25"]}
+{"id":"q-mcp-tool-skill-design","title":"平台里的 MCP、工具、Skill 是怎么设计的？工具或 MCP 太多会不会影响使用？","type":"question","category":"工具调用与能力扩展","date":"2026-12-23","updatedAt":"2026-12-23T07:23:19.000Z","summary":"从职责、结构、流程、权衡说明平台如何组织 MCP、Tool、Skill 三类能力，重点展开工具过多时的业务侧精简与平台侧按需发现。","tags":["Agent Harness","MCP","Tool","Skill","工具搜索"],"related":["record-company-a-1","q-agent-skill-boundaries","q-mcp-role","q-ctx-tool-bloat","mcp-evolution-and-alternatives"],"stage":"个人项目","status":"initial","source":"用户提供的某公司 A 一面整理问答","factStatus":"平台设计与工具规模为用户本人项目事实","followups":["q-tool-search-bm25"]}
 
 ## 考察意图
 

@@ -1,4 +1,4 @@
-{"id":"q-context","title":"Harness 如何实现 ReFold 渐进式局部折叠、保护关键证据并按需恢复？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"从智慧工单的一次工具调用推演 ReFold 的标记、存储、分批折叠和证据恢复，解释 Handoff 与前缀缓存的边界。含两分钟口述稿和面试速查表。","tags":["ReFold","Handoff","上下文压缩","证据回读","Prefix Cache","Harness"],"related":["q-refold-vs-handoff","context","ctx-compaction","q-ctx-eval","agent-state-memory","cache","record-xinkailai-1","q-ctx-handoff","q-prompt-compression-cache","q-refold-evidence-safety","q-refold-batch-prefix","q-prefix-rewrite-miss"],"stage":"个人项目","status":"verified","source":"既有题 q-context；原始题设补充；本地原问答 Q002、技术知识 K003、K004；用户提供的第七批面经审核稿；新凯来一面 Q10–Q13；Harness refold-pi/v2 实现及上下文管理性能专项评测","factStatus":"已核对项目源码和隔离评测，工单数据为说明示例","followups":[],"updatedAt":"2026-12-22T06:24:46.890Z"}
+{"id":"q-context","title":"Harness 如何实现 ReFold 渐进式局部折叠、保护关键证据并按需恢复？","type":"question","category":"Prompt 与上下文工程","date":"2026-12-01","summary":"从智慧工单的一次工具调用推演 ReFold 的标记、存储、分批折叠和证据恢复，解释 Handoff 与前缀缓存的边界。含两分钟口述稿和面试速查表。","tags":["ReFold","Handoff","上下文压缩","证据回读","Prefix Cache","Harness"],"related":["q-refold-vs-handoff","context","ctx-compaction","q-ctx-eval","agent-state-memory","cache","record-company-b-1","q-ctx-handoff","q-prompt-compression-cache","q-refold-evidence-safety","q-refold-batch-prefix","q-prefix-rewrite-miss"],"stage":"个人项目","status":"verified","source":"既有题 q-context；原始题设补充；本地原问答 Q002、技术知识 K003、K004；用户提供的第七批面经审核稿；某公司 B 一面 Q10–Q13；Harness refold-pi/v2 实现及上下文管理性能专项评测","factStatus":"已核对项目源码和隔离评测，工单数据为说明示例","followups":[],"updatedAt":"2026-12-22T06:24:46.890Z"}
 
 ## 参考回答
 
@@ -207,7 +207,7 @@ $$
 
 回到第四节的实际示例条件，Step 2 报错。完成六步时模型看到的会是 `[卡片 0–1][2 原文][3][4][5]`。框架只合并相邻且合格的步骤，碰到受保护步骤就分开。**渐进**指边界分批推进，**局部**指每批只替换符合条件的部分。
 
-#### 3. 新凯来追问，为什么分块能减轻 Prefix Cache 损失？
+#### 3. 某公司 B追问，为什么分块能减轻 Prefix Cache 损失？
 
 推理服务可以复用相同输入前缀已算好的注意力键值。假设两次请求都以系统提示、用户问题、长日志、设备结果开头。把长日志换成卡片后，后面设备结果的文字即使没变，它所依赖的前文已经不同，通常只能复用到第一个变化点之前的完整缓存块。
 
@@ -424,6 +424,6 @@ ToolResult ← Historical Step 0
 
 ## 复习与依据
 
-- [新凯来一面第 10～13 题](#/doc/record-xinkailai-1) · [跨轮交接的提交与恢复](#/doc/q-ctx-handoff) · [上下文管理效果如何评测](#/doc/q-ctx-eval)
+- [某公司 B 一面第 10～13 题](#/doc/record-company-b-1) · [跨轮交接的提交与恢复](#/doc/q-ctx-handoff) · [上下文管理效果如何评测](#/doc/q-ctx-eval)
 - 项目实现见 Pi Server 的 `coding-agent/backend.ts` 和 `orchestration/context-folding/` 下的 `fold-protocol.ts`、`folding-state.ts`、`restore-history.ts`。实验口径见项目 `specs/005-context-management/evidence/context-management-performance-review.md`。
 - [ReFold 论文](https://arxiv.org/abs/2610.07863) 提供方法背景。上述两行协议、窗口大小和恢复限制均以项目 V2 实现为准。
