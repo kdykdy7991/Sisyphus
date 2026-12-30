@@ -1,31 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 704" width="800" height="704" role="img" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>一次成功的抢占与续接 · WebSocket</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486277"/></marker></defs>
-<rect x="0" y="0" width="800" height="704" rx="16" fill="#f8fbfd"/>
-<rect x="24" y="23" width="5" height="26" rx="2" fill="#086b60"/>
-<text x="43" y="45" fill="#15324a" font-size="25" text-anchor="start" font-weight="700">一次成功的抢占与续接 · WebSocket</text>
-<rect x="24" y="70" width="136" height="45" rx="10" fill="#15324a"/>
-<text x="92" y="100" fill="white" font-size="21" text-anchor="middle" font-weight="500">客户端</text>
-<path d="M92 115 L92 666" stroke="#486277" stroke-width="2" stroke-dasharray="6 6"/>
-<rect x="640" y="70" width="136" height="45" rx="10" fill="#15324a"/>
-<text x="708" y="100" fill="white" font-size="21" text-anchor="middle" font-weight="500">模型服务</text>
-<path d="M708 115 L708 666" stroke="#486277" stroke-width="2" stroke-dasharray="6 6"/>
-<path d="M92 155 L708 155" stroke="#2151a0" stroke-width="2" marker-end="url(#tip)"/>
-<text x="400" y="146" fill="#2151a0" font-size="21" text-anchor="middle" font-weight="600">response.create  ·  原请求</text>
-<path d="M708 216 L92 216" stroke="#2151a0" stroke-width="2" marker-end="url(#tip)"/>
-<text x="400" y="207" fill="#2151a0" font-size="21" text-anchor="middle" font-weight="600">response.created  ·  分配响应 ID</text>
-<path d="M708 277 L92 277" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
-<text x="400" y="268" fill="#486277" font-size="21" text-anchor="middle" font-weight="600">推理项完成，工具参数仍在生成</text>
-<rect x="108" y="306" width="584" height="42" rx="10" fill="#ffebde"/>
-<path d="M92 338 L708 338" stroke="#9b401d" stroke-width="2" marker-end="url(#tip)"/>
-<text x="400" y="329" fill="#9b401d" font-size="21" text-anchor="middle" font-weight="600">response.interrupt  ·  discard_partial_items</text>
-<path d="M708 399 L92 399" stroke="#9b401d" stroke-width="2" marker-end="url(#tip)"/>
-<text x="400" y="390" fill="#9b401d" font-size="21" text-anchor="middle" font-weight="600">response.interrupt.accepted</text>
-<path d="M708 460 L92 460" stroke="#9b401d" stroke-width="2" marker-end="url(#tip)"/>
-<text x="400" y="451" fill="#9b401d" font-size="21" text-anchor="middle" font-weight="600">response.output_item.interrupted</text>
-<path d="M708 521 L92 521" stroke="#9b401d" stroke-width="2" marker-end="url(#tip)"/>
-<text x="400" y="512" fill="#9b401d" font-size="21" text-anchor="middle" font-weight="600">response.incomplete  ·  interrupted</text>
-<path d="M92 582 L708 582" stroke="#086b60" stroke-width="2" marker-end="url(#tip)"/>
-<text x="400" y="573" fill="#086b60" font-size="21" text-anchor="middle" font-weight="600">response.create  ·  前驱 ID ＋ 追问</text>
-<path d="M708 643 L92 643" stroke="#086b60" stroke-width="2" marker-end="url(#tip)"/>
-<text x="400" y="634" fill="#086b60" font-size="21" text-anchor="middle" font-weight="600">新响应  ·  commentary → 工具调用</text>
-<text x="400" y="684" fill="#486277" font-size="18" text-anchor="middle" font-weight="500">按 on 实验整理，服务端事件由脚本发出。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 814" width="900" height="814" role="img" font-family="Arial,Noto Sans CJK SC,PingFang SC,Microsoft YaHei,sans-serif"><title>WebSocket 抢占时序，确认之后还需等响应终态</title>
+<defs>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8aa7ce" opacity=".29"/></pattern>
+ <pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V10" stroke="#e8784e" stroke-width="4"/></pattern>
+ <linearGradient id="sea"><stop stop-color="#173eae"/><stop offset="1" stop-color="#167dbe"/></linearGradient>
+ <linearGradient id="glass" x2="0.25" y2="1"><stop stop-color="#e2fbff"/><stop offset="1" stop-color="#80cff4"/></linearGradient>
+ </defs>
+<rect x="0" y="0" width="900" height="814" rx="18" fill="#101d33"/>
+<text x="42" y="62" font-size="35" font-weight="700" fill="#ffffff" text-anchor="start" >收到确认，还要等到哪一帧？</text>
+<text x="666" y="57" font-size="17" font-weight="700" fill="#72efdc" text-anchor="start" letter-spacing="2">WEBSOCKET</text>
+<text x="88" y="122" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle" >客户端</text>
+<path d="M88 143V746" stroke="#577494" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
+<text x="812" y="122" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle" >模拟服务</text>
+<path d="M812 143V746" stroke="#577494" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
+<rect x="46" y="333" width="808" height="279" rx="16" fill="#342a33"/>
+<path d="M88 186H812" stroke="#a6ccff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M801 179L812 186L801 193" stroke="#a6ccff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="88" cy="186" r="5" fill="#a6ccff" stroke="none" stroke-width="2"/>
+<text x="450" y="173" font-size="24" font-weight="600" fill="#a6ccff" text-anchor="middle" >response.create   ·   原始请求</text>
+<path d="M812 254H88" stroke="#a6ccff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M99 247L88 254L99 261" stroke="#a6ccff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="812" cy="254" r="5" fill="#a6ccff" stroke="none" stroke-width="2"/>
+<text x="450" y="241" font-size="24" font-weight="600" fill="#a6ccff" text-anchor="middle" >response.created   ·   返回 ID</text>
+<path d="M812 322H88" stroke="#a6ccff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M99 315L88 322L99 329" stroke="#a6ccff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="812" cy="322" r="5" fill="#a6ccff" stroke="none" stroke-width="2"/>
+<text x="450" y="309" font-size="24" font-weight="600" fill="#a6ccff" text-anchor="middle" >推理项完成，工具参数开始流入</text>
+<path d="M88 390H812" stroke="#ffac7f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M801 383L812 390L801 397" stroke="#ffac7f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="88" cy="390" r="5" fill="#ffac7f" stroke="none" stroke-width="2"/>
+<text x="450" y="377" font-size="24" font-weight="600" fill="#ffac7f" text-anchor="middle" >response.interrupt   ·   discard_partial_items</text>
+<path d="M812 458H88" stroke="#ffac7f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M99 451L88 458L99 465" stroke="#ffac7f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="812" cy="458" r="5" fill="#ffac7f" stroke="none" stroke-width="2"/>
+<text x="450" y="445" font-size="24" font-weight="600" fill="#ffac7f" text-anchor="middle" >response.interrupt.accepted</text>
+<rect x="112" y="416" width="74" height="33" rx="6" fill="#603a39"/>
+<text x="149" y="440" font-size="19" font-weight="700" fill="#ffd4bb" text-anchor="middle" >确认</text>
+<path d="M812 526H88" stroke="#ffac7f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M99 519L88 526L99 533" stroke="#ffac7f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="812" cy="526" r="5" fill="#ffac7f" stroke="none" stroke-width="2"/>
+<text x="450" y="513" font-size="24" font-weight="600" fill="#ffac7f" text-anchor="middle" >response.output_item.interrupted</text>
+<rect x="112" y="484" width="74" height="33" rx="6" fill="#603a39"/>
+<text x="149" y="508" font-size="19" font-weight="700" fill="#ffd4bb" text-anchor="middle" >弃项</text>
+<path d="M812 594H88" stroke="#ffac7f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M99 587L88 594L99 601" stroke="#ffac7f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="812" cy="594" r="5" fill="#ffac7f" stroke="none" stroke-width="2"/>
+<text x="450" y="581" font-size="24" font-weight="600" fill="#ffac7f" text-anchor="middle" >response.incomplete   ·   interrupted</text>
+<rect x="112" y="552" width="74" height="33" rx="6" fill="#603a39"/>
+<text x="149" y="576" font-size="19" font-weight="700" fill="#ffd4bb" text-anchor="middle" >终态</text>
+<path d="M88 662H812" stroke="#72efdc" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M801 655L812 662L801 669" stroke="#72efdc" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="88" cy="662" r="5" fill="#72efdc" stroke="none" stroke-width="2"/>
+<text x="450" y="649" font-size="24" font-weight="600" fill="#72efdc" text-anchor="middle" >response.create   ·   前驱 ID ＋ 追问</text>
+<path d="M812 730H88" stroke="#72efdc" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M99 723L88 730L99 737" stroke="#72efdc" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="812" cy="730" r="5" fill="#72efdc" stroke="none" stroke-width="2"/>
+<text x="450" y="717" font-size="24" font-weight="600" fill="#72efdc" text-anchor="middle" >新响应   ·   解说与工具调用</text>
+<path d="M49 758H851" stroke="#466384" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="450" y="792" font-size="21" font-weight="500" fill="#ffffff" text-anchor="middle" >只有两次 create。中间的 interrupt 指向旧响应，不携带追问。</text>
 </svg>

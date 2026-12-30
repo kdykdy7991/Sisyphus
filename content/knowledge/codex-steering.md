@@ -1,4 +1,4 @@
-{"id":"codex-steering","title":"Codex Steering 机制深度解析：实时输入、模型抢占与上下文续接","type":"knowledge","category":"Agent 工程","date":"2026-12-30","summary":"从一次修改图表时的追问出发，看 Codex 如何中断正在生成的工具调用、保留完整输出项，并在同一轮任务中回答问题和继续工作。","tags":["Codex","Steering","Agent Loop","WebSocket","上下文管理","工具调用"],"related":["agent-runtime-loop","tool-call-lifecycle","q-codex-steering-followup","q-steer-history","q-steer-tool-boundary","q-steer-commentary"],"updatedAt":"2026-12-30T02:24:05.376Z"}
+{"id":"codex-steering","title":"Codex Steering 机制深度解析：实时输入、模型抢占与上下文续接","type":"knowledge","category":"Agent 工程","date":"2026-12-30","summary":"从一次修改图表时的追问出发，看 Codex 如何中断正在生成的工具调用、保留完整输出项，并在同一轮任务中回答问题和继续工作。","tags":["Codex","Steering","Agent Loop","WebSocket","上下文管理","工具调用"],"related":["agent-runtime-loop","tool-call-lifecycle","q-codex-steering-followup","q-steer-history","q-steer-tool-boundary","q-steer-commentary"],"updatedAt":"2026-12-30T03:15:21.854Z"}
 
 ## 一句话插进了哪一步
 
@@ -20,9 +20,9 @@
 
 每次请求模型生成，都会得到一次 **Response**。同一次响应可以依次产出多个 **Output Item**，也就是独立的输出项。模型可能先给出一段说明，再发出一个工具调用。后者的参数可能分很多小段抵达客户端。流里收到一段文字、收到一条完整调用、收到整次响应的结束事件，是三个不同的时间点。
 
-![同一 Turn 中的 R2、R3、R4，R3 包含消息和调用两项，工具结果进入 R4](/media/codex-steering/turn.svg)
+![同一 Turn 中的五次响应，放大 R3 可见解说和工具调用，工具结果进入 R4](/media/codex-steering/turn.svg)
 
-> **一次生成能做两件事**。图中截取五次响应中间的三次。R3 的两个输出项来自模型，工具结果由客户端补入后续请求。根据历史会话与 [Codex 执行循环](https://openai.com/index/unrolling-the-codex-agent-loop/)绘制。
+> **一次生成能做两件事**。上方按顺序列出五次响应，下方展开第三次。R3 的两个输出项来自模型，工具结果由客户端补入后续请求。根据历史会话与 [Codex 执行循环](https://openai.com/index/unrolling-the-codex-agent-loop/)绘制。
 
 模型给出的推理项（reasoning）可以带有摘要或加密内容。用户能读到的解说则是一条助手消息。模型还可以发出工具调用，由客户端按调用标识把结果配回来。这样一来，模型即使在第二次响应中途停下，第一轮读取的代码和第二次响应里已经完成的项仍然有用。
 
@@ -131,7 +131,7 @@
 
 ![R2 采样前 538 项，结算后多一个完整推理项，追加追问后 R3 采样前共 540 项](/media/codex-steering/history.svg)
 
-> **历史按完成项增长**。根据本机 Core 的三组计数和会话记录 3072–3077 绘制。左侧蓝色块包含更早的全部有效历史，图形宽度不代表 token 数。
+> **历史按完成项增长**。根据本机 Core 的三组计数和会话记录 3072–3077 绘制。蓝色底层代表原有的 538 项历史，绿色和黄色分别表示新增的推理项和追问。
 
 09:37:13.482，推理项完成。5 毫秒后，流里出现新的工具项。到 09:37:29.674，Core 记录本次输入 538 项、结算历史 539 项。会话记录中恰好多出那条完整的 reasoning，旧工具没有完整调用或对应结果。随后写入追问，R3 的输入计数变为 540。R3 生成的调用有新的项 ID，后来还收到了配对结果。
 
@@ -170,7 +170,7 @@
 
 ![工具从参数生成到执行完成的四个阶段，以及各阶段对应的处理选择](/media/codex-steering/tools.svg)
 
-> **决定处理方式的是工具进度**。依据[分派前检查](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/core/src/stream_events_utils.rs#L400-L431)和 running 实验绘制。箭头表示正常推进顺序，右侧为追问抵达时可采取的处理。
+> **决定处理方式的是工具进度**。依据[分派前检查](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/core/src/stream_events_utils.rs#L400-L431)和 running 实验绘制。上方标出四个可介入的时刻，下方展开第三种情况。实验中两次工具调用对应同一项后台工作。
 
 ### 完整调用和已执行调用之间还有一段距离
 
@@ -221,7 +221,7 @@ Code Mode 把一段代码的运行实例称为 cell。执行器把这次等待�
 
 ![按实际时间比例排列的五次采样，追问发生在 R2 末尾，R3 开始后约两秒出现回答项](/media/codex-steering/timeline.svg)
 
-> **用户不必等修改完成才能听到解释**。根据本次请求表绘制。空白中包含工具执行和请求准备，工具也可能早于响应结算启动。
+> **用户不必等修改完成才能听到解释**。上方色条按请求标记到用量记录的时长绘制，下方放大从收到追问到解说项开始的 2.833 秒。工具可能早于响应结算启动。
 
 | 响应与观测区间 | 在上一轮基础上新增的输入 | 产出与去向 | 输入 / 输出 token |
 | --- | --- | --- | --- |

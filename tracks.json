@@ -483,6 +483,7 @@
   },
   "codex-steering": {
     "title": "Codex Steering 机制深度解析：实时输入、模型抢占与上下文续接",
+    "section": "拓展阅读与面试准备",
     "questions": [
       "q-codex-steering-followup",
       "q-steer-history",

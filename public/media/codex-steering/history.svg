@@ -1,25 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 391" width="800" height="391" role="img" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>从 538 到 540，哪些项进入了历史？</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486277"/></marker></defs>
-<rect x="0" y="0" width="800" height="391" rx="16" fill="#f8fbfd"/>
-<rect x="24" y="23" width="5" height="26" rx="2" fill="#086b60"/>
-<text x="43" y="45" fill="#15324a" font-size="25" text-anchor="start" font-weight="700">从 538 到 540，哪些项进入了历史？</text>
-<text x="24" y="116" fill="#15324a" font-size="19" text-anchor="start" font-weight="500">R2 采样前</text>
-<rect x="148" y="82" width="235" height="52" rx="10" fill="#e6efff"/>
-<text x="265" y="116" fill="#2151a0" font-size="19" text-anchor="middle" font-weight="500">原任务、调用与结果</text>
-<text x="741" y="117" fill="#2151a0" font-size="25" text-anchor="middle" font-weight="700">538</text>
-<text x="24" y="192" fill="#15324a" font-size="19" text-anchor="start" font-weight="500">R2 结算后</text>
-<rect x="148" y="158" width="235" height="52" rx="10" fill="#e6efff"/>
-<text x="265" y="192" fill="#2151a0" font-size="19" text-anchor="middle" font-weight="500">原任务、调用与结果</text>
-<rect x="391" y="158" width="147" height="52" rx="10" fill="#def4eb"/>
-<text x="465" y="192" fill="#086b60" font-size="19" text-anchor="middle" font-weight="500">完整推理项</text>
-<text x="741" y="193" fill="#086b60" font-size="25" text-anchor="middle" font-weight="700">539</text>
-<text x="24" y="268" fill="#15324a" font-size="19" text-anchor="start" font-weight="500">R3 采样前</text>
-<rect x="148" y="234" width="235" height="52" rx="10" fill="#e6efff"/>
-<text x="265" y="268" fill="#2151a0" font-size="19" text-anchor="middle" font-weight="500">原任务、调用与结果</text>
-<rect x="391" y="234" width="147" height="52" rx="10" fill="#def4eb"/>
-<text x="465" y="268" fill="#086b60" font-size="19" text-anchor="middle" font-weight="500">完整推理项</text>
-<rect x="546" y="234" width="142" height="52" rx="10" fill="#def4eb"/>
-<text x="617" y="268" fill="#086b60" font-size="19" text-anchor="middle" font-weight="500">用户追问</text>
-<text x="741" y="269" fill="#086b60" font-size="25" text-anchor="middle" font-weight="700">540</text>
-<rect x="24" y="314" width="752" height="54" rx="10" fill="#ffebde"/>
-<text x="400" y="348" fill="#9b401d" font-size="20" text-anchor="middle" font-weight="500">未完成的工具调用留在流中，参数片段没有进入下一次输入。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 552" width="900" height="552" role="img" font-family="Arial,Noto Sans CJK SC,PingFang SC,Microsoft YaHei,sans-serif"><title>538 项历史如何变成 540 项</title>
+<defs>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8aa7ce" opacity=".29"/></pattern>
+ <pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V10" stroke="#e8784e" stroke-width="4"/></pattern>
+ <linearGradient id="sea"><stop stop-color="#173eae"/><stop offset="1" stop-color="#167dbe"/></linearGradient>
+ <linearGradient id="glass" x2="0.25" y2="1"><stop stop-color="#e2fbff"/><stop offset="1" stop-color="#80cff4"/></linearGradient>
+ </defs>
+<rect x="0" y="0" width="900" height="552" rx="18" fill="#eef5ff"/>
+<rect x="20" y="104" width="860" height="331" rx="0" fill="url(#dots)"/>
+<text x="40" y="65" font-size="38" font-weight="800" fill="#142544" text-anchor="start" >历史里只多了两项</text>
+<text x="643" y="59" font-size="17" font-weight="700" fill="#2447ca" text-anchor="start" letter-spacing="2">HISTORY   /   R2 → R3</text>
+<text x="155" y="155" font-size="68" font-weight="800" fill="#2447ca" text-anchor="middle" >538</text>
+<text x="155" y="192" font-size="22" font-weight="600" fill="#506483" text-anchor="middle" >R2 采样前</text>
+<path d="M41 388l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 388l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 371l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 371l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 354l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 354l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 337l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 337l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 320l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 320l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(155 320) matrix(.95 .35 -.87 .45 0 0)">
+<rect x="-53" y="-21" width="107" height="6" rx="3" fill="#ffffff"/>
+<rect x="-53" y="-4" width="107" height="6" rx="3" fill="#ffffff"/>
+<rect x="-53" y="13" width="68" height="6" rx="3" fill="#ffffff"/>
+</g>
+<text x="155" y="229" font-size="23" font-weight="700" fill="#2447ca" text-anchor="middle" >原任务与工具结果</text>
+<path d="M272 134h56" stroke="#506483" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M317 127L328 134L317 141" stroke="#506483" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="450" y="155" font-size="68" font-weight="800" fill="#007567" text-anchor="middle" >539</text>
+<text x="450" y="192" font-size="22" font-weight="600" fill="#506483" text-anchor="middle" >R2 结算后</text>
+<path d="M336 388l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 388l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 371l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 371l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 354l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 354l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 337l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 337l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 320l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 320l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 303l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#269c84" stroke-width="1.5" fill="#269c84" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 303l114 -43 114 43 -114 43Z" stroke="#269c84" stroke-width="1.5" fill="#75dfc1" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(450 303) matrix(.95 .35 -.87 .45 0 0)">
+<rect x="-53" y="-21" width="107" height="6" rx="3" fill="#ffffff"/>
+<rect x="-53" y="-4" width="107" height="6" rx="3" fill="#ffffff"/>
+<rect x="-53" y="13" width="68" height="6" rx="3" fill="#ffffff"/>
+</g>
+<text x="450" y="229" font-size="23" font-weight="700" fill="#007567" text-anchor="middle" >＋ 完整推理项</text>
+<path d="M567 134h56" stroke="#506483" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M612 127L623 134L612 141" stroke="#506483" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="745" y="155" font-size="68" font-weight="800" fill="#007567" text-anchor="middle" >540</text>
+<text x="745" y="192" font-size="22" font-weight="600" fill="#506483" text-anchor="middle" >R3 采样前</text>
+<path d="M631 388l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 388l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 371l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 371l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 354l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 354l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 337l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 337l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 320l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#648add" stroke-width="1.5" fill="#648add" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 320l114 -43 114 43 -114 43Z" stroke="#648add" stroke-width="1.5" fill="#afc9ff" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 303l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#269c84" stroke-width="1.5" fill="#269c84" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 303l114 -43 114 43 -114 43Z" stroke="#269c84" stroke-width="1.5" fill="#75dfc1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 286l114 -43 114 43v8l-114 43 -114 -43Z" stroke="#cd9017" stroke-width="1.5" fill="#cd9017" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M631 286l114 -43 114 43 -114 43Z" stroke="#cd9017" stroke-width="1.5" fill="#ffe092" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(745 286) matrix(.95 .35 -.87 .45 0 0)">
+<rect x="-53" y="-21" width="107" height="6" rx="3" fill="#ffffff"/>
+<rect x="-53" y="-4" width="107" height="6" rx="3" fill="#ffffff"/>
+<rect x="-53" y="13" width="68" height="6" rx="3" fill="#ffffff"/>
+</g>
+<text x="745" y="229" font-size="23" font-weight="700" fill="#945400" text-anchor="middle" >＋ 用户追问</text>
+<rect x="41" y="469" width="818" height="58" rx="12" fill="#ffffff"/>
+<rect x="64" y="485" width="71" height="26" rx="3" fill="url(#stripe)"/>
+<path d="M148 486l23 23m0-23-23 23" stroke="#be4028" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="198" y="506" font-size="21" font-weight="600" fill="#be4028" text-anchor="start" >半截工具参数被丢弃，未计入 539，也没有进入下一次输入。</text>
 </svg>
