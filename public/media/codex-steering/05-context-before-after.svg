@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img">
+<title>中断前与下一次请求的上下文逐层对照：前四层保留，最后一层由未完成的工具调用换成最新用户输入</title>
+<defs>
+<marker id="a-orange" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="12" refX="10" refY="6"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#C99751" stroke-width="2" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="720" height="390" fill="#FFFFFF"/>
+
+<text id="t01" x="40" y="36" font-size="21" font-weight="700" fill="#1E293B">中断前</text>
+<text id="t02" x="390" y="36" font-size="21" font-weight="700" fill="#1E293B">下一次请求</text>
+
+<rect x="40" y="52" width="290" height="52" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t03" x="185" y="85" font-size="18" fill="#334155" text-anchor="middle">系统指令</text>
+<rect x="390" y="52" width="290" height="52" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t04" x="535" y="85" font-size="18" fill="#334155" text-anchor="middle">系统指令</text>
+
+<rect x="40" y="114" width="290" height="52" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t05" x="185" y="147" font-size="18" fill="#334155" text-anchor="middle">原始用户需求</text>
+<rect x="390" y="114" width="290" height="52" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t06" x="535" y="147" font-size="18" fill="#334155" text-anchor="middle">原始用户需求</text>
+
+<rect x="40" y="176" width="290" height="52" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t07" x="185" y="209" font-size="18" fill="#334155" text-anchor="middle">历史工具调用和结果</text>
+<rect x="390" y="176" width="290" height="52" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t08" x="535" y="209" font-size="18" fill="#334155" text-anchor="middle">历史工具调用和结果</text>
+
+<rect x="40" y="238" width="290" height="52" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t09" x="185" y="271" font-size="18" fill="#334155" text-anchor="middle">已完成的输出项</text>
+<rect x="390" y="238" width="290" height="52" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t10" x="535" y="271" font-size="18" fill="#334155" text-anchor="middle">已完成的输出项</text>
+
+<rect x="40" y="300" width="290" height="52" rx="9" fill="#F3DADA" stroke="#D66B6B" stroke-width="1.5"/>
+<text id="t11" x="185" y="333" font-size="18" font-weight="700" fill="#B95353" text-anchor="middle">未完成的工具调用</text>
+<rect x="390" y="300" width="290" height="52" rx="9" fill="#DCE7F7" stroke="#6088CC" stroke-width="1.5"/>
+<text id="t12" x="535" y="333" font-size="18" font-weight="700" fill="#466EAF" text-anchor="middle">最新用户输入</text>
+
+<line x1="330" y1="78" x2="390" y2="78" stroke="#94A3B8" stroke-width="1.6"/>
+<line x1="330" y1="140" x2="390" y2="140" stroke="#94A3B8" stroke-width="1.6"/>
+<line x1="330" y1="202" x2="390" y2="202" stroke="#94A3B8" stroke-width="1.6"/>
+<line x1="330" y1="264" x2="390" y2="264" stroke="#94A3B8" stroke-width="1.6"/>
+<rect x="341" y="156" width="38" height="30" rx="5" fill="#FFFFFF"/>
+<text id="t13" x="360" y="177" font-size="16" fill="#64748B" text-anchor="middle">保留</text>
+
+<text id="t14" x="360" y="320" font-size="16" fill="#A67635" text-anchor="middle">变化</text>
+<path d="M332 334 L382 334" fill="none" stroke="#C99751" stroke-width="1.8" marker-end="url(#a-orange)"/>
+</svg>

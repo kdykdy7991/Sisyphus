@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="430" viewBox="0 0 600 430" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img">
+<title>工具调用的四个生命周期阶段，以及新指令到达时各自对应的处理方式</title>
+<rect width="600" height="430" fill="#FFFFFF"/>
+
+<line x1="70" y1="60" x2="70" y2="360" stroke="#CBD5E1" stroke-width="1.8"/>
+
+<circle cx="70" cy="60" r="20" fill="#439E90"/>
+<text id="t01" x="70" y="67" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">01</text>
+<text id="t02" x="118" y="56" font-size="26" font-weight="700" fill="#1E293B">生成工具参数</text>
+<text id="t03" x="118" y="86" font-size="20" fill="#475569">尝试中断生成，丢弃未完成的调用</text>
+
+<circle cx="70" cy="160" r="20" fill="#439E90"/>
+<text id="t04" x="70" y="167" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">02</text>
+<text id="t05" x="118" y="156" font-size="26" font-weight="700" fill="#1E293B">参数完整，等待分派</text>
+<text id="t06" x="118" y="186" font-size="20" fill="#475569">检查抢占状态，视分派策略阻止旧调用</text>
+
+<circle cx="70" cy="260" r="20" fill="#C99751"/>
+<text id="t07" x="70" y="267" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">03</text>
+<text id="t08" x="118" y="256" font-size="26" font-weight="700" fill="#1E293B">工具正在执行</text>
+<text id="t09" x="118" y="286" font-size="20" fill="#475569">根据工具能力等待、取消或让出等待</text>
+
+<circle cx="70" cy="360" r="20" fill="#94A3B8"/>
+<text id="t10" x="70" y="367" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">04</text>
+<text id="t11" x="118" y="356" font-size="26" font-weight="700" fill="#1E293B">工具已经完成</text>
+<text id="t12" x="118" y="386" font-size="20" fill="#475569">保留实际结果，必要时执行补偿或修正</text>
+</svg>

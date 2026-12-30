@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img">
+<title>同一次模型响应中先输出 commentary 解释，再输出 tool call 工具调用</title>
+<defs>
+<marker id="a-gray" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="12" refX="10" refY="6"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="720" height="410" fill="#FFFFFF"/>
+
+<rect x="170" y="20" width="380" height="52" rx="10" fill="#DCE7F7" stroke="#6088CC" stroke-width="1.5"/>
+<text id="t01" x="360" y="53" font-size="19" fill="#466EAF" text-anchor="middle">为什么这里要增加缓存？</text>
+
+<path d="M360 72 L360 100" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#a-gray)"/>
+
+<rect x="50" y="102" width="620" height="204" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+<text id="t02" x="74" y="136" font-size="20" font-weight="700" fill="#1E293B">同一次模型响应</text>
+
+<rect x="74" y="152" width="120" height="32" rx="6" fill="#DCE7F7" stroke="#6088CC" stroke-width="1.4"/>
+<text id="t03" x="134" y="174" font-size="15" font-weight="700" fill="#466EAF" text-anchor="middle">commentary</text>
+<text id="t04" x="214" y="168" font-size="17" fill="#334155">这个接口需要重复查询同一份配置，</text>
+<text id="t05" x="214" y="194" font-size="17" fill="#334155">增加缓存可以减少不必要的读取。</text>
+
+<line x1="74" y1="216" x2="646" y2="216" stroke="#E2E8F0" stroke-width="1.4"/>
+
+<rect x="74" y="232" width="120" height="32" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4"/>
+<text id="t06" x="134" y="254" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">tool call</text>
+<text id="t07" x="214" y="254" font-size="17" fill="#334155">读取缓存模块并修改实现</text>
+
+<path d="M360 306 L360 334" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#a-gray)"/>
+
+<rect x="150" y="336" width="420" height="52" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t08" x="360" y="369" font-size="18" fill="#334155" text-anchor="middle">执行工具并将结果交给下一次模型请求</text>
+</svg>

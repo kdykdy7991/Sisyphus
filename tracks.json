@@ -474,7 +474,6 @@
       "q-agent-harness-future",
       "q-multi-user-agent-platform",
       "q-agent-fsm-transitions",
-      "q-codex-steering-followup",
       "q-agent-cross-machine-state-sharing",
       "q-trip-planner-agent-design",
       "q-self-built-vs-langchain-selection",
@@ -482,14 +481,9 @@
     ]
   },
   "codex-steering": {
-    "title": "Codex Steering 机制深度解析：实时输入、模型抢占与上下文续接",
+    "title": "Codex Steering：运行中的 Agent 如何响应用户的新指令",
     "section": "拓展阅读与面试准备",
-    "questions": [
-      "q-codex-steering-followup",
-      "q-steer-history",
-      "q-steer-tool-boundary",
-      "q-steer-commentary"
-    ],
+    "questions": [],
     "related": [
       "codex-steering"
     ]

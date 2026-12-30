@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="464" viewBox="0 0 720 464" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img">
+<title>用户新指令经输入处理后分为两路：写入 Pending Input 队列，以及发出抢占通知</title>
+<defs>
+<marker id="a-gray" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="12" refX="10" refY="6"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#64748B" stroke-width="2" stroke-linejoin="round"/></marker>
+<marker id="a-blue" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="12" refX="10" refY="6"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#6088CC" stroke-width="2" stroke-linejoin="round"/></marker>
+<marker id="a-orange" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="12" refX="10" refY="6"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#C99751" stroke-width="2" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="720" height="464" fill="#FFFFFF"/>
+
+<rect x="210" y="20" width="300" height="60" rx="10" fill="#DCE7F7" stroke="#6088CC" stroke-width="1.5"/>
+<text id="t01" x="360" y="46" font-size="20" font-weight="700" fill="#466EAF" text-anchor="middle">用户新指令</text>
+<text id="t02" x="360" y="70" font-size="16" fill="#475569" text-anchor="middle">turn/steer</text>
+
+<path d="M360 80 L360 108" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#a-gray)"/>
+
+<rect x="210" y="110" width="300" height="60" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t03" x="360" y="136" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">输入处理</text>
+<text id="t04" x="360" y="160" font-size="16" fill="#475569" text-anchor="middle">校验目标 Turn</text>
+
+<path d="M360 170 L360 190 L180 190 L180 208" fill="none" stroke="#6088CC" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<path d="M360 170 L360 190 L540 190 L540 208" fill="none" stroke="#C99751" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+
+<rect x="40" y="210" width="280" height="110" rx="12" fill="#F5F8FD" stroke="#6088CC" stroke-width="1.5"/>
+<text id="t05" x="60" y="242" font-size="19" font-weight="700" fill="#466EAF">Pending Input</text>
+<rect x="60" y="258" width="44" height="44" rx="7" fill="#DCE7F7" stroke="#6088CC" stroke-width="1.4"/>
+<rect x="116" y="258" width="44" height="44" rx="7" fill="#DCE7F7" stroke="#6088CC" stroke-width="1.4"/>
+<rect x="172" y="258" width="44" height="44" rx="7" fill="#DCE7F7" stroke="#6088CC" stroke-width="1.4"/>
+<rect x="228" y="258" width="44" height="44" rx="7" fill="#DCE7F7" stroke="#6088CC" stroke-width="1.4"/>
+
+<rect x="400" y="210" width="280" height="110" rx="12" fill="#FDF9F3" stroke="#C99751" stroke-width="1.5"/>
+<text id="t06" x="420" y="242" font-size="19" font-weight="700" fill="#A67635">Notify</text>
+<text id="t07" x="420" y="286" font-size="17" fill="#475569">触发抢占信号</text>
+<circle cx="634" cy="248" r="6" fill="#C99751"/>
+<path d="M618 236 A20 20 0 0 0 618 260" fill="none" stroke="#C99751" stroke-width="2" stroke-linecap="round"/>
+<path d="M608 228 A32 32 0 0 0 608 268" fill="none" stroke="#E7CFA8" stroke-width="2" stroke-linecap="round"/>
+
+<path d="M180 320 L180 352 L320 352 L320 382" fill="none" stroke="#6088CC" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text id="t08" x="170" y="342" font-size="17" fill="#466EAF" text-anchor="end">消费输入</text>
+
+<path d="M540 320 L540 352 L400 352 L400 382" fill="none" stroke="#C99751" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a-orange)"/>
+<text id="t09" x="550" y="342" font-size="17" fill="#A67635">感知抢占</text>
+
+<rect x="210" y="384" width="300" height="60" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text id="t10" x="360" y="421" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">Agent Loop</text>
+</svg>

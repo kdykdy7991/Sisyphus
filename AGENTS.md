@@ -4,6 +4,10 @@
 
 部署必须先在本地提交并推送到 GitHub，再由服务器拉取对应提交、校验、构建并重启服务，最后核对三端提交号。禁止直接复制本地文件到服务器部署。
 逐个检查和优化知识点专题时，按[专题内容检查规范](docs/专题内容检查规范.md)执行。
+绘制或评审技术配图时，按[技术图形试绘与验收](tools/diagrams/README.md)选择并阅读仓库内的 OpenAI 原版 Skill 和关联参考，先在本地试绘并核对实际渲染。
+绘制、修改或评审技术配图时，同时读取并使用项目内的 [technical-diagram](tools/diagrams/skills/technical-diagram/SKILL.md)。用户点名使用 technical-diagram 时也从此入口加载。
+
+用户点名使用“说人话”或 shuorenhua、要求去 AI 味、清理套话、润色或改写文稿时，读取并使用项目内的 [shuorenhua](tools/writing/skills/shuorenhua/SKILL.md)。保留技术事实、指标口径和原题，按用户指定的范围修改。
 
 整理 Agent 技术专题、撰写专题资料或整合面试问答时，先阅读并遵循 [Agent 技术专题整理与知识文档创作规范](docs/Agent技术专题整理与知识文档创作规范.md)。大批量专题整理需先完成素材盘点和来源映射，提交目录与题目归属，经用户确认后再分批制作。
 

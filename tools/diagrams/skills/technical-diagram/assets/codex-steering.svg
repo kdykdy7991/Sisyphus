@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120" role="img" aria-labelledby="title desc">
+<title id="title">Codex Steering：正文排队，信号抢占</title><desc id="desc">同一 Turn 内，输入队列保存追问，监听器只检查队列并在允许时触发抢占；旧响应收尾后执行循环取出正文，发起新请求。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6" fill="none" stroke="#64748b" stroke-width="1.2" stroke-linejoin="round"/></marker><marker id="blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6" fill="none" stroke="#2563a6" stroke-width="1.2"/></marker><marker id="amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6" fill="none" stroke="#ad651b" stroke-width="1.2"/></marker></defs>
+<rect width="900" height="1120" fill="#fff"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#182b40">
+<text x="42" y="49" font-size="22" font-weight="600" fill="#64748b">CODEX STEERING · 0.180.0</text>
+<text x="42" y="99" font-size="38" font-weight="700">正文排队，信号抢占</text>
+<text x="42" y="138" font-size="25" fill="#526477">已发出的模型请求无法原地追加输入。</text>
+<!-- user input -->
+<rect x="42" y="165" width="816" height="88" rx="15" fill="#f1f5f9"/>
+<circle cx="83" cy="209" r="20" fill="#dbe5ef"/><path d="M73 209h20m-10-10v20" stroke="#526477" stroke-width="2.5" stroke-linecap="round"/>
+<text x="118" y="201" font-size="27" font-weight="600">“为啥只优化一天的间断？”</text><text x="118" y="232" font-size="22" fill="#526477">运行时校验目标 Turn，正文按序入队</text>
+<path d="M230 253V282" stroke="#2563a6" stroke-width="2.5" fill="none" marker-end="url(#blue)"/>
+<!-- queue and watcher -->
+<rect x="42" y="286" width="386" height="238" rx="17" fill="#f1f7fd" stroke="#a8c6e4" stroke-width="1.5"/>
+<rect x="472" y="286" width="386" height="238" rx="17" fill="#fff8ed" stroke="#e6c69b" stroke-width="1.5"/>
+<text x="65" y="325" font-size="28" font-weight="700" fill="#2563a6">输入队列</text><text x="65" y="355" font-size="21" fill="#526477">Input Queue</text>
+<g font-size="22" font-weight="600"><rect x="65" y="378" width="91" height="47" rx="7" fill="#dbeaf9"/><text x="110" y="408" text-anchor="middle" fill="#2563a6">消息 1</text><rect x="166" y="378" width="91" height="47" rx="7" fill="#dbeaf9"/><text x="211" y="408" text-anchor="middle" fill="#2563a6">消息 2</text><rect x="267" y="378" width="138" height="47" rx="7" fill="#fff" stroke="#a8c6e4" stroke-dasharray="5 4"/><text x="336" y="408" text-anchor="middle" fill="#64748b">…</text></g>
+<text x="65" y="464" font-size="24" font-weight="600">保存正文，保证顺序</text><text x="65" y="497" font-size="22" fill="#526477">通知合并也不会丢消息</text>
+<text x="495" y="325" font-size="28" font-weight="700" fill="#ad651b">抢占监听</text><text x="495" y="355" font-size="21" fill="#526477">Input Watcher</text>
+<text x="495" y="399" font-size="24">① 先订阅变化</text><text x="495" y="434" font-size="24">② 加锁检查队列</text><text x="495" y="469" font-size="24">③ 只检查，不取正文</text>
+<path d="M428 371H472" stroke="#ad651b" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#amber)"/><path d="M472 448H428" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="310" y="538" width="280" height="36" rx="18" fill="#fff" stroke="#e6c69b"/><text x="450" y="563" text-anchor="middle" font-size="21" fill="#ad651b">通知只唤醒，不带正文</text>
+<!-- old response and conditional control -->
+<path d="M665 524V594" stroke="#ad651b" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#amber)"/>
+<rect x="472" y="597" width="386" height="78" rx="12" fill="#fff8ed" stroke="#e6c69b"/><text x="665" y="628" text-anchor="middle" font-size="22" font-weight="600" fill="#ad651b">InstantInterrupt 开启</text><text x="665" y="656" text-anchor="middle" font-size="22">且队列有用户输入？</text>
+<rect x="42" y="597" width="386" height="78" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/><text x="65" y="628" font-size="25" font-weight="600">旧响应正在生成</text><text x="65" y="656" font-size="22" fill="#526477">当前采样使用原有输入</text>
+<path d="M472 636H428" stroke="#ad651b" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#amber)"/>
+<path d="M665 675V698Q665 710 653 710H450V741" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M235 675V698Q235 710 247 710H450" fill="none" stroke="#ad651b" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="42" y="704" font-size="21" fill="#ad651b">是：尝试抢占</text><text x="682" y="704" font-size="21" fill="#526477">否：正常结束</text>
+<rect x="294" y="745" width="312" height="54" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/><text x="450" y="780" text-anchor="middle" font-size="27" font-weight="700">旧响应收尾</text>
+<!-- queue consumption -->
+<path d="M42 490H23V869H42" fill="none" stroke="#2563a6" stroke-width="2.5" marker-end="url(#blue)"/><path d="M450 799V829" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="42" y="833" width="816" height="100" rx="15" fill="#eef8f4" stroke="#9bc9b8" stroke-width="1.5"/>
+<text x="65" y="870" font-size="28" font-weight="700" fill="#23765d">执行循环按序取出正文</text><text x="65" y="906" font-size="24">将追问加入有效上下文，构造下一次请求</text>
+<path d="M450 933V963" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="42" y="967" width="816" height="72" rx="14" fill="#183b39"/><text x="65" y="1012" font-size="28" font-weight="600" fill="#fff">同一 Turn · 新模型请求</text><text x="833" y="1012" text-anchor="end" font-size="24" fill="#bce8d9">追问此时生效</text>
+<path d="M42 1071H91" stroke="#2563a6" stroke-width="3"/><text x="103" y="1079" font-size="22" fill="#526477">正文流</text><path d="M245 1071H294" stroke="#ad651b" stroke-width="3" stroke-dasharray="6 4"/><text x="306" y="1079" font-size="22" fill="#526477">唤醒 / 抢占信号</text><path d="M600 1071H649" stroke="#64748b" stroke-width="3"/><text x="661" y="1079" font-size="22" fill="#526477">执行顺序</text>
+</g></svg>
