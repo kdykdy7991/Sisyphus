@@ -1,4 +1,4 @@
-{"id":"q-codex-steering-followup","title":"Codex 的 Steering 和 Follow-up 是什么？底层是如何实现的？","type":"question","category":"Agent 工程","date":"2026-12-29","summary":"Steering 在当前 Turn 内抢占补充指令，Follow-up 排队开启新 Turn，Interrupt 终止当前 Turn；进一步说明工具收尾、子 Agent 停止、状态保留与软硬终止。","tags":["Codex","Steering","Follow-up","Interrupt","软终止","多 Agent","人机交互"],"related":["q-agent-cooperative-cancellation","q-agent-loop-core-design","q-ai-coding-agent-reliability"],"stage":"实现机制","status":"verified","updatedAt":"2026-12-29T06:25:18.000Z","source":"用户提供的 Codex Steering 与中断生命周期问答稿（2026-12-29），已对照 OpenAI Codex 开源仓库 main 分支源码核对（链接见正文）。","factStatus":"关键机制已对照 openai/codex main 分支源码核实；具体实现随 Codex 版本、功能配置及工具执行能力变化。普通 Steering 会自动广播停止所有子 Agent 未获源码证实；外部副作用不自动回滚。"}
+{"id":"q-codex-steering-followup","title":"Codex 的 Steering 和 Follow-up 是什么？底层是如何实现的？","type":"question","category":"Agent 工程","date":"2026-12-29","summary":"结合 Codex 的输入队列与抢占条件，区分本轮追加、排队到下一轮和终止当前轮，并讨论工具收尾与子 Agent 的取消范围。","tags":["Codex","Steering","Follow-up","Interrupt","软终止","多 Agent","人机交互"],"related":["codex-steering","q-agent-cooperative-cancellation","q-agent-loop-core-design","q-ai-coding-agent-reliability"],"stage":"实现机制","status":"verified","updatedAt":"2026-12-30T02:24:05.376Z","source":"用户提供的 Codex Steering 与中断生命周期问答稿（2026-12-29），已对照 OpenAI Codex 开源仓库 main 分支源码核对（链接见正文）。补充对照 0.180.0 的运行日志与本地回环实验。","factStatus":"关键机制已对照 openai/codex main 分支源码核实；具体实现随 Codex 版本、功能配置及工具执行能力变化。普通 Steering 会自动广播停止所有子 Agent 未获源码证实；外部副作用不自动回滚。"}
 
 ## 参考回答
 
@@ -11,16 +11,16 @@ Codex 的 Steering 主要通过**内存消息队列、异步通知和主动抢�
 
 1. **消息入队**：用户发送补充指令，Runtime 将消息写入内存队列。
 2. **异步通知**：模型推理期间，Runtime 同时监听用户输入事件。新消息入队后，唤醒监听任务。
-3. **主动抢占**：启用即时抢占功能时，监听任务通过取消信号中断当前模型响应。
+3. **主动抢占**：启用即时抢占时，监听器发出当前步骤的抢占信号，运行时根据流能力和结算状态决定能否提前结束生成。
 4. **恢复执行**：Agent Loop 处理已有执行记录，取出待处理消息，更新上下文，重新发起模型请求，继续当前 Turn。
 
-整个过程保留已有上下文和执行成果，不需要重新开始任务。
+已完成的项可以留在历史里，未完成的调用可能被丢弃。具体过程见 [Codex Steering 机制深度解析](#/doc/codex-steering)。
 
-![Steering 在当前 Turn 内经入队、通知、抢占和恢复四步生效；Follow-up 排队到当前 Turn 结束后开启新 Turn](/media/q-codex-steering-followup.svg)
+![Steering 在当前 Turn 内入队，满足条件时抢占并恢复执行。Follow-up 排队到当前 Turn 结束后开启新 Turn](/media/q-codex-steering-followup.svg)
 
-*图 1　Codex Steering 与 Follow-up 的处理链路及处理时机对比。*
+> **本轮追加与下一轮排队**。上半部分展示满足抢占条件时的路径。根据 [Codex 输入监听实现](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/core/src/session/input_queue.rs#L464-L483) 绘制。
 
-讨论中断和清理时，还要区分 **Interrupt（中断当前 Turn）**：Steering 是抢占当前执行环节、更新上下文后继续当前 Turn；Interrupt 是终止当前 Turn、保留已有执行记录并等待后续任务。两者的资源清理范围不同，面试时不能混在一起讲。
+讨论中断和清理时，还要区分 **Interrupt（中断当前 Turn）**：Steering 可以抢占当前执行环节、更新上下文后继续当前 Turn；Interrupt 是终止当前 Turn、保留已有执行记录并等待后续任务。两者的资源清理范围不同，面试时不能混在一起讲。
 
 ## 常见追问
 
@@ -34,7 +34,7 @@ Codex 使用 Rust Tokio 的 `watch` channel 实现异步通知。Python 中也�
 
 因为 Agent Loop 可能正在等待模型响应，无法及时主动检查队列。
 
-通过异步通知，可以在模型推理期间并发监听用户输入。新消息到达后立即唤醒监听任务，触发抢占，**无需等待模型推理结束，也不需要不断轮询队列**。
+通过异步通知，可以在模型推理期间并发监听用户输入。新消息到达后唤醒监听任务，运行时可以在响应结束前检查抢占条件，无需轮询。
 
 ### 3. 既然能够立即通知，为什么还需要消息队列？
 
@@ -48,7 +48,7 @@ Codex 使用 Rust Tokio 的 `watch` channel 实现异步通知。Python 中也�
 
 Codex 支持通过 `InstantInterrupt` 机制主动中断当前模型响应流。
 
-由于已经发出的模型请求无法动态修改输入上下文，因此需要结束当前响应，将新消息加入上下文，再发起一次模型请求。
+0.180.0 的一次真实会话中，客户端收到 `response.interrupt.accepted` 和 `response.output_item.interrupted`。在支持这条路径的 WebSocket 连接上，客户端可以请求中断并等旧响应结算，再把新消息放入下一次请求。关闭即时抢占时，也可以先完成旧响应，再消费队列。
 
 不过，**客户端中断响应流，并不代表服务端 GPU 一定立即停止推理**。
 
@@ -56,7 +56,7 @@ Codex 支持通过 `InstantInterrupt` 机制主动中断当前模型响应流。
 
 取决于工具的执行机制，但 Runtime 必须保证收尾后**工具调用与工具结果的对应关系完整**，不能给模型留下悬空的工具调用记录。
 
-收到终止信号后，Codex 在 `session/turn.rs` 中维护正在执行的工具和已完成的工具结果，并通过 `drain_in_flight()` 对尚未收尾的工具进行处理；在 `tools/parallel.rs` 中，工具调用被取消时会被标记为 `Aborted`、发送工具终止事件，并生成对应的终止结果。也就是说，**被取消的工具调用也会形成一条完整的执行记录**。
+如果明确取消当前 Turn，Codex 在 `session/turn.rs` 中维护正在执行的工具和已完成的工具结果，并通过 `drain_in_flight()` 对尚未收尾的工具进行处理；在 `tools/parallel.rs` 中，工具调用被取消时会被标记为 `Aborted`、发送工具终止事件，并生成对应的终止结果。这里说的是已形成完整调用的取消路径。参数生成中就被丢弃的项没有对应的执行结果。
 
 面试时可以按四类情况回答：
 
@@ -118,7 +118,7 @@ Codex 有专门的 Agent 控制模块维护父子 Agent 关系，并通过 Runti
 | 运行状态 | Turn 状态、中断原因、执行进度、资源状态 |
 | 执行成果 | 已修改的文件、已生成的产物等工作区状态 |
 
-在 Codex 的 `tasks/mod.rs` 中可以看到明确的中断收尾逻辑，包括四件事：
+以下是显式取消整个 Turn 时 `tasks/mod.rs` 的收尾流程。普通 Steering 可以在原 Turn 内继续，不需要发布 TurnAborted。
 
 1. **保存尚未处理的特定 Agent 通信消息**，避免排队中的消息在中断时丢失。
 2. **在配置允许时向历史上下文写入中断标记**，让后续模型知道上一轮是被打断的。
@@ -152,7 +152,7 @@ let joined = match tokio::time::timeout(
 
 ![软终止与硬终止两阶段流程，以及 interrupt_agent、stop_agent、close_agent 三种子 Agent 控制接口](/media/q-codex-steering-followup-teardown.svg)
 
-*图 2　Codex 中断收尾的两阶段终止流程（上）与多 Agent 停止接口及取消传播（下）。*
+> **中断收尾与子 Agent 控制**。上半部分为两阶段终止，下半部分为独立的子 Agent 控制接口。根据 [Codex 任务管理源码](https://github.com/openai/codex/blob/main/codex-rs/core/src/tasks/mod.rs)绘制。
 
 ## 核心记忆与源码核实
 
@@ -164,7 +164,7 @@ let joined = match tokio::time::timeout(
 
 | 技术机制 | 核实结果 |
 | --- | --- |
-| 模型响应主动抢占 | 已确认（受 `InstantInterrupt` 等配置影响） |
+| 模型响应主动抢占 | 已确认（还取决于流能力及结算时机） |
 | 工具取消及终止结果记录（`Aborted`、`drain_in_flight()`） | 已确认 |
 | 子 Agent 独立停止接口（`interrupt_agent` / `stop_agent` / `close_agent`） | 已确认 |
 | 递归关闭子 Agent 树（`close_agent` 关闭未关闭的后代） | 已确认 |

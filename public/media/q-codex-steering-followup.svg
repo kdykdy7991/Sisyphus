@@ -22,7 +22,7 @@ text{font:16px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fil
 <rect width="1080" height="540" rx="22" fill="#f7f9fc"/>
 
 <text x="36" y="44" class="title">Steering 与 Follow-up：新指令的处理时机与底层链路</text>
-<text x="36" y="70" class="sub">二者都是执行期间接收用户指令的机制，区别在于立即在当前 Turn 内生效，还是排队开启下一个 Turn</text>
+<text x="36" y="70" class="sub">二者都是执行期间接收用户指令的机制，区别在于在当前 Turn 中处理，还是排队开启下一个 Turn</text>
 
 <!-- Steering 面板 -->
 <rect x="24" y="90" width="1032" height="248" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
@@ -46,8 +46,8 @@ text{font:16px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fil
 
   <rect x="548" y="154" width="232" height="126" rx="10" fill="#ffffff" stroke="#fb923c" stroke-width="1.6"/>
   <text x="566" y="182" style="font-size:17px;font-weight:700;fill:#c2410c">3. 主动抢占</text>
-  <text x="566" y="212" class="cardLine">取消信号中断当前响应流</text>
-  <text x="566" y="236" class="cardLine">InstantInterrupt 结束本次输出</text>
+  <text x="566" y="212" class="cardLine">InstantInterrupt 发出抢占信号</text>
+  <text x="566" y="236" class="cardLine">按流能力判断能否提前收尾</text>
   <text x="566" y="264" class="cardNote">已发请求无法修改输入上下文</text>
 
   <rect x="802" y="154" width="238" height="126" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
@@ -61,7 +61,7 @@ text{font:16px "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fil
   <path d="M782 217 L798 217" class="arrow"/>
 </g>
 
-<text x="40" y="316" style="font-size:14px;fill:#9a3412">注意：正在执行的工具是否中断取决于工具能力（支持取消则传信号，支持后台则提前结束等待）；已产生的文件修改等副作用不会自动回滚。</text>
+<text x="40" y="316" style="font-size:14px;fill:#9a3412">工具是否能取消或提前结束等待取决于执行器。已产生的文件修改等副作用不会自动回滚。</text>
 
 <!-- Follow-up 面板 -->
 <rect x="24" y="354" width="1032" height="118" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>

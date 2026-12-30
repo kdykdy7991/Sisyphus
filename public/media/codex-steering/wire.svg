@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 704" width="800" height="704" role="img" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>一次成功的抢占与续接 · WebSocket</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486277"/></marker></defs>
+<rect x="0" y="0" width="800" height="704" rx="16" fill="#f8fbfd"/>
+<rect x="24" y="23" width="5" height="26" rx="2" fill="#086b60"/>
+<text x="43" y="45" fill="#15324a" font-size="25" text-anchor="start" font-weight="700">一次成功的抢占与续接 · WebSocket</text>
+<rect x="24" y="70" width="136" height="45" rx="10" fill="#15324a"/>
+<text x="92" y="100" fill="white" font-size="21" text-anchor="middle" font-weight="500">客户端</text>
+<path d="M92 115 L92 666" stroke="#486277" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="640" y="70" width="136" height="45" rx="10" fill="#15324a"/>
+<text x="708" y="100" fill="white" font-size="21" text-anchor="middle" font-weight="500">模型服务</text>
+<path d="M708 115 L708 666" stroke="#486277" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M92 155 L708 155" stroke="#2151a0" stroke-width="2" marker-end="url(#tip)"/>
+<text x="400" y="146" fill="#2151a0" font-size="21" text-anchor="middle" font-weight="600">response.create  ·  原请求</text>
+<path d="M708 216 L92 216" stroke="#2151a0" stroke-width="2" marker-end="url(#tip)"/>
+<text x="400" y="207" fill="#2151a0" font-size="21" text-anchor="middle" font-weight="600">response.created  ·  分配响应 ID</text>
+<path d="M708 277 L92 277" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<text x="400" y="268" fill="#486277" font-size="21" text-anchor="middle" font-weight="600">推理项完成，工具参数仍在生成</text>
+<rect x="108" y="306" width="584" height="42" rx="10" fill="#ffebde"/>
+<path d="M92 338 L708 338" stroke="#9b401d" stroke-width="2" marker-end="url(#tip)"/>
+<text x="400" y="329" fill="#9b401d" font-size="21" text-anchor="middle" font-weight="600">response.interrupt  ·  discard_partial_items</text>
+<path d="M708 399 L92 399" stroke="#9b401d" stroke-width="2" marker-end="url(#tip)"/>
+<text x="400" y="390" fill="#9b401d" font-size="21" text-anchor="middle" font-weight="600">response.interrupt.accepted</text>
+<path d="M708 460 L92 460" stroke="#9b401d" stroke-width="2" marker-end="url(#tip)"/>
+<text x="400" y="451" fill="#9b401d" font-size="21" text-anchor="middle" font-weight="600">response.output_item.interrupted</text>
+<path d="M708 521 L92 521" stroke="#9b401d" stroke-width="2" marker-end="url(#tip)"/>
+<text x="400" y="512" fill="#9b401d" font-size="21" text-anchor="middle" font-weight="600">response.incomplete  ·  interrupted</text>
+<path d="M92 582 L708 582" stroke="#086b60" stroke-width="2" marker-end="url(#tip)"/>
+<text x="400" y="573" fill="#086b60" font-size="21" text-anchor="middle" font-weight="600">response.create  ·  前驱 ID ＋ 追问</text>
+<path d="M708 643 L92 643" stroke="#086b60" stroke-width="2" marker-end="url(#tip)"/>
+<text x="400" y="634" fill="#086b60" font-size="21" text-anchor="middle" font-weight="600">新响应  ·  commentary → 工具调用</text>
+<text x="400" y="684" fill="#486277" font-size="18" text-anchor="middle" font-weight="500">按 on 实验整理，服务端事件由脚本发出。</text>
+</svg>

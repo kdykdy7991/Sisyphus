@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" width="800" height="372" role="img" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>同一轮任务里，模型可以回答多次</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486277"/></marker></defs>
+<rect x="0" y="0" width="800" height="372" rx="16" fill="#f8fbfd"/>
+<rect x="24" y="23" width="5" height="26" rx="2" fill="#086b60"/>
+<text x="43" y="45" fill="#15324a" font-size="25" text-anchor="start" font-weight="700">同一轮任务里，模型可以回答多次</text>
+<rect x="24" y="72" width="752" height="47" rx="10" fill="#15324a"/>
+<text x="400" y="103" fill="#fff" font-size="22" text-anchor="middle" font-weight="500">Turn　修改图表并验证效果</text>
+<rect x="25" y="150" width="185" height="83" rx="10" fill="#ffebde"/>
+<text x="117.5" y="183" fill="#9b401d" font-size="22" text-anchor="middle" font-weight="700">R2 · 被抢占</text>
+<text x="117.5" y="213" fill="#15324a" font-size="18" text-anchor="middle" font-weight="500">推理项已完成</text>
+<rect x="245" y="150" width="310" height="83" rx="10" fill="#def4eb"/>
+<text x="400.0" y="183" fill="#086b60" font-size="22" text-anchor="middle" font-weight="700">R3 · 继续任务</text>
+<text x="400.0" y="213" fill="#15324a" font-size="18" text-anchor="middle" font-weight="500">一次响应，两个完整输出项</text>
+<rect x="590" y="150" width="185" height="83" rx="10" fill="#e6efff"/>
+<text x="682.5" y="183" fill="#2151a0" font-size="22" text-anchor="middle" font-weight="700">R4 · 验证</text>
+<text x="682.5" y="213" fill="#15324a" font-size="18" text-anchor="middle" font-weight="500">读入测试结果</text>
+<path d="M117 119 L117 147" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M400 119 L400 147" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M682 119 L682 147" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M350 233 L195.0 270" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="65" y="273" width="260" height="60" rx="10" fill="#def4eb"/>
+<text x="195.0" y="311" fill="#086b60" font-size="21" text-anchor="middle" font-weight="500">消息 · commentary</text>
+<path d="M450 233 L455.0 270" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="365" y="273" width="180" height="60" rx="10" fill="#def4eb"/>
+<text x="455.0" y="311" fill="#086b60" font-size="21" text-anchor="middle" font-weight="500">调用 · exec</text>
+<path d="M545 303 L582 303" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="587" y="273" width="190" height="60" rx="10" fill="#e6efff"/>
+<text x="682" y="299" fill="#2151a0" font-size="21" text-anchor="middle" font-weight="500">工具返回结果</text>
+<text x="682" y="322" fill="#486277" font-size="17" text-anchor="middle" font-weight="500">由客户端写回</text>
+<path d="M682 273 L682 236" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+</svg>

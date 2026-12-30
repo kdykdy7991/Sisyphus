@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 361" width="800" height="361" role="img" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>一条消息走两条路径</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486277"/></marker></defs>
+<rect x="0" y="0" width="800" height="361" rx="16" fill="#f8fbfd"/>
+<rect x="24" y="23" width="5" height="26" rx="2" fill="#086b60"/>
+<text x="43" y="45" fill="#15324a" font-size="25" text-anchor="start" font-weight="700">一条消息走两条路径</text>
+<rect x="24" y="78" width="191" height="83" rx="10" fill="#e6efff"/>
+<text x="119.5" y="111" fill="#2151a0" font-size="22" text-anchor="middle" font-weight="700">输入处理器</text>
+<text x="119.5" y="141" fill="#15324a" font-size="18" text-anchor="middle" font-weight="500">校验目标 Turn</text>
+<rect x="298" y="78" width="204" height="83" rx="10" fill="#def4eb"/>
+<text x="400.0" y="111" fill="#086b60" font-size="22" text-anchor="middle" font-weight="700">待处理队列</text>
+<text x="400.0" y="141" fill="#15324a" font-size="18" text-anchor="middle" font-weight="500">保存内容与顺序</text>
+<rect x="585" y="78" width="191" height="83" rx="10" fill="#e6efff"/>
+<text x="680.5" y="111" fill="#2151a0" font-size="22" text-anchor="middle" font-weight="700">输入监听器</text>
+<text x="680.5" y="141" fill="#15324a" font-size="18" text-anchor="middle" font-weight="500">订阅后检查队列</text>
+<path d="M216 119 L294 119" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M503 119 L581 119" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<text x="255" y="105" fill="#486277" font-size="17" text-anchor="middle" font-weight="500">写入</text>
+<text x="542" y="105" fill="#486277" font-size="17" text-anchor="middle" font-weight="500">通知</text>
+<rect x="585" y="246" width="191" height="83" rx="10" fill="#ffebde"/>
+<text x="680.5" y="279" fill="#9b401d" font-size="22" text-anchor="middle" font-weight="700">当前采样</text>
+<text x="680.5" y="309" fill="#15324a" font-size="18" text-anchor="middle" font-weight="500">判断能否中断</text>
+<rect x="298" y="246" width="204" height="83" rx="10" fill="#def4eb"/>
+<text x="400.0" y="279" fill="#086b60" font-size="22" text-anchor="middle" font-weight="700">执行循环</text>
+<text x="400.0" y="309" fill="#15324a" font-size="18" text-anchor="middle" font-weight="500">收尾后取出消息</text>
+<rect x="24" y="246" width="191" height="83" rx="10" fill="#e6efff"/>
+<text x="119.5" y="279" fill="#2151a0" font-size="22" text-anchor="middle" font-weight="700">下一次请求</text>
+<text x="119.5" y="309" fill="#15324a" font-size="18" text-anchor="middle" font-weight="500">携带更新的输入</text>
+<path d="M680 161 L680 243" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<text x="690" y="208" fill="#9b401d" font-size="17" text-anchor="start" font-weight="500">抢占信号</text>
+<path d="M400 161 L400 243" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<text x="412" y="208" fill="#086b60" font-size="18" text-anchor="start" font-weight="500">消息正文</text>
+<path d="M585 287 L506 287" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M298 287 L219 287" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<text x="542" y="273" fill="#486277" font-size="17" text-anchor="middle" font-weight="500">结算</text>
+<text x="255" y="273" fill="#486277" font-size="17" text-anchor="middle" font-weight="500">组装</text>
+</svg>

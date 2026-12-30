@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 452" width="800" height="452" role="img" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>追问到达时，工具走到了哪一步？</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486277"/></marker></defs>
+<rect x="0" y="0" width="800" height="452" rx="16" fill="#f8fbfd"/>
+<rect x="24" y="23" width="5" height="26" rx="2" fill="#086b60"/>
+<text x="43" y="45" fill="#15324a" font-size="25" text-anchor="start" font-weight="700">追问到达时，工具走到了哪一步？</text>
+<rect x="25" y="75" width="211" height="67" rx="10" fill="#ffebde"/>
+<text x="130" y="116" fill="#9b401d" font-size="21" text-anchor="middle" font-weight="700">参数生成中</text>
+<path d="M236 109 L288 109" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<text x="310" y="103" fill="#15324a" font-size="22" text-anchor="start" font-weight="700">丢弃被打断的半条调用</text>
+<text x="310" y="132" fill="#486277" font-size="19" text-anchor="start" font-weight="500">不执行，也不虚构返回值</text>
+<path d="M130 142 L130 168" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="25" y="170" width="211" height="67" rx="10" fill="#e6efff"/>
+<text x="130" y="211" fill="#2151a0" font-size="21" text-anchor="middle" font-weight="700">已完整，未分派</text>
+<path d="M236 204 L288 204" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<text x="310" y="198" fill="#15324a" font-size="22" text-anchor="start" font-weight="700">检查是否仍可执行</text>
+<text x="310" y="227" fill="#486277" font-size="19" text-anchor="start" font-weight="500">拒绝时为完整调用配对结果</text>
+<path d="M130 237 L130 263" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="25" y="265" width="211" height="67" rx="10" fill="#e6efff"/>
+<text x="130" y="306" fill="#2151a0" font-size="21" text-anchor="middle" font-weight="700">正在执行</text>
+<path d="M236 299 L288 299" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<text x="310" y="293" fill="#15324a" font-size="22" text-anchor="start" font-weight="700">可让出等待，保留句柄</text>
+<text x="310" y="322" fill="#486277" font-size="19" text-anchor="start" font-weight="500">稍后 wait，或按工具契约取消</text>
+<path d="M130 332 L130 358" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="25" y="360" width="211" height="67" rx="10" fill="#def4eb"/>
+<text x="130" y="401" fill="#086b60" font-size="21" text-anchor="middle" font-weight="700">已经完成</text>
+<path d="M236 394 L288 394" stroke="#486277" stroke-width="2" marker-end="url(#tip)"/>
+<text x="310" y="388" fill="#15324a" font-size="22" text-anchor="start" font-weight="700">按调用 ID 写回结果</text>
+<text x="310" y="417" fill="#486277" font-size="19" text-anchor="start" font-weight="500">保留副作用，避免重复执行</text>
+</svg>

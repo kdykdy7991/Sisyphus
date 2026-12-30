@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 391" width="800" height="391" role="img" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>从 538 到 540，哪些项进入了历史？</title><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#486277"/></marker></defs>
+<rect x="0" y="0" width="800" height="391" rx="16" fill="#f8fbfd"/>
+<rect x="24" y="23" width="5" height="26" rx="2" fill="#086b60"/>
+<text x="43" y="45" fill="#15324a" font-size="25" text-anchor="start" font-weight="700">从 538 到 540，哪些项进入了历史？</text>
+<text x="24" y="116" fill="#15324a" font-size="19" text-anchor="start" font-weight="500">R2 采样前</text>
+<rect x="148" y="82" width="235" height="52" rx="10" fill="#e6efff"/>
+<text x="265" y="116" fill="#2151a0" font-size="19" text-anchor="middle" font-weight="500">原任务、调用与结果</text>
+<text x="741" y="117" fill="#2151a0" font-size="25" text-anchor="middle" font-weight="700">538</text>
+<text x="24" y="192" fill="#15324a" font-size="19" text-anchor="start" font-weight="500">R2 结算后</text>
+<rect x="148" y="158" width="235" height="52" rx="10" fill="#e6efff"/>
+<text x="265" y="192" fill="#2151a0" font-size="19" text-anchor="middle" font-weight="500">原任务、调用与结果</text>
+<rect x="391" y="158" width="147" height="52" rx="10" fill="#def4eb"/>
+<text x="465" y="192" fill="#086b60" font-size="19" text-anchor="middle" font-weight="500">完整推理项</text>
+<text x="741" y="193" fill="#086b60" font-size="25" text-anchor="middle" font-weight="700">539</text>
+<text x="24" y="268" fill="#15324a" font-size="19" text-anchor="start" font-weight="500">R3 采样前</text>
+<rect x="148" y="234" width="235" height="52" rx="10" fill="#e6efff"/>
+<text x="265" y="268" fill="#2151a0" font-size="19" text-anchor="middle" font-weight="500">原任务、调用与结果</text>
+<rect x="391" y="234" width="147" height="52" rx="10" fill="#def4eb"/>
+<text x="465" y="268" fill="#086b60" font-size="19" text-anchor="middle" font-weight="500">完整推理项</text>
+<rect x="546" y="234" width="142" height="52" rx="10" fill="#def4eb"/>
+<text x="617" y="268" fill="#086b60" font-size="19" text-anchor="middle" font-weight="500">用户追问</text>
+<text x="741" y="269" fill="#086b60" font-size="25" text-anchor="middle" font-weight="700">540</text>
+<rect x="24" y="314" width="752" height="54" rx="10" fill="#ffebde"/>
+<text x="400" y="348" fill="#9b401d" font-size="20" text-anchor="middle" font-weight="500">未完成的工具调用留在流中，参数片段没有进入下一次输入。</text>
+</svg>

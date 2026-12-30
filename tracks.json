@@ -481,6 +481,18 @@
       "q-function-calling-chain-and-fallback"
     ]
   },
+  "codex-steering": {
+    "title": "Codex Steering 机制深度解析：实时输入、模型抢占与上下文续接",
+    "questions": [
+      "q-codex-steering-followup",
+      "q-steer-history",
+      "q-steer-tool-boundary",
+      "q-steer-commentary"
+    ],
+    "related": [
+      "codex-steering"
+    ]
+  },
   "agent-context": {
     "title": "Agent 上下文管理与压缩",
     "description": "从简历项目出发，按“背景 → 原理 → 机制 → 权衡 → 边界 → 评测 → 答辩”的顺序准备一组可连续追问的问题。",
