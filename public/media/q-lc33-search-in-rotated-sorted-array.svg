@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 680" width="720" height="680" role="img">
+  <title>搜索旋转排序数组：每轮先找有序的一半，再判断 target 落点</title>
+  <desc>nums = [4,5,6,7,0,1,2]、target = 0 的闭区间二分。第 1 轮 [0,6]、mid=3 处值 7，nums[left]=4 &lt;= 7 故左半 [4,5,6,7] 有序，0 不在 [4,7) 内，去右半 [4,6]；第 2 轮 [4,6]、mid=5 处值 1，nums[left]=0 &lt;= 1 故左半 [0,1] 有序，0 在 [0,1) 内，去左半 [4,4]；第 3 轮 mid=4 处值 0 命中，返回下标 4。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="680" fill="#ffffff"/>
+
+    <text id="lc33-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">每轮先找有序的一半，再定 target 落点</text>
+    <text id="lc33-subtitle" x="28" y="66" font-size="16" fill="#475569">nums = [4,5,6,7,0,1,2]，target = 0；闭区间 [left, right]</text>
+
+    <text id="lc33-r1" x="28" y="112" font-size="17" font-weight="700" fill="#334155">第 1 轮：[0, 6]，mid = 3</text>
+    <text id="lc33-i10" x="86" y="150" font-size="14" fill="#64748b" text-anchor="middle">0</text>
+    <text id="lc33-i11" x="146" y="150" font-size="14" fill="#64748b" text-anchor="middle">1</text>
+    <text id="lc33-i12" x="206" y="150" font-size="14" fill="#64748b" text-anchor="middle">2</text>
+    <text id="lc33-i13" x="266" y="150" font-size="14" fill="#64748b" text-anchor="middle">3</text>
+    <text id="lc33-i14" x="326" y="150" font-size="14" fill="#64748b" text-anchor="middle">4</text>
+    <text id="lc33-i15" x="386" y="150" font-size="14" fill="#64748b" text-anchor="middle">5</text>
+    <text id="lc33-i16" x="446" y="150" font-size="14" fill="#64748b" text-anchor="middle">6</text>
+    <rect x="60" y="160" width="52" height="40" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="120" y="160" width="52" height="40" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="180" y="160" width="52" height="40" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="240" y="160" width="52" height="40" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <rect x="300" y="160" width="52" height="40" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="360" y="160" width="52" height="40" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="420" y="160" width="52" height="40" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc33-v10" x="86" y="187" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">4</text>
+    <text id="lc33-v11" x="146" y="187" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+    <text id="lc33-v12" x="206" y="187" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">6</text>
+    <text id="lc33-v13" x="266" y="187" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">7</text>
+    <text id="lc33-v14" x="326" y="187" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">0</text>
+    <text id="lc33-v15" x="386" y="187" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc33-v16" x="446" y="187" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc33-p1a" x="86" y="230" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">left=0</text>
+    <text id="lc33-p1b" x="266" y="230" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">mid=3</text>
+    <text id="lc33-p1c" x="446" y="230" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">right=6</text>
+    <text id="lc33-n1a" x="500" y="180" font-size="15" font-weight="700" fill="#047857">左半 [4,5,6,7] 有序</text>
+    <text id="lc33-n1b" x="500" y="206" font-size="15" fill="#475569">0 不在 [4, 7)，去右半</text>
+    <text id="lc33-n1c" x="500" y="232" font-size="15" fill="#64748b">区间 → [4, 6]</text>
+
+    <text id="lc33-s1" x="28" y="280" font-size="15" fill="#64748b">判断依据：nums[left] = 4 &lt;= nums[mid] = 7，所以左半有序</text>
+
+    <text id="lc33-r2" x="28" y="326" font-size="17" font-weight="700" fill="#334155">第 2 轮：[4, 6]，mid = 5</text>
+    <text id="lc33-i20" x="86" y="364" font-size="14" fill="#cbd5e1" text-anchor="middle">0</text>
+    <text id="lc33-i21" x="146" y="364" font-size="14" fill="#cbd5e1" text-anchor="middle">1</text>
+    <text id="lc33-i22" x="206" y="364" font-size="14" fill="#cbd5e1" text-anchor="middle">2</text>
+    <text id="lc33-i23" x="266" y="364" font-size="14" fill="#cbd5e1" text-anchor="middle">3</text>
+    <text id="lc33-i24" x="326" y="364" font-size="14" fill="#64748b" text-anchor="middle">4</text>
+    <text id="lc33-i25" x="386" y="364" font-size="14" fill="#64748b" text-anchor="middle">5</text>
+    <text id="lc33-i26" x="446" y="364" font-size="14" fill="#64748b" text-anchor="middle">6</text>
+    <rect x="60" y="374" width="52" height="40" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="120" y="374" width="52" height="40" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="180" y="374" width="52" height="40" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="240" y="374" width="52" height="40" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="300" y="374" width="52" height="40" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="360" y="374" width="52" height="40" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <rect x="420" y="374" width="52" height="40" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc33-v20" x="86" y="401" font-size="19" font-weight="700" fill="#cbd5e1" text-anchor="middle">4</text>
+    <text id="lc33-v21" x="146" y="401" font-size="19" font-weight="700" fill="#cbd5e1" text-anchor="middle">5</text>
+    <text id="lc33-v22" x="206" y="401" font-size="19" font-weight="700" fill="#cbd5e1" text-anchor="middle">6</text>
+    <text id="lc33-v23" x="266" y="401" font-size="19" font-weight="700" fill="#cbd5e1" text-anchor="middle">7</text>
+    <text id="lc33-v24" x="326" y="401" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">0</text>
+    <text id="lc33-v25" x="386" y="401" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">1</text>
+    <text id="lc33-v26" x="446" y="401" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc33-p2a" x="326" y="444" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">left=4</text>
+    <text id="lc33-p2b" x="386" y="444" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">mid=5</text>
+    <text id="lc33-p2c" x="446" y="444" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">right=6</text>
+    <text id="lc33-n2a" x="500" y="394" font-size="15" font-weight="700" fill="#047857">左半 [0, 1] 有序</text>
+    <text id="lc33-n2b" x="500" y="420" font-size="15" fill="#475569">0 在 [0, 1)，去左半</text>
+    <text id="lc33-n2c" x="500" y="446" font-size="15" fill="#64748b">区间 → [4, 4]</text>
+
+    <text id="lc33-s2" x="28" y="494" font-size="15" fill="#64748b">判断依据：nums[left] = 0 &lt;= nums[mid] = 1，所以左半有序</text>
+
+    <text id="lc33-r3" x="28" y="540" font-size="17" font-weight="700" fill="#334155">第 3 轮：[4, 4]，mid = 4</text>
+    <rect x="300" y="556" width="52" height="40" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text id="lc33-v30" x="326" y="583" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">0</text>
+    <text id="lc33-p3a" x="326" y="620" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">mid=4 命中</text>
+    <text id="lc33-n3a" x="500" y="578" font-size="16" font-weight="700" fill="#047857">nums[4] = 0，返回下标 4</text>
+
+    <line x1="28" y1="640" x2="692" y2="640" stroke="#e2e8f0"/>
+    <text id="lc33-footer" x="28" y="666" font-size="15" fill="#64748b">绿色为判定的有序半边；每轮把候选区间减半，时间 O(log n)。</text>
+  </g>
+</svg>

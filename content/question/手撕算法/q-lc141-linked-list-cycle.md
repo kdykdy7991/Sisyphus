@@ -1,4 +1,4 @@
-{"id":"q-lc141-linked-list-cycle","title":"LeetCode 141：环形链表","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 141 环形链表（优先级 S·简单）：快慢指针从 head 同时出发，慢指针每次走 1 步、快指针每次走 2 步；有环时快指针每轮追近 1 步，一定会在环内与慢指针相遇；无环时快指针先走到 null。循环需判断 fast 和 fast.next 都不为空，时间 O(n)、空间 O(1)。","tags":["手撕算法","LeetCode","LC 141","快慢指针"],"related":[],"stage":"实现机制","status":"verified","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 25 题","factStatus":"LeetCode 141 原题，难度简单，题面、示例与约束取自 LeetCode 中文站；参考实现为纯标准库 Python，已用临时脚本与哈希集合法在 2000 组随机链表上对拍一致（临时运行，未落盘）。","updatedAt":"2026-12-31T07:48:00.000Z"}
+{"id":"q-lc141-linked-list-cycle","title":"LeetCode 141：环形链表","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 141 环形链表（优先级 S·简单）：快慢指针从 head 同时出发，慢指针每次走 1 步、快指针每次走 2 步；有环时快指针每轮追近 1 步，一定会在环内与慢指针相遇；无环时快指针先走到 null。循环需判断 fast 和 fast.next 都不为空，时间 O(n)、空间 O(1)。","tags":["手撕算法","LeetCode","LC 141","快慢指针"],"related":[],"stage":"实现机制","status":"verified","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 25 题","factStatus":"LeetCode 141 原题，难度简单，题面、示例与约束取自 LeetCode 中文站；参考实现为纯标准库 Python，已用临时脚本与哈希集合法在 2000 组随机链表上对拍一致（临时运行，未落盘）。","updatedAt":"2026-12-31T08:05:25.000Z"}
 
 ## 题目信息
 
@@ -41,6 +41,10 @@
 
 - **无环**：`fast` 先走到链表末尾，继续前进就会遇到 `null`，此时返回 `false`。`slow` 最多走一半路程。
 - **有环**：两个指针迟早都进入环。进入环后，`slow` 每轮走 1 步、`fast` 每轮走 2 步，`fast` 相对于 `slow` 每轮净追近 1 步。设环长为 $L$，两者在环上的距离会从不超过 $L$ 逐轮减到 0，因此在至多 $L$ 轮内必然相遇，返回 `true`。
+
+![上下两部分：上为链表 head=[3,2,0,-4]、pos=1，尾节点 -4 用绿色回边指回下标 1 的节点 2 形成长为 3 的环；下为四轮位置表，slow 走 1 步、fast 走 2 步，初始都在 3，第 1 轮 slow=2 fast=0，第 2 轮 slow=0 fast=2，第 3 轮两者都到 -4 相遇返回 true](/media/q-lc141-linked-list-cycle.svg)
+
+图 1　每轮 `fast` 相对 `slow` 净追近 1 步，环内至多 $L$ 轮必然相遇。
 
 实现上有两个容易写错的地方：
 

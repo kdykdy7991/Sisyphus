@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620" role="img">
+  <title>快慢指针判圈：快指针每轮相对慢指针净追近 1 步</title>
+  <desc>示例 head = [3,2,0,-4]、pos = 1，尾节点 -4 指回节点 2 形成长度为 3 的环。slow 每次走 1 步、fast 每次走 2 步：初始都在 3；第 1 轮 slow=2、fast=0；第 2 轮 slow=0、fast=2；第 3 轮两者都到 -4 相遇，判定有环，返回 true。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="620" fill="#ffffff"/>
+
+    <text id="lc141-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">快慢指针判圈：每轮净追近 1 步</text>
+    <text id="lc141-subtitle" x="28" y="66" font-size="16" fill="#475569">head = [3,2,0,-4]，pos = 1；slow 走 1 步，fast 走 2 步</text>
+
+    <rect x="60" y="132" width="76" height="52" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="200" y="132" width="76" height="52" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="340" y="132" width="76" height="52" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="480" y="132" width="76" height="52" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <line x1="136" y1="158" x2="198" y2="158" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <line x1="276" y1="158" x2="338" y2="158" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <line x1="416" y1="158" x2="478" y2="158" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text id="lc141-i0" x="98" y="122" font-size="14" fill="#64748b" text-anchor="middle">下标 0</text>
+    <text id="lc141-i1" x="238" y="122" font-size="14" fill="#64748b" text-anchor="middle">下标 1</text>
+    <text id="lc141-i2" x="378" y="122" font-size="14" fill="#64748b" text-anchor="middle">下标 2</text>
+    <text id="lc141-i3" x="518" y="122" font-size="14" fill="#64748b" text-anchor="middle">下标 3</text>
+    <text id="lc141-v0" x="98" y="166" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc141-v1" x="238" y="166" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc141-v2" x="378" y="166" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">0</text>
+    <text id="lc141-v3" x="518" y="166" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">-4</text>
+
+    <path d="M 518 184 L 518 222 Q 518 236 504 236 L 252 236 Q 238 236 238 222 L 238 188" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text id="lc141-loop" x="330" y="262" font-size="15" font-weight="700" fill="#047857">尾节点 -4 指回下标 1，环长为 3</text>
+
+    <line x1="28" y1="292" x2="692" y2="292" stroke="#e2e8f0"/>
+    <text id="lc141-th1" x="40" y="326" font-size="16" font-weight="700" fill="#334155">轮次</text>
+    <text id="lc141-th2" x="160" y="326" font-size="16" font-weight="700" fill="#334155">slow（走 1 步）</text>
+    <text id="lc141-th3" x="340" y="326" font-size="16" font-weight="700" fill="#334155">fast（走 2 步）</text>
+    <text id="lc141-th4" x="520" y="326" font-size="16" font-weight="700" fill="#334155">说明</text>
+
+    <text id="lc141-r0a" x="40" y="372" font-size="16" fill="#64748b">初始</text>
+    <text id="lc141-r0b" x="160" y="372" font-size="16" fill="#1d4ed8">3</text>
+    <text id="lc141-r0c" x="340" y="372" font-size="16" fill="#1d4ed8">3</text>
+    <text id="lc141-r0d" x="520" y="372" font-size="15" fill="#64748b">先移动再比较，否则误判</text>
+
+    <text id="lc141-r1a" x="40" y="418" font-size="16" fill="#64748b">第 1 轮</text>
+    <text id="lc141-r1b" x="160" y="418" font-size="16" fill="#1d4ed8">2</text>
+    <text id="lc141-r1c" x="340" y="418" font-size="16" fill="#1d4ed8">0</text>
+    <text id="lc141-r1d" x="520" y="418" font-size="15" fill="#64748b">fast 走到 0，尚未追上</text>
+
+    <text id="lc141-r2a" x="40" y="464" font-size="16" fill="#64748b">第 2 轮</text>
+    <text id="lc141-r2b" x="160" y="464" font-size="16" fill="#1d4ed8">0</text>
+    <text id="lc141-r2c" x="340" y="464" font-size="16" fill="#1d4ed8">2</text>
+    <text id="lc141-r2d" x="520" y="464" font-size="15" fill="#64748b">fast 绕环一圈，继续逼近</text>
+
+    <text id="lc141-r3a" x="40" y="510" font-size="16" font-weight="700" fill="#047857">第 3 轮</text>
+    <text id="lc141-r3b" x="160" y="510" font-size="16" font-weight="700" fill="#047857">-4</text>
+    <text id="lc141-r3c" x="340" y="510" font-size="16" font-weight="700" fill="#047857">-4</text>
+    <text id="lc141-r3d" x="520" y="510" font-size="15" font-weight="700" fill="#047857">slow is fast，返回 true</text>
+
+    <line x1="28" y1="542" x2="692" y2="542" stroke="#e2e8f0"/>
+    <text id="lc141-footer1" x="28" y="574" font-size="15" fill="#64748b">入环后 fast 相对 slow 每轮净追近 1 步，距离从不超过环长 L 逐轮减到 0。</text>
+    <text id="lc141-footer2" x="28" y="600" font-size="15" fill="#64748b">因此至多 L 轮必相遇；无环时 fast 先碰到 null，返回 false。</text>
+  </g>
+</svg>

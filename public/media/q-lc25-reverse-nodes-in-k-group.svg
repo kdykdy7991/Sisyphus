@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 670" width="720" height="670" role="img">
+  <title>K 个一组翻转链表：先探测，再反转，再接头</title>
+  <desc>示例 head = [1,2,3,4,5]、k = 2。第 1 轮从 dummy 起探测 2 个节点，kth=2、nxt=3，反转 [1,2) 时 prev 初值取 nxt，使新尾 1.next 自动指向 3，再令 pre.next=2、pre=1；第 2 轮同样反转 [3,4)，pre 前进到 3；第 3 轮从 3 往后只剩 1 个节点，不足 k，直接返回 dummy.next，结果 [2,1,4,3,5]。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="670" fill="#ffffff"/>
+
+    <text id="lc25-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">K 个一组翻转：先探测，再反转，再接头</text>
+    <text id="lc25-subtitle" x="28" y="66" font-size="16" fill="#475569">head = [1,2,3,4,5]，k = 2；dummy 为虚拟头节点</text>
+
+    <text id="lc25-r1" x="28" y="112" font-size="17" font-weight="700" fill="#334155">第 1 轮：从 pre 起探测 k = 2 个节点</text>
+    <rect x="28" y="132" width="48" height="38" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="98" y="132" width="48" height="38" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <rect x="168" y="132" width="48" height="38" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <rect x="238" y="132" width="48" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="308" y="132" width="48" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="378" y="132" width="48" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <line x1="76" y1="151" x2="96" y2="151" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="146" y1="151" x2="166" y2="151" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="216" y1="151" x2="236" y2="151" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="286" y1="151" x2="306" y2="151" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="356" y1="151" x2="376" y2="151" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text id="lc25-v10" x="52" y="158" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">D</text>
+    <text id="lc25-v11" x="122" y="158" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">1</text>
+    <text id="lc25-v12" x="192" y="158" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">2</text>
+    <text id="lc25-v13" x="262" y="158" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc25-v14" x="332" y="158" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">4</text>
+    <text id="lc25-v15" x="402" y="158" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">5</text>
+    <text id="lc25-p1a" x="52" y="192" font-size="14" font-weight="700" fill="#64748b" text-anchor="middle">pre</text>
+    <text id="lc25-p1b" x="122" y="192" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">group_head</text>
+    <text id="lc25-p1c" x="192" y="192" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">kth</text>
+    <text id="lc25-p1d" x="262" y="192" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">nxt</text>
+    <text id="lc25-n1a" x="460" y="152" font-size="15" font-weight="700" fill="#c2410c">橙色为本组 [1, 2]</text>
+    <text id="lc25-n1b" x="460" y="178" font-size="15" fill="#475569">数满 2 个：kth = 2，nxt = 3</text>
+
+    <text id="lc25-r2" x="28" y="236" font-size="17" font-weight="700" fill="#334155">反转 [1, 2)，prev 初值取 nxt = 3</text>
+    <rect x="28" y="256" width="48" height="38" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="98" y="256" width="48" height="38" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <rect x="168" y="256" width="48" height="38" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <rect x="238" y="256" width="48" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="308" y="256" width="48" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="378" y="256" width="48" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <line x1="76" y1="275" x2="96" y2="275" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="146" y1="275" x2="166" y2="275" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="216" y1="275" x2="236" y2="275" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="286" y1="275" x2="306" y2="275" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="356" y1="275" x2="376" y2="275" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text id="lc25-v20" x="52" y="282" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">D</text>
+    <text id="lc25-v21" x="122" y="282" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">2</text>
+    <text id="lc25-v22" x="192" y="282" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">1</text>
+    <text id="lc25-v23" x="262" y="282" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc25-v24" x="332" y="282" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">4</text>
+    <text id="lc25-v25" x="402" y="282" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">5</text>
+    <text id="lc25-p2a" x="192" y="316" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">新 pre</text>
+    <text id="lc25-n2a" x="460" y="276" font-size="15" font-weight="700" fill="#c2410c">新尾 1.next 自动 = 3</text>
+    <text id="lc25-n2b" x="460" y="302" font-size="15" fill="#475569">pre.next = 2，pre 移到 1</text>
+
+    <text id="lc25-r3" x="28" y="358" font-size="17" font-weight="700" fill="#334155">第 2 轮：从新的 pre 再探测 2 个</text>
+    <rect x="28" y="378" width="48" height="38" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="98" y="378" width="48" height="38" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="168" y="378" width="48" height="38" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="238" y="378" width="48" height="38" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <rect x="308" y="378" width="48" height="38" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <rect x="378" y="378" width="48" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <line x1="76" y1="397" x2="96" y2="397" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="146" y1="397" x2="166" y2="397" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="216" y1="397" x2="236" y2="397" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="286" y1="397" x2="306" y2="397" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="356" y1="397" x2="376" y2="397" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text id="lc25-v30" x="52" y="404" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">D</text>
+    <text id="lc25-v31" x="122" y="404" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">2</text>
+    <text id="lc25-v32" x="192" y="404" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">1</text>
+    <text id="lc25-v33" x="262" y="404" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">4</text>
+    <text id="lc25-v34" x="332" y="404" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">3</text>
+    <text id="lc25-v35" x="402" y="404" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">5</text>
+    <text id="lc25-p3a" x="192" y="438" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">pre</text>
+    <text id="lc25-p3b" x="332" y="438" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">新 pre</text>
+    <text id="lc25-n3a" x="460" y="398" font-size="15" font-weight="700" fill="#c2410c">反转 [3, 4) 得 [4, 3]</text>
+    <text id="lc25-n3b" x="460" y="424" font-size="15" fill="#475569">新头 4 接在 1 后，pre 移到 3</text>
+
+    <text id="lc25-r4" x="28" y="480" font-size="17" font-weight="700" fill="#334155">第 3 轮：从 3 往后只剩 1 个节点</text>
+    <rect x="28" y="500" width="48" height="38" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="98" y="500" width="48" height="38" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="168" y="500" width="48" height="38" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="238" y="500" width="48" height="38" rx="7" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <rect x="308" y="500" width="48" height="38" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="378" y="500" width="48" height="38" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+    <line x1="76" y1="519" x2="96" y2="519" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="146" y1="519" x2="166" y2="519" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="216" y1="519" x2="236" y2="519" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="286" y1="519" x2="306" y2="519" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <line x1="356" y1="519" x2="376" y2="519" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text id="lc25-v40" x="52" y="526" font-size="16" font-weight="700" fill="#64748b" text-anchor="middle">D</text>
+    <text id="lc25-v41" x="122" y="526" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">2</text>
+    <text id="lc25-v42" x="192" y="526" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">1</text>
+    <text id="lc25-v43" x="262" y="526" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">4</text>
+    <text id="lc25-v44" x="332" y="526" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+    <text id="lc25-v45" x="402" y="526" font-size="19" font-weight="700" fill="#94a3b8" text-anchor="middle">5</text>
+    <text id="lc25-p4a" x="262" y="560" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">pre</text>
+    <text id="lc25-n4a" x="460" y="520" font-size="15" font-weight="700" fill="#c2410c">不足 k = 2，不反转</text>
+    <text id="lc25-n4b" x="460" y="546" font-size="15" fill="#475569">直接返回 dummy.next</text>
+
+    <line x1="28" y1="586" x2="692" y2="586" stroke="#e2e8f0"/>
+    <text id="lc25-footer1" x="28" y="618" font-size="16" fill="#64748b">绿色为已翻转好的组；pre 始终是上一组反转后的尾节点。</text>
+    <text id="lc25-footer2" x="28" y="646" font-size="16" fill="#64748b">每轮先探测 k 个再反转，不足就原样保留；结果 [2, 1, 4, 3, 5]。</text>
+  </g>
+</svg>
