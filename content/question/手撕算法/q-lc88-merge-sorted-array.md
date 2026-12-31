@@ -1,4 +1,4 @@
-{"id":"q-lc88-merge-sorted-array","title":"LeetCode 88：合并两个有序数组","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 88 合并两个有序数组：利用 nums1 尾部空位，从后往前比较并写入较大值；循环只需覆盖 nums2 的剩余元素，时间 O(m+n)、空间 O(1)。","tags":["手撕算法","LeetCode","LC 88","双指针"],"related":[],"stage":"实现机制","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 15 题","updatedAt":"2026-12-31T07:22:51.000Z"}
+{"id":"q-lc88-merge-sorted-array","title":"LeetCode 88：合并两个有序数组","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 88 合并两个有序数组：利用 nums1 尾部空位，从后往前比较并写入较大值；循环只需覆盖 nums2 的剩余元素，时间 O(m+n)、空间 O(1)。","tags":["手撕算法","LeetCode","LC 88","双指针"],"related":[],"stage":"实现机制","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 15 题","updatedAt":"2026-12-31T07:35:15.000Z"}
 
 ## 题目信息
 
@@ -35,6 +35,10 @@
 - `write = m + n - 1`：指向当前写入位置，也就是整个数组的末尾。
 
 每轮写入一个元素后，对应指针和 `write` 都向前移动。例如合并 `[1,2,3]` 与 `[2,5,6]`，写入顺序依次是 `6、5、3、2、2`，不会提前覆盖任何待比较元素。
+
+![LC 88 从后往前合并：初始时 p1 指向 3、p2 指向 6、write 指向 nums1 尾部空位；前三轮分别写入 6、5、3，最终得到 1、2、2、3、5、6](/media/q-lc88-merge-sorted-array.svg)
+
+图 1　从尾部的最大元素开始归并：写入位置从右往左移动，不会覆盖 `nums1` 中尚未比较的有效元素。
 
 循环只需要保证 `nums2` 全部处理完，因此写成 `while p2 >= 0`：
 

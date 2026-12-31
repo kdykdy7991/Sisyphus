@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 630" width="720" height="630" role="img">
+  <title>合并两个有序数组：从后往前，把较大值写入 nums1 尾部空位</title>
+  <desc>初始数组 nums1 为 1、2、3、0、0、0，nums2 为 2、5、6。p1 指向 3，p2 指向 6，write 指向 nums1 最后一个位置。依次比较并写入 6、5、3、2、2，最终 nums1 为 1、2、2、3、5、6。若 nums2 先处理完，nums1 剩余元素不需要移动。</desc>
+  <defs>
+    <marker id="lc88-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#2563eb"/></marker>
+    <marker id="lc88-arrow-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#d97706"/></marker>
+    <marker id="lc88-arrow-gray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#94a3b8"/></marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="630" fill="#ffffff"/>
+
+    <text id="lc88-title" x="28" y="40" font-size="22" font-weight="700" fill="#0f172a">从后往前合并：较大值先占尾部空位</text>
+    <text id="lc88-subtitle" x="28" y="68" font-size="16" fill="#475569">灰色 0 是预留位置；绿色是已经写好的结果</text>
+
+    <text id="lc88-initial" x="28" y="108" font-size="18" font-weight="700" fill="#1e293b">初始：p1、p2 取当前最大值，write 指向尾部</text>
+
+    <text id="lc88-nums1-label" x="56" y="190" font-size="16" font-weight="700" fill="#1d4ed8">nums1</text>
+    <rect x="140" y="155" width="72" height="52" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="230" y="155" width="72" height="52" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="320" y="155" width="72" height="52" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="410" y="155" width="72" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+    <rect x="500" y="155" width="72" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+    <rect x="590" y="155" width="72" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+    <text id="lc88-a0" x="176" y="189" font-size="23" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc88-a1" x="266" y="189" font-size="23" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc88-a2" x="356" y="189" font-size="23" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc88-a3" x="446" y="189" font-size="23" fill="#94a3b8" text-anchor="middle">0</text>
+    <text id="lc88-a4" x="536" y="189" font-size="23" fill="#94a3b8" text-anchor="middle">0</text>
+    <text id="lc88-a5" x="626" y="189" font-size="23" fill="#94a3b8" text-anchor="middle">0</text>
+
+    <text id="lc88-p1" x="356" y="139" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="middle">p1</text>
+    <line x1="356" y1="143" x2="356" y2="151" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lc88-arrow-blue)"/>
+    <text id="lc88-write" x="626" y="139" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">write</text>
+    <line x1="626" y1="143" x2="626" y2="151" stroke="#64748b" stroke-width="1.8" marker-end="url(#lc88-arrow-gray)"/>
+
+    <text id="lc88-nums2-label" x="56" y="280" font-size="16" font-weight="700" fill="#b45309">nums2</text>
+    <rect x="410" y="245" width="72" height="52" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <rect x="500" y="245" width="72" height="52" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <rect x="590" y="245" width="72" height="52" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text id="lc88-b0" x="446" y="279" font-size="23" font-weight="700" fill="#b45309" text-anchor="middle">2</text>
+    <text id="lc88-b1" x="536" y="279" font-size="23" font-weight="700" fill="#b45309" text-anchor="middle">5</text>
+    <text id="lc88-b2" x="626" y="279" font-size="23" font-weight="700" fill="#b45309" text-anchor="middle">6</text>
+    <text id="lc88-p2" x="626" y="335" font-size="16" font-weight="700" fill="#b45309" text-anchor="middle">p2</text>
+    <line x1="626" y1="316" x2="626" y2="302" stroke="#d97706" stroke-width="1.8" marker-end="url(#lc88-arrow-amber)"/>
+
+    <text id="lc88-rounds" x="28" y="378" font-size="18" font-weight="700" fill="#1e293b">每轮写入后，write 与被取值数组的指针左移</text>
+    <text id="lc88-c1" x="140" y="420" font-size="22" font-weight="700" fill="#334155" text-anchor="middle">3 &lt; 6</text>
+    <text id="lc88-o1" x="140" y="452" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">6 → nums1[5]</text>
+    <line x1="230" y1="428" x2="272" y2="428" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc88-arrow-gray)"/>
+    <text id="lc88-c2" x="360" y="420" font-size="22" font-weight="700" fill="#334155" text-anchor="middle">3 &lt; 5</text>
+    <text id="lc88-o2" x="360" y="452" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">5 → nums1[4]</text>
+    <line x1="450" y1="428" x2="492" y2="428" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc88-arrow-gray)"/>
+    <text id="lc88-c3" x="580" y="420" font-size="22" font-weight="700" fill="#334155" text-anchor="middle">3 &gt; 2</text>
+    <text id="lc88-o3" x="580" y="452" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">3 → nums1[3]</text>
+
+    <text id="lc88-final-label" x="56" y="540" font-size="16" font-weight="700" fill="#047857">最终</text>
+    <rect x="140" y="505" width="72" height="52" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="230" y="505" width="72" height="52" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="320" y="505" width="72" height="52" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="410" y="505" width="72" height="52" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="500" y="505" width="72" height="52" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <rect x="590" y="505" width="72" height="52" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text id="lc88-f0" x="176" y="539" font-size="23" font-weight="700" fill="#047857" text-anchor="middle">1</text>
+    <text id="lc88-f1" x="266" y="539" font-size="23" font-weight="700" fill="#047857" text-anchor="middle">2</text>
+    <text id="lc88-f2" x="356" y="539" font-size="23" font-weight="700" fill="#047857" text-anchor="middle">2</text>
+    <text id="lc88-f3" x="446" y="539" font-size="23" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+    <text id="lc88-f4" x="536" y="539" font-size="23" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+    <text id="lc88-f5" x="626" y="539" font-size="23" font-weight="700" fill="#047857" text-anchor="middle">6</text>
+
+    <text id="lc88-order" x="56" y="590" font-size="16" fill="#334155">写入顺序：6 → 5 → 3 → 2 → 2</text>
+    <text id="lc88-note" x="56" y="616" font-size="15" fill="#64748b">若 nums2 先空，nums1 前面的元素保持不动</text>
+  </g>
+</svg>
