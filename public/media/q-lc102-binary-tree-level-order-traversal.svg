@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img">
+  <title>层序遍历：每轮开始先记下队列长度，只处理当前层</title>
+  <desc>左侧是示例树，节点按层着色：第 0 层 3 为琥珀色，第 1 层 9、20 为蓝色，第 2 层 15、7 为绿色。右侧逐轮展示队列变化：第 1 轮队列 [3]，size=1，输出 level=[3]，入队 9、20；第 2 轮队列 [9,20]，size=2，输出 [9,20]，入队 15、7；第 3 轮队列 [15,7]，size=2，输出 [15,7]，无孩子入队；随后队列为空，循环结束，res=[[3],[9,20],[15,7]]。底部说明每轮开始队列恰好是当前层全部节点，先固定 size 就不会混层。</desc>
+  <defs>
+    <marker id="a-gray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#64748b"/></marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="620" fill="#f8fafc"/>
+
+    <text id="t102-title" x="32" y="40" font-size="21" font-weight="700" fill="#0f172a">层序遍历：每轮开始先记下队列长度，只处理当前层</text>
+    <text id="t102-sub" x="32" y="64" font-size="13" fill="#475569">示例树 root = [3,9,20,null,null,15,7]；同色节点属于同一层，队列每轮恰好处理一批同色节点</text>
+
+    <!-- 左：示例树 -->
+    <text id="t102-ly0" x="40" y="150" font-size="12" fill="#64748b">第 0 层</text>
+    <text id="t102-ly1" x="40" y="250" font-size="12" fill="#64748b">第 1 层</text>
+    <text id="t102-ly2" x="40" y="350" font-size="12" fill="#64748b">第 2 层</text>
+    <line x1="185" y1="165" x2="135" y2="227" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="215" y1="165" x2="265" y2="227" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="269" y1="268" x2="241" y2="324" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="291" y1="268" x2="319" y2="324" stroke="#94a3b8" stroke-width="1.8"/>
+    <circle cx="200" cy="146" r="24" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text id="t102-n3" x="200" y="153" font-size="18" font-weight="700" fill="#b45309" text-anchor="middle">3</text>
+    <circle cx="120" cy="246" r="24" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text id="t102-n9" x="120" y="253" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">9</text>
+    <circle cx="280" cy="246" r="24" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text id="t102-n20" x="280" y="253" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">20</text>
+    <circle cx="230" cy="346" r="24" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+    <text id="t102-n15" x="230" y="353" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">15</text>
+    <circle cx="330" cy="346" r="24" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+    <text id="t102-n7" x="330" y="353" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">7</text>
+    <text id="t102-note1" x="60" y="410" font-size="12" font-weight="700" fill="#475569">空孩子不入队</text>
+    <text id="t102-note2" x="60" y="432" font-size="12" fill="#64748b">9、15、7 出队时无新节点入队</text>
+
+    <line x1="372" y1="88" x2="372" y2="530" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- 右：队列逐轮变化 -->
+    <text id="t102-h" x="400" y="100" font-size="14" font-weight="700" fill="#1e293b">队列逐轮变化</text>
+
+    <text id="t102-r1" x="400" y="152" font-size="13" font-weight="700" fill="#172338">第 1 轮</text>
+    <rect x="470" y="118" width="70" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t102-sz1" x="505" y="132" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">size = 1</text>
+    <rect x="470" y="142" width="44" height="40" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+    <text id="t102-q1" x="492" y="168" font-size="17" font-weight="700" fill="#b45309" text-anchor="middle">3</text>
+    <line x1="524" y1="162" x2="560" y2="162" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)"/>
+    <rect x="566" y="142" width="150" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t102-o1" x="641" y="167" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">level = [3]</text>
+    <text id="t102-e1" x="740" y="167" font-size="12" fill="#64748b">入队 9、20</text>
+
+    <text id="t102-r2" x="400" y="252" font-size="13" font-weight="700" fill="#172338">第 2 轮</text>
+    <rect x="470" y="218" width="70" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t102-sz2" x="505" y="232" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">size = 2</text>
+    <rect x="470" y="242" width="44" height="40" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="t102-q2a" x="492" y="268" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">9</text>
+    <rect x="522" y="242" width="44" height="40" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="t102-q2b" x="544" y="268" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">20</text>
+    <line x1="576" y1="262" x2="606" y2="262" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)"/>
+    <rect x="612" y="242" width="150" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t102-o2" x="687" y="267" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">level = [9,20]</text>
+    <text id="t102-e2" x="786" y="267" font-size="12" fill="#64748b">入队 15、7</text>
+
+    <text id="t102-r3" x="400" y="352" font-size="13" font-weight="700" fill="#172338">第 3 轮</text>
+    <rect x="470" y="318" width="70" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t102-sz3" x="505" y="332" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">size = 2</text>
+    <rect x="470" y="342" width="44" height="40" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text id="t102-q3a" x="492" y="368" font-size="17" font-weight="700" fill="#047857" text-anchor="middle">15</text>
+    <rect x="522" y="342" width="44" height="40" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text id="t102-q3b" x="544" y="368" font-size="17" font-weight="700" fill="#047857" text-anchor="middle">7</text>
+    <line x1="576" y1="362" x2="606" y2="362" stroke="#64748b" stroke-width="1.8" marker-end="url(#a-gray)"/>
+    <rect x="612" y="342" width="150" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t102-o3" x="687" y="367" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">level = [15,7]</text>
+    <text id="t102-e3" x="786" y="367" font-size="12" fill="#64748b">无孩子入队</text>
+
+    <text id="t102-r4" x="400" y="452" font-size="13" font-weight="700" fill="#172338">结束</text>
+    <rect x="470" y="432" width="96" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+    <text id="t102-q4" x="518" y="457" font-size="13" fill="#94a3b8" text-anchor="middle">队列为空</text>
+    <text id="t102-e4" x="612" y="457" font-size="12" fill="#64748b">while queue 条件不成立，循环退出</text>
+
+    <rect x="400" y="490" width="528" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t102-res" x="416" y="513" font-size="14" font-weight="700" fill="#047857">res = [[3], [9,20], [15,7]]</text>
+
+    <!-- 底部关键点 -->
+    <rect x="32" y="544" width="896" height="60" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t102-k1" x="48" y="568" font-size="13" font-weight="700" fill="#1e293b">为什么不会混层：每轮开始时队列里恰好是当前层全部节点，先固定 size，本轮只出队 size 个</text>
+    <text id="t102-k2" x="48" y="590" font-size="12" fill="#475569">循环中新入队的孩子排在队尾，属于下一层，本轮不会处理；出队用 deque.popleft()，O(1)</text>
+  </g>
+</svg>

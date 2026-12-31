@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img">
+  <title>LeetCode 53：dp[i] 逐步推导最大子数组和</title>
+  <desc>横向排开 9 个下标：上排是 nums 的值 -2、1、-3、4、-1、2、1、-5、4，中排是对应的 dp 值 -2、1、-2、4、3、5、6、1、5，下排标注每一步选的是「接上」还是「重新开始」。dp[6]=6 用绿色实心标为最大值，nums[3..6] 被虚线框圈出为最大子数组 [4,-1,2,1]。底部给出递推式 dp[i] = max(dp[i-1] + nums[i], nums[i])，并说明答案是所有 dp 的最大值 6，而不是 dp[8]=5。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="960" height="480" fill="#f8fafc"/>
+
+    <text id="t53-title" x="32" y="40" font-size="21" font-weight="700" fill="#0f172a">dp[i]：以 nums[i] 结尾的最大连续子数组和</text>
+    <text id="t53-sub" x="32" y="64" font-size="13" fill="#475569">nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]；每一步只有两个选择：接上前面那段，或从当前元素重新开始</text>
+
+    <!-- 行标签 -->
+    <text id="t53-lab-i" x="32" y="106" font-size="12" fill="#64748b">下标 i</text>
+    <text id="t53-lab-n" x="32" y="148" font-size="13" font-weight="700" fill="#1e293b">nums[i]</text>
+    <text id="t53-lab-d" x="32" y="218" font-size="13" font-weight="700" fill="#1e293b">dp[i]</text>
+    <text id="t53-lab-c" x="32" y="258" font-size="12" fill="#64748b">本步选择</text>
+
+    <!-- 最大子数组虚线框（nums[3..6]） -->
+    <rect x="366" y="114" width="372" height="56" rx="10" fill="none" stroke="#439E90" stroke-width="2" stroke-dasharray="6 4"/>
+
+    <!-- 下标 -->
+    <text id="t53-i0" x="138" y="106" font-size="12" fill="#64748b" text-anchor="middle">0</text>
+    <text id="t53-i1" x="230" y="106" font-size="12" fill="#64748b" text-anchor="middle">1</text>
+    <text id="t53-i2" x="322" y="106" font-size="12" fill="#64748b" text-anchor="middle">2</text>
+    <text id="t53-i3" x="414" y="106" font-size="12" fill="#64748b" text-anchor="middle">3</text>
+    <text id="t53-i4" x="506" y="106" font-size="12" fill="#64748b" text-anchor="middle">4</text>
+    <text id="t53-i5" x="598" y="106" font-size="12" fill="#64748b" text-anchor="middle">5</text>
+    <text id="t53-i6" x="690" y="106" font-size="12" fill="#64748b" text-anchor="middle">6</text>
+    <text id="t53-i7" x="782" y="106" font-size="12" fill="#64748b" text-anchor="middle">7</text>
+    <text id="t53-i8" x="874" y="106" font-size="12" fill="#64748b" text-anchor="middle">8</text>
+
+    <!-- nums 行 -->
+    <rect x="96" y="120" width="84" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t53-n0" x="138" y="148" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">-2</text>
+    <rect x="188" y="120" width="84" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t53-n1" x="230" y="148" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">1</text>
+    <rect x="280" y="120" width="84" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t53-n2" x="322" y="148" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">-3</text>
+    <rect x="372" y="120" width="84" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t53-n3" x="414" y="148" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">4</text>
+    <rect x="464" y="120" width="84" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t53-n4" x="506" y="148" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">-1</text>
+    <rect x="556" y="120" width="84" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t53-n5" x="598" y="148" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">2</text>
+    <rect x="648" y="120" width="84" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t53-n6" x="690" y="148" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">1</text>
+    <rect x="740" y="120" width="84" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t53-n7" x="782" y="148" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">-5</text>
+    <rect x="832" y="120" width="84" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text id="t53-n8" x="874" y="148" font-size="17" font-weight="700" fill="#1e293b" text-anchor="middle">4</text>
+
+    <!-- dp 行 -->
+    <rect x="96" y="190" width="84" height="44" rx="8" fill="#f5f8fd" stroke="#6088cc"/>
+    <text id="t53-d0" x="138" y="218" font-size="17" font-weight="700" fill="#466eaf" text-anchor="middle">-2</text>
+    <rect x="188" y="190" width="84" height="44" rx="8" fill="#f5f8fd" stroke="#6088cc"/>
+    <text id="t53-d1" x="230" y="218" font-size="17" font-weight="700" fill="#466eaf" text-anchor="middle">1</text>
+    <rect x="280" y="190" width="84" height="44" rx="8" fill="#f5f8fd" stroke="#6088cc"/>
+    <text id="t53-d2" x="322" y="218" font-size="17" font-weight="700" fill="#466eaf" text-anchor="middle">-2</text>
+    <rect x="372" y="190" width="84" height="44" rx="8" fill="#f5f8fd" stroke="#6088cc"/>
+    <text id="t53-d3" x="414" y="218" font-size="17" font-weight="700" fill="#466eaf" text-anchor="middle">4</text>
+    <rect x="464" y="190" width="84" height="44" rx="8" fill="#f5f8fd" stroke="#6088cc"/>
+    <text id="t53-d4" x="506" y="218" font-size="17" font-weight="700" fill="#466eaf" text-anchor="middle">3</text>
+    <rect x="556" y="190" width="84" height="44" rx="8" fill="#f5f8fd" stroke="#6088cc"/>
+    <text id="t53-d5" x="598" y="218" font-size="17" font-weight="700" fill="#466eaf" text-anchor="middle">5</text>
+    <rect x="648" y="190" width="84" height="44" rx="8" fill="#439e90" stroke="#307e72" stroke-width="2"/>
+    <text id="t53-d6" x="690" y="218" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+    <rect x="740" y="190" width="84" height="44" rx="8" fill="#f5f8fd" stroke="#6088cc"/>
+    <text id="t53-d7" x="782" y="218" font-size="17" font-weight="700" fill="#466eaf" text-anchor="middle">1</text>
+    <rect x="832" y="190" width="84" height="44" rx="8" fill="#f5f8fd" stroke="#6088cc"/>
+    <text id="t53-d8" x="874" y="218" font-size="17" font-weight="700" fill="#466eaf" text-anchor="middle">5</text>
+
+    <!-- 选择行 -->
+    <text id="t53-c0" x="138" y="258" font-size="12" fill="#64748b" text-anchor="middle">起点</text>
+    <text id="t53-c1" x="230" y="258" font-size="12" font-weight="700" fill="#a67635" text-anchor="middle">重新开始</text>
+    <text id="t53-c2" x="322" y="258" font-size="12" fill="#307e72" text-anchor="middle">接上</text>
+    <text id="t53-c3" x="414" y="258" font-size="12" font-weight="700" fill="#a67635" text-anchor="middle">重新开始</text>
+    <text id="t53-c4" x="506" y="258" font-size="12" fill="#307e72" text-anchor="middle">接上</text>
+    <text id="t53-c5" x="598" y="258" font-size="12" fill="#307e72" text-anchor="middle">接上</text>
+    <text id="t53-c6" x="690" y="258" font-size="12" fill="#307e72" text-anchor="middle">接上</text>
+    <text id="t53-c7" x="782" y="258" font-size="12" fill="#307e72" text-anchor="middle">接上</text>
+    <text id="t53-c8" x="874" y="258" font-size="12" fill="#307e72" text-anchor="middle">接上</text>
+
+    <!-- 最大子数组说明 -->
+    <path d="M 366 274 L 366 284 L 738 284 L 738 274" fill="none" stroke="#439e90" stroke-width="2"/>
+    <text id="t53-max" x="552" y="306" font-size="13" font-weight="700" fill="#307e72" text-anchor="middle">最大子数组 nums[3..6] = [4, -1, 2, 1]，和为 6</text>
+
+    <!-- 底部说明 -->
+    <rect x="32" y="330" width="896" height="124" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <line x1="474" y1="346" x2="474" y2="438" stroke="#e2e8f0" stroke-width="1"/>
+
+    <text id="t53-h1" x="52" y="358" font-size="13" font-weight="700" fill="#1e293b">递推式</text>
+    <text id="t53-f1" x="52" y="386" font-size="15" font-weight="700" fill="#1d4ed8">dp[i] = max(dp[i-1] + nums[i], nums[i])</text>
+    <text id="t53-f2" x="52" y="412" font-size="12" fill="#475569">dp[i-1] &lt; 0：丢掉负前缀，从 nums[i] 重新开始</text>
+    <text id="t53-f3" x="52" y="434" font-size="12" fill="#475569">dp[i-1] ≥ 0：接上去继续累加</text>
+
+    <text id="t53-h2" x="494" y="358" font-size="13" font-weight="700" fill="#1e293b">答案取哪个</text>
+    <text id="t53-g1" x="494" y="386" font-size="15" font-weight="700" fill="#047857">答案 = max(dp) = dp[6] = 6</text>
+    <text id="t53-g2" x="494" y="412" font-size="12" fill="#475569">不是 dp[n-1]：dp[8] = 5，最大子数组不必以末尾结尾</text>
+    <text id="t53-g3" x="494" y="434" font-size="12" fill="#475569">dp[i] 只依赖 dp[i-1]，用 cur、best 两个变量即可，空间 O(1)</text>
+  </g>
+</svg>
