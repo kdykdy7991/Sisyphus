@@ -487,6 +487,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background-color: var
 .bank-page .bank-content.with-bank-sidebar {
   grid-template-columns: clamp(204px, 24%, 264px) minmax(0, 1fr);
   gap: clamp(14px, 2vw, 22px);
+  align-items: start;
 }
 .bank-page :is(.topic-bank-list, .bank-sidebar) {
   border: 1px solid var(--control-stroke); border-radius: var(--panel-outline);
