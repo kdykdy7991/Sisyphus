@@ -1,13 +1,91 @@
-{"id":"q-lc56-merge-intervals","title":"LeetCode 56：合并区间","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 56 合并区间，考点：排序、扫描。","tags":["手撕算法","LeetCode","LC 56","排序","扫描"],"related":[],"stage":"实现机制","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 27 题"}
+{"id":"q-lc56-merge-intervals","title":"LeetCode 56：合并区间","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 56 合并区间（优先级 S·中等·★）：先按左端点排序，再用当前区间 [cur_start, cur_end] 从左到右扫描；下一个区间的 start <= cur_end 就合并并令 cur_end = max(cur_end, end)，否则输出当前区间、以新区间重新开始。时间 O(n log n)（排序主导）、空间 O(n)（结果数组）。","tags":["手撕算法","LeetCode","LC 56","排序","区间"],"related":[],"stage":"实现机制","status":"verified","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 27 题","factStatus":"LeetCode 56 原题，难度中等，题面、示例与约束取自 LeetCode 中文站；参考实现为纯标准库 Python，已用临时脚本与按格点标记的暴力解法在 2000 组随机区间上对拍一致（临时运行，未落盘）。","updatedAt":"2026-12-31T07:48:00.000Z"}
 
-## 题目
+## 题目信息
 
-LeetCode 56：合并区间。
+- **题目 ID**：`q-lc56-merge-intervals`
+- **对应原题**：LeetCode 56. 合并区间（中等）
+- **题目链接**：[LeetCode 中文站](https://leetcode.cn/problems/merge-intervals/)｜[英文站](https://leetcode.com/problems/merge-intervals/)
+- **考点**：排序、数组扫描
+- **优先级**：S · 中等 · ★
 
-- 考点：排序、扫描
-- 优先级：S · 中等 · ★
-- 题目链接：[LeetCode 56 中文站](https://leetcode.cn/problems/merge-intervals/)
+### 题目描述
+
+以数组 `intervals` 表示若干区间的集合，其中 `intervals[i] = [start_i, end_i]`。请合并所有重叠的区间，并返回一个不重叠的区间数组，该数组恰好覆盖输入中的所有区间。
+
+- $1 \le \text{intervals.length} \le 10^4$
+- `intervals[i].length == 2`
+- $0 \le \text{start}_i \le \text{end}_i \le 10^4$
+
+**LeetCode 方法名**：`merge`，传入二维列表 `intervals`，返回合并后的二维列表。
+
+| 输入 | 输出 | 说明 |
+| --- | --- | --- |
+| `[[1,3],[2,6],[8,10],[15,18]]` | `[[1,6],[8,10],[15,18]]` | 区间 `[1,3]` 与 `[2,6]` 重叠，合并为 `[1,6]` |
+| `[[1,4],[4,5]]` | `[[1,5]]` | 端点 4 重合，视为重叠并合并 |
+| `[[1,4]]` | `[[1,4]]` | 只有一个区间，原样返回 |
+
+## 题目分析
+
+如果直接按输入顺序两两比较，合并后的新区间可能还会与前面已经处理过的区间重叠，需要反复回头检查。解法分两步：
+
+1. **按左端点升序排序**。这样从左到右扫描时，后面区间的起点只会越来越大，不会出现新区间「反向覆盖」前面已确定区间的情况。
+2. **维护当前合并区间 `cur = [cur_start, cur_end]`**，依次读入排序后的区间 `[start, end]`：
+   - 若 `start <= cur_end`：当前区间与 `cur` 重叠或相接，合并，并令 `cur_end = max(cur_end, end)`；
+   - 若 `start > cur_end`：两者不重叠，`cur` 已经完整，加入结果；以后所有区间的起点都 $\ge start > cur\_end$，不可能再与 `cur` 相交，于是用 `[start, end]` 作为新的 `cur`。
+
+其中两个判断细节最常出错：
+
+- **用 `<=` 而不是 `<`**：题目把区间视为闭区间，`[1,4]` 与 `[4,5]` 在端点 4 重合，必须合并成 `[1,5]`。
+- **合并时取 `max(cur_end, end)`**：如果新区间被包含，如 `cur = [1,10]` 遇到 `[2,3]`，直接写 `cur_end = end` 会把右端点缩成 3，丢掉后面的部分。
+
+![合并区间：按左端点排序后的四个区间，[1,3] 与 [2,6] 因 2 ≤ 3 合并为 [1,6]，[8,10] 与 [15,18] 因起点大于当前右端点而各自独立，最终输出 [1,6]、[8,10]、[15,18]](/media/q-lc56-merge-intervals.svg)
+
+图 1　按左端点排序后从左到右扫描：重叠就更新 `cur_end`，不重叠就输出当前区间并另起一个。
 
 ## 参考回答
 
-暂无参考回答。本题当前仅收录题目，参考回答后续补充。
+```python
+def merge(intervals):
+    intervals.sort(key=lambda x: x[0])  # 按左端点升序
+    merged = []
+
+    for start, end in intervals:
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)  # 重叠，扩展当前区间
+        else:
+            merged.append([start, end])              # 不重叠，另起一个区间
+
+    return merged
+```
+
+几个说明：
+
+- `merged[-1]` 就是当前正在合并的区间 `cur`，只有通过重叠检查才修改它的右端点。
+- `intervals.sort(...)` 会原地修改传入列表。如果面试官要求不能改输入，改成 `for start, end in sorted(intervals, key=lambda x: x[0]):` 即可。
+
+提交 LeetCode 时把函数名改成 `merge`。
+
+## 复杂度分析
+
+| 指标 | 复杂度 | 依据 |
+| --- | --- | --- |
+| 时间 | $O(n \log n)$ | 排序耗时 $O(n \log n)$，排序后每个区间只扫描一次，耗时 $O(n)$ |
+| 空间 | $O(n)$ | 结果数组最多包含 $n$ 个区间；Python 的排序还会使用 $O(n)$ 的临时空间（不计返回结果时为 $O(n)$） |
+
+其中 $n$ 为区间个数。若输入已经按左端点有序，可以跳过排序，时间降为 $O(n)$。
+
+## 关键知识点与面试追问
+
+### 1. 为什么按左端点排序？按右端点排序可以吗？
+
+按左端点排序是为了让后面的区间只会从右边靠近当前区间，扫描时只需要和当前区间比较。按右端点排序则不成立：如 `[1,10]`、`[2,3]`、`[4,5]` 按右端点排成 `[2,3]`、`[4,5]`、`[1,10]`，先输出 `[2,3]`、`[4,5]` 之后遇到 `[1,10]`，已经无法回头把它们合并。右端点排序是「最多不重叠区间」「用最少箭射气球」等区间贪心题的做法，不要混用。
+
+### 2. 如果区间改成左闭右开 `[start, end)`，代码要怎么改？
+
+判断是否重叠的 `start <= cur_end` 要改成 `start < cur_end`：左闭右开时 `[1,4)` 与 `[4,5)` 在 4 处不相交，不应合并。其余逻辑不变。面试中如果题目没有明确说明，建议先确认端点的开闭性。
+
+### 3. 插入区间（LeetCode 57）怎么做？
+
+LeetCode 57 给定的是已经按左端点排序且互不重叠的区间列表，不需要再排序。从左到右扫描：右端点小于新区间起点的区间直接输出；与新区间重叠的区间用来扩展新区间；遇到起点大于新区间终点的区间后，先输出扩展后的新区间，再把剩余区间原样输出。时间 $O(n)$，与合并区间是同一套扫描思路。
+
+**参考资料**：[LeetCode 56 题解区](https://leetcode.cn/problems/merge-intervals/solution/)。

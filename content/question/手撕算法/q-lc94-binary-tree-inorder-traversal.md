@@ -1,13 +1,97 @@
-{"id":"q-lc94-binary-tree-inorder-traversal","title":"LeetCode 94：二叉树的中序遍历","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 94 二叉树的中序遍历，考点：递归、栈。","tags":["手撕算法","LeetCode","LC 94","递归","栈"],"related":[],"stage":"实现机制","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 41 题"}
+{"id":"q-lc94-binary-tree-inorder-traversal","title":"LeetCode 94：二叉树的中序遍历","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 94 二叉树的中序遍历：递归版三行搞定，迭代版用栈把「先一路走到最左、再回头处理右子树」显式化，讲清指针与栈如何分工，时间 O(n)、空间 O(h)。","tags":["手撕算法","LeetCode","LC 94","递归","栈","二叉树"],"related":[],"stage":"实现机制","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 41 题","updatedAt":"2026-12-31T07:58:00.000Z"}
 
-## 题目
+## 题目信息
 
-LeetCode 94：二叉树的中序遍历。
+- **题目 ID**：`q-lc94-binary-tree-inorder-traversal`
+- **对应原题**：LeetCode 94. 二叉树的中序遍历（简单）
+- **题目链接**：[LeetCode 中文站](https://leetcode.cn/problems/binary-tree-inorder-traversal/)｜[英文站](https://leetcode.com/problems/binary-tree-inorder-traversal/)
+- **考点**：递归、栈、二叉树
+- **优先级**：S · 简单
 
-- 考点：递归、栈
-- 优先级：S · 简单
-- 题目链接：[LeetCode 94 中文站](https://leetcode.cn/problems/binary-tree-inorder-traversal/)
+### 题目描述
+
+给定二叉树的根节点 `root`，返回它的**中序遍历**结果：对每个节点按「左子树 → 根 → 右子树」的顺序访问，输出节点值的列表。
+
+**LeetCode 方法名**：`inorderTraversal`，传入根节点，返回节点值列表。节点数范围为 $0 \leq n \leq 100$，注意空树要返回空列表。
+
+| 输入 | 输出 | 原因 |
+| --- | --- | --- |
+| `root = [1,null,2,3]`（1 无左孩子，右孩子 2 带左孩子 3） | `[1,3,2]` | 1 无左子树直接输出，然后遍历右子树得到 3、2 |
+| `root = []` | `[]` | 空树 |
+| `root = [1]` | `[1]` | 单节点 |
+
+## 题目分析
+
+中序遍历的定义天然是递归的：「遍历一棵树 = 遍历左子树 + 输出根 + 遍历右子树」，所以递归版只需三行，是必须最先掌握的写法。
+
+面试中真正想考的是**迭代版**：递归调用栈里发生的事，换成显式的栈自己管理。关键在于看清递归的执行过程分两步交替进行：
+
+1. **一路向左**：当前节点还有左孩子就把自己压栈、指针左移。压栈的目的是记住「回溯路径」——这些节点的右子树还没处理。
+2. **回头向右**：走到最左没有左孩子了，弹出栈顶（它是当前应该输出的节点），然后指针转向它的右子树，回到第 1 步。
+
+例如树 `1 → 右孩子 2 → 2 的左孩子 3`：从 1 出发，1 无左孩子不压栈、直接输出 1，指针到 2；2 有左孩子 3，压入 2、指针到 3；3 无左孩子，输出 3（栈里是 2）；3 无右孩子，弹栈输出 2；2 无右孩子，栈空且指针为空，结束。结果 `[1, 3, 2]`，与递归一致。
+
+![LC 94 中序遍历迭代执行：树上标注输出次序，右侧五行步骤表逐步显示 cur 指针、栈内容与输出列表的变化](/media/q-lc94-binary-tree-inorder-traversal.svg)
+
+图 1　压栈发生在「一路向左」时，输出发生在节点无左孩子或弹栈回溯时；第 4 步的弹栈就是栈在「记住回溯路径」的作用。
 
 ## 参考回答
 
-暂无参考回答。本题当前仅收录题目，参考回答后续补充。
+先给出面试默认要求的递归版：
+
+```python
+def inorder_traversal(root):
+    result = []
+
+    def dfs(node):
+        if not node:
+            return
+        dfs(node.left)          # 左
+        result.append(node.val)  # 根
+        dfs(node.right)         # 右
+
+    dfs(root)
+    return result
+```
+
+迭代版用栈显式模拟上面两步交替的过程：
+
+```python
+def inorder_traversal(root):
+    result = []
+    stack = []
+    cur = root
+
+    while cur or stack:          # 还有节点未访问，或还有待回溯的节点
+        while cur:               # 一路向左，沿途节点入栈等待回溯
+            stack.append(cur)
+            cur = cur.left
+        cur = stack.pop()        # 最左节点已无左孩子，输出它
+        result.append(cur.val)
+        cur = cur.right          # 转向右子树
+
+    return result
+```
+
+迭代版外层条件 `cur or stack` 容易写错：只判 `cur` 会在弹栈回溯前提前退出（例如树只有右子树且中途指针变为空时栈里还有节点），只判 `stack` 会漏掉 `root` 本身。两个条件合起来才是「遍历尚未完成」的准确含义。
+
+提交 LeetCode 时将函数名改为 `inorderTraversal` 即可。
+
+## 复杂度分析
+
+| 指标 | 复杂度 | 依据 |
+| --- | --- | --- |
+| 时间 | $O(n)$ | 每个节点恰好被压栈一次、弹栈一次，输出一次 |
+| 空间 | $O(h)$ | $h$ 是树高：栈里最多保存一条「从根到当前节点」路径上的节点；递归版同理是调用栈深度，链状树退化为 $O(n)$，平衡树为 $O(\log n)$ |
+
+## 关键知识点与面试追问
+
+### 前序、后序的迭代版和这版差在哪？
+
+本题模板是中序专属的：节点在**弹栈时**输出，天然保证「左子树全部输出后」才轮到根。前序只需在**节点入栈前**（或第一次访问时）就输出，先压右孩子再压左孩子即可，结构更简单。后序最麻烦，常用技巧是按「根右左」遍历后整体反转，或者记录「上一个访问的节点」来判断右子树是否处理完。面试时能讲清「输出时机不同」这一点，三种遍历就串起来了。
+
+### 不用栈也不用递归可以吗？
+
+可以，Morris 遍历利用叶子节点的空 `right` 指针临时指回中序后继，把空间降到 $O(1)$，代价是遍历过程中会临时修改树结构（结束后还原）。属于加分项，被问到再说即可，不必主动展开。
+
+**参考资料**：[LeetCode 94. 二叉树的中序遍历](https://leetcode.cn/problems/binary-tree-inorder-traversal/)。
