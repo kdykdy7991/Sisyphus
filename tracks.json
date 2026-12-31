@@ -272,7 +272,8 @@
     "questions": [
       "q-agent-project-evaluation",
       "q-agent-trace-attribution",
-      "q-agent-badcase-feedback-loop"
+      "q-agent-badcase-feedback-loop",
+      "q-agent-eval-reproducibility"
     ],
     "related": [
       "agent-assessment-00"

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-label="Agent 评测环境的两种可复现方案：数据快照冻结数据源、保留 Agent 自主探索，适合端到端能力评测；工具录制与回放冻结查询结果、按工具名与参数匹配，适合低成本高频回归">
+<defs>
+  <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#60708c"/></marker>
+</defs>
+<rect width="1040" height="620" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+  <text id="t-title" x="36" y="46" font-size="22" font-weight="700" fill="#26334a">Agent 评测环境如何保持稳定与可复现</text>
+  <text id="t-sub" x="36" y="72" font-size="13" fill="#5a687d">仅固定任务输入与评分标准不够：外部工具返回的数据随时间变化，也会成为结果差异的来源</text>
+
+  <rect x="36" y="96" width="468" height="60" rx="10" fill="#f1f5fa" stroke="#c9d5e6" stroke-width="1.4"/>
+  <text id="t1a" x="54" y="120" font-size="14" font-weight="700" fill="#263249">可固定的部分</text>
+  <text id="t1b" x="54" y="142" font-size="12" fill="#5b6880">任务输入 · 评分标准 · 模型与采样配置</text>
+  <text id="t-plus" x="515" y="134" font-size="22" font-weight="700" fill="#60708c" text-anchor="middle">+</text>
+  <rect x="536" y="96" width="468" height="60" rx="10" fill="#fff8ec" stroke="#ecd3a9" stroke-width="1.4"/>
+  <text id="t2a" x="554" y="120" font-size="14" font-weight="700" fill="#80581a">随时间变化的外部数据</text>
+  <text id="t2b" x="554" y="142" font-size="12" fill="#7d591f">日志 · 监控指标 · 告警记录 · 设备状态</text>
+
+  <rect x="36" y="180" width="468" height="42" rx="10" fill="#e4f2ef" stroke="#71ae92" stroke-width="1.5"/>
+  <text id="t3a" x="54" y="207" font-size="15" font-weight="700" fill="#1f5f49">方案一 · 数据快照（冻结数据源）</text>
+  <rect x="536" y="180" width="468" height="42" rx="10" fill="#fff8ec" stroke="#d9b26f" stroke-width="1.5"/>
+  <text id="t3b" x="554" y="207" font-size="15" font-weight="700" fill="#80581a">方案二 · 工具录制与回放（冻结查询结果）</text>
+
+  <rect x="36" y="232" width="468" height="264" rx="10" fill="#ffffff" stroke="#dbe2ee" stroke-width="1.4"/>
+  <rect x="54" y="248" width="432" height="54" rx="7" fill="#f3faf7" stroke="#b8dccb"/>
+  <text id="t4a" x="68" y="270" font-size="13" font-weight="700" fill="#1f5f49">构建评测集时冻结历史数据</text>
+  <text id="t4b" x="68" y="291" font-size="11.5" fill="#2e6b56">故障期间日志、指标、告警与设备状态独立存储，与样本绑定</text>
+  <path d="M270 304 V320" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="54" y="322" width="432" height="54" rx="7" fill="#f3faf7" stroke="#b8dccb"/>
+  <text id="t5a" x="68" y="344" font-size="13" font-weight="700" fill="#1f5f49">工具接口不变，切换底层数据源</text>
+  <text id="t5b" x="68" y="365" font-size="11.5" fill="#2e6b56">底层数据源指向冻结快照，不再读取实时业务环境</text>
+  <path d="M270 378 V394" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="54" y="396" width="432" height="54" rx="7" fill="#f3faf7" stroke="#b8dccb"/>
+  <text id="t6a" x="68" y="418" font-size="13" font-weight="700" fill="#1f5f49">Agent 自主探索</text>
+  <text id="t6b" x="68" y="439" font-size="11.5" fill="#2e6b56">自由选择工具、构造查询参数、尝试不同排查路径</text>
+  <rect x="54" y="460" width="432" height="26" rx="6" fill="#e4f2ef"/>
+  <text id="t7" x="68" y="478" font-size="11.5" font-weight="700" fill="#1f5f49">适合：端到端能力评测，保留自主探索能力</text>
+
+  <rect x="536" y="232" width="468" height="264" rx="10" fill="#ffffff" stroke="#dbe2ee" stroke-width="1.4"/>
+  <rect x="554" y="248" width="432" height="54" rx="7" fill="#fffaf0" stroke="#ecd3a9"/>
+  <text id="t8a" x="568" y="270" font-size="13" font-weight="700" fill="#80581a">执行时录制工具调用</text>
+  <text id="t8b" x="568" y="291" font-size="11.5" fill="#7d591f">记录工具名称、调用参数和原始返回结果</text>
+  <path d="M770 304 V320" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="554" y="322" width="432" height="54" rx="7" fill="#fffaf0" stroke="#ecd3a9"/>
+  <text id="t9a" x="568" y="344" font-size="13" font-weight="700" fill="#80581a">回放时按「工具名 + 参数」匹配</text>
+  <text id="t9b" x="568" y="365" font-size="11.5" fill="#7d591f">命中即直接返回历史结果，不依赖真实业务环境</text>
+  <path d="M770 378 V394" fill="none" stroke="#60708c" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="554" y="396" width="432" height="54" rx="7" fill="#fdf0ec" stroke="#e6c1b5"/>
+  <text id="t10a" x="568" y="418" font-size="13" font-weight="700" fill="#8c3f2c">局限：未命中无法回放</text>
+  <text id="t10b" x="568" y="439" font-size="11.5" fill="#9c5a48">出现历史记录中未出现的工具调用时无法直接匹配</text>
+  <rect x="554" y="460" width="432" height="26" rx="6" fill="#fff8ec"/>
+  <text id="t11" x="568" y="478" font-size="11.5" font-weight="700" fill="#80581a">适合：低成本、高频次的回归测试，验证优化是否引入退化</text>
+
+  <rect x="36" y="512" width="968" height="84" rx="10" fill="#f1f5fa" stroke="#c9d5e6" stroke-width="1.4"/>
+  <text id="t12" x="54" y="538" font-size="13" font-weight="700" fill="#263249">本质区别与选型</text>
+  <text id="t13" x="54" y="560" font-size="12" fill="#263249">数据快照冻结数据源，查询范围自由；工具回放冻结查询结果，只覆盖已录制的调用。</text>
+  <text id="t14" x="54" y="582" font-size="12" fill="#263249">优先用数据快照做完整能力评测，用工具回放做低成本、高频回归。</text>
+</g>
+</svg>
