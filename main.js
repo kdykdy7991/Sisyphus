@@ -238,7 +238,7 @@ function numberedLink(url, title, index, active = false) {
   return `<a class="numbered-link" href="${url}"${active ? ' aria-current="page"' : ""}><span class="list-number">${index + 1}.</span><span>${esc(title)}</span></a>`;
 }
 const listPageSize = 30;
-const questionPageSize = 8;
+const questionPageSize = 12;
 function paginate(items, route, query, pageSize = listPageSize) {
   const params = new URLSearchParams(query);
   const last = Math.max(1, Math.ceil(items.length / pageSize));
