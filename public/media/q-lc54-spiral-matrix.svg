@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510" width="720" height="510" role="img">
+  <title>螺旋矩阵：按上、右、下、左四条边依次遍历并收缩边界</title>
+  <desc>以 4×4 矩阵为例，格子大字是访问顺序，小字是原矩阵值。第 1 至 4 步沿上边向右，5 至 7 步沿右列向下，8 至 10 步沿下边向左，11 至 12 步沿左列向上，收缩后第 13 至 16 步遍历内层。四个方向分别用蓝、绿、橙、红表示。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="510" fill="#ffffff"/>
+
+    <text id="lc54-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">按四条边顺时针遍历，走完一条边就收缩边界</text>
+    <text id="lc54-subtitle" x="28" y="64" font-size="15" fill="#475569">4×4 矩阵：格子中大字是访问顺序，小字是原值</text>
+
+    <!-- 第 0 行 -->
+    <rect x="62" y="114" width="60" height="60" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc54-s1" x="92" y="142" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc54-v1" x="92" y="161" font-size="11" fill="#64748b" text-anchor="middle">值 1</text>
+    <rect x="126" y="114" width="60" height="60" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc54-s2" x="156" y="142" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc54-v2" x="156" y="161" font-size="11" fill="#64748b" text-anchor="middle">值 2</text>
+    <rect x="190" y="114" width="60" height="60" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc54-s3" x="220" y="142" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc54-v3" x="220" y="161" font-size="11" fill="#64748b" text-anchor="middle">值 3</text>
+    <rect x="254" y="114" width="60" height="60" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc54-s4" x="284" y="142" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">4</text>
+    <text id="lc54-v4" x="284" y="161" font-size="11" fill="#64748b" text-anchor="middle">值 4</text>
+
+    <!-- 第 1 行 -->
+    <rect x="62" y="178" width="60" height="60" rx="6" fill="#fdf6f6" stroke="#d66b6b"/>
+    <text id="lc54-s12" x="92" y="206" font-size="18" font-weight="700" fill="#b95353" text-anchor="middle">12</text>
+    <text id="lc54-v12" x="92" y="225" font-size="11" fill="#64748b" text-anchor="middle">值 5</text>
+    <rect x="126" y="178" width="60" height="60" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc54-s13" x="156" y="206" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">13</text>
+    <text id="lc54-v13" x="156" y="225" font-size="11" fill="#64748b" text-anchor="middle">值 6</text>
+    <rect x="190" y="178" width="60" height="60" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc54-s14" x="220" y="206" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">14</text>
+    <text id="lc54-v14" x="220" y="225" font-size="11" fill="#64748b" text-anchor="middle">值 7</text>
+    <rect x="254" y="178" width="60" height="60" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+    <text id="lc54-s5" x="284" y="206" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+    <text id="lc54-v5" x="284" y="225" font-size="11" fill="#64748b" text-anchor="middle">值 8</text>
+
+    <!-- 第 2 行 -->
+    <rect x="62" y="242" width="60" height="60" rx="6" fill="#fdf6f6" stroke="#d66b6b"/>
+    <text id="lc54-s11" x="92" y="270" font-size="18" font-weight="700" fill="#b95353" text-anchor="middle">11</text>
+    <text id="lc54-v11" x="92" y="289" font-size="11" fill="#64748b" text-anchor="middle">值 9</text>
+    <rect x="126" y="242" width="60" height="60" rx="6" fill="#fff7ed" stroke="#fb923c"/>
+    <text id="lc54-s16" x="156" y="270" font-size="18" font-weight="700" fill="#c2410c" text-anchor="middle">16</text>
+    <text id="lc54-v16" x="156" y="289" font-size="11" fill="#64748b" text-anchor="middle">值 10</text>
+    <rect x="190" y="242" width="60" height="60" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+    <text id="lc54-s15" x="220" y="270" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">15</text>
+    <text id="lc54-v15" x="220" y="289" font-size="11" fill="#64748b" text-anchor="middle">值 11</text>
+    <rect x="254" y="242" width="60" height="60" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+    <text id="lc54-s6" x="284" y="270" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">6</text>
+    <text id="lc54-v6" x="284" y="289" font-size="11" fill="#64748b" text-anchor="middle">值 12</text>
+
+    <!-- 第 3 行 -->
+    <rect x="62" y="306" width="60" height="60" rx="6" fill="#fff7ed" stroke="#fb923c"/>
+    <text id="lc54-s10" x="92" y="334" font-size="18" font-weight="700" fill="#c2410c" text-anchor="middle">10</text>
+    <text id="lc54-v10" x="92" y="353" font-size="11" fill="#64748b" text-anchor="middle">值 13</text>
+    <rect x="126" y="306" width="60" height="60" rx="6" fill="#fff7ed" stroke="#fb923c"/>
+    <text id="lc54-s9" x="156" y="334" font-size="18" font-weight="700" fill="#c2410c" text-anchor="middle">9</text>
+    <text id="lc54-v9" x="156" y="353" font-size="11" fill="#64748b" text-anchor="middle">值 14</text>
+    <rect x="190" y="306" width="60" height="60" rx="6" fill="#fff7ed" stroke="#fb923c"/>
+    <text id="lc54-s8" x="220" y="334" font-size="18" font-weight="700" fill="#c2410c" text-anchor="middle">8</text>
+    <text id="lc54-v8" x="220" y="353" font-size="11" fill="#64748b" text-anchor="middle">值 15</text>
+    <rect x="254" y="306" width="60" height="60" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+    <text id="lc54-s7" x="284" y="334" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">7</text>
+    <text id="lc54-v7" x="284" y="353" font-size="11" fill="#64748b" text-anchor="middle">值 16</text>
+
+    <text id="lc54-grid-note" x="60" y="392" font-size="13" fill="#64748b">外圈 1~12、内圈 13~16，逐层收缩</text>
+
+    <line x1="338" y1="92" x2="338" y2="452" stroke="#e2e8f0"/>
+
+    <text id="lc54-bound-head" x="358" y="112" font-size="16" font-weight="700" fill="#334155">四条边与边界收缩</text>
+    <text id="lc54-bound0" x="358" y="140" font-size="13" fill="#64748b">初始：top=0，bottom=3，left=0，right=3</text>
+
+    <text id="lc54-step1" x="358" y="176" font-size="14" fill="#475569">① 上行：left → right，然后 top += 1</text>
+    <text id="lc54-step2" x="358" y="208" font-size="14" fill="#475569">② 右列：top → bottom，然后 right -= 1</text>
+    <text id="lc54-step3a" x="358" y="240" font-size="14" fill="#475569">③ 若 top &lt;= bottom：下行 right → left</text>
+    <text id="lc54-step3b" x="384" y="262" font-size="14" fill="#475569">然后 bottom -= 1</text>
+    <text id="lc54-step4a" x="358" y="294" font-size="14" fill="#475569">④ 若 left &lt;= right：左列 bottom → top</text>
+    <text id="lc54-step4b" x="384" y="316" font-size="14" fill="#475569">然后 left += 1</text>
+
+    <text id="lc54-guard-head" x="358" y="352" font-size="15" font-weight="700" fill="#334155">为什么后两步要加 if 判断</text>
+    <text id="lc54-guard1" x="358" y="378" font-size="13.5" fill="#475569">边界收缩后可能只剩一行或一列，</text>
+    <text id="lc54-guard2" x="358" y="400" font-size="13.5" fill="#475569">不检查就会把该行或该列重复访问。</text>
+
+    <!-- 图例 -->
+    <rect x="358" y="416" width="14" height="14" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc54-legend-r" x="380" y="428" font-size="13" fill="#475569">向右行</text>
+    <rect x="486" y="416" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#10b981"/>
+    <text id="lc54-legend-d" x="508" y="428" font-size="13" fill="#475569">向下行</text>
+    <rect x="358" y="438" width="14" height="14" rx="3" fill="#fff7ed" stroke="#fb923c"/>
+    <text id="lc54-legend-l" x="380" y="450" font-size="13" fill="#475569">向左行</text>
+    <rect x="486" y="438" width="14" height="14" rx="3" fill="#fdf6f6" stroke="#d66b6b"/>
+    <text id="lc54-legend-u" x="508" y="450" font-size="13" fill="#475569">向上行</text>
+
+    <line x1="28" y1="470" x2="692" y2="470" stroke="#e2e8f0"/>
+    <text id="lc54-footer" x="28" y="492" font-size="15" fill="#64748b">每格只访问一次：时间 O(m·n)，除输出数组外只维护四个边界变量，额外空间 O(1)。</text>
+  </g>
+</svg>

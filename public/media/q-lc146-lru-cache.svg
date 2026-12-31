@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img">
+  <title>LRU 缓存结构：哈希表加带虚拟头尾的双向链表</title>
+  <desc>容量为 2、执行 put(1,1)、put(2,2)、get(1) 之后的结构：哈希表 cache 有两条记录，key=1 指向节点 1，key=2 指向节点 2；双向链表带 head 与 tail 两个虚拟节点，顺序为 head、节点 1、节点 2、tail。节点 1 在头部是最近使用，节点 2 靠近尾部是最久未使用；淘汰时删除 tail.prev 指向的节点并从哈希表删除它的 key。</desc>
+  <defs>
+    <marker id="lc146s-next" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#475569"/></marker>
+    <marker id="lc146s-prev" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#64748b"/></marker>
+    <marker id="lc146s-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#60a5fa"/></marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="470" fill="#ffffff"/>
+
+    <text id="lc146s-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">哈希表定位节点，双向链表维护使用顺序</text>
+    <text id="lc146s-subtitle" x="28" y="66" font-size="16" fill="#475569">容量 capacity = 2；状态为 put(1,1) → put(2,2) → get(1) 之后，左侧最近使用</text>
+
+    <text id="lc146s-map" x="52" y="108" font-size="15" font-weight="700" fill="#334155">哈希表 cache：key → 节点引用</text>
+    <rect x="176" y="130" width="84" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc146s-k1" x="218" y="155" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">key = 1</text>
+    <rect x="334" y="130" width="84" height="38" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc146s-k2" x="376" y="155" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">key = 2</text>
+    <line x1="218" y1="172" x2="218" y2="252" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#lc146s-blue)"/>
+    <line x1="376" y1="172" x2="376" y2="252" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#lc146s-blue)"/>
+
+    <text id="lc146s-tip-left" x="52" y="238" font-size="14" fill="#64748b">头部 = 最近使用</text>
+    <text id="lc146s-tip-right" x="496" y="238" font-size="14" fill="#64748b">尾部 = 最久未使用</text>
+
+    <rect x="52" y="260" width="64" height="74" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text id="lc146s-head" x="84" y="303" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">head</text>
+    <rect x="176" y="260" width="84" height="74" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text id="lc146s-n1k" x="218" y="290" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">key = 1</text>
+    <text id="lc146s-n1v" x="218" y="315" font-size="14" fill="#1e293b" text-anchor="middle">val = 1</text>
+    <rect x="334" y="260" width="84" height="74" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text id="lc146s-n2k" x="376" y="290" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">key = 2</text>
+    <text id="lc146s-n2v" x="376" y="315" font-size="14" fill="#1e293b" text-anchor="middle">val = 2</text>
+    <rect x="496" y="260" width="64" height="74" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text id="lc146s-tail" x="528" y="303" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">tail</text>
+
+    <line x1="121" y1="282" x2="171" y2="282" stroke="#475569" stroke-width="1.5" marker-end="url(#lc146s-next)"/>
+    <line x1="171" y1="314" x2="121" y2="314" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc146s-prev)"/>
+    <line x1="265" y1="282" x2="329" y2="282" stroke="#475569" stroke-width="1.5" marker-end="url(#lc146s-next)"/>
+    <line x1="329" y1="314" x2="265" y2="314" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc146s-prev)"/>
+    <line x1="423" y1="282" x2="491" y2="282" stroke="#475569" stroke-width="1.5" marker-end="url(#lc146s-next)"/>
+    <line x1="491" y1="314" x2="423" y2="314" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc146s-prev)"/>
+
+    <text id="lc146s-note1" x="28" y="372" font-size="14" fill="#475569">get / put 命中：cache[key] 直接定位节点，摘除后插到 head 之后（成为最近使用）。</text>
+    <text id="lc146s-note2" x="28" y="398" font-size="14" fill="#475569">put 新键超容量：淘汰 tail.prev 指向的最久未使用节点，并 del cache[该节点的 key]。</text>
+
+    <line x1="28" y1="422" x2="692" y2="422" stroke="#e2e8f0"/>
+    <text id="lc146s-footer" x="28" y="448" font-size="14" fill="#64748b">哈希表负责 O(1) 定位，双向链表负责 O(1) 摘除与插入；节点要保存 key 以便淘汰时删 cache。</text>
+  </g>
+</svg>

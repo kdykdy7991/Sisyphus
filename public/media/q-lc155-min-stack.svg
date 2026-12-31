@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384" role="img">
+  <title>最小栈：数据栈与辅助栈同步入栈出栈，辅助栈栈顶即当前最小值</title>
+  <desc>依次 push(-2)、push(0)、push(-3) 后，数据栈从栈底到栈顶为 -2、0、-3；辅助栈记录每层对应的最小值，从栈底到栈顶为 -2、-2、-3，栈顶 -3 即 getMin 结果。pop 时两栈同步弹出 -3，top 变为 0，getMin 变为辅助栈新栈顶 -2。</desc>
+  <defs>
+    <marker id="lc155-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="384" fill="#ffffff"/>
+
+    <text id="lc155-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">辅助栈同步记录每个栈深对应的最小值</text>
+    <text id="lc155-subtitle" x="28" y="64" font-size="16" fill="#475569">依次 push(-2)、push(0)、push(-3) 之后的状态</text>
+
+    <text id="lc155-data-label" x="215" y="118" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">数据栈 stack</text>
+    <text id="lc155-min-label" x="505" y="118" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">辅助栈 min_stack</text>
+
+    <text id="lc155-data-top-tag" x="138" y="159" font-size="14" fill="#64748b" text-anchor="end">栈顶</text>
+    <text id="lc155-data-bottom-tag" x="138" y="243" font-size="14" fill="#64748b" text-anchor="end">栈底</text>
+    <text id="lc155-min-top-tag" x="582" y="159" font-size="14" fill="#64748b">栈顶</text>
+    <text id="lc155-min-bottom-tag" x="582" y="243" font-size="14" fill="#64748b">栈底</text>
+
+    <rect x="150" y="216" width="130" height="42" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="150" y="174" width="130" height="42" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="150" y="132" width="130" height="42" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc155-data-v1" x="215" y="243" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">-2</text>
+    <text id="lc155-data-v2" x="215" y="201" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">0</text>
+    <text id="lc155-data-v3" x="215" y="159" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">-3</text>
+
+    <rect x="440" y="216" width="130" height="42" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="440" y="174" width="130" height="42" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="440" y="132" width="130" height="42" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text id="lc155-min-v1" x="505" y="243" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">-2</text>
+    <text id="lc155-min-v2" x="505" y="201" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">-2</text>
+    <text id="lc155-min-v3" x="505" y="159" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">-3</text>
+
+    <text id="lc155-gap1" x="360" y="184" font-size="14" fill="#475569" text-anchor="middle">同步 push / pop</text>
+    <text id="lc155-gap2" x="360" y="204" font-size="14" fill="#64748b" text-anchor="middle">记录当前最小值</text>
+    <line x1="290" y1="226" x2="430" y2="226" stroke="#64748b" stroke-width="2" marker-end="url(#lc155-arrow)"/>
+
+    <text id="lc155-top-note" x="215" y="288" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">top() = -3</text>
+    <text id="lc155-min-note" x="505" y="288" font-size="15" font-weight="700" fill="#047857" text-anchor="middle">getMin() = -3</text>
+
+    <line x1="28" y1="308" x2="692" y2="308" stroke="#e2e8f0"/>
+    <text id="lc155-pop-note" x="28" y="334" font-size="15" fill="#475569">pop() 同步弹出两栈栈顶 -3：top() 变为 0，getMin() 变为辅助栈新栈顶 -2。</text>
+    <text id="lc155-footer" x="28" y="362" font-size="14" fill="#64748b">辅助栈每层保存「从栈底到该层的最小值」，push、pop、top、getMin 都是 O(1)。</text>
+  </g>
+</svg>

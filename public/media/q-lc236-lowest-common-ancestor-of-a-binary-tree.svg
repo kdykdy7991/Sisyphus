@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img">
+  <title>二叉树的最近公共祖先：后序遍历自底向上返回目标节点</title>
+  <desc>树根为 3，左右子树分别包含 5 与 1；5 的子树有 6、2，2 的子树有 7、4。以 p = 5、q = 4 为例，节点 2 向右找到 4 并返回 4，节点 5 本身是 p 于是返回 5，根 3 收到左子树返回的 5 与右子树的 None，答案为 5。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="500" fill="#ffffff"/>
+
+    <text id="lc236-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">后序遍历：自底向上返回找到的目标节点</text>
+    <text id="lc236-subtitle" x="28" y="64" font-size="16" fill="#475569">以 p = 5、q = 4 为例；节点内数字为值</text>
+
+    <!-- 树边 -->
+    <line x1="190" y1="120" x2="105" y2="200" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="190" y1="120" x2="275" y2="200" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="105" y1="200" x2="55" y2="282" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="105" y1="200" x2="155" y2="282" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="155" y1="282" x2="120" y2="364" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="155" y1="282" x2="190" y2="364" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="275" y1="200" x2="240" y2="282" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="275" y1="200" x2="315" y2="282" stroke="#cbd5e1" stroke-width="2"/>
+
+    <!-- 普通节点 -->
+    <circle cx="190" cy="120" r="21" fill="#f8fafc" stroke="#e2e8f0"/>
+    <circle cx="275" cy="200" r="21" fill="#f8fafc" stroke="#e2e8f0"/>
+    <circle cx="55" cy="282" r="21" fill="#f8fafc" stroke="#e2e8f0"/>
+    <circle cx="155" cy="282" r="21" fill="#f8fafc" stroke="#e2e8f0"/>
+    <circle cx="240" cy="282" r="21" fill="#f8fafc" stroke="#e2e8f0"/>
+    <circle cx="315" cy="282" r="21" fill="#f8fafc" stroke="#e2e8f0"/>
+    <circle cx="120" cy="364" r="21" fill="#f8fafc" stroke="#e2e8f0"/>
+
+    <!-- 目标/答案节点 -->
+    <circle cx="105" cy="200" r="23" fill="#ecfdf5" stroke="#fb923c" stroke-width="3"/>
+    <circle cx="190" cy="364" r="21" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+
+    <text id="lc236-n3" x="190" y="126" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">3</text>
+    <text id="lc236-n5" x="105" y="206" font-size="17" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+    <text id="lc236-n1" x="275" y="206" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">1</text>
+    <text id="lc236-n6" x="55" y="288" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">6</text>
+    <text id="lc236-n2" x="155" y="288" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">2</text>
+    <text id="lc236-n0" x="240" y="288" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">0</text>
+    <text id="lc236-n8" x="315" y="288" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">8</text>
+    <text id="lc236-n7" x="120" y="370" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">7</text>
+    <text id="lc236-n4" x="190" y="370" font-size="17" font-weight="700" fill="#047857" text-anchor="middle">4</text>
+
+    <text id="lc236-plabel" x="78" y="205" font-size="13" font-weight="700" fill="#c2410c" text-anchor="end">p / LCA</text>
+    <text id="lc236-qlabel" x="190" y="405" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">q = 4</text>
+
+    <line x1="352" y1="88" x2="352" y2="444" stroke="#e2e8f0"/>
+
+    <text id="lc236-rule-head" x="374" y="108" font-size="16" font-weight="700" fill="#334155">递归返回规则</text>
+    <text id="lc236-rule1" x="374" y="142" font-size="15" fill="#475569">1. 为空或未找到目标 → 返回 None</text>
+    <text id="lc236-rule2" x="374" y="172" font-size="15" fill="#475569">2. 当前节点就是 p 或 q → 返回自己</text>
+    <text id="lc236-rule3" x="374" y="202" font-size="15" fill="#475569">3. 左右都有返回值 → 当前节点是 LCA</text>
+    <text id="lc236-rule4" x="374" y="232" font-size="15" fill="#475569">4. 只有一边有值 → 继续向上传递</text>
+
+    <text id="lc236-eg-head" x="374" y="282" font-size="16" font-weight="700" fill="#334155">示例推演</text>
+    <text id="lc236-eg1" x="374" y="314" font-size="15" fill="#475569">节点 2：左 None、右 4 → 返回 4</text>
+    <text id="lc236-eg2" x="374" y="344" font-size="15" fill="#475569">节点 5：自己是 p → 直接返回 5</text>
+    <text id="lc236-eg3" x="374" y="374" font-size="15" fill="#475569">节点 3：左 5、右 None → 返回 5</text>
+    <text id="lc236-eg4" x="374" y="404" font-size="15" font-weight="700" fill="#c2410c">所以答案是节点 5，不是根 3</text>
+
+    <text id="lc236-legend" x="374" y="438" font-size="13" fill="#64748b">绿：p / q 目标节点；橙描边：最终答案</text>
+
+    <line x1="28" y1="458" x2="692" y2="458" stroke="#e2e8f0"/>
+    <text id="lc236-footer" x="28" y="484" font-size="15" fill="#64748b">每个节点只访问一次：时间 O(n)，递归栈空间 O(h)，h 为树高。</text>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img">
+  <title>二叉树最大路径和：单臂 gain 与拐点路径分开算</title>
+  <desc>root = [-10, 9, 20, null, null, 15, 7] 的后序计算：gain(9)=9、gain(15)=15、gain(7)=7；gain(20)=20+max(0,15,7)=35，以 20 为拐点的路径 15+20+7=42；gain(-10)=-10+max(0,9,35)=25，以 -10 为拐点的路径 9+(-10)+35=34。最大路径和为 42。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="760" height="520" fill="#ffffff"/>
+
+    <text id="lc124-title" x="28" y="40" font-size="22" font-weight="700" fill="#0f172a">单臂 gain 与拐点路径要分开算</text>
+    <text id="lc124-subtitle" x="28" y="70" font-size="15" fill="#475569">root = [-10, 9, 20, null, null, 15, 7]；绿色为最大路径 15 → 20 → 7</text>
+
+    <line x1="174" y1="172" x2="114" y2="246" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="206" y1="172" x2="276" y2="246" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="278" y1="292" x2="242" y2="366" stroke="#16a34a" stroke-width="3.2"/>
+    <line x1="302" y1="292" x2="338" y2="366" stroke="#16a34a" stroke-width="3.2"/>
+
+    <circle cx="190" cy="150" r="26" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text id="lc124-n1" x="190" y="158" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">-10</text>
+    <circle cx="100" cy="270" r="26" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text id="lc124-n2" x="100" y="278" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">9</text>
+    <circle cx="290" cy="270" r="26" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+    <text id="lc124-n3" x="290" y="278" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle">20</text>
+    <circle cx="230" cy="390" r="26" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+    <text id="lc124-n4" x="230" y="398" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle">15</text>
+    <circle cx="350" cy="390" r="26" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+    <text id="lc124-n5" x="350" y="398" font-size="19" font-weight="700" fill="#15803d" text-anchor="middle">7</text>
+
+    <text id="lc124-green" x="190" y="472" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">最大路径：15 + 20 + 7 = 42</text>
+
+    <line x1="404" y1="100" x2="404" y2="480" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text id="lc124-h1" x="455" y="130" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">节点</text>
+    <text id="lc124-h2" x="570" y="130" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">gain(v)</text>
+    <text id="lc124-h3" x="690" y="130" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">拐点(v)</text>
+    <line x1="420" y1="142" x2="740" y2="142" stroke="#cbd5e1" stroke-width="1.2"/>
+
+    <text id="lc124-r1a" x="455" y="174" font-size="15" fill="#334155" text-anchor="middle">-10</text>
+    <text id="lc124-r1b" x="570" y="174" font-size="15" fill="#334155" text-anchor="middle">25</text>
+    <text id="lc124-r1c" x="690" y="174" font-size="15" fill="#334155" text-anchor="middle">34</text>
+
+    <text id="lc124-r2a" x="455" y="206" font-size="15" fill="#334155" text-anchor="middle">9</text>
+    <text id="lc124-r2b" x="570" y="206" font-size="15" fill="#334155" text-anchor="middle">9</text>
+    <text id="lc124-r2c" x="690" y="206" font-size="15" fill="#334155" text-anchor="middle">9</text>
+
+    <rect x="420" y="222" width="320" height="34" rx="6" fill="#f0fdf4"/>
+    <text id="lc124-r3a" x="455" y="245" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">20</text>
+    <text id="lc124-r3b" x="570" y="245" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">35</text>
+    <text id="lc124-r3c" x="690" y="245" font-size="15" font-weight="700" fill="#15803d" text-anchor="middle">42</text>
+
+    <text id="lc124-r4a" x="455" y="278" font-size="15" fill="#334155" text-anchor="middle">15</text>
+    <text id="lc124-r4b" x="570" y="278" font-size="15" fill="#334155" text-anchor="middle">15</text>
+    <text id="lc124-r4c" x="690" y="278" font-size="15" fill="#334155" text-anchor="middle">15</text>
+
+    <text id="lc124-r5a" x="455" y="310" font-size="15" fill="#334155" text-anchor="middle">7</text>
+    <text id="lc124-r5b" x="570" y="310" font-size="15" fill="#334155" text-anchor="middle">7</text>
+    <text id="lc124-r5c" x="690" y="310" font-size="15" fill="#334155" text-anchor="middle">7</text>
+    <line x1="420" y1="328" x2="740" y2="328" stroke="#cbd5e1" stroke-width="1.2"/>
+
+    <text id="lc124-f1" x="420" y="362" font-size="13.5" fill="#1e293b">gain(v) = v.val + max(0, gain(L), gain(R))</text>
+    <text id="lc124-f2" x="420" y="392" font-size="13.5" fill="#1e293b">拐点(v) = v.val + max(0, gain(L)) + max(0, gain(R))</text>
+    <text id="lc124-f3" x="420" y="422" font-size="13.5" fill="#1e293b">答案 = max(所有节点的拐点)</text>
+    <text id="lc124-note" x="420" y="466" font-size="13.5" fill="#64748b">gain 交给父节点只能选一侧，拐点可取两侧</text>
+  </g>
+</svg>

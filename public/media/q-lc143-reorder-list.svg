@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 510" width="720" height="510" role="img">
+  <title>重排链表：找中点、反转后半段、交替合并</title>
+  <desc>head = [1,2,3,4,5] 的三步：快慢指针找到中点 3 并在 3 与 4 之间断开；反转后半段 4→5 得 5→4；交替合并前后两半得 1→5→2→4→3。</desc>
+  <defs>
+    <marker id="lc143-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="510" fill="#ffffff"/>
+
+    <text id="lc143-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">三步原地重排：找中点 → 反转后半 → 交替合并</text>
+    <text id="lc143-subtitle" x="28" y="64" font-size="16" fill="#475569">head = [1,2,3,4,5]；只改 next 指针，不交换节点值</text>
+
+    <text id="lc143-r1" x="40" y="104" font-size="16" font-weight="700" fill="#334155">① 找中点并断开（slow 停在 3）</text>
+    <rect x="60" y="122" width="52" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="136" y="122" width="52" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="212" y="122" width="52" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="288" y="122" width="52" height="44" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+    <rect x="364" y="122" width="52" height="44" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+    <text id="lc143-v01" x="86" y="151" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc143-v02" x="162" y="151" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc143-v03" x="238" y="151" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc143-v04" x="314" y="151" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">4</text>
+    <text id="lc143-v05" x="390" y="151" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">5</text>
+    <line x1="114" y1="144" x2="132" y2="144" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <line x1="190" y1="144" x2="208" y2="144" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <line x1="342" y1="144" x2="360" y2="144" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <line x1="276" y1="116" x2="276" y2="178" stroke="#d66b6b" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text id="lc143-slow" x="238" y="190" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">slow</text>
+    <text id="lc143-n1a" x="456" y="142" font-size="15" fill="#475569">first：1 → 2 → 3</text>
+    <text id="lc143-n1b" x="456" y="166" font-size="15" fill="#475569">second：4 → 5</text>
+    <text id="lc143-n1c" x="456" y="190" font-size="15" fill="#475569">在 3 与 4 之间断开</text>
+    <line x1="28" y1="208" x2="692" y2="208" stroke="#e2e8f0"/>
+
+    <text id="lc143-r2" x="40" y="230" font-size="16" font-weight="700" fill="#334155">② 反转后半段（prev 从 None 出发）</text>
+    <rect x="60" y="246" width="52" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="136" y="246" width="52" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="212" y="246" width="52" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="320" y="246" width="52" height="44" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+    <rect x="396" y="246" width="52" height="44" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+    <text id="lc143-v11" x="86" y="275" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc143-v12" x="162" y="275" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc143-v13" x="238" y="275" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc143-v14" x="346" y="275" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">5</text>
+    <text id="lc143-v15" x="422" y="275" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">4</text>
+    <line x1="114" y1="268" x2="132" y2="268" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <line x1="190" y1="268" x2="208" y2="268" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <line x1="375" y1="268" x2="392" y2="268" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <text id="lc143-s2a" x="346" y="310" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">second 新头</text>
+    <text id="lc143-s2b" x="422" y="310" font-size="14" fill="#64748b" text-anchor="middle">原尾</text>
+    <text id="lc143-n2a" x="470" y="270" font-size="15" fill="#475569">prev 从 None 出发</text>
+    <text id="lc143-n2b" x="470" y="294" font-size="15" fill="#475569">反转后 5 → 4，尾节点指向空</text>
+    <line x1="28" y1="328" x2="692" y2="328" stroke="#e2e8f0"/>
+
+    <text id="lc143-r3" x="40" y="352" font-size="16" font-weight="700" fill="#334155">③ 交替合并两个半段</text>
+    <rect x="60" y="368" width="52" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="136" y="368" width="52" height="44" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+    <rect x="212" y="368" width="52" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="288" y="368" width="52" height="44" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+    <rect x="364" y="368" width="52" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc143-v21" x="86" y="397" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc143-v22" x="162" y="397" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">5</text>
+    <text id="lc143-v23" x="238" y="397" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc143-v24" x="314" y="397" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">4</text>
+    <text id="lc143-v25" x="390" y="397" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <line x1="114" y1="390" x2="132" y2="390" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <line x1="190" y1="390" x2="208" y2="390" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <line x1="266" y1="390" x2="284" y2="390" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <line x1="342" y1="390" x2="360" y2="390" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc143-arrow)"/>
+    <text id="lc143-n3a" x="470" y="390" font-size="15" fill="#475569">按 first、second 交替</text>
+    <text id="lc143-n3b" x="470" y="414" font-size="15" fill="#475569">先接 5，再接 2、4，3 收尾</text>
+    <line x1="28" y1="438" x2="692" y2="438" stroke="#e2e8f0"/>
+    <text id="lc143-f1" x="28" y="464" font-size="15" fill="#64748b">蓝色是前半段 first，橙色是反转后的后半段 second；全程只改 next 指针。</text>
+    <text id="lc143-f2" x="28" y="490" font-size="15" fill="#64748b">时间 O(n)：找中点、反转、合并各扫一遍；空间 O(1)：只用常数个指针。</text>
+  </g>
+</svg>

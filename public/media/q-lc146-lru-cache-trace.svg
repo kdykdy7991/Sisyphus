@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 522" width="720" height="522" role="img">
+  <title>LRU 缓存容量为 2 时的操作过程</title>
+  <desc>容量为 2 时依次执行：put(1,1) 新键插到头部，缓存为 [1]，cache = {1}；put(2,2) 新键插到头部，缓存为 [2,1]，cache = {1,2}；get(1) 命中后把 1 摘下来插回头部，缓存变为 [1,2]，返回 1；put(3,3) 把 3 插到头部后变成 [3,1,2]，超过容量 2，淘汰尾部最久未使用的 key = 2，最终缓存为 [3,1]，cache = {1,3}。</desc>
+  <defs>
+    <marker id="lc146t-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#64748b"/></marker>
+    <marker id="lc146t-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#d66b6b"/></marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="522" fill="#ffffff"/>
+
+    <text id="lc146t-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">capacity = 2 的操作过程：命中前移，超容量淘汰尾部</text>
+    <text id="lc146t-subtitle" x="28" y="66" font-size="16" fill="#475569">方框内为节点 key（value 与 key 相同），从左到右由最近使用到最久未使用</text>
+    <text id="lc146t-legend" x="28" y="94" font-size="14" fill="#64748b">绿色 = 本次操作访问或新插入的节点；红色虚线 = 被淘汰节点</text>
+
+    <text id="lc146t-op1" x="28" y="144" font-size="16" font-weight="700" fill="#334155">put(1, 1)</text>
+    <rect x="170" y="116" width="64" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text id="lc146t-n11" x="202" y="144" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">1</text>
+    <text id="lc146t-cap1" x="170" y="186" font-size="14" fill="#64748b">新键，插到头部</text>
+    <text id="lc146t-map1" x="486" y="144" font-size="14" fill="#475569">cache = {1}</text>
+
+    <text id="lc146t-op2" x="28" y="234" font-size="16" font-weight="700" fill="#334155">put(2, 2)</text>
+    <rect x="170" y="206" width="64" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text id="lc146t-n21" x="202" y="234" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">2</text>
+    <line x1="238" y1="228" x2="264" y2="228" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc146t-arrow)"/>
+    <rect x="268" y="206" width="64" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text id="lc146t-n22" x="300" y="234" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc146t-cap2" x="170" y="276" font-size="14" fill="#64748b">新键，插到头部（此时满 2 个）</text>
+    <text id="lc146t-map2" x="486" y="234" font-size="14" fill="#475569">cache = {1, 2}</text>
+
+    <text id="lc146t-op3" x="28" y="324" font-size="16" font-weight="700" fill="#334155">get(1)</text>
+    <rect x="170" y="296" width="64" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text id="lc146t-n31" x="202" y="324" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">1</text>
+    <line x1="238" y1="318" x2="264" y2="318" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc146t-arrow)"/>
+    <rect x="268" y="296" width="64" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text id="lc146t-n32" x="300" y="324" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc146t-cap3" x="170" y="366" font-size="14" fill="#64748b">命中：1 从原位置摘下来再插回头部</text>
+    <text id="lc146t-map3" x="486" y="324" font-size="14" fill="#475569">返回 1</text>
+
+    <text id="lc146t-op4" x="28" y="414" font-size="16" font-weight="700" fill="#334155">put(3, 3)</text>
+    <rect x="170" y="386" width="64" height="44" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text id="lc146t-n41" x="202" y="414" font-size="18" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+    <line x1="238" y1="408" x2="264" y2="408" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc146t-arrow)"/>
+    <rect x="268" y="386" width="64" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text id="lc146t-n42" x="300" y="414" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <line x1="336" y1="408" x2="362" y2="408" stroke="#d66b6b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#lc146t-red)"/>
+    <rect x="366" y="386" width="64" height="44" rx="8" fill="#fdf6f6" stroke="#d66b6b" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text id="lc146t-n43" x="398" y="414" font-size="18" font-weight="700" fill="#b95353" text-anchor="middle">2</text>
+    <text id="lc146t-cap4" x="170" y="456" font-size="14" font-weight="700" fill="#b95353">超容量：3 插到头部后，淘汰尾部最久未使用的 key = 2</text>
+    <text id="lc146t-map4" x="486" y="414" font-size="14" fill="#475569">cache = {1, 3}</text>
+
+    <line x1="28" y1="480" x2="692" y2="480" stroke="#e2e8f0"/>
+    <text id="lc146t-footer" x="28" y="506" font-size="14" fill="#64748b">只有 put 新键可能触发淘汰；get 未命中和 put 更新已有键都不改变节点数量。</text>
+  </g>
+</svg>

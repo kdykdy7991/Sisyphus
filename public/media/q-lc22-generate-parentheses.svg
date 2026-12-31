@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 590" width="720" height="590" role="img">
+  <title>LC 22 括号生成：n = 3 的合法前缀决策树</title>
+  <desc>n = 3 时从第一个左括号出发，每个节点只在左括号少于 3 个时放左括号、在右括号数小于左括号数时放右括号。到达长度为 6 的叶子共 5 个：((()))、(()())、(())()、()(())、()()()，对应 Catalan 数 C3 = 5。</desc>
+  <defs>
+    <marker id="lc22-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="590" fill="#ffffff"/>
+
+    <text id="lc22-title" x="28" y="36" font-size="22" font-weight="700" fill="#0f172a">回溯剪枝：只扩展合法括号前缀</text>
+    <text id="lc22-subtitle" x="28" y="62" font-size="16" fill="#475569">n = 3，共生成 5 个合法组合；左括号最多 3 个，右括号数不能超过左括号数</text>
+
+    <text id="lc22-note-first" x="316" y="104" font-size="14" fill="#64748b" text-anchor="end">第 1 位只能放 (</text>
+
+    <rect x="331" y="86" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="207" y="146" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="547" y="146" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="67" y="206" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="277" y="206" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="547" y="206" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="67" y="266" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="207" y="266" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="347" y="266" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="487" y="266" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="607" y="266" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="67" y="326" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="207" y="326" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="347" y="326" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="487" y="326" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="607" y="326" width="58" height="28" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="63" y="386" width="66" height="28" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="203" y="386" width="66" height="28" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="343" y="386" width="66" height="28" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="483" y="386" width="66" height="28" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="603" y="386" width="66" height="28" rx="7" fill="#ecfdf5" stroke="#10b981"/>
+
+    <text id="lc22-n1" x="360" y="105" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">(</text>
+    <text id="lc22-n21" x="236" y="165" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">((</text>
+    <text id="lc22-n22" x="576" y="165" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">()</text>
+    <text id="lc22-n31" x="96" y="225" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">(((</text>
+    <text id="lc22-n32" x="306" y="225" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">(()</text>
+    <text id="lc22-n33" x="576" y="225" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">()(</text>
+    <text id="lc22-n41" x="96" y="285" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">((()</text>
+    <text id="lc22-n42" x="236" y="285" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">(()(</text>
+    <text id="lc22-n43" x="376" y="285" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">(())</text>
+    <text id="lc22-n44" x="516" y="285" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">()((</text>
+    <text id="lc22-n45" x="636" y="285" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">()()</text>
+    <text id="lc22-n51" x="96" y="345" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">((())</text>
+    <text id="lc22-n52" x="236" y="345" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">(()()</text>
+    <text id="lc22-n53" x="376" y="345" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">(())(</text>
+    <text id="lc22-n54" x="516" y="345" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">()(()</text>
+    <text id="lc22-n55" x="636" y="345" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">()()(</text>
+    <text id="lc22-l1" x="96" y="405" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">((()))</text>
+    <text id="lc22-l2" x="236" y="405" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">(()())</text>
+    <text id="lc22-l3" x="376" y="405" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">(())()</text>
+    <text id="lc22-l4" x="516" y="405" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">()(())</text>
+    <text id="lc22-l5" x="636" y="405" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">()()()</text>
+
+    <line x1="360" y1="114" x2="241" y2="144" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="360" y1="114" x2="571" y2="144" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+
+    <line x1="226" y1="174" x2="102" y2="204" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="246" y1="174" x2="300" y2="204" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="576" y1="174" x2="576" y2="204" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+
+    <line x1="96" y1="234" x2="96" y2="264" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="296" y1="234" x2="242" y2="264" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="316" y1="234" x2="370" y2="264" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="566" y1="234" x2="522" y2="264" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="586" y1="234" x2="630" y2="264" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+
+    <line x1="96" y1="294" x2="96" y2="324" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="236" y1="294" x2="236" y2="324" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="376" y1="294" x2="376" y2="324" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="516" y1="294" x2="516" y2="324" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="636" y1="294" x2="636" y2="324" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+
+    <line x1="96" y1="354" x2="96" y2="384" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="236" y1="354" x2="236" y2="384" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="376" y1="354" x2="376" y2="384" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="516" y1="354" x2="516" y2="384" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+    <line x1="636" y1="354" x2="636" y2="384" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#lc22-arrow)"/>
+
+    <line x1="28" y1="446" x2="692" y2="446" stroke="#e2e8f0"/>
+    <text id="lc22-rule1" x="28" y="476" font-size="15" fill="#475569">合法前缀两条约束：已用左括号 &lt; 3 才能继续放 (；已用右括号 &lt; 已用左括号才能放 )。</text>
+    <text id="lc22-rule2" x="28" y="504" font-size="15" fill="#475569">到达长度 6 且左右括号各 3 个时收录答案；回溯返回前执行 path.pop 撤销本次选择。</text>
+    <text id="lc22-rule3" x="28" y="534" font-size="15" font-weight="700" fill="#047857">叶子共 5 个，正好是 Catalan(3) = 5；每个合法串只被访问一次，无重复。</text>
+  </g>
+</svg>

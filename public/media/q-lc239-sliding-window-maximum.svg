@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 602" width="720" height="602" role="img">
+  <title>LC 239 滑动窗口最大值：单调队列逐窗口轨迹</title>
+  <desc>nums = [1,3,-1,-3,5,3,6,7]，k = 3。队列存下标，对应值从队首到队尾严格递减。每步先弹出队首过期下标，再从队尾弹出所有值不大于新值的元素，最后新下标入队，队首即窗口最大值。六个窗口依次输出 3、3、5、5、6、7。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="602" fill="#ffffff"/>
+
+    <text id="lc239-title" x="28" y="36" font-size="22" font-weight="700" fill="#0f172a">单调队列：队首始终是当前窗口最大值</text>
+    <text id="lc239-subtitle" x="28" y="62" font-size="16" fill="#475569">nums = [1,3,-1,-3,5,3,6,7]，k = 3；队列存下标，对应值从队首到队尾严格递减</text>
+
+    <text id="lc239-i0" x="115" y="98" font-size="14" fill="#64748b" text-anchor="middle">0</text>
+    <text id="lc239-i1" x="185" y="98" font-size="14" fill="#64748b" text-anchor="middle">1</text>
+    <text id="lc239-i2" x="255" y="98" font-size="14" fill="#64748b" text-anchor="middle">2</text>
+    <text id="lc239-i3" x="325" y="98" font-size="14" fill="#64748b" text-anchor="middle">3</text>
+    <text id="lc239-i4" x="395" y="98" font-size="14" fill="#64748b" text-anchor="middle">4</text>
+    <text id="lc239-i5" x="465" y="98" font-size="14" fill="#64748b" text-anchor="middle">5</text>
+    <text id="lc239-i6" x="535" y="98" font-size="14" fill="#64748b" text-anchor="middle">6</text>
+    <text id="lc239-i7" x="605" y="98" font-size="14" fill="#64748b" text-anchor="middle">7</text>
+    <rect x="86" y="106" width="58" height="44" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="156" y="106" width="58" height="44" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="226" y="106" width="58" height="44" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="296" y="106" width="58" height="44" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="366" y="106" width="58" height="44" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="436" y="106" width="58" height="44" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="506" y="106" width="58" height="44" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="576" y="106" width="58" height="44" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc239-v0" x="115" y="136" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc239-v1" x="185" y="136" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc239-v2" x="255" y="136" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">-1</text>
+    <text id="lc239-v3" x="325" y="136" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">-3</text>
+    <text id="lc239-v4" x="395" y="136" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">5</text>
+    <text id="lc239-v5" x="465" y="136" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc239-v6" x="535" y="136" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">6</text>
+    <text id="lc239-v7" x="605" y="136" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">7</text>
+
+    <text id="lc239-note1" x="28" y="180" font-size="14" fill="#475569">每步顺序：① 队首弹出过期下标（≤ i - k）；② 队尾弹出所有值 ≤ 新值的元素；③ 新下标入队。</text>
+    <text id="lc239-note2" x="28" y="204" font-size="14" fill="#475569">初始化：i=0 入队 [0:1]；i=1 读入 3，弹出队尾 1，队列变为 [1:3]。下表依次处理 i=2 到 7。</text>
+
+    <text id="lc239-th1" x="32" y="244" font-size="15" font-weight="700" fill="#334155">窗口</text>
+    <text id="lc239-th2" x="128" y="244" font-size="15" font-weight="700" fill="#334155">新元素</text>
+    <text id="lc239-th3" x="238" y="244" font-size="15" font-weight="700" fill="#334155">关键动作</text>
+    <text id="lc239-th4" x="452" y="244" font-size="15" font-weight="700" fill="#334155">队内 下标:值</text>
+    <text id="lc239-th5" x="620" y="244" font-size="15" font-weight="700" fill="#334155">输出</text>
+    <line x1="28" y1="256" x2="692" y2="256" stroke="#e2e8f0"/>
+
+    <rect x="24" y="270" width="672" height="34" rx="6" fill="#f8fafc"/>
+    <rect x="24" y="350" width="672" height="34" rx="6" fill="#f8fafc"/>
+    <rect x="24" y="430" width="672" height="34" rx="6" fill="#f8fafc"/>
+
+    <text id="lc239-r1w" x="32" y="292" font-size="14" fill="#64748b">i=2 [0,2]</text>
+    <text id="lc239-r1n" x="128" y="292" font-size="14" fill="#1d4ed8">nums[2] = -1</text>
+    <text id="lc239-r1a" x="238" y="292" font-size="14" fill="#475569">队尾 3 &gt; -1，不弹</text>
+    <text id="lc239-r1d" x="452" y="292" font-size="14" font-weight="700" fill="#1d4ed8">1:3 → 2:-1</text>
+    <text id="lc239-r1o" x="620" y="292" font-size="15" font-weight="700" fill="#c2410c">3</text>
+
+    <text id="lc239-r2w" x="32" y="332" font-size="14" fill="#64748b">i=3 [1,3]</text>
+    <text id="lc239-r2n" x="128" y="332" font-size="14" fill="#1d4ed8">nums[3] = -3</text>
+    <text id="lc239-r2a" x="238" y="332" font-size="14" fill="#475569">队尾 -1 &gt; -3，不弹</text>
+    <text id="lc239-r2d" x="452" y="332" font-size="14" font-weight="700" fill="#1d4ed8">1:3 → 2:-1 → 3:-3</text>
+    <text id="lc239-r2o" x="620" y="332" font-size="15" font-weight="700" fill="#c2410c">3</text>
+
+    <text id="lc239-r3w" x="32" y="372" font-size="14" fill="#64748b">i=4 [2,4]</text>
+    <text id="lc239-r3n" x="128" y="372" font-size="14" fill="#1d4ed8">nums[4] = 5</text>
+    <text id="lc239-r3a" x="238" y="372" font-size="14" fill="#475569">队首 1 过期；弹出 -3、-1</text>
+    <text id="lc239-r3d" x="452" y="372" font-size="14" font-weight="700" fill="#1d4ed8">4:5</text>
+    <text id="lc239-r3o" x="620" y="372" font-size="15" font-weight="700" fill="#c2410c">5</text>
+
+    <text id="lc239-r4w" x="32" y="412" font-size="14" fill="#64748b">i=5 [3,5]</text>
+    <text id="lc239-r4n" x="128" y="412" font-size="14" fill="#1d4ed8">nums[5] = 3</text>
+    <text id="lc239-r4a" x="238" y="412" font-size="14" fill="#475569">队尾 5 &gt; 3，不弹</text>
+    <text id="lc239-r4d" x="452" y="412" font-size="14" font-weight="700" fill="#1d4ed8">4:5 → 5:3</text>
+    <text id="lc239-r4o" x="620" y="412" font-size="15" font-weight="700" fill="#c2410c">5</text>
+
+    <text id="lc239-r5w" x="32" y="452" font-size="14" fill="#64748b">i=6 [4,6]</text>
+    <text id="lc239-r5n" x="128" y="452" font-size="14" fill="#1d4ed8">nums[6] = 6</text>
+    <text id="lc239-r5a" x="238" y="452" font-size="14" fill="#475569">弹出队尾 3、5</text>
+    <text id="lc239-r5d" x="452" y="452" font-size="14" font-weight="700" fill="#1d4ed8">6:6</text>
+    <text id="lc239-r5o" x="620" y="452" font-size="15" font-weight="700" fill="#c2410c">6</text>
+
+    <text id="lc239-r6w" x="32" y="492" font-size="14" fill="#64748b">i=7 [5,7]</text>
+    <text id="lc239-r6n" x="128" y="492" font-size="14" fill="#1d4ed8">nums[7] = 7</text>
+    <text id="lc239-r6a" x="238" y="492" font-size="14" fill="#475569">弹出队尾 6</text>
+    <text id="lc239-r6d" x="452" y="492" font-size="14" font-weight="700" fill="#1d4ed8">7:7</text>
+    <text id="lc239-r6o" x="620" y="492" font-size="15" font-weight="700" fill="#c2410c">7</text>
+
+    <line x1="28" y1="516" x2="692" y2="516" stroke="#e2e8f0"/>
+    <text id="lc239-footer1" x="28" y="548" font-size="15" fill="#64748b">每个下标最多入队一次、出队一次，总操作 O(n)；队内下标递增、对应值严格递减。</text>
+    <text id="lc239-footer2" x="28" y="576" font-size="15" fill="#64748b">过期只从队首弹出，新值更大时从队尾弹出，因此队首始终是当前窗口最大值。</text>
+  </g>
+</svg>

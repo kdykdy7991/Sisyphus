@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img">
+  <title>打家劫舍：逐间比较偷与不偷两个候选值</title>
+  <desc>nums 为 2、7、9、3、1 时，dp 值依次为 2、7、11、11、12；每间房比较偷当前房的 dp i-2 加当前金额与不偷的 dp i-1，取较大值。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="430" fill="#ffffff"/>
+
+    <text id="lc198-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">每间房在「偷」与「不偷」之间取较大值</text>
+    <text id="lc198-subtitle" x="28" y="66" font-size="16" fill="#475569">nums = [2, 7, 9, 3, 1]；dp[i] = max(dp[i−1], dp[i−2] + nums[i])</text>
+
+    <text id="lc198-row1" x="28" y="126" font-size="14" font-weight="700" fill="#64748b">金额</text>
+    <text id="lc198-row2" x="28" y="210" font-size="14" font-weight="700" fill="#64748b">dp</text>
+    <text id="lc198-row3" x="28" y="276" font-size="14" font-weight="700" fill="#64748b">候选</text>
+
+    <rect x="72" y="98" width="76" height="42" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc198-n0" x="110" y="126" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <rect x="202" y="98" width="76" height="42" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc198-n1" x="240" y="126" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">7</text>
+    <rect x="332" y="98" width="76" height="42" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc198-n2" x="370" y="126" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">9</text>
+    <rect x="462" y="98" width="76" height="42" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc198-n3" x="500" y="126" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <rect x="592" y="98" width="76" height="42" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc198-n4" x="630" y="126" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+
+    <rect x="72" y="184" width="76" height="46" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text id="lc198-d0" x="110" y="213" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">2</text>
+    <rect x="202" y="184" width="76" height="46" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text id="lc198-d1" x="240" y="213" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">7</text>
+    <rect x="332" y="184" width="76" height="46" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text id="lc198-d2" x="370" y="213" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">11</text>
+    <rect x="462" y="184" width="76" height="46" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+    <text id="lc198-d3" x="500" y="213" font-size="19" font-weight="700" fill="#334155" text-anchor="middle">11</text>
+    <rect x="592" y="184" width="76" height="46" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text id="lc198-d4" x="630" y="213" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">12</text>
+
+    <text id="lc198-t0" x="110" y="258" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">偷 0+2=2</text>
+    <text id="lc198-k0" x="110" y="278" font-size="13" fill="#94a3b8" text-anchor="middle">不偷 0</text>
+    <text id="lc198-t1" x="240" y="258" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">偷 0+7=7</text>
+    <text id="lc198-k1" x="240" y="278" font-size="13" fill="#94a3b8" text-anchor="middle">不偷 2</text>
+    <text id="lc198-t2" x="370" y="258" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">偷 2+9=11</text>
+    <text id="lc198-k2" x="370" y="278" font-size="13" fill="#94a3b8" text-anchor="middle">不偷 7</text>
+    <text id="lc198-t3" x="500" y="258" font-size="13" fill="#94a3b8" text-anchor="middle">偷 7+3=10</text>
+    <text id="lc198-k3" x="500" y="278" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">不偷 11</text>
+    <text id="lc198-t4" x="630" y="258" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">偷 11+1=12</text>
+    <text id="lc198-k4" x="630" y="278" font-size="13" fill="#94a3b8" text-anchor="middle">不偷 11</text>
+
+    <text id="lc198-legend1" x="28" y="322" font-size="14" fill="#475569">橙色为「偷当前房」候选 dp[i−2] + nums[i]，灰色为「不偷」候选 dp[i−1]；加粗是两者中的较大值。</text>
+    <text id="lc198-legend2" x="28" y="346" font-size="14" fill="#475569">第 3 间偷 2+9=11 胜出；第 4 间偷 7+3=10 不如保留 11；第 5 间 11+1=12 再创新高。</text>
+
+    <line x1="28" y1="372" x2="692" y2="372" stroke="#e2e8f0"/>
+    <text id="lc198-footer" x="28" y="400" font-size="15" fill="#64748b">每个状态只依赖前两个状态，用 prev2 与 prev1 滚动更新即可把额外空间降到 O(1)。</text>
+  </g>
+</svg>

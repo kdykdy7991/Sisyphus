@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" width="720" height="600" role="img">
+  <title>小顶堆保留频次最高的 k 个元素</title>
+  <desc>nums = [1,1,1,2,2,3]、k = 2 的堆解法过程：先用哈希表统计得到 1 出现 3 次、2 出现 2 次、3 出现 1 次；依次把 (频次, 数字) 压入小顶堆，堆大小限制为 2：压入 (3,1) 后堆为 1 个节点；压入 (2,2) 后堆大小 2 等于 k，堆顶是频次较小的 (2,2)；压入 (1,3) 后堆大小变成 3 超过 k，弹出堆顶 (1,3)，堆恢复为 (2,2) 和 (3,1)；最终返回 [2, 3]。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="600" fill="#ffffff"/>
+
+    <text id="lc347-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">小顶堆保留频次最高的 k 个元素</text>
+    <text id="lc347-subtitle" x="28" y="66" font-size="16" fill="#475569">nums = [1,1,1,2,2,3]，k = 2；堆节点写成 (频次, 数字)</text>
+
+    <text id="lc347-s1" x="28" y="110" font-size="16" font-weight="700" fill="#334155">① 哈希表统计每个数字的频次</text>
+    <rect x="28" y="126" width="136" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc347-c1" x="96" y="155" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">1 出现 3 次</text>
+    <rect x="180" y="126" width="136" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc347-c2" x="248" y="155" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">2 出现 2 次</text>
+    <rect x="332" y="126" width="136" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc347-c3" x="400" y="155" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">3 出现 1 次</text>
+    <text id="lc347-cnote" x="496" y="155" font-size="14" fill="#64748b">得到 3 个 (数字, 频次)</text>
+
+    <text id="lc347-s2" x="28" y="210" font-size="16" font-weight="700" fill="#334155">② 小顶堆保留 k 个高频元素：堆顶频次最小，堆满后来更大的就弹出堆顶</text>
+
+    <text id="lc347-h1" x="125" y="252" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">压入 (3, 1)</text>
+    <text id="lc347-h2" x="360" y="252" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">压入 (2, 2)</text>
+    <text id="lc347-h3" x="595" y="252" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">压入 (1, 3)</text>
+
+    <rect x="90" y="282" width="70" height="42" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text id="lc347-n1" x="125" y="309" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="middle">(3, 1)</text>
+    <text id="lc347-p1" x="125" y="428" font-size="14" fill="#64748b" text-anchor="middle">堆大小 1 ≤ 2</text>
+    <text id="lc347-p1b" x="125" y="452" font-size="14" fill="#64748b" text-anchor="middle">直接放入</text>
+
+    <line x1="350" y1="324" x2="315" y2="350" stroke="#94a3b8" stroke-width="1.6"/>
+    <rect x="325" y="282" width="70" height="42" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text id="lc347-n2a" x="360" y="309" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="middle">(2, 2)</text>
+    <rect x="270" y="350" width="70" height="42" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text id="lc347-n2b" x="305" y="377" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="middle">(3, 1)</text>
+    <text id="lc347-p2" x="360" y="428" font-size="14" fill="#64748b" text-anchor="middle">堆大小 2 = k</text>
+    <text id="lc347-p2b" x="360" y="452" font-size="14" fill="#64748b" text-anchor="middle">无需弹出</text>
+
+    <line x1="585" y1="324" x2="550" y2="350" stroke="#94a3b8" stroke-width="1.6"/>
+    <line x1="605" y1="324" x2="640" y2="350" stroke="#94a3b8" stroke-width="1.6"/>
+    <rect x="560" y="282" width="70" height="42" rx="8" fill="#fdf6f6" stroke="#d66b6b" stroke-width="1.8"/>
+    <text id="lc347-n3a" x="595" y="309" font-size="16" font-weight="700" fill="#b95353" text-anchor="middle">(1, 3)</text>
+    <rect x="505" y="350" width="70" height="42" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text id="lc347-n3b" x="540" y="377" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="middle">(3, 1)</text>
+    <rect x="615" y="350" width="70" height="42" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+    <text id="lc347-n3c" x="650" y="377" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="middle">(2, 2)</text>
+    <text id="lc347-p3" x="595" y="428" font-size="14" font-weight="700" fill="#b95353" text-anchor="middle">压入后堆大小 3 &gt; k</text>
+    <text id="lc347-p3b" x="595" y="452" font-size="14" font-weight="700" fill="#b95353" text-anchor="middle">弹出堆顶 (1, 3)</text>
+
+    <line x1="28" y1="482" x2="692" y2="482" stroke="#e2e8f0"/>
+    <text id="lc347-result" x="28" y="516" font-size="16" font-weight="700" fill="#047857">③ 堆里剩下的两个节点即答案：返回 [2, 3]（顺序不限）</text>
+    <line x1="28" y1="544" x2="692" y2="544" stroke="#e2e8f0"/>
+    <text id="lc347-footer" x="28" y="572" font-size="15" fill="#64748b">每个不同数字进出堆各一次，堆大小不超过 k：时间 O(n log k)，空间 O(n)。</text>
+  </g>
+</svg>

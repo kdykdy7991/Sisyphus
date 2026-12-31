@@ -1,13 +1,87 @@
-{"id":"q-lc31-next-permutation","title":"LeetCode 31：下一个排列","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 31 下一个排列，考点：贪心。","tags":["手撕算法","LeetCode","LC 31","贪心"],"related":[],"stage":"实现机制","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 43 题"}
+{"id":"q-lc31-next-permutation","title":"LeetCode 31：下一个排列","type":"question","category":"编程与计算机基础","date":"2026-12-24","summary":"LeetCode 31 下一个排列（优先级 B·中等）：从右找第一个满足 nums[i]<nums[i+1] 的位置 i，在降序后缀中从右找第一个大于 nums[i] 的数交换，再原地反转后缀。时间 O(n)、空间 O(1)。","tags":["手撕算法","LeetCode","LC 31","贪心"],"related":[],"stage":"实现机制","status":"verified","source":"《AI Agent 工程师面试必刷80题》（2026-11-30 整理）第 43 题","factStatus":"LeetCode 31 原题，难度中等，题面、示例与约束取自 LeetCode 中文站；参考实现为纯标准库 Python，已用临时脚本与「枚举全部排列排序后取下一个」的暴力解法在 2000 组随机数组（含重复值）上对拍一致（临时运行，未落盘）。","updatedAt":"2026-12-31T08:52:00.000Z"}
 
-## 题目
+## 题目信息
 
-LeetCode 31：下一个排列。
+- **题目 ID**：`q-lc31-next-permutation`
+- **对应原题**：LeetCode 31. 下一个排列（中等）
+- **题目链接**：[LeetCode 中文站](https://leetcode.cn/problems/next-permutation/)｜[英文站](https://leetcode.com/problems/next-permutation/)
+- **考点**：贪心、数组
+- **优先级**：B · 中等
 
-- 考点：贪心
-- 优先级：B · 中等
-- 题目链接：[LeetCode 31 中文站](https://leetcode.cn/problems/next-permutation/)
+### 题目描述
+
+整数数组的一个「排列」就是将其所有数按位重新排列得到的序列。「下一个排列」是指字典序中紧挨着当前排列的**更大**排列。如果不存在更大的排列，则必须是字典序最小的排列（即升序）。必须**原地**修改数组，只能使用额外常数空间。
+
+- $1 \le \text{nums.length} \le 100$
+- $0 \le \text{nums}[i] \le 100$
+
+**LeetCode 方法名**：`nextPermutation`，原地修改 `nums`，无返回值。
+
+| 输入 | 输出 | 说明 |
+| --- | --- | --- |
+| `nums = [1,2,3]` | `[1,3,2]` | 保持前缀 1，把 2 换成 3，后缀最小 |
+| `nums = [3,2,1]` | `[1,2,3]` | 已是最大排列，回到最小排列 |
+| `nums = [1,1,5]` | `[1,5,1]` | 含重复元素 |
+
+## 题目分析
+
+要让字典序「刚好变大一点点」，就要让改动尽可能靠右、且增大的幅度尽可能小。按以下三步贪心：
+
+1. **从右往左找第一个升序位置 `i`**，即最大的下标满足 `nums[i] < nums[i+1]`。下标 `i` 右边这一段从 `i+1` 到末尾必然是非增（降序）的，已经是它所能取到的最大后缀排列，没法再局部变大，所以必须动 `i` 这一位。若找不到这样的 `i`（整个数组非增），说明当前已是最大排列，直接反转整个数组成升序（最小排列）即可。
+2. **在降序后缀中从右往左找第一个大于 `nums[i]` 的数 `nums[j]`，交换 `nums[i]` 与 `nums[j]`**。后缀是降序的，从右往左第一个大于 `nums[i]` 的元素恰好是「比 `nums[i]` 大的数里最小的那个」，这样第 `i` 位只增加尽可能少；而且必须选比 `nums[i]` 大的数，字典序才会变大。
+3. **反转 `i+1` 到末尾这一段**。交换后 `nums[i]` 已经确定，后缀要取字典序最小；而这一段原本是降序的，反转成升序就是最小排列。
+
+注意第 1、2 步的比较分别用 `>=` 和 `<=`：相等元素不算「升序」也不算「更大」，重复值才能正确处理。
+
+![下一个排列三步示例：nums=[1,3,5,4,2] 从右找到升序处 i=1（3<5），在降序后缀 [5,4,2] 中找到第一个大于 3 的 4 并交换得 [1,4,5,3,2]，再反转后缀得 [1,4,2,3,5]](/media/q-lc31-next-permutation.svg)
+
+图 1　灰为无需改动的前缀、蓝为被提升的拐点、橙为降序后缀；反转后缀后才得到最小的后续排列。
 
 ## 参考回答
 
-暂无参考回答。本题当前仅收录题目，参考回答后续补充。
+```python
+def reverse(nums, left, right):
+    while left < right:
+        nums[left], nums[right] = nums[right], nums[left]
+        left += 1
+        right -= 1
+
+
+def next_permutation(nums):
+    n = len(nums)
+    i = n - 2
+    while i >= 0 and nums[i] >= nums[i + 1]:
+        i -= 1
+    if i < 0:                       # 整个数组非增，已是最大排列
+        reverse(nums, 0, n - 1)
+        return
+
+    j = n - 1
+    while nums[j] <= nums[i]:
+        j -= 1
+    nums[i], nums[j] = nums[j], nums[i]
+    reverse(nums, i + 1, n - 1)     # 后缀由降序翻成升序，取最小
+```
+
+提交 LeetCode 时把函数名改成 `nextPermutation`。反转用双指针原地交换，而不用 `nums[i+1:] = reversed(nums[i+1:])`，因为切片会生成临时列表，不满足「常数额外空间」的要求。
+
+## 复杂度分析
+
+| 指标 | 复杂度 | 依据 |
+| --- | --- | --- |
+| 时间 | $O(n)$ | 找 `i`、找 `j`、反转后缀三段扫描互不嵌套，每段最多遍历 $n$ 个元素 |
+| 空间 | $O(1)$ | 原地交换，只用固定几个下标变量，反转也不借助临时数组 |
+
+$n$ 为数组长度。
+
+## 关键知识点与面试追问
+
+### 1. 为什么第 2 步一定能找到 `j`？
+
+由第 1 步知 `nums[i] < nums[i+1]`，所以至少 `j = i + 1` 就满足 `nums[j] > nums[i]`，从右往左扫描必然停在某个 $j \ge i+1$ 处，不会越界到 `i` 左边。
+
+### 2. 如果要求「上一个排列」，怎么改？
+
+思路对称：从右找第一个**降序**位置 `nums[i] > nums[i+1]`（左边段此时是升序，已是最小后缀）；在升序后缀中从右往左找第一个**小于** `nums[i]` 的数交换，再把后缀反转成降序（取最大后缀）。若整个数组非降，已是最小排列，反转成降序返回最大排列。
+
+**参考资料**：[LeetCode 31 题解区](https://leetcode.cn/problems/next-permutation/solution/)。

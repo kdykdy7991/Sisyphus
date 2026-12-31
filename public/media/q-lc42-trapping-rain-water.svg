@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img">
+  <title>接雨水：水位由两侧最高墙的较小值决定</title>
+  <desc>height = [0,1,0,2,1,0,1,3,2,1,2,1] 的柱状图，蓝色标出积存的水，5 个有水位置依次为 1、1、2、1、1，总量 6；双指针 left=3、right=8 从两侧向中间结算较矮的一侧。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="420" fill="#ffffff"/>
+
+    <text id="lc42-title" x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">接雨水：水位由两侧最高墙的较小值决定</text>
+    <text id="lc42-subtitle" x="28" y="64" font-size="14" fill="#475569">height = [0,1,0,2,1,0,1,3,2,1,2,1]，蓝色为积存的水，总量 6</text>
+
+    <text id="lc42-left-label" x="222" y="90" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">left = 3</text>
+    <line x1="222" y1="96" x2="222" y2="152" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text id="lc42-right-label" x="482" y="90" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">right = 8</text>
+    <line x1="482" y1="96" x2="482" y2="152" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- 水 -->
+    <rect x="150" y="204" width="40" height="46" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="254" y="158" width="40" height="46" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="306" y="158" width="40" height="92" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="358" y="158" width="40" height="46" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="514" y="158" width="40" height="46" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc42-w2" x="170" y="236" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc42-w4" x="274" y="190" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc42-w5" x="326" y="213" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc42-w6" x="378" y="190" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc42-w9" x="534" y="190" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+
+    <!-- 柱子 -->
+    <rect x="46" y="248" width="40" height="2" fill="#64748b"/>
+    <rect x="98" y="204" width="40" height="46" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="150" y="248" width="40" height="2" fill="#64748b"/>
+    <rect x="202" y="158" width="40" height="92" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="254" y="204" width="40" height="46" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="306" y="248" width="40" height="2" fill="#64748b"/>
+    <rect x="358" y="204" width="40" height="46" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="410" y="112" width="40" height="138" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="462" y="158" width="40" height="92" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="514" y="204" width="40" height="46" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="566" y="158" width="40" height="92" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <rect x="618" y="204" width="40" height="46" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+
+    <line x1="34" y1="250" x2="672" y2="250" stroke="#64748b" stroke-width="1.5"/>
+
+    <!-- 高度标注 -->
+    <text id="lc42-h0" x="66" y="272" font-size="13" fill="#64748b" text-anchor="middle">0</text>
+    <text id="lc42-h1" x="118" y="272" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+    <text id="lc42-h2" x="170" y="272" font-size="13" fill="#64748b" text-anchor="middle">0</text>
+    <text id="lc42-h3" x="222" y="272" font-size="13" fill="#64748b" text-anchor="middle">2</text>
+    <text id="lc42-h4" x="274" y="272" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+    <text id="lc42-h5" x="326" y="272" font-size="13" fill="#64748b" text-anchor="middle">0</text>
+    <text id="lc42-h6" x="378" y="272" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+    <text id="lc42-h7" x="430" y="272" font-size="13" fill="#64748b" text-anchor="middle">3</text>
+    <text id="lc42-h8" x="482" y="272" font-size="13" fill="#64748b" text-anchor="middle">2</text>
+    <text id="lc42-h9" x="534" y="272" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+    <text id="lc42-h10" x="586" y="272" font-size="13" fill="#64748b" text-anchor="middle">2</text>
+    <text id="lc42-h11" x="638" y="272" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+
+    <line x1="28" y1="298" x2="692" y2="298" stroke="#e2e8f0"/>
+    <text id="lc42-note1" x="28" y="326" font-size="14" fill="#475569">每个位置 i 的水量 = min(左侧最高, 右侧最高) − height[i]；图中 5 格蓝色依次为 1+1+2+1+1 = 6。</text>
+    <text id="lc42-note2" x="28" y="354" font-size="14" fill="#475569">双指针：height[left] &lt; height[right] 时结算左端并右移，否则结算右端并左移。</text>
+    <text id="lc42-note3" x="28" y="382" font-size="13" fill="#64748b">矮的一侧已被另一侧更高的墙封顶，可立即结算；两指针相向而行，时间 O(n)、额外空间 O(1)。</text>
+  </g>
+</svg>

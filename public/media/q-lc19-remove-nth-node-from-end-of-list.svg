@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 425" width="720" height="425" role="img">
+  <title>删除链表倒数第 N 个节点：快慢指针保持 n+1 步间距</title>
+  <desc>head = [1,2,3,4,5]，n = 2。dummy 指向 1；fast 先从 dummy 走 n+1 = 3 步到节点 3，slow 留在 dummy；两者同步前进直到 fast 越过末尾，slow 停在待删节点 4 的前驱 3，执行 slow.next = slow.next.next 得到 [1,2,3,5]。</desc>
+  <defs>
+    <marker id="lc19-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#64748b"/></marker>
+    <marker id="lc19-arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#fb923c"/></marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="425" fill="#ffffff"/>
+
+    <text id="lc19-title" x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">删除倒数第 N 个节点：快慢指针保持 n+1 步间距</text>
+    <text id="lc19-subtitle" x="28" y="64" font-size="14" fill="#475569">head = [1,2,3,4,5]，n = 2：待删除的是从末尾数第 2 个节点 4</text>
+
+    <!-- 阶段 1 -->
+    <text id="lc19-step1" x="28" y="102" font-size="15" font-weight="700" fill="#334155">① 初始化：fast 从 dummy 先走 n+1 = 3 步，slow 留在 dummy</text>
+
+    <line x1="102" y1="138" x2="120" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+    <line x1="178" y1="138" x2="196" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+    <line x1="254" y1="138" x2="272" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+    <line x1="330" y1="138" x2="348" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+    <line x1="406" y1="138" x2="424" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+
+    <rect x="48" y="116" width="52" height="44" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text id="lc19-d1" x="74" y="144" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">dummy</text>
+    <rect x="124" y="116" width="52" height="44" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc19-n11" x="150" y="145" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <rect x="200" y="116" width="52" height="44" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc19-n12" x="226" y="145" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <rect x="276" y="116" width="52" height="44" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc19-n13" x="302" y="145" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <rect x="352" y="116" width="52" height="44" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc19-n14" x="378" y="145" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">4</text>
+    <rect x="428" y="116" width="52" height="44" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc19-n15" x="454" y="145" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">5</text>
+
+    <line x1="74" y1="162" x2="74" y2="174" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text id="lc19-slow1" x="74" y="190" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">slow 起点</text>
+    <line x1="302" y1="162" x2="302" y2="174" stroke="#fb923c" stroke-width="1.5"/>
+    <text id="lc19-fast1" x="302" y="190" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">fast：先走 n+1 = 3 步</text>
+
+    <!-- 阶段 2 -->
+    <text id="lc19-step2" x="28" y="232" font-size="15" font-weight="700" fill="#334155">② fast、slow 同步右移，fast 越过末尾时 slow 停在 3（待删 4 的前驱）</text>
+
+    <line x1="102" y1="268" x2="120" y2="268" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+    <line x1="178" y1="268" x2="196" y2="268" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+    <line x1="254" y1="268" x2="272" y2="268" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+    <line x1="330" y1="268" x2="348" y2="268" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+    <line x1="406" y1="268" x2="424" y2="268" stroke="#64748b" stroke-width="1.5" marker-end="url(#lc19-arrow)"/>
+    <line x1="480" y1="268" x2="504" y2="268" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#lc19-arrow-orange)"/>
+    <text id="lc19-none" x="510" y="273" font-size="13" font-weight="700" fill="#c2410c">None</text>
+
+    <rect x="48" y="246" width="52" height="44" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text id="lc19-d2" x="74" y="274" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">dummy</text>
+    <rect x="124" y="246" width="52" height="44" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc19-n21" x="150" y="275" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <rect x="200" y="246" width="52" height="44" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc19-n22" x="226" y="275" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <rect x="276" y="246" width="52" height="44" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc19-n23" x="302" y="275" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <rect x="352" y="246" width="52" height="44" rx="9" fill="#fdf6f6" stroke="#d66b6b" stroke-width="2" stroke-dasharray="5 3"/>
+    <text id="lc19-n24" x="378" y="275" font-size="18" font-weight="700" fill="#b95353" text-anchor="middle">4</text>
+    <rect x="428" y="246" width="52" height="44" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc19-n25" x="454" y="275" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">5</text>
+
+    <line x1="302" y1="292" x2="302" y2="304" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text id="lc19-slow2" x="302" y="320" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">slow = 3</text>
+    <line x1="378" y1="292" x2="378" y2="304" stroke="#d66b6b" stroke-width="1.5"/>
+    <text id="lc19-del" x="378" y="320" font-size="13" font-weight="700" fill="#b95353" text-anchor="middle">待删 4</text>
+    <line x1="540" y1="292" x2="540" y2="304" stroke="#fb923c" stroke-width="1.5"/>
+    <text id="lc19-fast2" x="540" y="320" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">fast = None</text>
+
+    <line x1="28" y1="348" x2="692" y2="348" stroke="#e2e8f0"/>
+    <text id="lc19-note1" x="28" y="376" font-size="14" fill="#475569">删除：slow.next = slow.next.next，即让 3 直接指向 5；最后返回 dummy.next → [1,2,3,5]。</text>
+    <text id="lc19-note2" x="28" y="402" font-size="13" fill="#64748b">用 dummy 统一删除头节点的情况：如 n 等于链表长度时 slow 停在 dummy，同样只需改 slow.next。</text>
+  </g>
+</svg>

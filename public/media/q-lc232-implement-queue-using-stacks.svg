@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+  <title>用两个栈实现队列：in_stack 负责入队，out_stack 负责出队，out 为空时整体倒栈</title>
+  <desc>依次 push(1)、push(2)、push(3) 到 in_stack 后，in_stack 从栈底到栈顶为 1、2、3；out_stack 为空时把 in_stack 依次弹出并压入 out_stack，out_stack 从栈底到栈顶为 3、2、1，栈顶 1 即队首，peek 和 pop 都从 out_stack 栈顶操作。</desc>
+  <defs>
+    <marker id="lc232-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="380" fill="#ffffff"/>
+
+    <text id="lc232-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">用两个栈实现队列：入队压 in，出队看 out</text>
+    <text id="lc232-subtitle" x="28" y="64" font-size="16" fill="#475569">依次 push(1)、push(2)、push(3) 后，out 为空，peek / pop 触发一次整体倒栈</text>
+
+    <text id="lc232-in-label" x="175" y="140" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">in_stack（入队）</text>
+    <text id="lc232-out-label" x="505" y="140" font-size="17" font-weight="700" fill="#334155" text-anchor="middle">out_stack（出队）</text>
+
+    <text id="lc232-in-top-tag" x="98" y="180" font-size="14" fill="#64748b" text-anchor="end">栈顶</text>
+    <text id="lc232-in-bottom-tag" x="98" y="264" font-size="14" fill="#64748b" text-anchor="end">栈底</text>
+    <text id="lc232-out-top-tag" x="582" y="180" font-size="14" font-weight="700" fill="#c2410c">栈顶 = 队首</text>
+    <text id="lc232-out-bottom-tag" x="582" y="264" font-size="14" fill="#64748b">栈底</text>
+
+    <rect x="110" y="236" width="130" height="42" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="110" y="194" width="130" height="42" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="110" y="152" width="130" height="42" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc232-in-1" x="175" y="263" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text id="lc232-in-2" x="175" y="221" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc232-in-3" x="175" y="179" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+
+    <rect x="440" y="236" width="130" height="42" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="440" y="194" width="130" height="42" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="440" y="152" width="130" height="42" rx="8" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text id="lc232-out-3" x="505" y="263" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+    <text id="lc232-out-2" x="505" y="221" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">2</text>
+    <text id="lc232-out-1" x="505" y="179" font-size="19" font-weight="700" fill="#c2410c" text-anchor="middle">1</text>
+
+    <text id="lc232-transfer" x="360" y="174" font-size="14" fill="#475569" text-anchor="middle">out 为空时整体倒栈</text>
+    <line x1="250" y1="192" x2="426" y2="192" stroke="#64748b" stroke-width="2" marker-end="url(#lc232-arrow)"/>
+
+    <text id="lc232-in-note" x="175" y="304" font-size="14" fill="#64748b" text-anchor="middle">push 只压入这里</text>
+    <text id="lc232-out-note" x="505" y="304" font-size="14" fill="#64748b" text-anchor="middle">pop / peek 只从这里取</text>
+
+    <line x1="28" y1="326" x2="692" y2="326" stroke="#e2e8f0"/>
+    <text id="lc232-footer" x="28" y="352" font-size="15" fill="#64748b">每个元素最多从 in 倒入 out 一次，所以四种操作均摊 O(1)。</text>
+  </g>
+</svg>

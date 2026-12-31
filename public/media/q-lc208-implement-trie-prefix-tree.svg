@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img">
+  <title>前缀树：公共前缀共享节点，结尾标记区分单词与前缀</title>
+  <desc>依次插入 apple 与 app 后的 Trie：根节点经 a、p、p、l、e 逐层连接，第三个节点带结尾标记表示 app，末尾节点带结尾标记表示 apple。</desc>
+  <defs>
+    <marker id="lc208-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="440" fill="#ffffff"/>
+
+    <text id="lc208-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">公共前缀共享节点，结尾标记区分单词与前缀</text>
+    <text id="lc208-subtitle" x="28" y="66" font-size="16" fill="#475569">依次插入 apple 与 app：a → p → p 被两个单词共用</text>
+
+    <rect x="36" y="140" width="48" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text id="lc208-root" x="60" y="170" font-size="13" font-weight="700" fill="#64748b" text-anchor="middle">root</text>
+
+    <line x1="88" y1="164" x2="132" y2="164" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc208-arrow)"/>
+
+    <rect x="136" y="140" width="48" height="48" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc208-a" x="160" y="172" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">a</text>
+    <line x1="188" y1="164" x2="237" y2="164" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc208-arrow)"/>
+
+    <rect x="241" y="140" width="48" height="48" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc208-p1" x="265" y="172" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">p</text>
+    <line x1="293" y1="164" x2="347" y2="164" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc208-arrow)"/>
+
+    <rect x="353" y="100" width="44" height="22" rx="11" fill="#ecfdf5" stroke="#10b981"/>
+    <text id="lc208-badge-app" x="375" y="115" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">结尾</text>
+    <rect x="351" y="140" width="48" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text id="lc208-p2" x="375" y="172" font-size="20" font-weight="700" fill="#047857" text-anchor="middle">p</text>
+    <line x1="403" y1="164" x2="452" y2="164" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc208-arrow)"/>
+
+    <rect x="456" y="140" width="48" height="48" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc208-l" x="480" y="172" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">l</text>
+    <line x1="508" y1="164" x2="557" y2="164" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#lc208-arrow)"/>
+
+    <rect x="561" y="100" width="44" height="22" rx="11" fill="#ecfdf5" stroke="#10b981"/>
+    <text id="lc208-badge-apple" x="583" y="115" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">结尾</text>
+    <rect x="559" y="140" width="48" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text id="lc208-e" x="583" y="172" font-size="20" font-weight="700" fill="#047857" text-anchor="middle">e</text>
+
+    <text id="lc208-cap1" x="60" y="212" font-size="13" fill="#64748b" text-anchor="middle">根节点</text>
+    <text id="lc208-cap2" x="375" y="212" font-size="13" fill="#047857" text-anchor="middle">app 结尾</text>
+    <text id="lc208-cap3" x="583" y="212" font-size="13" fill="#047857" text-anchor="middle">apple 结尾</text>
+
+    <text id="lc208-op1" x="28" y="266" font-size="15" font-weight="700" fill="#334155">search("app")</text>
+    <text id="lc208-desc1" x="184" y="266" font-size="15" fill="#475569">沿 a → p → p 走通，且第三节点有结尾标记 → true</text>
+
+    <text id="lc208-op2" x="28" y="302" font-size="15" font-weight="700" fill="#334155">search("appl")</text>
+    <text id="lc208-desc2" x="184" y="302" font-size="15" fill="#475569">能走到 l，但 l 没有结尾标记 → false</text>
+
+    <text id="lc208-op3" x="28" y="338" font-size="15" font-weight="700" fill="#334155">startsWith("app")</text>
+    <text id="lc208-desc3" x="184" y="338" font-size="15" fill="#475569">只检查 a → p → p 路径存在，不查结尾标记 → true</text>
+
+    <line x1="28" y1="380" x2="692" y2="380" stroke="#e2e8f0"/>
+    <text id="lc208-footer" x="28" y="408" font-size="15" fill="#64748b">每个节点保存「子字符 → 子节点」映射；单次操作只走字符串长度那么多层。</text>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+  <title>桶排序按频次下标倒序收集前 k 个高频元素</title>
+  <desc>nums = [1,1,1,2,2,3]、k = 2：统计频次后建 0 到 6 共 7 个桶，buckets[3] 放数字 1，buckets[2] 放数字 2，buckets[1] 放数字 3；从 freq = 6 往 0 倒序扫桶，freq 6、5、4 为空，freq = 3 取数字 1，freq = 2 取数字 2，凑满 k = 2 停止，返回 [1, 2]。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="360" fill="#ffffff"/>
+
+    <text id="lc347b-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">桶排序：用频次当桶下标，从高到低收满 k 个</text>
+    <text id="lc347b-subtitle" x="28" y="66" font-size="16" fill="#475569">nums = [1,1,1,2,2,3]，k = 2；buckets[f] 记录出现 f 次的数字，共 n + 1 = 7 个桶</text>
+
+    <text id="lc347b-i0" x="84" y="118" font-size="14" fill="#64748b" text-anchor="middle">0</text>
+    <text id="lc347b-i1" x="168" y="118" font-size="14" fill="#64748b" text-anchor="middle">1</text>
+    <text id="lc347b-i2" x="252" y="118" font-size="14" fill="#64748b" text-anchor="middle">2</text>
+    <text id="lc347b-i3" x="336" y="118" font-size="14" fill="#64748b" text-anchor="middle">3</text>
+    <text id="lc347b-i4" x="420" y="118" font-size="14" fill="#64748b" text-anchor="middle">4</text>
+    <text id="lc347b-i5" x="504" y="118" font-size="14" fill="#64748b" text-anchor="middle">5</text>
+    <text id="lc347b-i6" x="588" y="118" font-size="14" fill="#64748b" text-anchor="middle">6</text>
+
+    <rect x="48" y="130" width="72" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text id="lc347b-b0" x="84" y="160" font-size="18" fill="#cbd5e1" text-anchor="middle">—</text>
+    <rect x="132" y="130" width="72" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text id="lc347b-b1" x="168" y="161" font-size="19" font-weight="700" fill="#64748b" text-anchor="middle">3</text>
+    <rect x="216" y="130" width="72" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text id="lc347b-b2" x="252" y="161" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">2</text>
+    <rect x="300" y="130" width="72" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text id="lc347b-b3" x="336" y="161" font-size="19" font-weight="700" fill="#047857" text-anchor="middle">1</text>
+    <rect x="384" y="130" width="72" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text id="lc347b-b4" x="420" y="160" font-size="18" fill="#cbd5e1" text-anchor="middle">—</text>
+    <rect x="468" y="130" width="72" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text id="lc347b-b5" x="504" y="160" font-size="18" fill="#cbd5e1" text-anchor="middle">—</text>
+    <rect x="552" y="130" width="72" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text id="lc347b-b6" x="588" y="160" font-size="18" fill="#cbd5e1" text-anchor="middle">—</text>
+
+    <text id="lc347b-scan1" x="28" y="216" font-size="14" fill="#475569">从 freq = 6 往 0 扫：freq = 6、5、4 为空；freq = 3 取数字 1（第 1 个）</text>
+    <text id="lc347b-scan2" x="28" y="242" font-size="14" fill="#475569">freq = 2 取数字 2（第 2 个，凑满 k = 2 就停）；freq = 1 还没扫到</text>
+    <text id="lc347b-result" x="28" y="288" font-size="16" font-weight="700" fill="#047857">③ 返回 [1, 2]（答案顺序不限）</text>
+
+    <line x1="28" y1="314" x2="692" y2="314" stroke="#e2e8f0"/>
+    <text id="lc347b-footer" x="28" y="342" font-size="15" fill="#64748b">计数 O(n)、建桶 O(n)、倒序扫桶 O(n)：总时间 O(n)，空间 O(n)。</text>
+  </g>
+</svg>

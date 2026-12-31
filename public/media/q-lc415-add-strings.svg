@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450" role="img">
+  <title>字符串相加：从低位到高位逐位相加并传递进位</title>
+  <desc>num1 = 456 与 num2 = 77 的竖式相加：个位 6+7=13 写 3 进 1，十位 5+7+1=13 写 3 进 1，百位 4+0+1=5，最终结果 533。</desc>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="450" fill="#ffffff"/>
+
+    <text id="lc415-title" x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">从低位向高位逐位相加，进位参与下一列</text>
+    <text id="lc415-subtitle" x="28" y="64" font-size="16" fill="#475569">num1 = "456"，num2 = "77"；i、j 从末尾出发，结果逆序收集后再反转</text>
+
+    <text id="lc415-col1" x="280" y="104" font-size="15" fill="#64748b" text-anchor="middle">百位</text>
+    <text id="lc415-col2" x="410" y="104" font-size="15" fill="#64748b" text-anchor="middle">十位</text>
+    <text id="lc415-col3" x="540" y="104" font-size="15" fill="#64748b" text-anchor="middle">个位</text>
+
+    <text id="lc415-carry1" x="280" y="132" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">进位 1</text>
+    <text id="lc415-carry2" x="410" y="132" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">进位 1</text>
+    <text id="lc415-carry3" x="540" y="132" font-size="14" fill="#64748b" text-anchor="middle">carry 初始 0</text>
+
+    <text id="lc415-label1" x="70" y="174" font-size="16" fill="#334155">num1</text>
+    <rect x="252" y="144" width="56" height="48" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="382" y="144" width="56" height="48" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="512" y="144" width="56" height="48" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc415-a1" x="280" y="176" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">4</text>
+    <text id="lc415-a2" x="410" y="176" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">5</text>
+    <text id="lc415-a3" x="540" y="176" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">6</text>
+
+    <text id="lc415-label2" x="70" y="242" font-size="16" fill="#334155">num2</text>
+    <rect x="382" y="212" width="56" height="48" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+    <rect x="512" y="212" width="56" height="48" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+    <text id="lc415-b1" x="410" y="244" font-size="22" font-weight="700" fill="#c2410c" text-anchor="middle">7</text>
+    <text id="lc415-b2" x="540" y="244" font-size="22" font-weight="700" fill="#c2410c" text-anchor="middle">7</text>
+
+    <text id="lc415-label3" x="70" y="310" font-size="16" fill="#334155">结果</text>
+    <rect x="252" y="280" width="56" height="48" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="382" y="280" width="56" height="48" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <rect x="512" y="280" width="56" height="48" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <text id="lc415-s1" x="280" y="312" font-size="22" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+    <text id="lc415-s2" x="410" y="312" font-size="22" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+    <text id="lc415-s3" x="540" y="312" font-size="22" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+
+    <text id="lc415-eq1" x="280" y="352" font-size="14" fill="#475569" text-anchor="middle">4 + 0 + 1 = 5</text>
+    <text id="lc415-eq2" x="410" y="352" font-size="14" fill="#475569" text-anchor="middle">5 + 7 + 1 = 13</text>
+    <text id="lc415-eq3" x="540" y="352" font-size="14" fill="#475569" text-anchor="middle">6 + 7 = 13</text>
+
+    <line x1="28" y1="378" x2="692" y2="378" stroke="#e2e8f0"/>
+    <text id="lc415-f1" x="28" y="404" font-size="15" fill="#64748b">每列 total = 两个数字 + carry；total % 10 写入当前位，total // 10 成为新 carry。</text>
+    <text id="lc415-f2" x="28" y="430" font-size="15" fill="#64748b">结果按低位到高位收集，最后反转得到 "533"；carry 非 0 时循环结束前再补一位。</text>
+  </g>
+</svg>

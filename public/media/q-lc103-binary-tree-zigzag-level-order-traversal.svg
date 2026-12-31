@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img">
+  <title>锯齿形层序遍历：逐层访问，方向交替</title>
+  <desc>示例树 root = [3,9,20,null,null,15,7]：第 0 层从左往右访问 3，第 1 层从右往左先访问 20 再访问 9（橙色箭头），第 2 层从左往右访问 15、7。全局访问次序为 3、20、9、15、7，但队列实际出队顺序始终是 3、9、20、15、7。</desc>
+  <defs>
+    <marker id="lc103-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#ea580c"/></marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="720" height="540" fill="#ffffff"/>
+
+    <text id="lc103-title" x="28" y="40" font-size="22" font-weight="700" fill="#0f172a">锯齿形层序遍历：方向逐层交替</text>
+    <text id="lc103-subtitle" x="28" y="70" font-size="16" fill="#475569">root = [3, 9, 20, null, null, 15, 7]；圈号为全局访问次序，橙箭头为层内方向</text>
+
+    <line x1="338" y1="160" x2="248" y2="234" stroke="#94a3b8" stroke-width="1.6"/>
+    <line x1="382" y1="160" x2="472" y2="234" stroke="#94a3b8" stroke-width="1.6"/>
+    <line x1="468" y1="286" x2="440" y2="356" stroke="#94a3b8" stroke-width="1.6"/>
+    <line x1="512" y1="286" x2="540" y2="356" stroke="#94a3b8" stroke-width="1.6"/>
+
+    <circle cx="360" cy="135" r="28" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text id="lc103-n1" x="360" y="143" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <circle cx="230" cy="260" r="28" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text id="lc103-n2" x="230" y="268" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">9</text>
+    <circle cx="490" cy="260" r="28" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text id="lc103-n3" x="490" y="268" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">20</text>
+    <circle cx="420" cy="382" r="28" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text id="lc103-n4" x="420" y="390" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">15</text>
+    <circle cx="560" cy="382" r="28" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text id="lc103-n5" x="560" y="390" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">7</text>
+
+    <text id="lc103-o1" x="398" y="106" font-size="16" font-weight="700" fill="#047857">①</text>
+    <text id="lc103-o2" x="528" y="230" font-size="16" font-weight="700" fill="#047857">②</text>
+    <text id="lc103-o3" x="192" y="230" font-size="16" font-weight="700" fill="#047857">③</text>
+    <text id="lc103-o4" x="378" y="350" font-size="16" font-weight="700" fill="#047857">④</text>
+    <text id="lc103-o5" x="598" y="350" font-size="16" font-weight="700" fill="#047857">⑤</text>
+
+    <line x1="456" y1="260" x2="270" y2="260" stroke="#ea580c" stroke-width="2.2" marker-end="url(#lc103-arrow)"/>
+    <line x1="454" y1="382" x2="534" y2="382" stroke="#ea580c" stroke-width="2.2" marker-end="url(#lc103-arrow)"/>
+
+    <text id="lc103-l0" x="28" y="130" font-size="16" font-weight="700" fill="#334155">第 0 层</text>
+    <text id="lc103-d0" x="28" y="156" font-size="15" fill="#64748b">左→右　[3]</text>
+    <text id="lc103-l1" x="28" y="255" font-size="16" font-weight="700" fill="#334155">第 1 层</text>
+    <text id="lc103-d1" x="28" y="281" font-size="15" fill="#64748b">右→左　[20, 9]</text>
+    <text id="lc103-l2" x="28" y="377" font-size="16" font-weight="700" fill="#334155">第 2 层</text>
+    <text id="lc103-d2" x="28" y="403" font-size="15" fill="#64748b">左→右　[15, 7]</text>
+
+    <line x1="28" y1="450" x2="692" y2="450" stroke="#e2e8f0"/>
+    <text id="lc103-f1" x="28" y="478" font-size="15" fill="#64748b">队列出队顺序始终是 3、9、20、15、7（左→右），方向只决定每一层怎么摆；</text>
+    <text id="lc103-f2" x="28" y="502" font-size="15" fill="#64748b">奇数层收集完后整层 reverse，逻辑只比普通层序遍历多两行。</text>
+  </g>
+</svg>

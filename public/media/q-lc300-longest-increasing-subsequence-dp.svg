@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img">
+  <title>LIS 的 DP 转移：以每个位置结尾的最长递增子序列</title>
+  <desc>nums = [10,9,2,5,3,7,101,18]，每列显示元素值与 dp 值，蓝色弧线从转移来源指向当前位置。5 和 3 都从 2 转移得 dp=2，7 从 5 转移得 dp=3，101 和 18 都从 7 转移得 dp=4。</desc>
+  <defs>
+    <marker id="lc300dp-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L6,4 L0,7 Z" fill="#3b82f6"/></marker>
+  </defs>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="960" height="400" fill="#ffffff"/>
+
+    <text id="lc300dp-title" x="28" y="40" font-size="22" font-weight="700" fill="#0f172a">DP：以每个位置结尾的最长递增子序列</text>
+    <text id="lc300dp-subtitle" x="28" y="70" font-size="16" fill="#475569">nums = [10,9,2,5,3,7,101,18]；dp[i] = max(dp[j]) + 1，其中 j &lt; i 且 nums[j] &lt; nums[i]</text>
+
+    <path d="M315,200 Q370,168 419,200" fill="none" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#lc300dp-arrow)"/>
+    <path d="M315,200 Q425,136 529,200" fill="none" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#lc300dp-arrow)"/>
+    <path d="M425,200 Q535,136 639,200" fill="none" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#lc300dp-arrow)"/>
+    <path d="M645,200 Q700,168 749,200" fill="none" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#lc300dp-arrow)"/>
+    <path d="M645,200 Q755,136 859,200" fill="none" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#lc300dp-arrow)"/>
+
+    <rect x="50" y="210" width="90" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="160" y="210" width="90" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="270" y="210" width="90" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="380" y="210" width="90" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="490" y="210" width="90" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="600" y="210" width="90" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="710" y="210" width="90" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="820" y="210" width="90" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text id="lc300dp-v0" x="95" y="246" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">10</text>
+    <text id="lc300dp-v1" x="205" y="246" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">9</text>
+    <text id="lc300dp-v2" x="315" y="246" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">2</text>
+    <text id="lc300dp-v3" x="425" y="246" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">5</text>
+    <text id="lc300dp-v4" x="535" y="246" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+    <text id="lc300dp-v5" x="645" y="246" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">7</text>
+    <text id="lc300dp-v6" x="755" y="246" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">101</text>
+    <text id="lc300dp-v7" x="865" y="246" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">18</text>
+
+    <text id="lc300dp-d0" x="95" y="300" font-size="15" font-weight="700" fill="#64748b" text-anchor="middle">dp=1</text>
+    <text id="lc300dp-d1" x="205" y="300" font-size="15" font-weight="700" fill="#64748b" text-anchor="middle">dp=1</text>
+    <text id="lc300dp-d2" x="315" y="300" font-size="15" font-weight="700" fill="#64748b" text-anchor="middle">dp=1</text>
+    <text id="lc300dp-d3" x="425" y="300" font-size="15" font-weight="700" fill="#2563eb" text-anchor="middle">dp=2</text>
+    <text id="lc300dp-d4" x="535" y="300" font-size="15" font-weight="700" fill="#2563eb" text-anchor="middle">dp=2</text>
+    <text id="lc300dp-d5" x="645" y="300" font-size="15" font-weight="700" fill="#2563eb" text-anchor="middle">dp=3</text>
+    <text id="lc300dp-d6" x="755" y="300" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">dp=4</text>
+    <text id="lc300dp-d7" x="865" y="300" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">dp=4</text>
+
+    <text id="lc300dp-ans" x="28" y="344" font-size="17" font-weight="700" fill="#047857">答案 = max(dp) = 4<tspan font-weight="400" fill="#475569">　对应 [2, 3, 7, 101] 或 [2, 5, 7, 101] 等子序列</tspan></text>
+    <text id="lc300dp-footer" x="28" y="378" font-size="15" fill="#64748b">10、9、2 前面没有更小元素，dp 保持 1；dp 相同的转移取先算到的来源即可，不影响答案。</text>
+  </g>
+</svg>
